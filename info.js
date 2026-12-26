@@ -380,12 +380,13 @@ function showStockOrFund() {
   showPrice();
 }
 
-// The price line, and the lines under the name. Runs again when you use the
-// buttons at the top.
+// The price line, and the lines under the name.
 function showPrice() {
   const version = versionFor(id) || id; // no version in that market? Show the one there is.
   const currency = currencyOf(version);
-  const notes = [buyIn(id) + "."];
+  // This page has no CAD / USD switch, so it says which currency you are seeing.
+  // It follows what you picked on the Stocks, ETFs or GICs page.
+  const notes = [buyIn(id) + ".", "The price below is in " + (chosen.money || currency) + "."];
   if (!versionFor(id)) {
     notes.push("We have no " + (chosen.market === "toronto" ? "Toronto" : "New York") + " version, so this is the " + currency + " one.");
   }
@@ -393,7 +394,7 @@ function showPrice() {
     notes.push("This is the Toronto version, usually called a CDR. It stands for a small part of one share, so its price is lower.");
   }
   if (needsConverting(currency)) {
-    notes.push("The price is converted from " + currency + " to " + chosen.money + "." + (isFund ? "" : " Company numbers further down are not converted."));
+    notes.push("It is converted from " + currency + ", because you chose " + chosen.money + " on the list page." + (isFund ? "" : " Company numbers further down are not converted."));
   }
   find("company").textContent = niceName(version) + (shortNotes[id] ? " · " + shortNotes[id] : "");
   find("currency-note").textContent = notes.join(" ");
@@ -507,9 +508,8 @@ function makeTable(rows) {
 
 async function showGic() {
   if (chosen.money !== "") await loadRate();
-  find("boxes").replaceChildren(); // start again when a button at the top is used
   const currency = gicCurrency(gic);
-  find("currency-note").textContent = conversionNote();
+  find("currency-note").textContent = conversionNote() || "Amounts are in " + currency + ".";
   const end = endDate(gic);
   const worth = worthAfter(gic, gic.years);
 
@@ -542,12 +542,8 @@ if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
   showTopicButtons();
   if (gic) {
     find("name").textContent = gic.bank + " GIC";
-    addChoice("Show all amounts in", "money", moneyChoices, showGic);
     showGic();
   } else {
-    const redraw = function () { listedPromise.then(showPrice); };
-    addChoice("Sold in", "market", marketChoices, redraw);
-    addChoice("Show all prices in", "money", moneyChoices, redraw);
     listedPromise.then(function () {
       showStockOrFund();
       document.title = find("name").textContent + " | Let Me Check";
