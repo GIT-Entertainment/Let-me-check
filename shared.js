@@ -315,3 +315,25 @@ if (intro) {
     intro.querySelector("summary").focus();
   });
 }
+
+
+// ---------- ALWAYS THE NEWEST PAGE ----------
+// Browsers keep a page for up to 10 minutes, so right after an update one page could
+// be new and another one old. This asks the website for the page again. If the code
+// after "style.css?v=" is different, it opens the new page once.
+async function checkForNewPage() {
+  const started = Date.now();
+  const codeOf = function (text) { return (text.match(/style\.css\?v=(\w+)/) || [])[1]; };
+  const answer = await fetch(location.pathname, { cache: "no-cache" });
+  if (!answer.ok) return;
+  const newest = codeOf(await answer.text());
+  const mine = codeOf(document.querySelector("link[rel=stylesheet]").getAttribute("href"));
+  const note = "opened " + location.pathname; // so it can't go round in circles
+  if (!newest || newest === mine || sessionStorage.getItem(note) === newest) return;
+  if (Date.now() - started > 3000) return; // you may be reading by now, so don't interrupt
+  sessionStorage.setItem(note, newest);
+  location.reload();
+}
+checkForNewPage().catch(function () {
+  // No connection, or the browser doesn't allow it. The page works as it is.
+});
