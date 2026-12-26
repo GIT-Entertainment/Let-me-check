@@ -78,6 +78,13 @@ function addChoice(label, setting, choices, whenChanged) {
   group.append(make("span", label));
   for (const value in choices) {
     const button = make("button", choices[value]);
+    // Only the main CAD / USD switch gets flags: flag-cad.svg and flag-usd.svg.
+    if (setting === "money" && value !== "") {
+      const flag = make("img");
+      flag.src = "flag-" + value.toLowerCase() + ".svg";
+      flag.alt = ""; // the word next to it already says which currency
+      button.prepend(flag);
+    }
     button.type = "button";
     button.setAttribute("aria-pressed", chosen[setting] === value);
     button.addEventListener("click", function () {
