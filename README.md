@@ -9,6 +9,7 @@ Visit it at https://letmecheck.ca
 - `lists.js`: the starting lists. This is the easiest file to edit.
 - `companies.json` and `funds.json`: what the search box can find. Names people use come from Wikidata, and every symbol was checked against TradingView on December 26, 2026.
 - `search.js` and `search-box.js`: the searching, and the search box on the three main pages
+- `my-lists.js`: a visitor's own lists of stocks and ETFs: reading, saving and adding
 - `suggest.js`: the list of matches under a box while someone types, in Edit List and for bank names
 - `style.css`: the colors and layout
 - `weather.js` and `sky.js`: the weather and the moving sky

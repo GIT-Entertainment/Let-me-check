@@ -113,7 +113,13 @@ async function findListed(stock, type) {
 // The page for one search result
 function resultAddress(item) {
   if (item.type === "gic") return "info.html?type=gic&id=" + encodeURIComponent(item.name);
+  return "info.html?type=" + item.type + "&id=" + encodeURIComponent(resultStock(item));
+}
+
+// Some companies trade in both countries. This picks the version from lists.js if
+// it is there, or else the American one.
+function resultStock(item) {
   const all = [item.us, item.toronto].filter(Boolean);
   const known = all.map(function (stock) { return idFromLists(stock, item.type); }).find(Boolean);
-  return "info.html?type=" + item.type + "&id=" + encodeURIComponent(known || all[0]);
+  return known || all[0];
 }
