@@ -72,10 +72,13 @@ body {
   padding: 16px 28px;
 }
 
+/* The big panel. It fills the window, with a thin strip of sky around it.
+   Only on a very wide monitor does it stop growing. */
 .page {
-  max-width: 1160px;
-  margin: 72px auto 0;
-  padding: 24px;
+  max-width: 2200px;
+  margin: 20px auto 0;
+  padding: 20px 24px 24px;
+  width: calc(100% - 40px);
 }
 
 /* The small weather menu, at the top right */
@@ -284,7 +287,7 @@ nav a[aria-current="page"] {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 32px;
-  margin-bottom: 32px;
+  margin-bottom: 20px;
 }
 
 .choice {
@@ -344,11 +347,30 @@ nav a[aria-current="page"] {
   color: var(--quiet);
 }
 
-/* The cards on the Stocks and ETFs pages */
+/* The cards on the Stocks and ETFs pages. A list holds 6 at most, so they
+   go in rows of 1, 2, 3 or 6, depending on how wide the window is. */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
+}
+
+@media (min-width: 700px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1500px) {
+  .cards {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
 
 .card {
@@ -357,6 +379,20 @@ nav a[aria-current="page"] {
   border: 1px solid var(--line);
   border-radius: 8px;
   background-color: var(--card);
+}
+
+/* Keeps the charts in a row level, even when one description is longer. */
+.card:not(.starter) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.card:not(.starter) .price {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 8px;
+  height: 220px;
 }
 
 .card > a {
@@ -411,9 +447,9 @@ nav a[aria-current="page"] {
   border-radius: 12px;
 }
 
-/* Lets a card be narrower than 300px on a very small phone */
+/* These always come in threes, so they share the whole row. */
 .starters .cards {
-  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
 }
 
 .starters h2 {
@@ -517,6 +553,10 @@ form button {
 }
 
 #category-buttons {
+  margin-top: 20px;
+}
+
+#list-name {
   margin-top: 24px;
 }
 
@@ -602,7 +642,7 @@ details li {
 }
 
 main > header {
-  margin: 32px 0 24px;
+  margin: 20px 0;
 }
 
 /* Parts that open and close when you click them */
@@ -748,8 +788,9 @@ footer {
   }
 
   .page {
-    margin: 40px 8px 0;
-    padding: 24px 16px;
+    width: auto;
+    margin: 16px 8px 0;
+    padding: 20px 16px;
   }
 
   .columns {
