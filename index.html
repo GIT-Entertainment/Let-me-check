@@ -6,6 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stocks | Let me check</title>
+  <link rel="icon" href="logo.svg">
   <!-- style.css controls how all three pages look. -->
   <link rel="stylesheet" href="style.css">
   <!-- These files do the work. "defer" means: run them once the page is ready. -->
@@ -18,23 +19,31 @@
 
 <body>
 
+  <!-- The top of every page -->
   <div class="top glass">
-  <!-- The name of your website. Clicking it opens the first page. -->
-  <div>
-    <a class="site-name" href="index.html">Let me check</a>
-    <p class="tagline">Pre-investment reports</p>
-  </div>
+    <div class="top-row">
 
-  <!-- The menu. Each link opens another page of your website. -->
-  <nav>
-    <a href="index.html" aria-current="page">Stocks</a>
-    <a href="etfs.html">ETFs</a>
-    <a href="gics.html">GICs</a>
-  </nav>
-  </div>
+      <!-- The name of your website. Clicking it opens the first page. -->
+      <a class="site-name" href="index.html">
+        <!-- The logo: a check mark that turns into a rising arrow -->
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 26l12 13L40 9M26 8h15v15"/></svg>
+        <span>
+          Let me <b>check</b>
+          <small>Pre-investment reports</small>
+        </span>
+      </a>
 
-  <!-- The weather, right on the sky. weather.js fills it in. -->
-  <section id="weather" aria-label="Weather"></section>
+      <!-- The small weather menu. weather.js fills it in. -->
+      <section id="weather" aria-label="Weather"></section>
+    </div>
+
+    <!-- The menu. Each link opens another page of your website. -->
+    <nav>
+      <a href="index.html" aria-current="page">Stocks</a>
+      <a href="etfs.html">ETFs</a>
+      <a href="gics.html">GICs</a>
+    </nav>
+  </div>
 
   <!-- Everything below sits on a dark glass panel, so it is easy to read. -->
   <div class="page glass">
