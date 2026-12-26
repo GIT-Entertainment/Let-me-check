@@ -8,7 +8,9 @@ const address = new URLSearchParams(location.search);
 const type = address.get("type"); // "stock", "etf" or "gic"
 const id = address.get("id") || "";
 
-const gic = type === "gic" && /^\d+$/.test(id) ? loadGics()[id] : null;
+// For a GIC, the id is a place in your own list, such as 0, or the name of a bank.
+const isBank = type === "gic" && Object.hasOwn(banks, id);
+const gic = isBank ? { bank: id } : type === "gic" && /^\d+$/.test(id) ? loadGics()[id] : null;
 const isFund = type === "etf";
 const symbol = type === "gic" ? "" : id.split(":")[1];
 
@@ -506,6 +508,31 @@ function makeTable(rows) {
   return table;
 }
 
+// The page about a bank, which opens from the search box on the GICs page.
+function showBank() {
+  const example = starterGics.find(function (one) { return one.bank === id; });
+  const offers = usDollarBanks.includes(id) ? "CAD and USD" : example ? example.currency : "CAD";
+  find("company").textContent = "Offers GICs in " + offers + ".";
+  const box = addBox("Rate for 1 year");
+  box.className = "box fit";
+  if (example && isFresh(example)) {
+    const rate = make("p");
+    rate.append(make("strong", example.rate.toFixed(2) + "%"), " a year, in " + example.currency + ". " + example.note);
+    box.append(rate,
+      make("p", "Checked on the bank's page on " + niceDate(new Date(example.checked + "T12:00")) + ". A bank can change its rate at any time."));
+  } else {
+    box.append(make("p", example ? "We could not confirm today's rate. Please see it on the bank's own page." :
+      "We don't check this bank's rates yet. Please look them up on the bank's own website."));
+  }
+  box.append(example ? outsideLink("See today's rate at " + id, example.page) :
+    outsideLink("Search for " + id + " GIC rates", "https://www.google.com/search?q=" + encodeURIComponent(banks[id] + " GIC rates")));
+  const back = make("a", "Work out what a GIC would pay you");
+  back.href = "gics.html#gic-form";
+  const line = make("p");
+  line.append(back);
+  box.append(line);
+}
+
 async function showGic() {
   if (chosen.money !== "") await loadRate();
   const currency = gicCurrency(gic);
@@ -541,8 +568,11 @@ if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
   find("menu-" + type).setAttribute("aria-current", "page");
   showTopicButtons();
   if (gic) {
-    find("name").textContent = gic.bank + " GIC";
-    showGic();
+    find("name").textContent = gic.bank + (isBank ? " GICs" : " GIC");
+    // Someone who looks up a bank here wants its rate first.
+    if (isBank) find("background").before(find("boxes"));
+    if (isBank) showBank();
+    else showGic();
   } else {
     listedPromise.then(function () {
       showStockOrFund();

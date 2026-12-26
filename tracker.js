@@ -288,11 +288,16 @@ async function findMatches(text) {
     return [];
   }
   if (find("search-name").value !== text) return []; // more was typed while we waited
+  const elsewhere = found.find(function (item) {
+    return item.type === (isStocksPage ? "etf" : "stock");
+  });
   found = found.filter(function (item) {
     return item.type === (isStocksPage ? "stock" : "etf");
   });
   if (found.length === 0) {
-    find("message").textContent = "Nothing found for " + text.trim() + ". Check the spelling, or add it by its symbol.";
+    find("message").textContent = "Nothing found for " + text.trim() + ". " + (elsewhere ?
+      elsewhere.name + (isStocksPage ? " is an ETF, so add it on the ETFs page." : " is a stock, so add it on the Stocks page.") :
+      "Check the spelling, or add it by its symbol.");
   }
 
   // One line for each country it trades in.

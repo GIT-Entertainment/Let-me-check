@@ -1,4 +1,4 @@
-// Finds companies and ETFs. The search box (search-box.js), the Edit List button
+// Finds companies, ETFs and banks. The search box (search-box.js), the Edit List button
 // and the details page all use this file.
 // Lines that start with // are notes for you. The browser skips them.
 //
@@ -7,7 +7,8 @@
 // - companies.json: about 4,300 companies. Each line is: name, US exchange and symbol,
 //   Toronto symbol, other names (if any).
 // - funds.json: about 1,400 ETFs. Each line is: name, exchange and symbol.
-// Both have the biggest ones first. Checked December 26, 2026.
+// The banks come from lists.js.
+// Both lists have the biggest ones first. Checked December 26, 2026.
 
 let searchLists = null;
 
@@ -27,6 +28,10 @@ function loadSearchLists() {
       ...funds.map(function ([name, stock]) {
         const [exchange, symbol] = stock.split(":");
         return exchange === "TSX" ? listItem("etf", name, "", symbol) : listItem("etf", name, stock, "");
+      }),
+      ...Object.keys(banks).map(function (name) {
+        // So "RBC", "Royal Bank", "RBC GIC" and just "GIC" all find RBC.
+        return listItem("gic", name, "", "", [banks[name], name + " GIC", name + " Bank GIC", banks[name] + " GIC", "GIC", "CD"].join(", "));
       }),
     ];
   }).catch(function (error) {
@@ -52,6 +57,11 @@ function plain(text) {
   return text.normalize("NFD").replace(/[\u0300-\u036f'’.]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
 
+// True when someone typed the whole name or symbol.
+function isExact(item, text) {
+  return item.symbols.includes(plain(text)) || item.names.includes(plain(text));
+}
+
 // Best matches first: the same symbol or name, then names that start with the words,
 // then symbols that start with them, then names that have all the words somewhere.
 async function searchEverything(text) {
@@ -60,7 +70,7 @@ async function searchEverything(text) {
   const words = wanted.split(" ");
   const groups = [[], [], [], []];
   for (const item of await loadSearchLists()) {
-    if (item.symbols.includes(wanted) || item.names.includes(wanted)) groups[0].push(item);
+    if (isExact(item, wanted)) groups[0].push(item);
     else if (item.names.some(function (name) { return name.startsWith(wanted); })) groups[1].push(item);
     else if (item.symbols.some(function (symbol) { return symbol.startsWith(wanted); })) groups[2].push(item);
     else if (item.names.some(function (name) {
@@ -91,6 +101,7 @@ async function findListed(stock, type) {
 
 // The page for one search result
 function resultAddress(item) {
+  if (item.type === "gic") return "info.html?type=gic&id=" + encodeURIComponent(item.name);
   const all = [item.us, item.toronto].filter(Boolean);
   const known = all.map(function (stock) { return idFromLists(stock, item.type); }).find(Boolean);
   return "info.html?type=" + item.type + "&id=" + encodeURIComponent(known || all[0]);

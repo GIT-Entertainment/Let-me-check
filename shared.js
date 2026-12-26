@@ -246,6 +246,12 @@ function gicBuyIn(gic) {
   return gicCurrency(gic) + " (other not checked)";
 }
 
+// True when the rate was confirmed today or yesterday. Older rates are hidden.
+function isFresh(gic) {
+  const daysOld = Math.floor((Date.now() - Date.parse(gic.checked)) / (1000 * 60 * 60 * 24));
+  return gic.rate !== null && daysOld <= 1;
+}
+
 // The browser keeps your GICs in its own storage, on this computer only.
 function loadGics() {
   try {

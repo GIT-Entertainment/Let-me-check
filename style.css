@@ -452,6 +452,18 @@ nav a {
   background-color: rgba(165, 212, 255, 0.16);
 }
 
+.suggestions p {
+  margin: 0;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: var(--quiet);
+}
+
+.suggestions p + a,
+.suggestions a + p {
+  border-top: 1px solid var(--line);
+}
+
 .suggestions span {
   font-size: 14px;
   color: var(--quiet);
