@@ -464,6 +464,19 @@ form button {
   margin-top: 24px;
 }
 
+/* The menu that replaces the category buttons on phones */
+#category-picker {
+  display: none;
+  margin-top: 24px;
+}
+
+#category-menu {
+  width: 100%;
+  min-height: 52px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
 .buttons {
   display: flex;
   flex-wrap: wrap;
@@ -610,6 +623,15 @@ footer {
 
 /* On small screens, such as phones, use one column. */
 @media (max-width: 800px) {
+  #category-buttons {
+    display: none;
+  }
+
+  #category-picker {
+    display: grid;
+    gap: 6px;
+  }
+
   .top-row {
     gap: 8px;
     padding: 12px 14px;
