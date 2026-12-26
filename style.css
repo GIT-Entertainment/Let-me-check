@@ -382,6 +382,16 @@ nav a[aria-current="page"] {
   font-size: 14px;
 }
 
+/* The flags on the main CAD / USD switch */
+.choice img {
+  width: 24px;
+  height: 14px;
+  margin-right: 7px;
+  border-radius: 2px;
+  object-fit: cover;
+  vertical-align: -2px;
+}
+
 /* "Buy in CAD or USD" on each card */
 .label {
   display: inline-block;
@@ -821,6 +831,14 @@ footer {
 
 /* On small screens, such as phones, use one column. */
 @media (max-width: 800px) {
+  .choice button {
+    padding: 8px 9px;
+  }
+
+  .choice img {
+    margin-right: 5px;
+  }
+
   .starters {
     padding: 16px 12px;
   }
