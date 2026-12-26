@@ -398,7 +398,7 @@ let countedFrames = 0;
 function drawSky(seconds) {
   skyClock += seconds;
   // Change slowly from the old weather to the new weather.
-  const step = firstSky || !skyMoving ? 1 : 1 - Math.exp(-seconds * 1.6);
+  const step = firstSky || !skyMoving || !pageReady ? 1 : 1 - Math.exp(-seconds * 1.6);
   for (const name in nextSky) sky[name] += (nextSky[name] - sky[name]) * step;
   firstSky = false;
   cloudTime += seconds * (0.010 + Math.min(sky.wind, 70) * 0.0007);
@@ -423,13 +423,16 @@ function drawSky(seconds) {
 function nextMoment(now) {
   frameWaiting = requestAnimationFrame(nextMoment);
   const passed = now - lastFrame;
-  if (passed < 24) return; // about 30 to 40 pictures a second is smooth enough
+  // Rain, snow and lightning need about 30 to 40 pictures a second to look smooth.
+  // Clouds and stars move so slowly that 12 is enough, which keeps devices cool and pages quick.
+  const busy = Math.max(sky.rain, sky.snow, sky.storm) > 0.02;
+  if (passed < (busy ? 24 : 80)) return;
   lastFrame = now;
-  drawSky(Math.min(passed / 1000, 0.05));
+  drawSky(Math.min(passed / 1000, 0.1));
 
   // If this device is too slow, draw the clouds with less detail.
   countedFrames++;
-  if (passed > 55 && passed < 1000) slowFrames++;
+  if (passed > (busy ? 55 : 115) && passed < 1000) slowFrames++;
   if (countedFrames === 60) {
     if (slowFrames > 25 && detail > 0.2) {
       detail *= 0.7;
@@ -443,13 +446,22 @@ function nextMoment(now) {
 function moveSky(yes) {
   skyMoving = yes;
   cancelAnimationFrame(frameWaiting);
-  if (yes) frameWaiting = requestAnimationFrame(nextMoment);
-  else drawSky(0);
+  if (!yes || !pageReady) drawSky(0); // one still picture
+  if (yes && pageReady) frameWaiting = requestAnimationFrame(nextMoment);
 }
+
+// The sky starts to move after the prices have had time to load, so it doesn't slow them down.
+let pageReady = false;
+window.addEventListener("load", function () {
+  setTimeout(function () {
+    pageReady = true;
+    if (skyMoving) moveSky(true);
+  }, 1500);
+});
 
 function showSky(newSky) {
   nextSky = { ...calmSky, ...newSky };
-  if (!skyMoving) drawSky(0);
+  if (!skyMoving || !pageReady) drawSky(0);
 }
 
 startChip();
@@ -460,5 +472,5 @@ fitSky();
 window.addEventListener("resize", function () {
   if (window.innerWidth === skyWidth && Math.abs(window.innerHeight - skyHeight) < 150) return;
   fitSky();
-  if (!skyMoving) drawSky(0);
+  if (!skyMoving || !pageReady) drawSky(0);
 });

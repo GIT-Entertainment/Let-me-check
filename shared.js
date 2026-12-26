@@ -95,8 +95,9 @@ function addChoice(label, setting, choices, whenChanged) {
 
 
 // ---------- CANADIAN OR US DOLLARS? ----------
+// A Toronto symbol that ends in .U, such as ZSP.U, is priced in US dollars.
 function currencyOf(stock) {
-  return stock.startsWith("TSX") ? "CAD" : "USD";
+  return stock.startsWith("TSX") && !stock.endsWith(".U") ? "CAD" : "USD";
 }
 
 // The other version of a stock, from lists.js or saved when you searched for it.
@@ -112,9 +113,8 @@ function otherVersion(stock) {
 // The version that matches the market you chose, or "" if there is none.
 function versionFor(stock) {
   if (chosen.market === "") return stock;
-  const wanted = chosen.market === "toronto" ? "CAD" : "USD";
   return [stock, otherVersion(stock)].find(function (version) {
-    return version && currencyOf(version) === wanted;
+    return version && version.startsWith("TSX") === (chosen.market === "toronto");
   }) || "";
 }
 

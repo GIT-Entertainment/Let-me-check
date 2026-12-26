@@ -6,15 +6,19 @@
   <meta charset="utf-8">
   <!-- A safety rule: the browser only runs code from this site and TradingView, and
        only talks to the services listed here. Using a new service? Add it here first. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://s3.tradingview.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://en.wikipedia.org https://query.wikidata.org https://www.bankofcanada.ca https://api.open-meteo.com https://geocoding-api.open-meteo.com; frame-src https://www.tradingview-widget.com https://s.tradingview.com https://www.tradingview.com; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://s3.tradingview.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://en.wikipedia.org https://www.bankofcanada.ca https://api.open-meteo.com https://geocoding-api.open-meteo.com; frame-src https://www.tradingview-widget.com https://s.tradingview.com https://www.tradingview.com; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stocks | Let Me Check</title>
   <link rel="icon" href="logo.svg">
+  <!-- Gets the connection to TradingView ready early, so prices show up sooner. -->
+  <link rel="preconnect" href="https://www.tradingview-widget.com">
+  <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all three pages look. -->
   <link rel="stylesheet" href="style.css">
   <!-- These files do the work. "defer" means: run them once the page is ready. -->
   <script src="lists.js" defer></script>
   <script src="shared.js" defer></script>
+  <script src="search.js" defer></script>
   <script src="sky.js" defer></script>
   <script src="weather.js" defer></script>
   <script src="tracker.js" defer></script>
@@ -51,8 +55,18 @@
   <!-- Everything below sits on a dark glass panel, so it is easy to read. -->
   <div class="page glass">
 
+  <div class="tools">
+  <!-- The search box. search.js finds the matches while you type. -->
+  <form id="find-form" role="search">
+    <label for="find-box">Look up any company or ETF</label>
+    <input id="find-box" type="search" placeholder="e.g. Shopify or VFV" maxlength="60" autocomplete="off" spellcheck="false">
+    <div id="find-results" hidden></div>
+    <p id="find-message" role="status"></p>
+  </form>
+
   <!-- The filter and the CAD / USD switch. The buttons come from shared.js. -->
   <div class="controls" id="controls"></div>
+  </div>
 
   <header>
     <h1>Stocks</h1>
@@ -66,6 +80,9 @@
       <summary>New here? What is a stock?</summary>
       <p>A stock is a small piece of a company. If you own one, you own a tiny part of that company.</p>
       <p>Its price goes up and down all day, depending on what people will pay for it. You can lose money as well as make it.</p>
+      <p>On each card, the percentage is the change on the latest trading day. The line shows the past month, so one can be green while the other is red. Green means up, red means down.</p>
+      <p>If you use the switch to show all prices in CAD or USD, a converted price shows its change over the past month instead.</p>
+      <p>A small orange D beside a price means it is delayed, usually by about 15 minutes.</p>
     </details>
 
     <!-- One button for each category. The names come from lists.js.

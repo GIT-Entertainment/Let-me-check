@@ -39,27 +39,32 @@ async function findTitle() {
     return found.query.search.length > 0 ? found.query.search[0].title : "";
   }
   if (Object.hasOwn(wikipediaPages, id)) return wikipediaPages[id];
-
-  // Not in lists.js, so look up the symbol in Wikidata, Wikipedia's fact list.
-  // The Q codes are Wikidata's names for Nasdaq, New York, Toronto and TSX Venture.
-  const unitedStates = "wd:Q82059 wd:Q13677";
-  const exchanges = {
-    US: unitedStates, NASDAQ: unitedStates, NYSE: unitedStates, TSX: "wd:Q818723", TSXV: "wd:Q7671764",
-  }[id.split(":")[0]];
-  if (!exchanges || !/^[A-Z0-9.-]+$/.test(symbol)) return "";
-  const found = await ask("https://query.wikidata.org/sparql?", {
-    format: "json",
-    query: `SELECT ?title WHERE {
-      ?company p:P414 ?listing.
-      ?listing ps:P414 ?exchange; pq:P249 "${symbol}".
-      VALUES ?exchange { ${exchanges} }
-      FILTER NOT EXISTS { ?listing pq:P582 ?ended }
-      ?page schema:about ?company; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?title.
-      ?company wikibase:sitelinks ?fame.
-    } ORDER BY DESC(?fame) LIMIT 1`,
+  if (!listed) return "";
+  if (isFund) {
+    // The first word of a fund's name says who runs it.
+    return fundCompanies[listed.name.split(" ")[0]] || "";
+  }
+  const found = await ask(wikipedia, {
+    action: "query", list: "search", srsearch: listed.name, srlimit: 1, format: "json", origin: "*", ...reuse,
   });
-  const rows = found.results.bindings;
-  return rows.length > 0 ? rows[0].title.value : "";
+  return found.query.search.length > 0 ? found.query.search[0].title : "";
+}
+
+const fundCompanies = {
+  iShares: "BlackRock", Vanguard: "The Vanguard Group", BMO: "Bank of Montreal", TD: "Toronto-Dominion Bank",
+  RBC: "Royal Bank of Canada", Invesco: "Invesco", SPDR: "State Street Corporation", Schwab: "Charles Schwab Corporation",
+  Fidelity: "Fidelity Investments", VanEck: "VanEck", JPMorgan: "JPMorgan Chase", Dimensional: "Dimensional Fund Advisors",
+  WisdomTree: "WisdomTree", ProShares: "ProShares", ARK: "Ark Invest", CIBC: "Canadian Imperial Bank of Commerce",
+};
+
+// Is this really the company's page? Its fact box should show the same symbol.
+// Better no background than the background of another company.
+function isSameCompany(page) {
+  const symbols = [listed.us, listed.toronto].filter(Boolean).map(function (stock) {
+    return stock.split(":")[1];
+  });
+  const words = factRow(page, /^traded as$/i).join(" ").split(/[^A-Z0-9.]+/);
+  return symbols.some(function (one) { return words.includes(one); });
 }
 
 // Gets the whole Wikipedia page, so the four buttons can pick parts from it.
@@ -70,6 +75,7 @@ async function getCompany() {
     action: "parse", page: title, prop: "text", redirects: 1, format: "json", formatversion: 2, origin: "*", ...reuse,
   });
   const page = new DOMParser().parseFromString(answer.parse.text, "text/html");
+  if (!gic && !isFund && !Object.hasOwn(wikipediaPages, id) && !isSameCompany(page)) return null;
   // Take out footnotes, edit links and other bits we don't want to read.
   page.querySelectorAll("sup, style, .mw-editsection, .hatnote, .noprint").forEach(function (part) {
     part.remove();
@@ -188,7 +194,24 @@ const topics = {
   },
 };
 
-const companyPromise = getCompany().catch(function () {
+// Companies and funds that are not in lists.js are looked up in our search lists,
+// to get the name and the version in the other currency.
+let listed = null;
+
+async function lookUp() {
+  if (gic || !symbol || Object.hasOwn(shortNotes, id)) return;
+  try {
+    listed = await findListed(id, isFund ? "etf" : "stock");
+  } catch (error) {
+    // The page still works. It shows the symbol instead of the name.
+  }
+  if (!listed) return;
+  const other = id.startsWith("TSX") ? listed.us : listed.toronto;
+  if (other) otherVersions[id] = other;
+}
+
+const listedPromise = lookUp();
+const companyPromise = listedPromise.then(getCompany).catch(function () {
   return "problem";
 });
 
@@ -230,7 +253,7 @@ async function showTopic(name) {
   if (openTopic !== name) return; // you clicked another button while waiting
 
   const found = company && company !== "problem" ? company : null;
-  const who = found ? found.name : gic ? gic.bank : savedName() || companyName(id) || symbol + (isFund ? " ETF" : " stock");
+  const who = found ? found.name : gic ? gic.bank : knownName() || symbol + (isFund ? " ETF" : " stock");
   const parts = [make("h2", topic.title)];
 
   if (company === "problem") {
@@ -323,15 +346,15 @@ function addBox(title) {
 let priceBox;
 
 function showStockOrFund() {
-  find("name").textContent = (isFund ? fundNames[id] : savedName() || companyName(id)) || symbol;
+  find("name").textContent = knownName() || symbol;
   priceBox = addBox("Price over time");
 
   const news = addBox("Latest news");
-  showWidget(news, "timeline", { feedMode: "symbol", symbol: tradingViewSymbol(id), displayMode: "regular" });
+  showWidget(news, "timeline", { feedMode: "symbol", symbol: exactSymbol(), displayMode: "regular" });
   // The box shows only the bigger stories, so this link searches Google News for more.
-  news.after(newsLink("More headlines on Google News", symbol + (isFund ? " ETF" : " stock")));
+  news.after(newsLink("More headlines on Google News", isFund ? symbol + " ETF" : (knownName() || symbol) + " stock"));
 
-  if (!isFund) showMoreNumbers(tradingViewSymbol(id));
+  if (!isFund) showMoreNumbers(exactSymbol());
   showPrice();
 }
 
@@ -344,7 +367,7 @@ function showPrice() {
   if (!versionFor(id)) {
     notes.push("We have no " + (chosen.market === "toronto" ? "Toronto" : "New York") + " version, so this is the " + currency + " one.");
   }
-  if (currency === "CAD" && currencyOf(id) === "USD") {
+  if (currency === "CAD" && currencyOf(id) === "USD" && !isFund) {
     notes.push("This is the Toronto version, usually called a CDR. It stands for a small part of one share, so its price is lower.");
   }
   if (needsConverting(currency)) {
@@ -360,6 +383,17 @@ function showPrice() {
     chartType: "area",
     scalePosition: "right",
   });
+}
+
+// News and company facts need the real exchange, such as "NYSE:B" and not "US:B".
+function exactSymbol() {
+  return id.startsWith("US:") && listed ? listed.us : tradingViewSymbol(id);
+}
+
+// The best name we have for this company or fund.
+function knownName() {
+  if (isFund && Object.hasOwn(fundNames, id)) return fundNames[id];
+  return (listed && listed.name) || savedName() || (isFund ? "" : companyName(id));
 }
 
 // The name saved when you added this one by searching.
@@ -489,16 +523,20 @@ if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
     addChoice("Show all amounts in", "money", moneyChoices, showGic);
     showGic();
   } else {
-    addChoice("Sold in", "market", marketChoices, showPrice);
-    addChoice("Show all prices in", "money", moneyChoices, showPrice);
-    showStockOrFund();
+    const redraw = function () { listedPromise.then(showPrice); };
+    addChoice("Sold in", "market", marketChoices, redraw);
+    addChoice("Show all prices in", "money", moneyChoices, redraw);
+    listedPromise.then(function () {
+      showStockOrFund();
+      document.title = find("name").textContent + " | Let Me Check";
+    });
   }
-  document.title = find("name").textContent + " | Let Me Check";
+  if (gic) document.title = find("name").textContent + " | Let Me Check";
 
   companyPromise.then(function (company) {
     if (company && company !== "problem") showBackground(company);
     // No Wikipedia page? TradingView has a short description too.
-    else if (!gic) showWidget(addBox(isFund ? "About this fund" : "About the company"), "symbol-profile", { symbol: tradingViewSymbol(id) });
+    else if (!gic) showWidget(addBox(isFund ? "About this fund" : "About the company"), "symbol-profile", { symbol: exactSymbol() });
   });
 } else {
   find("name").textContent = "Nothing to show here";

@@ -18,8 +18,8 @@
 @font-face {
   font-family: "Archivo";
   src: url("heading-font.woff2") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-weight: 500 800;
+  font-stretch: 100% 125%;
   font-display: swap;
 }
 
@@ -282,12 +282,86 @@ nav a[aria-current="page"] {
   border-bottom-color: var(--brand);
 }
 
+/* The search box, with the filter and the CAD / USD switch beside it if there is room */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 20px 32px;
+  margin-bottom: 20px;
+}
+
+/* The search box, on every page */
+#find-form {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 6px;
+  flex: 1 1 320px;
+  max-width: 560px;
+  margin: 0;
+}
+
+#find-form label {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+#find-box {
+  width: 100%;
+  min-height: 52px;
+  border-color: var(--accent);
+  font-size: 18px;
+}
+
+#find-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: #0e1c32;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+#find-results a {
+  display: grid;
+  padding: 10px 16px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+#find-results a + a {
+  border-top: 1px solid var(--line);
+}
+
+#find-results a:hover,
+#find-results a:focus {
+  background-color: rgba(165, 212, 255, 0.16);
+}
+
+#find-results span {
+  font-size: 14px;
+  color: var(--quiet);
+}
+
+#find-message {
+  margin: 0;
+}
+
+#find-message:empty {
+  display: none;
+}
+
 /* The filter and the CAD / USD switch, on every page */
 .controls {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 32px;
-  margin-bottom: 20px;
 }
 
 .choice {

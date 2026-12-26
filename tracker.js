@@ -246,104 +246,36 @@ find("add-form").addEventListener("submit", function (event) {
 
 
 // ---------- 6. SEARCHING BY NAME ----------
-// companies.json is our own list of about 3,500 companies that trade in New York
-// or Toronto, made from Wikidata on December 26, 2026. Searching it happens on the
-// visitor's own device, so it keeps working however many people search at once.
-// Each line is: name, New York symbol, Toronto symbol, other names (if any).
-let companyList = null;
-
-async function loadCompanies() {
-  if (companyList) return companyList;
-  const answer = await fetch("companies.json");
-  if (!answer.ok) throw new Error("No company list");
-  companyList = await answer.json();
-  return companyList;
-}
-
-// "Loblaw's" and "LOBLAWS" both become "loblaws", so small differences don't matter.
-function plain(text) {
-  return text.normalize("NFD").replace(/[\u0300-\u036f'’.]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-}
-
-// Best matches first: the same name or symbol, then names that start with the
-// words, then names that have them further on. The list has famous companies first.
-async function searchCompanies(text) {
-  const wanted = plain(text);
-  if (!wanted) return [];
-  const groups = [[], [], []];
-  for (const [name, us, toronto, otherNames] of await loadCompanies()) {
-    const names = [name, ...(otherNames || "").split(", ")].map(plain);
-    const company = { name: name, us: us, toronto: toronto };
-    if (names.includes(wanted) || plain(us) === wanted || plain(toronto) === wanted) groups[0].push(company);
-    else if (names.some(function (one) { return one.startsWith(wanted); })) groups[1].push(company);
-    else if (names.some(function (one) { return (" " + one).includes(" " + wanted); })) groups[2].push(company);
-  }
-  return groups.flat().slice(0, 5);
-}
-
-// For companies that are not in our list, this asks Wikidata, Wikipedia's fact
-// list. The Q codes are its names for the exchanges.
-async function searchWikidata(text) {
-  const query = `SELECT DISTINCT ?company ?name ?symbol ?place ?fame WHERE {
-    SERVICE wikibase:mwapi {
-      bd:serviceParam wikibase:endpoint "www.wikidata.org"; wikibase:api "EntitySearch";
-        mwapi:search ${JSON.stringify(text)}; mwapi:language "en"; mwapi:limit "20".
-      ?company wikibase:apiOutputItem mwapi:item.
+// The lists and the searching are in search.js, which the box at the top uses too.
+find("search-form").addEventListener("submit", async function (event) {
+  event.preventDefault();
+  const text = find("search-name").value.trim();
+  const results = find("search-results");
+  results.replaceChildren(make("p", "Searching…"));
+  try {
+    const found = (await searchEverything(text)).filter(function (item) {
+      return item.type === (isStocksPage ? "stock" : "etf");
+    });
+    if (find("search-name").value.trim() !== text) return; // something else was typed
+    if (found.length === 0) {
+      results.replaceChildren(make("p", "Nothing found for " + text + ". Check the spelling, or add it by symbol below."));
+      return;
     }
-    VALUES (?exchange ?place) { (wd:Q82059 "us") (wd:Q13677 "us") (wd:Q818723 "toronto") }
-    ?company p:P414 ?listing; wikibase:sitelinks ?fame.
-    ?listing ps:P414 ?exchange; pq:P249 ?symbol.
-    OPTIONAL { ?company rdfs:label ?english. FILTER(LANG(?english) = "en") }
-    OPTIONAL { ?company rdfs:label ?anyLanguage. FILTER(LANG(?anyLanguage) = "mul") }
-    BIND(COALESCE(?english, ?anyLanguage) AS ?name)
-    FILTER(BOUND(?name))
-    FILTER NOT EXISTS { ?listing pq:P582 ?ended }
-  } ORDER BY DESC(?fame) LIMIT 6`;
-  const answer = await fetch("https://query.wikidata.org/sparql?" + new URLSearchParams({ format: "json", query: query }),
-    { signal: AbortSignal.timeout(15000) }); // stop waiting after 15 seconds
-  if (!answer.ok) throw new Error("No answer from Wikidata");
-  // Each row is one symbol, so put the rows of the same company together.
-  const companies = {};
-  for (const row of (await answer.json()).results.bindings) {
-    companies[row.company.value] ??= { name: row.name.value, us: "", toronto: "" };
-    companies[row.company.value][row.place.value] ||= row.symbol.value.toUpperCase();
-  }
-  return Object.values(companies);
-}
-
-// The ETFs page has no search box, because these lists know few funds.
-if (find("search-form")) {
-  find("search-form").addEventListener("submit", async function (event) {
-    event.preventDefault();
-    const text = find("search-name").value.trim();
-    const results = find("search-results");
-    results.replaceChildren(make("p", "Searching…"));
-    try {
-      let companies = await searchCompanies(text);
-      if (companies.length === 0) companies = await searchWikidata(text);
-      if (find("search-name").value.trim() !== text) return; // something else was typed
-      if (companies.length === 0) {
-        results.replaceChildren(make("p", "Nothing found for " + text + ". Try the full company name, or add it by symbol below."));
-        return;
+    // One button for each country it trades in.
+    const buttons = [];
+    for (const item of found.slice(0, 5)) {
+      for (const [stock, other] of [[item.us, item.toronto], [item.toronto, item.us]]) {
+        if (!stock) continue;
+        buttons.push(makeButton("Add " + item.name + " (" + niceName(stock) + ")", function () {
+          addStock(stock, item.name, other);
+        }));
       }
-      // One button for each country the company trades in.
-      const buttons = [];
-      for (const company of companies) {
-        const us = company.us && "US:" + company.us;
-        const toronto = company.toronto && "TSX:" + company.toronto;
-        for (const [stock, other] of [[us, toronto], [toronto, us]]) {
-          if (!stock) continue;
-          buttons.push(makeButton("Add " + company.name + " (" + niceName(stock) + ")", function () {
-            addStock(stock, company.name, other);
-          }));
-        }
-      }
-      results.replaceChildren(...buttons);
-    } catch (error) {
-      results.replaceChildren(make("p", "The search did not work. Wait a minute and try again, or add it by symbol below."));
     }
-  });
-}
+    results.replaceChildren(...buttons);
+  } catch (error) {
+    results.replaceChildren(make("p", "The search did not work. Wait a minute and try again, or add it by symbol below."));
+  }
+});
 
 find("reset").addEventListener("click", function () {
   stocks = [...startingLists[category]];
