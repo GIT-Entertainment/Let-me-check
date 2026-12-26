@@ -338,8 +338,8 @@ const fundNames = {
   "TSX:XEQT": "iShares Core Equity ETF Portfolio",
   "TSX:VFV": "Vanguard S&P 500 Index ETF",
   "TSX:XIC": "iShares Core S&P/TSX Capped Composite Index ETF",
-  "AMEX:SPY": "SPDR S&P 500 ETF Trust",
-  "AMEX:VTI": "Vanguard Total Stock Market ETF",
+  "AMEX:SPY": "State Street SPDR S&P 500 ETF Trust",
+  "AMEX:VTI": "Vanguard Morningstar Total Stock Market ETF",
   "NASDAQ:QQQ": "Invesco QQQ Trust",
   "TSX:XIU": "iShares S&P/TSX 60 Index ETF",
   "TSX:VCN": "Vanguard FTSE Canada All Cap Index ETF",
@@ -452,6 +452,11 @@ const otherVersions = {
   "TSX:FTS": "NYSE:FTS",
   "TSX:EMA": "NYSE:EMA",
   "NYSE:NEE": "TSX:NEE",
+  // These funds have a US-dollar version that is also sold in Toronto.
+  "TSX:ZSP": "TSX:ZSP.U",
+  "TSX:XUU": "TSX:XUU.U",
+  "TSX:XEF": "TSX:XEF.U",
+  "TSX:TEC": "TSX:TEC.U",
 };
 
 // POPULAR GICS TO START WITH

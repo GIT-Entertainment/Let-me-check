@@ -6,14 +6,18 @@
   <meta charset="utf-8">
   <!-- A safety rule: the browser only runs code from this site and TradingView, and
        only talks to the services listed here. Using a new service? Add it here first. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://s3.tradingview.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://en.wikipedia.org https://query.wikidata.org https://www.bankofcanada.ca https://api.open-meteo.com https://geocoding-api.open-meteo.com; frame-src https://www.tradingview-widget.com https://s.tradingview.com https://www.tradingview.com; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://s3.tradingview.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://en.wikipedia.org https://www.bankofcanada.ca https://api.open-meteo.com https://geocoding-api.open-meteo.com; frame-src https://www.tradingview-widget.com https://s.tradingview.com https://www.tradingview.com; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Details | Let Me Check</title>
   <link rel="icon" href="logo.svg">
+  <!-- Gets the connection to TradingView ready early, so prices show up sooner. -->
+  <link rel="preconnect" href="https://www.tradingview-widget.com">
+  <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all the pages look. -->
   <link rel="stylesheet" href="style.css">
   <script src="lists.js" defer></script>
   <script src="shared.js" defer></script>
+  <script src="search.js" defer></script>
   <script src="sky.js" defer></script>
   <script src="weather.js" defer></script>
   <script src="info.js" defer></script>
@@ -50,8 +54,18 @@
   <!-- Everything below sits on a dark glass panel, so it is easy to read. -->
   <div class="page glass">
 
+  <div class="tools">
+  <!-- The search box. search.js finds the matches while you type. -->
+  <form id="find-form" role="search">
+    <label for="find-box">Look up any company or ETF</label>
+    <input id="find-box" type="search" placeholder="e.g. Shopify or VFV" maxlength="60" autocomplete="off" spellcheck="false">
+    <div id="find-results" hidden></div>
+    <p id="find-message" role="status"></p>
+  </form>
+
   <!-- The filter and the CAD / USD switch. The buttons come from shared.js. -->
   <div class="controls" id="controls"></div>
+  </div>
 
   <!-- This one page is used for every stock, ETF and GIC.
        info.js reads the end of the web address to know which one to show. -->
