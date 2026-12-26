@@ -400,14 +400,15 @@ nav a {
   z-index: 3;
   display: grid;
   gap: 6px;
-  flex: 1 1 280px;
-  max-width: 640px;
+  flex: 1 1 240px;
+  max-width: 420px;
   margin: 0;
 }
 
 #find-box {
   width: 100%;
-  border-color: var(--accent);
+  min-height: 38px;
+  padding: 5px 14px;
 }
 
 /* The list of matches under a box, while someone types */
@@ -480,13 +481,14 @@ nav a {
 
 .choice span {
   margin-right: 4px;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--quiet);
 }
 
 .choice button {
-  padding: 8px 12px;
-  font-size: 14px;
+  min-height: 36px;
+  padding: 5px 10px;
+  font-size: 13px;
 }
 
 /* The flags on the main CAD / USD switch */
@@ -789,15 +791,41 @@ form button {
   background-color: var(--accent);
 }
 
+/* The categories are the most important buttons on the page, so they are the
+   brightest, and they use the heading font. */
 #category-buttons {
   gap: 6px;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 #category-buttons button {
-  min-height: 38px;
-  padding: 6px 9px;
-  font-size: 14px;
+  flex-grow: 1;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-color: rgba(165, 212, 255, 0.6);
+  font-family: "Archivo", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  font-stretch: 100%;
+  white-space: nowrap;
+  background-color: rgba(120, 180, 240, 0.26);
+}
+
+#category-buttons button:hover {
+  background-color: rgba(120, 180, 240, 0.45);
+}
+
+#category-buttons button[aria-pressed="true"] {
+  border-color: var(--brand);
+  color: #06251a;
+  background-color: var(--brand);
+}
+
+/* On a wide window, less space around the words fits all of them in one row. */
+@media (min-width: 1700px) {
+  #category-buttons button {
+    padding: 8px 4px;
+  }
 }
 
 /* The name of the list and a line about it, with the Edit List button in the right corner */
@@ -923,17 +951,6 @@ form button {
     grid-column: 1;
     grid-row: 1;
   }
-}
-
-/* The menu that replaces the category buttons on phones */
-#category-picker {
-  display: none;
-  margin-top: 12px;
-}
-
-#category-menu {
-  width: 100%;
-  font-weight: 700;
 }
 
 .buttons {
@@ -1085,8 +1102,14 @@ footer {
 
 /* On small screens, such as phones, use one column. */
 @media (max-width: 800px) {
+  /* A little taller, so they are easy to tap */
   .choice button {
-    padding: 8px 9px;
+    min-height: 40px;
+    padding: 5px 9px;
+  }
+
+  #find-box {
+    min-height: 42px;
   }
 
   .choice img {
@@ -1097,18 +1120,33 @@ footer {
     padding: 16px 12px;
   }
 
+  /* Two rows of categories that slide sideways, and run to the edge of the
+     panel so you can see there are more. */
   #category-buttons {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    margin: 12px -16px 0;
+    padding: 0 16px;
+    overflow-x: auto;
+    scroll-padding: 0 16px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  #category-buttons button {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 15px;
+  }
+
+  /* "All, Toronto, New York" is clear without the words in front. */
+  .choice[aria-label="Sold in"] span {
     display: none;
   }
 
-  #category-picker {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 12px;
-  }
-
-  /* The topic menu already shows the name of the list. */
+  /* The bright category button already shows the name of the list. */
   #list-name {
     display: none;
   }

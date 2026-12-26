@@ -95,18 +95,17 @@ function chooseCategory(name) {
   showEverything();
 }
 
-// Computers show a row of buttons. Phones show a menu instead, because that
-// many buttons would fill the screen. style.css picks which one you see.
+// Marks the button of the open category. On a phone the buttons slide sideways,
+// so this also slides to it if it is out of sight.
 function showCategories() {
-  find("category-menu").value = category;
-  const buttons = Object.keys(startingLists).map(function (name) {
-    const button = makeButton(name, function () {
-      chooseCategory(name);
-    });
-    button.setAttribute("aria-pressed", name === category);
-    return button;
-  });
-  find("category-buttons").replaceChildren(...buttons);
+  const row = find("category-buttons");
+  for (const button of row.children) {
+    const isOpen = button.textContent === category;
+    button.setAttribute("aria-pressed", isOpen);
+    if (!isOpen) continue;
+    const left = button.offsetLeft - row.offsetLeft;
+    if (left < row.scrollLeft || left + button.offsetWidth > row.scrollLeft + row.clientWidth) row.scrollLeft = left;
+  }
 }
 
 // A price line loads only when its card comes into view, so a long list opens fast.
@@ -331,12 +330,11 @@ find("edit-button").addEventListener("click", function () {
 
 
 // ---------- 7. START ----------
-find("category-menu").append(...Object.keys(startingLists).map(function (name) {
-  return new Option(name);
+find("category-buttons").append(...Object.keys(startingLists).map(function (name) {
+  return makeButton(name, function () {
+    chooseCategory(name);
+  });
 }));
-find("category-menu").addEventListener("change", function () {
-  chooseCategory(find("category-menu").value);
-});
 addChoice("Sold in", "market", marketChoices, showCards);
 addChoice("Show all prices in", "money", moneyChoices, showCards);
 showEverything();

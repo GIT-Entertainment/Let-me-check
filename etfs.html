@@ -14,16 +14,16 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=7d76a990">
+  <link rel="stylesheet" href="style.css?v=17e62511">
   <!-- These files do the work. "defer" means: run them once the page is ready. -->
-  <script src="lists.js?v=7d76a990" defer></script>
-  <script src="shared.js?v=7d76a990" defer></script>
-  <script src="search.js?v=7d76a990" defer></script>
-  <script src="search-box.js?v=7d76a990" defer></script>
-  <script src="suggest.js?v=7d76a990" defer></script>
-  <script src="sky.js?v=7d76a990" defer></script>
-  <script src="weather.js?v=7d76a990" defer></script>
-  <script src="tracker.js?v=7d76a990" defer></script>
+  <script src="lists.js?v=17e62511" defer></script>
+  <script src="shared.js?v=17e62511" defer></script>
+  <script src="search.js?v=17e62511" defer></script>
+  <script src="search-box.js?v=17e62511" defer></script>
+  <script src="suggest.js?v=17e62511" defer></script>
+  <script src="sky.js?v=17e62511" defer></script>
+  <script src="weather.js?v=17e62511" defer></script>
+  <script src="tracker.js?v=17e62511" defer></script>
 </head>
 
 <body class="etfs">
@@ -76,12 +76,8 @@
   <main>
 
     <!-- One button for each category. The names come from lists.js.
-         On a phone, the menu below is shown instead of the buttons. -->
-    <div class="buttons" id="category-buttons"></div>
-    <label id="category-picker">
-      <span>Pick a topic</span>
-      <select id="category-menu"></select>
-    </label>
+         On a phone, the buttons slide sideways. -->
+    <div class="buttons" id="category-buttons" role="group" aria-label="Categories"></div>
 
     <!-- One card for each. tracker.js makes the cards. Click one to open its page. -->
     <section>
