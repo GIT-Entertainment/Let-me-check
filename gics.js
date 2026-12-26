@@ -141,6 +141,12 @@ async function showStarters() {
   }
 }
 
+// True when the rate was confirmed today or yesterday. Older rates are hidden.
+function isFresh(gic) {
+  const daysOld = Math.floor((Date.now() - Date.parse(gic.checked)) / (1000 * 60 * 60 * 24));
+  return gic.rate !== null && daysOld <= 1;
+}
+
 function makeStarterCard(gic) {
   const card = make("div");
   card.className = "card starter";
@@ -148,20 +154,21 @@ function makeStarterCard(gic) {
   const label = make("span", "Buy in " + gic.currency);
   label.className = "label";
 
-  const rate = make("strong", gic.rate.toFixed(2) + "%");
-  const pays = make("p", showMoney(1000, gic.currency) + " becomes " + showMoney(worthAfter({ ...gic, amount: 1000 }, gic.years), gic.currency) + " after 1 year.");
-
-  const source = make("a", gic.source);
-  source.href = gic.sourcePage;
-  const checked = make("p", "Rate on " + niceDate(new Date(gic.checked + "T12:00")) + ", from ");
-  checked.append(source, ".");
-
   const bankPage = make("a", "See today's rate at " + gic.bank);
   bankPage.href = gic.page;
-  for (const link of [source, bankPage]) {
-    link.target = "_blank";
-    link.rel = "noopener";
+  bankPage.target = "_blank";
+  bankPage.rel = "noopener";
+
+  const parts = [make("h3", gic.bank), make("p", gic.note), label];
+  if (!isFresh(gic)) {
+    parts.push(make("p", "We could not confirm today's rate. Please see it on the bank's own page."), bankPage);
+    card.append(...parts);
+    return card;
   }
+
+  const rate = make("strong", gic.rate.toFixed(2) + "%");
+  const pays = make("p", showMoney(1000, gic.currency) + " becomes " + showMoney(worthAfter({ ...gic, amount: 1000 }, gic.years), gic.currency) + " after 1 year.");
+  const checked = make("p", "Checked on the bank's page on " + niceDate(new Date(gic.checked + "T12:00")) + ".");
 
   // Fills in the form further down, so you can try your own amount.
   const button = make("button", "Try my own amount");
@@ -178,7 +185,7 @@ function makeStarterCard(gic) {
     find("amount").focus({ preventScroll: true });
   });
 
-  card.append(make("h3", gic.bank), make("p", gic.note), label, rate, pays, checked, bankPage, button);
+  card.append(...parts, rate, pays, checked, bankPage, button);
   return card;
 }
 

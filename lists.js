@@ -457,45 +457,40 @@ const otherVersions = {
 // POPULAR GICS TO START WITH
 // Shown at the top of the GICs page: 3 from Canada and 3 from the US.
 // Examples for beginners, not advice on what to buy.
-// These rates do NOT update by themselves. To update one, open its "page",
-// change "rate", and put today's date in "checked".
-// "source" says where the rate was read.
+// Claude checks each "rate" every day on the bank's own page and updates the
+// "checked" date. A rate that could not be confirmed is written as null.
+// The website hides any rate that was not checked today or yesterday, and
+// shows a link to the bank instead, so it never shows an old rate as current.
 const starterGics = [
   {
-    bank: "RBC", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-24",
-    note: "Canada's largest bank. From $1,000.",
+    bank: "RBC", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-26",
+    note: "Canada's largest bank. From $1,000. A limited-time rate.",
     page: "https://www.rbcroyalbank.com/investments/gic-rates.html",
-    source: "WOWA", sourcePage: "https://wowa.ca/1-year-gic-rates",
   },
   {
-    bank: "TD", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-24",
+    bank: "TD", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-26",
     note: "A large bank with many branches. From $1,000.",
     page: "https://www.td.com/ca/en/personal-banking/personal-investing/products/gic/non-cashable-gic/what-td-offers",
-    source: "WOWA", sourcePage: "https://wowa.ca/1-year-gic-rates",
   },
   {
-    bank: "EQ Bank", currency: "CAD", rate: 3.80, years: 1, checked: "2026-12-24",
+    bank: "EQ Bank", currency: "CAD", rate: 3.80, years: 1, checked: "2026-12-26",
     note: "An online bank with no branches.",
     page: "https://www.eqbank.ca/rates",
-    source: "WOWA", sourcePage: "https://wowa.ca/1-year-gic-rates",
   },
   {
     bank: "Marcus", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-26",
     note: "The online bank of Goldman Sachs. From $500.",
     page: "https://www.marcus.com/us/en/savings/high-yield-cds/cd-rates",
-    source: "Marcus", sourcePage: "https://www.marcus.com/us/en/savings/high-yield-cds/cd-rates",
   },
   {
-    bank: "Ally Bank", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-23",
+    bank: "Ally Bank", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-26",
     note: "An online bank. No minimum amount.",
     page: "https://www.ally.com/bank/high-yield-cd/",
-    source: "Bankrate", sourcePage: "https://www.bankrate.com/banking/cds/best-1-year-cd-rates/",
   },
   {
-    bank: "Capital One", currency: "USD", rate: 4.45, years: 1, checked: "2026-12-26",
+    bank: "Capital One", currency: "USD", rate: 4.70, years: 1, checked: "2026-12-26",
     note: "A large American bank. No minimum amount.",
     page: "https://www.capitalone.com/bank/cds/online-cds/",
-    source: "Bankrate", sourcePage: "https://www.bankrate.com/banking/cds/best-1-year-cd-rates/",
   },
 ];
 
