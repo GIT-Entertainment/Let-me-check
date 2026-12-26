@@ -127,13 +127,74 @@ find("gic-form").addEventListener("submit", function (event) {
 });
 
 
-// ---------- 5. START ----------
+// ---------- 5. POPULAR GICS TO START WITH ----------
+// Draws the cards from the list in lists.js.
+async function showStarters() {
+  if (chosen.money !== "") await loadRate();
+  for (const currency of ["CAD", "USD"]) {
+    const group = find("starters-" + currency.toLowerCase());
+    group.hidden = chosen.gicCurrency !== "" && chosen.gicCurrency !== currency;
+    const cards = starterGics.filter(function (gic) {
+      return gic.currency === currency;
+    }).map(makeStarterCard);
+    group.querySelector(".cards").replaceChildren(...cards);
+  }
+}
+
+function makeStarterCard(gic) {
+  const card = make("div");
+  card.className = "card starter";
+
+  const label = make("span", "Buy in " + gic.currency);
+  label.className = "label";
+
+  const rate = make("strong", gic.rate.toFixed(2) + "%");
+  const pays = make("p", showMoney(1000, gic.currency) + " becomes " + showMoney(worthAfter({ ...gic, amount: 1000 }, gic.years), gic.currency) + " after 1 year.");
+
+  const source = make("a", gic.source);
+  source.href = gic.sourcePage;
+  const checked = make("p", "Rate on " + niceDate(new Date(gic.checked + "T12:00")) + ", from ");
+  checked.append(source, ".");
+
+  const bankPage = make("a", "See today's rate at " + gic.bank);
+  bankPage.href = gic.page;
+  for (const link of [source, bankPage]) {
+    link.target = "_blank";
+    link.rel = "noopener";
+  }
+
+  // Fills in the form further down, so you can try your own amount.
+  const button = make("button", "Try my own amount");
+  button.type = "button";
+  button.setAttribute("aria-label", "Try my own amount with " + gic.bank);
+  button.addEventListener("click", function () {
+    find("bank").value = gic.bank;
+    find("currency").value = gic.currency;
+    find("rate").value = gic.rate;
+    find("years").value = gic.years;
+    find("start").value = new Date().toLocaleDateString("en-CA"); // today, as 2026-12-31
+    find("message").textContent = "Type an amount for " + gic.bank + ", then press Add GIC.";
+    find("gic-form").scrollIntoView({ block: "center" });
+    find("amount").focus({ preventScroll: true });
+  });
+
+  card.append(make("h4", gic.bank), make("p", gic.note), label, rate, pays, checked, bankPage, button);
+  return card;
+}
+
+function showAllGics() {
+  showStarters();
+  showGics();
+}
+
+
+// ---------- 6. START ----------
 for (const name in banks) {
   const option = make("option");
   option.value = name;
   find("bank-names").append(option);
 }
-addChoice("GICs in", "gicCurrency", gicChoices, showGics);
-addChoice("Show all amounts in", "money", moneyChoices, showGics);
+addChoice("GICs in", "gicCurrency", gicChoices, showAllGics);
+addChoice("Show all amounts in", "money", moneyChoices, showAllGics);
 showRates();
-showGics();
+showAllGics();
