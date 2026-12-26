@@ -234,18 +234,22 @@ function saveOtherVersion(stock, other) {
   }
 }
 
+// "US:MSFT" and "NASDAQ:MSFT" are the same stock.
+function isOnList(stock) {
+  const [exchange, symbol] = stock.split(":");
+  return stocks.some(function (other) {
+    return other.split(":")[1] === symbol && places[other.split(":")[0]] === places[exchange];
+  });
+}
+
 // Adds a stock, or says why it can't. The name and the other version are optional.
 function addStock(stock, name, other) {
   const symbol = stock.split(":")[1];
-  // "US:MSFT" and "NASDAQ:MSFT" are the same stock.
-  const same = stocks.some(function (other) {
-    return other.split(":")[1] === symbol && places[other.split(":")[0]] === places[stock.split(":")[0]];
-  });
   let problem = "";
 
   if (!/^[A-Z0-9.-]+$/.test(symbol)) {
     problem = "Type just the symbol, such as TSLA.";
-  } else if (same) {
+  } else if (isOnList(stock)) {
     problem = (name || symbol) + " is already on this list.";
   } else if (stocks.length >= maximum) {
     problem = "This list is full (" + maximum + "). Remove one first, then add " + (name || symbol) + ".";
@@ -273,35 +277,43 @@ find("add-form").addEventListener("submit", function (event) {
 
 // ---------- 6. SEARCHING BY NAME ----------
 // The lists and the searching are in search.js, which the box at the top uses too.
-find("search-form").addEventListener("submit", async function (event) {
-  event.preventDefault();
-  const text = find("search-name").value.trim();
-  const results = find("search-results");
-  results.replaceChildren(make("p", "Searching…"));
+// suggest.js shows the matches under the box.
+async function findMatches(text) {
+  if (!plain(text)) return [];
+  find("message").textContent = "";
+  let found;
   try {
-    const found = (await searchEverything(text)).filter(function (item) {
-      return item.type === (isStocksPage ? "stock" : "etf");
-    });
-    if (find("search-name").value.trim() !== text) return; // something else was typed
-    if (found.length === 0) {
-      results.replaceChildren(make("p", "Nothing found for " + text + ". Check the spelling, or add it by symbol below."));
-      return;
-    }
-    // One button for each country it trades in.
-    const buttons = [];
-    for (const item of found.slice(0, 5)) {
-      for (const [stock, other] of [[item.us, item.toronto], [item.toronto, item.us]]) {
-        if (!stock) continue;
-        buttons.push(makeButton("Add " + item.name + " (" + niceName(stock) + ")", function () {
-          addStock(stock, item.name, other);
-        }));
-      }
-    }
-    results.replaceChildren(...buttons);
+    found = await searchEverything(text);
   } catch (error) {
-    results.replaceChildren(make("p", "The search did not work. Wait a minute and try again, or add it by symbol below."));
+    find("message").textContent = "The search could not load. Check your internet connection and try again.";
+    return [];
   }
-});
+  if (find("search-name").value !== text) return []; // more was typed while we waited
+  found = found.filter(function (item) {
+    return item.type === (isStocksPage ? "stock" : "etf");
+  });
+  if (found.length === 0) {
+    find("message").textContent = "Nothing found for " + text.trim() + ". Check the spelling, or add it by its symbol.";
+  }
+
+  // One line for each country it trades in.
+  const rows = [];
+  for (const item of found.slice(0, 8)) {
+    for (const [stock, other] of [[item.us, item.toronto], [item.toronto, item.us]]) {
+      if (!stock) continue;
+      rows.push({
+        name: item.name,
+        note: niceName(stock) + (isOnList(stock) ? " · already on this list" : ""),
+        pick: function () {
+          find("search-name").value = "";
+          addStock(stock, item.name, other);
+        },
+      });
+    }
+  }
+  return rows;
+}
+suggest(find("search-name"), findMatches);
 
 find("reset").addEventListener("click", function () {
   stocks = [...startingLists[category]];

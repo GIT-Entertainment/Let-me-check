@@ -14,15 +14,16 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=74e08556">
+  <link rel="stylesheet" href="style.css?v=33002351">
   <!-- These files do the work. "defer" means: run them once the page is ready. -->
-  <script src="lists.js?v=74e08556" defer></script>
-  <script src="shared.js?v=74e08556" defer></script>
-  <script src="search.js?v=74e08556" defer></script>
-  <script src="search-box.js?v=74e08556" defer></script>
-  <script src="sky.js?v=74e08556" defer></script>
-  <script src="weather.js?v=74e08556" defer></script>
-  <script src="tracker.js?v=74e08556" defer></script>
+  <script src="lists.js?v=33002351" defer></script>
+  <script src="shared.js?v=33002351" defer></script>
+  <script src="search.js?v=33002351" defer></script>
+  <script src="search-box.js?v=33002351" defer></script>
+  <script src="suggest.js?v=33002351" defer></script>
+  <script src="sky.js?v=33002351" defer></script>
+  <script src="weather.js?v=33002351" defer></script>
+  <script src="tracker.js?v=33002351" defer></script>
 </head>
 
 <body class="etfs">
@@ -61,7 +62,7 @@
   <form id="find-form" role="search">
     <label for="find-box">Look up any company or ETF</label>
     <input id="find-box" type="search" placeholder="e.g. Shopify or VFV" maxlength="60" autocomplete="off" spellcheck="false">
-    <div id="find-results" hidden></div>
+    <div class="suggestions" id="find-results" hidden></div>
     <p id="find-message" role="status"></p>
   </form>
 
@@ -103,38 +104,45 @@
       <p id="list-note"></p>
 
       <!-- Hidden until you press Edit List -->
+      <!-- Three parts: the search, adding by symbol, and the list. style.css puts them side by side. -->
       <div id="editor" hidden>
-        <p id="count"></p>
-        <ul id="edit-list"></ul>
-        <!-- Finds funds by name. tracker.js does the searching. -->
-        <form id="search-form">
-          <label>
-            Fund name
-            <input id="search-name" placeholder="e.g. Vanguard growth" maxlength="60" autocomplete="off" required>
-          </label>
-          <button type="submit">Search</button>
-        </form>
-        <div class="buttons" id="search-results"></div>
+        <div class="edit-search">
+          <!-- Matching funds show under the box while you type. See suggest.js and tracker.js. -->
+          <div class="suggest">
+            <label>
+              Fund name or symbol
+              <input id="search-name" placeholder="e.g. Vanguard growth" maxlength="60" autocomplete="off">
+            </label>
+          </div>
+          <p class="hint">Start typing, then click a match to add it.</p>
+          <p id="message" role="status"></p>
+        </div>
 
-        <p>Already know the symbol? Add it here.</p>
-        <form id="add-form">
-          <label>
-            Symbol
-            <input id="new-symbol" placeholder="e.g. VTI" maxlength="12" autocomplete="off" required>
-          </label>
-          <label>
-            Country
-            <select id="new-exchange">
-              <option value="US">United States</option>
-              <option value="TSX">Canada (Toronto)</option>
-              <option value="TSXV">Canada (small companies)</option>
-            </select>
-          </label>
-          <button type="submit">Add</button>
-        </form>
-        <button id="reset" type="button">Go back to the starting list</button>
+        <div class="edit-symbol">
+          <form id="add-form">
+            <label>
+              Symbol
+              <input id="new-symbol" placeholder="e.g. VTI" maxlength="12" autocomplete="off" required>
+            </label>
+            <label>
+              Country
+              <select id="new-exchange">
+                <option value="US">United States</option>
+                <option value="TSX">Canada (Toronto)</option>
+                <option value="TSXV">Canada (small companies)</option>
+              </select>
+            </label>
+            <button type="submit">Add</button>
+          </form>
+          <p class="hint">Not in the search? Add it here by its symbol.</p>
+          <button id="reset" type="button">Go back to the starting list</button>
+        </div>
+
+        <div class="edit-items">
+          <p id="count"></p>
+          <ul id="edit-list"></ul>
+        </div>
       </div>
-      <p id="message" role="status"></p>
 
       <div class="cards" id="cards"></div>
       <p id="scroll-note"></p>

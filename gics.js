@@ -201,11 +201,22 @@ function showAllGics() {
 
 
 // ---------- 6. START ----------
-for (const name in banks) {
-  const option = make("option");
-  option.value = name;
-  find("bank-names").append(option);
-}
+// Banks that match what is typed in the Bank box. An empty box shows them all.
+// Any other name is fine too, for a bank that isn't in lists.js.
+suggest(find("bank"), function (text) {
+  const wanted = plain(text);
+  return Object.keys(banks).filter(function (name) {
+    return (" " + plain(name + " " + banks[name])).includes(" " + wanted) && plain(name) !== wanted;
+  }).map(function (name) {
+    return {
+      name: name,
+      note: banks[name] === name ? "" : banks[name],
+      pick: function () {
+        find("bank").value = name;
+      },
+    };
+  });
+});
 addChoice("GICs in", "gicCurrency", gicChoices, showAllGics);
 addChoice("Show all amounts in", "money", moneyChoices, showAllGics);
 showRates();

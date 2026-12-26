@@ -406,36 +406,48 @@ nav a {
   font-size: 18px;
 }
 
-#find-results {
+/* The list of matches under a box, while someone types */
+.suggestions {
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
   margin-top: 6px;
-  overflow: hidden;
+  max-height: 340px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border: 1px solid var(--line);
   border-radius: 8px;
   background-color: #0e1c32;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
-#find-results a {
+.suggestions a,
+.suggestions button {
   display: grid;
+  width: 100%;
   padding: 10px 16px;
   color: var(--text);
   text-decoration: none;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  background: none;
 }
 
-#find-results a + a {
+.suggestions a + a,
+.suggestions button + button {
   border-top: 1px solid var(--line);
 }
 
-#find-results a:hover,
-#find-results a:focus {
+.suggestions a:hover,
+.suggestions a:focus,
+.suggestions button:hover,
+.suggestions button:focus {
   background-color: rgba(165, 212, 255, 0.16);
 }
 
-#find-results span {
+.suggestions span {
   font-size: 14px;
   color: var(--quiet);
 }
@@ -643,10 +655,6 @@ nav a {
   margin: 0 auto;
 }
 
-#search-results {
-  margin-top: 12px;
-}
-
 .card p {
   margin: 2px 0 0;
   color: var(--quiet);
@@ -746,6 +754,16 @@ select {
   background-color: var(--card);
 }
 
+/* Safari draws its own small menus. This makes them match the other boxes. */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
 button {
   cursor: pointer;
 }
@@ -795,9 +813,69 @@ form button {
 
 #editor {
   margin-bottom: 16px;
-  padding: 4px 16px 16px;
+  padding: 16px;
   border: 1px solid var(--line);
   border-radius: 8px;
+  display: grid;
+  gap: 20px 32px;
+}
+
+#editor[hidden] {
+  display: none;
+}
+
+#editor form {
+  margin: 0;
+}
+
+#editor .suggest label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--quiet);
+}
+
+.suggest {
+  position: relative;
+  z-index: 2; /* so the matches show on top of what is below */
+}
+
+.suggest input {
+  width: 100%;
+}
+
+.hint {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--quiet);
+}
+
+#count {
+  margin: 0 0 4px;
+}
+
+/* Tablets: search and symbol side by side, with the list below them */
+@media (min-width: 801px) {
+  #editor {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .edit-items {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Computers: the list on the left, the search in the middle, the symbol on the right */
+@media (min-width: 1200px) {
+  #editor {
+    grid-template-columns: 420px minmax(0, 1fr) auto;
+  }
+
+  .edit-items {
+    grid-column: 1;
+    grid-row: 1;
+  }
 }
 
 /* The menu that replaces the category buttons on phones */
@@ -835,7 +913,7 @@ form label {
 }
 
 #message {
-  margin: 0 0 12px;
+  margin: 12px 0 0;
 }
 
 #message:empty {
