@@ -23,22 +23,13 @@ async function showResults() {
   let own;
   let others;
   try {
-    const found = await searchEverything(text);
-    own = found.filter(function (item) { return item.type === pageType; });
-    others = found.filter(function (item) { return item.type !== pageType; });
+    ({ own, others } = splitMatches(await searchEverything(text), pageType, text));
   } catch (error) {
     message.textContent = "The search could not load. Check your internet connection and try again.";
     return;
   }
   if (findBox.value !== text) return; // more was typed while we waited
 
-  // Something in another section shows only if this page has no match for it,
-  // or if someone typed its whole name or symbol, such as VFV on the Stocks page.
-  // One or two letters match too many symbols, so those don't count.
-  const exactHere = own.some(function (item) { return isExact(item, text); });
-  if (own.length > 0) {
-    others = exactHere || plain(text).length < 3 ? [] : others.filter(function (item) { return isExact(item, text); });
-  }
   others = others.slice(0, 4);
   if (pageType !== "gic") own = own.slice(0, 7); // there are only a few banks, so show them all
 

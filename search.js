@@ -5,7 +5,7 @@
 // It looks in two lists that are saved with the website, so the searching happens
 // on the visitor's own device and keeps working however many people use it:
 // - companies.json: about 4,300 companies. Each line is: name, US exchange and symbol,
-//   Toronto symbol, other names (if any).
+//   Toronto symbol, other names (if any), and the category that fits it best.
 // - funds.json: about 1,400 ETFs. Each line is: name, exchange and symbol.
 // The banks come from lists.js.
 // Both lists have the biggest ones first. Checked December 26, 2026.
@@ -22,8 +22,8 @@ async function getList(file) {
 function loadSearchLists() {
   searchLists ??= Promise.all([getList("companies.json"), getList("funds.json")]).then(function ([companies, funds]) {
     return [
-      ...companies.map(function ([name, us, toronto, otherNames]) {
-        return listItem("stock", name, us, toronto, otherNames);
+      ...companies.map(function ([name, us, toronto, otherNames, category]) {
+        return { ...listItem("stock", name, us, toronto, otherNames), category: category };
       }),
       ...funds.map(function ([name, stock]) {
         const [exchange, symbol] = stock.split(":");
@@ -78,6 +78,17 @@ async function searchEverything(text) {
     })) groups[3].push(item);
   }
   return groups.flat();
+}
+
+// Splits matches into the kind this page is about, and the rest. The rest shows only
+// if this page has no match, or if someone typed the whole name or symbol, such as
+// VFV on the Stocks page. One or two letters match too many symbols to count.
+function splitMatches(found, type, text) {
+  const own = found.filter(function (item) { return item.type === type; });
+  let others = found.filter(function (item) { return item.type !== type; });
+  const exact = function (item) { return isExact(item, text); };
+  if (own.length > 0) others = own.some(exact) || plain(text).length < 3 ? [] : others.filter(exact);
+  return { own: own, others: others };
 }
 
 // The same stock in lists.js, if it is there, because that one has a description.

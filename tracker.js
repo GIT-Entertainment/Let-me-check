@@ -5,7 +5,9 @@
 // ---------- 1. WHICH PAGE IS THIS? ----------
 // index.html says <body class="stocks">, etfs.html says <body class="etfs">.
 const isStocksPage = document.body.classList.contains("stocks");
-const startingLists = isStocksPage ? stockLists : etfLists;
+const pageKind = isStocksPage ? "stock" : "etf";
+const startingListsOf = { stock: stockLists, etf: etfLists };
+const startingLists = startingListsOf[pageKind];
 
 let category = startCategory();
 let stocks = loadList();
@@ -13,8 +15,8 @@ const names = loadNames();
 
 
 // Each page remembers its own category.
-function categoryStorageName() {
-  return isStocksPage ? "category" : "etf-category";
+function categoryStorageName(type = pageKind) {
+  return type === "stock" ? "category" : "etf-category";
 }
 
 // Opens the category you looked at last, so coming back from a company's page
@@ -35,19 +37,20 @@ function startCategory() {
 // The browser keeps your edits in its own storage, on this computer only.
 // Both pages have a "Technology" list, so the ETF ones get a different name.
 // "list-ETFs" is from before ETFs had categories, so older edits are kept.
-function storageName() {
-  if (isStocksPage) return "list-" + category;
-  return category === "Popular" ? "list-ETFs" : "list-etf-" + category;
+function storageName(type = pageKind, name = category) {
+  if (type === "stock") return "list-" + name;
+  return name === "Popular" ? "list-ETFs" : "list-etf-" + name;
 }
 
-function loadList() {
+// With nothing in the brackets, this is the list that is open now.
+function loadList(type = pageKind, name = category) {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageName()));
+    const saved = JSON.parse(localStorage.getItem(storageName(type, name)));
     if (Array.isArray(saved) && saved.length > 0) return saved;
   } catch (error) {
     // Nothing usable was saved, so carry on with the starting list.
   }
-  return [...startingLists[category]];
+  return [...startingListsOf[type][name]];
 }
 
 // Names of companies you added by searching, such as "TSX:SHOP": "Shopify".
@@ -59,13 +62,21 @@ function loadNames() {
   }
 }
 
-// Saves the list, tells you what happened, and draws the page again.
+function saveList(place, list) {
+  try {
+    localStorage.setItem(place, JSON.stringify(list));
+  } catch (error) {
+    // The browser doesn't allow saving. finishChange() tells you.
+  }
+}
+
+// Saves the open list, tells you what happened, and draws the page again.
 function finishChange(text) {
   try {
     localStorage.setItem(storageName(), JSON.stringify(stocks));
     localStorage.setItem("names", JSON.stringify(names));
   } catch (error) {
-    text += " Your browser could not save this change.";
+    text += "Your browser could not save this change.";
   }
   showEverything();
   find("message").textContent = text;
@@ -234,44 +245,220 @@ function saveOtherVersion(stock, other) {
 }
 
 // "US:MSFT" and "NASDAQ:MSFT" are the same stock.
-function isOnList(stock) {
+function isOnList(stock, list = stocks) {
   const [exchange, symbol] = stock.split(":");
-  return stocks.some(function (other) {
+  return list.some(function (other) {
     return other.split(":")[1] === symbol && places[other.split(":")[0]] === places[exchange];
   });
 }
 
-// Adds a stock, or says why it can't. The name and the other version are optional.
-function addStock(stock, name, other) {
-  const symbol = stock.split(":")[1];
-  let problem = "";
+// The category for something from the search lists that belongs in another section:
+// one that has it already, or else the one that fits best.
+function bestCategory(item, stock) {
+  const all = Object.keys(startingListsOf[item.type]);
+  return all.find(function (name) {
+    return isOnList(stock, loadList(item.type, name));
+  }) || (all.includes(item.category) ? item.category : all[0]); // for ETFs, the first is Popular
+}
 
-  if (!/^[A-Z0-9.-]+$/.test(symbol)) {
-    problem = "Type just the symbol, such as TSLA.";
-  } else if (isOnList(stock)) {
-    problem = (name || symbol) + " is already on this list.";
-  } else if (stocks.length >= maximum) {
-    problem = "This list is full (" + maximum + "). Remove one first, then add " + (name || symbol) + ".";
+const listNames = { stock: "Stock list", etf: "ETF list" };
+
+// Puts a stock or ETF in the right list. The answer is "added", "there" or "full".
+function putInList(item, stock) {
+  // lists.js may have the same one with a description. Then use that.
+  stock = idFromLists(stock, item.type) || stock;
+  const isOpenList = item.type === pageKind;
+  const name = isOpenList ? category : bestCategory(item, stock);
+  const list = isOpenList ? stocks : loadList(item.type, name);
+  let answer = "added";
+  if (isOnList(stock, list)) answer = "there";
+  else if (list.length >= maximum) answer = "full";
+  else {
+    list.push(stock);
+    if (!Object.hasOwn(shortNotes, stock)) names[stock] = item.name; // lists.js names the others
+    const other = stock.startsWith("TSX") ? item.us : item.toronto;
+    if (other) saveOtherVersion(stock, other);
   }
+  return { answer: answer, stock: stock, category: name, list: list };
+}
 
-  if (problem) {
-    find("message").textContent = problem;
-    return;
+// Adds something you picked, and tells you which list it went to.
+function addItem(item, stock) {
+  const result = putInList(item, stock);
+  const listName = listNames[item.type];
+  let title = { added: "Added to ", there: "Already in " }[result.answer] + listName;
+  let text = item.name + " (" + niceName(result.stock) + ") is in " + result.category + ".";
+  if (result.answer === "full") {
+    title = listName + " is full";
+    text = result.category + " has " + maximum + " already. Remove one there first, then add " + item.name.replace(/\.$/, "") + ".";
   }
+  if (result.answer === "added") {
+    if (item.type !== pageKind) saveList(storageName(item.type, result.category), result.list);
+    finishChange("");
+    if (item.type === pageKind) showNewest();
+  }
+  showPopup(title, text, item.type === pageKind ? null : { type: item.type, category: result.category });
+}
 
-  stocks.push(stock);
-  if (name) names[stock] = name;
-  if (other) saveOtherVersion(stock, other);
-  finishChange("Added " + (name || symbol).replace(/\.$/, "") + ". If its card is empty or shows the wrong company, remove it and check the symbol.");
-  // The new one is last, so bring it into view if the list scrolls.
+// The new one is last, so bring it into view if the list scrolls.
+function showNewest() {
   find("cards").scrollTop = find("cards").scrollHeight;
   find("edit-list").scrollTop = find("edit-list").scrollHeight;
 }
 
-find("add-form").addEventListener("submit", function (event) {
+// A small message at the bottom of the window. It goes away by itself.
+// other is for a list on the other page. Then there is a link to open it.
+let popupTimer;
+
+function showPopup(title, text, other) {
+  const box = find("popup");
+  box.replaceChildren(make("strong", title), make("span", text));
+  if (other) {
+    const link = make("a", "Open that list");
+    link.href = other.type === "stock" ? "index.html" : "etfs.html";
+    link.addEventListener("click", function () {
+      try {
+        sessionStorage.setItem(categoryStorageName(other.type), other.category);
+      } catch (error) {
+        // The page still opens, with its first list.
+      }
+    });
+    box.append(link);
+  }
+  box.classList.add("showing");
+  clearTimeout(popupTimer);
+  popupTimer = setTimeout(function () {
+    box.classList.remove("showing");
+  }, 8000);
+}
+
+// Finds a symbol in the search lists. It tries the country you chose first, and this
+// page's kind first. So XEQT is found in Toronto even if you left United States on.
+async function findSymbol(symbol, exchange) {
+  const wantsToronto = exchange === "TSX";
+  const matches = [];
+  for (const item of await loadSearchLists()) {
+    if (item.type === "gic") continue;
+    for (const stock of [item.us, item.toronto]) {
+      if (!stock || stock.split(":")[1] !== symbol) continue;
+      const points = (stock.startsWith("TSX") === wantsToronto ? 2 : 0) + (item.type === pageKind ? 1 : 0);
+      matches.push({ item: item, stock: stock, points: points });
+    }
+  }
+  matches.sort(function (a, b) { return b.points - a.points; });
+  return matches[0];
+}
+
+find("add-form").addEventListener("submit", async function (event) {
   event.preventDefault(); // stops the page from reloading
-  addStock(find("new-exchange").value + ":" + find("new-symbol").value.trim().toUpperCase());
+  const symbol = find("new-symbol").value.trim().toUpperCase().replace("-", ".");
+  const exchange = find("new-exchange").value;
+  const message = find("message");
+  message.textContent = "";
+  if (!/^[A-Z0-9.]+$/.test(symbol)) {
+    message.textContent = "Type just the symbol, such as " + (isStocksPage ? "TSLA." : "VTI.");
+    return;
+  }
+
+  // Small Canadian companies (TSXV) are not in our lists, so there is nothing to look up.
+  let match;
+  try {
+    if (exchange !== "TSXV") match = await findSymbol(symbol, exchange);
+  } catch (error) {
+    message.textContent = "The lists could not load. Check your internet connection and try again.";
+    return;
+  }
+  if (match) {
+    addItem(match.item, match.stock);
+    find("new-symbol").value = "";
+    return;
+  }
+
+  // Not in our lists. It may be a very small company, or a typing mistake, so ask first.
+  message.textContent = "We can't find " + symbol + " in our lists, so we can't check it. Is the symbol right? ";
+  message.append(makeButton("Add it anyway", function () {
+    addUnknown(exchange + ":" + symbol);
+  }));
 });
+
+// Adds a symbol that is not in our lists to the list that is open now.
+function addUnknown(stock) {
+  const listName = listNames[pageKind];
+  if (isOnList(stock)) {
+    showPopup("Already in " + listName, niceName(stock) + " is in " + category + ".");
+  } else if (stocks.length >= maximum) {
+    showPopup(listName + " is full", category + " has " + maximum + " already. Remove one first.");
+  } else {
+    stocks.push(stock);
+    names[stock] = stock.split(":")[1]; // a name also tells tidyLists() to leave it alone
+    finishChange("");
+    showNewest();
+    showPopup("Added to " + listName, niceName(stock) + " is in " + category + ". If its card is empty, remove it and check the symbol.");
+  }
+  find("message").textContent = "";
+  find("new-symbol").value = "";
+}
+
+// Before December 26, 2026 a symbol was saved without looking it up, so an ETF could end
+// up in a Stocks list, or with the wrong country. This moves those to the right list, once.
+async function tidyLists() {
+  const wrong = [];
+  for (const type of ["stock", "etf"]) {
+    for (const name of Object.keys(startingListsOf[type])) {
+      for (const stock of loadList(type, name)) {
+        if (/^(US|TSX):/.test(stock) && !names[stock] && !Object.hasOwn(shortNotes, stock)) wrong.push({ type, name, stock });
+      }
+    }
+  }
+  if (wrong.length === 0) return;
+
+  const moved = [];
+  for (const { type, name, stock } of wrong) {
+    const [exchange, symbol] = stock.split(":");
+    const all = (await loadSearchLists()).filter(function (item) { return item.type !== "gic"; });
+    const inCountry = all.filter(function (item) {
+      return exchange === "US" ? item.us.split(":")[1] === symbol : item.toronto === stock;
+    });
+    // "United States" was already chosen in the form, so it may just have been left on.
+    const elsewhere = exchange === "US" ? all.filter(function (item) { return item.toronto === "TSX:" + symbol; }) : [];
+    const item = inCountry.find(function (one) { return one.type === type; }) || inCountry[0] || elsewhere[0];
+    if (!item) continue;
+    const right = inCountry.includes(item) && exchange === "US" ? item.us : item.toronto;
+
+    // Take it out of the wrong place, then put it in the right one.
+    const isRightList = item.type === type;
+    const goodId = idFromLists(right, item.type) || right;
+    let list = loadList(type, name);
+    const without = list.filter(function (one) { return one !== stock; });
+    if (isRightList && !isOnList(goodId, without)) {
+      list = list.map(function (one) { return one === stock ? goodId : one; });
+    } else {
+      list = without;
+    }
+    if (!isRightList) {
+      const target = bestCategory(item, goodId);
+      const targetList = loadList(item.type, target);
+      if (!isOnList(goodId, targetList)) {
+        if (targetList.length >= maximum) continue; // no room, so leave it where it is
+        saveList(storageName(item.type, target), [...targetList, goodId]);
+      }
+      moved.push({ item: item, stock: goodId, category: target });
+    }
+    saveList(storageName(type, name), list);
+    if (!Object.hasOwn(shortNotes, goodId)) names[goodId] = item.name;
+    const other = goodId.startsWith("TSX") ? item.us : item.toronto;
+    if (other) saveOtherVersion(goodId, other);
+  }
+  saveList("names", names);
+  stocks = loadList();
+  showEverything();
+  if (moved.length === 0) return;
+  const { item, stock, category: target } = moved[0];
+  showPopup("Moved to " + listNames[item.type],
+    moved.length > 1 ? moved.length + " items were in the wrong section, so we moved them." :
+      item.name + " (" + niceName(stock) + ") is in " + target + ".",
+    item.type === pageKind ? null : { type: item.type, category: target });
+}
 
 
 // ---------- 6. SEARCHING BY NAME ----------
@@ -288,29 +475,26 @@ async function findMatches(text) {
     return [];
   }
   if (find("search-name").value !== text) return []; // more was typed while we waited
-  const elsewhere = found.find(function (item) {
-    return item.type === (isStocksPage ? "etf" : "stock");
-  });
-  found = found.filter(function (item) {
-    return item.type === (isStocksPage ? "stock" : "etf");
-  });
+  // Banks can't go in these lists. ETFs and stocks can, and each goes to its own section.
+  const { own, others } = splitMatches(found.filter(function (item) {
+    return item.type !== "gic";
+  }), pageKind, text);
+  found = [...own.slice(0, 8), ...others.slice(0, 4)];
   if (found.length === 0) {
-    find("message").textContent = "Nothing found for " + text.trim() + ". " + (elsewhere ?
-      elsewhere.name + (isStocksPage ? " is an ETF, so add it on the ETFs page." : " is a stock, so add it on the Stocks page.") :
-      "Check the spelling, or add it by its symbol.");
+    find("message").textContent = "Nothing found for " + text.trim() + ". Check the spelling, or add it by its symbol.";
   }
 
   // One line for each country it trades in.
   const rows = [];
-  for (const item of found.slice(0, 8)) {
-    for (const [stock, other] of [[item.us, item.toronto], [item.toronto, item.us]]) {
+  for (const item of found) {
+    for (const stock of [item.us, item.toronto]) {
       if (!stock) continue;
       rows.push({
         name: item.name,
-        note: niceName(stock) + (isOnList(stock) ? " · already on this list" : ""),
+        note: niceName(stock) + (item.type !== pageKind ? " · goes to your " + listNames[item.type] : isOnList(stock) ? " · already on this list" : ""),
         pick: function () {
           find("search-name").value = "";
-          addStock(stock, item.name, other);
+          addItem(item, stock);
         },
       });
     }
@@ -343,3 +527,6 @@ find("category-buttons").append(...Object.keys(startingLists).map(function (name
 addChoice("Sold in", "market", marketChoices, showCards);
 addChoice("Show all prices in", "money", moneyChoices, showCards);
 showEverything();
+tidyLists().catch(function () {
+  // The search lists could not load. It tries again next time.
+});

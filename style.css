@@ -998,6 +998,50 @@ form label {
   justify-content: center;
 }
 
+#message button {
+  min-height: 38px;
+  margin-left: 6px;
+  padding: 5px 12px;
+}
+
+/* The small message at the bottom that says where something was added */
+#popup {
+  position: fixed;
+  right: 0;
+  bottom: 24px;
+  left: 0;
+  z-index: 6;
+  display: grid;
+  width: max-content;
+  max-width: min(440px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 14px 20px;
+  border-radius: 12px;
+  color: #06251a;
+  background-color: var(--brand);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+#popup.showing {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+#popup strong {
+  font-size: 18px;
+}
+
+#popup a {
+  margin-top: 4px;
+  font-weight: 700;
+  color: inherit;
+}
+
 /* The part that opens when you click Lawsuits, Investments, Investors or CEO */
 .topic {
   margin-top: 20px;
