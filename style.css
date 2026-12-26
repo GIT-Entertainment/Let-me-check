@@ -502,7 +502,7 @@ nav a {
   background: none;
 }
 
-.suggestions a + a,
+.suggestions .result + .result,
 .suggestions button + button {
   border-top: 1px solid var(--line);
 }
@@ -521,9 +521,46 @@ nav a {
   color: var(--quiet);
 }
 
-.suggestions p + a,
-.suggestions a + p {
+.suggestions p + .result,
+.suggestions .result + p {
   border-top: 1px solid var(--line);
+}
+
+/* A match in the search box at the top: the name, and a plus to add it */
+.result {
+  display: flex;
+  align-items: center;
+}
+
+.result a {
+  flex: 1;
+  min-width: 0;
+}
+
+.suggestions .plus {
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 6px 10px 6px 4px;
+  padding: 0;
+  border: 1px solid var(--brand);
+  border-radius: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--brand);
+}
+
+.suggestions .plus:hover,
+.suggestions .plus:focus {
+  border-color: var(--brand);
+  background-color: rgba(61, 220, 151, 0.2);
+}
+
+.suggestions .plus.done {
+  color: #06251a;
+  background-color: var(--brand);
 }
 
 .suggestions span {
@@ -1367,6 +1404,12 @@ footer {
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+  }
+
+  /* The matches use the full width, also under the Edit List button. */
+  #find-results {
+    right: auto;
+    width: calc(100vw - 50px);
   }
 
   /* The search box and Edit List share the first row. */

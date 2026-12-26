@@ -2,9 +2,7 @@
 // It uses the lists and the searching in search.js.
 // The details page (info.html) has no search box, so it doesn't load this file.
 
-// Each page finds its own kind of thing first.
-const pageType = document.body.classList.contains("stocks") ? "stock" :
-  document.body.classList.contains("etfs") ? "etf" : "gic";
+// Each page finds its own kind of thing first. pageKind is in my-lists.js.
 const findBox = find("find-box");
 const findResults = find("find-results");
 
@@ -23,7 +21,7 @@ async function showResults() {
   let own;
   let others;
   try {
-    ({ own, others } = splitMatches(await searchEverything(text), pageType, text));
+    ({ own, others } = splitMatches(await searchEverything(text), pageKind, text));
   } catch (error) {
     message.textContent = "The search could not load. Check your internet connection and try again.";
     return;
@@ -31,7 +29,7 @@ async function showResults() {
   if (findBox.value !== text) return; // more was typed while we waited
 
   others = others.slice(0, 4);
-  if (pageType !== "gic") own = own.slice(0, 7); // there are only a few banks, so show them all
+  if (pageKind !== "gic") own = own.slice(0, 7); // there are only a few banks, so show them all
 
   const rows = own.map(makeResult);
   if (others.length > 0) {
@@ -45,14 +43,15 @@ async function showResults() {
     stock: "Check the spelling, or try the symbol. Some companies are private, so nobody can buy their stock, and very small ones are not in our list.",
     etf: "Check the spelling, or try the symbol. Very small funds are not in our list.",
     gic: "We only cover " + Object.keys(banks).length + " banks so far. You can still add a GIC from any bank yourself, further down this page.",
-  }[pageType];
+  }[pageKind];
 }
 
 function nothingHere(text) {
-  return "No " + { stock: "company", etf: "ETF", gic: "bank" }[pageType] + " found for \u201c" + text + "\u201d.";
+  return "No " + { stock: "company", etf: "ETF", gic: "bank" }[pageKind] + " found for \u201c" + text + "\u201d.";
 }
 
-// One line in the list of matches. Clicking it opens the page about it.
+// One line in the list of matches. Clicking it opens the page about it, and the
+// plus at the end adds it to your list.
 function makeResult(item) {
   const link = make("a");
   link.href = resultAddress(item);
@@ -64,7 +63,46 @@ function makeResult(item) {
     about = (item.type === "etf" ? "ETF" : "Stock") + " · " + symbols.join(", ");
   }
   link.append(make("strong", item.name), make("span", about));
-  return link;
+  const row = make("div");
+  row.className = "result";
+  row.append(link, makePlus(item));
+  return row;
+}
+
+// The plus button. It turns into a check mark once the item is in your list.
+function makePlus(item) {
+  const button = make("button");
+  button.type = "button";
+  button.className = "plus";
+  function show() {
+    const isIn = item.type !== "gic" && versionInList(item) !== "";
+    button.classList.toggle("done", isIn);
+    button.textContent = isIn ? "\u2713" : "+";
+    button.title = isIn ? "In your list" : "Add to my list";
+    button.setAttribute("aria-label", item.name + (isIn ? " is in your list" : ": add to my list"));
+  }
+  button.addEventListener("click", function () {
+    if (item.type === "gic") {
+      addBank(item.name);
+      return;
+    }
+    addItem(item, versionInList(item) || resultStock(item));
+    show();
+  });
+  show();
+  return button;
+}
+
+// A GIC needs an amount, so the plus opens the form on the GICs page with the
+// bank already filled in.
+function addBank(name) {
+  if (pageKind !== "gic") {
+    location.href = "gics.html?add=" + encodeURIComponent(name);
+    return;
+  }
+  closeResults();
+  findBox.value = "";
+  fillForm(name); // in gics.js
 }
 
 // Get the lists as soon as someone clicks the box, so the first answer is quick.
@@ -82,17 +120,23 @@ find("find-form").addEventListener("submit", async function (event) {
   if (first && !findResults.hidden) first.click();
 });
 
-// The arrow keys move through the results, and Escape closes them.
+// Up and down move through the results, right goes to the plus, left goes back,
+// and Escape closes them.
 find("find-form").addEventListener("keydown", function (event) {
   if (event.key === "Escape") {
     closeResults();
     findBox.focus();
   }
+  const row = document.activeElement.closest(".result");
+  if (row && (event.key === "ArrowRight" || event.key === "ArrowLeft")) {
+    event.preventDefault();
+    row.querySelector(event.key === "ArrowRight" ? ".plus" : "a").focus();
+  }
   if ((event.key !== "ArrowDown" && event.key !== "ArrowUp") || findResults.hidden) return;
   event.preventDefault();
   const stops = [findBox, ...findResults.querySelectorAll("a")];
   const step = event.key === "ArrowDown" ? 1 : -1;
-  stops[(stops.indexOf(document.activeElement) + step + stops.length) % stops.length].focus();
+  stops[(stops.indexOf(row ? row.querySelector("a") : findBox) + step + stops.length) % stops.length].focus();
 });
 
 document.addEventListener("click", function (event) {

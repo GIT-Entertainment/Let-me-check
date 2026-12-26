@@ -132,6 +132,26 @@ find("gic-form").addEventListener("submit", function (event) {
 });
 
 
+// Fills in what we know about a bank's GIC, so only a few boxes are left to type.
+// The cards and the plus button in the search box use it.
+function fillForm(bank) {
+  const known = starterGics.find(function (gic) {
+    return gic.bank === bank && isFresh(gic);
+  });
+  find("gic-form").reset();
+  find("bank").value = bank;
+  find("start").value = new Date().toLocaleDateString("en-CA"); // today, as 2026-12-31
+  if (known) {
+    find("currency").value = known.currency;
+    find("rate").value = known.rate;
+    find("years").value = known.years;
+  }
+  find("message").textContent = "Type an amount " + (known ? "" : "and the rate ") + "for " + bank + ", then press Add GIC.";
+  find("gic-form").scrollIntoView({ block: "center" });
+  find("amount").focus({ preventScroll: true });
+}
+
+
 // ---------- 5. POPULAR GICS TO START WITH ----------
 // Draws the cards from the list in lists.js.
 async function showStarters() {
@@ -181,14 +201,7 @@ function makeStarterCard(gic) {
   button.type = "button";
   button.setAttribute("aria-label", "Try my own amount with " + gic.bank);
   button.addEventListener("click", function () {
-    find("bank").value = gic.bank;
-    find("currency").value = gic.currency;
-    find("rate").value = gic.rate;
-    find("years").value = gic.years;
-    find("start").value = new Date().toLocaleDateString("en-CA"); // today, as 2026-12-31
-    find("message").textContent = "Type an amount for " + gic.bank + ", then press Add GIC.";
-    find("gic-form").scrollIntoView({ block: "center" });
-    find("amount").focus({ preventScroll: true });
+    fillForm(gic.bank);
   });
 
   price.append(rate, pays, checked, button, source);
@@ -222,3 +235,10 @@ addChoice("GICs in", "gicCurrency", gicChoices, showAllGics);
 addChoice("Show all amounts in", "money", moneyChoices, showAllGics);
 showRates();
 showAllGics();
+
+// The plus button on the Stocks and ETFs pages opens gics.html?add=RBC.
+const bankToAdd = new URLSearchParams(location.search).get("add");
+if (Object.hasOwn(banks, bankToAdd)) {
+  history.replaceState(null, "", "gics.html"); // so a refresh doesn't fill it in again
+  fillForm(bankToAdd);
+}
