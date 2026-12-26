@@ -221,6 +221,15 @@ let flashPlace = 0.5;
 let nextBolt = 4;
 let cloudTime = 40;
 
+// Makes the copy of the sky as tall as the top of the page.
+function fitTop() {
+  topHeight = topBox.parentElement.offsetHeight;
+  topPicture.width = weatherPicture.width;
+  topPicture.height = Math.round(topHeight * weatherPicture.height / skyPicture.clientHeight);
+  topPicture.style.width = skyPicture.clientWidth + "px";
+  topPicture.style.height = topHeight + "px";
+}
+
 function fitSky() {
   skyWidth = window.innerWidth;
   skyHeight = window.innerHeight;
@@ -232,12 +241,7 @@ function fitSky() {
   skyPicture.width = Math.round(skyWidth * detail);
   skyPicture.height = Math.round(skyHeight * detail);
 
-  // As tall as the top of the page before you scroll. style.css knows how tall that is.
-  topHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--top-height"));
-  topPicture.width = weatherPicture.width;
-  topPicture.height = Math.round(topHeight * sharp);
-  topPicture.style.width = skyPicture.clientWidth + "px";
-  topPicture.style.height = topHeight + "px";
+  fitTop();
 
   const area = (skyWidth * skyHeight) / 1000000;
   stars = [];
@@ -494,6 +498,13 @@ function showSky(newSky) {
 
 startChip();
 fitSky();
+
+// The top got taller, for example because a company has a long name.
+new ResizeObserver(function () {
+  if (topBox.parentElement.offsetHeight <= topHeight) return;
+  fitTop();
+  drawSky(0);
+}).observe(topBox.parentElement);
 
 // Phones change the window's height a little while you scroll, so small changes
 // are ignored.

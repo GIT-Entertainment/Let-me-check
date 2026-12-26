@@ -14,14 +14,14 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all the pages look. -->
-  <link rel="stylesheet" href="style.css?v=b55f933b">
-  <script src="lists.js?v=b55f933b" defer></script>
-  <script src="shared.js?v=b55f933b" defer></script>
-  <script src="search.js?v=b55f933b" defer></script>
-  <script src="sky.js?v=b55f933b" defer></script>
-  <script src="weather.js?v=b55f933b" defer></script>
-  <script src="news.js?v=b55f933b" defer></script>
-  <script src="info.js?v=b55f933b" defer></script>
+  <link rel="stylesheet" href="style.css?v=fd1e04e4">
+  <script src="lists.js?v=fd1e04e4" defer></script>
+  <script src="shared.js?v=fd1e04e4" defer></script>
+  <script src="search.js?v=fd1e04e4" defer></script>
+  <script src="sky.js?v=fd1e04e4" defer></script>
+  <script src="weather.js?v=fd1e04e4" defer></script>
+  <script src="news.js?v=fd1e04e4" defer></script>
+  <script src="info.js?v=fd1e04e4" defer></script>
 </head>
 
 <body>
@@ -70,26 +70,28 @@
       <a id="menu-etf" href="etfs.html">ETFs</a>
       <a id="menu-gic" href="gics.html">GICs</a>
     </nav>
+
+    <!-- The name on the left and the four buttons in the middle. It is part of the
+         top, so it stays in view while the rest of the page scrolls. -->
+    <header class="report" id="report">
+      <div class="report-name">
+        <h1 id="name"></h1>
+        <p id="company"></p>
+        <p id="currency-note"></p>
+      </div>
+      <div class="buttons center" id="topic-buttons"></div>
+    </header>
   </div>
 
   <!-- Everything below sits on a dark glass panel, so it is easy to read. -->
-  <div class="page glass">
+  <div class="page glass under-report">
 
   <!-- This one page is used for every stock, ETF and GIC.
        info.js reads the end of the web address to know which one to show. -->
   <main>
 
-    <!-- The four buttons, at the top center -->
-    <div class="buttons center" id="topic-buttons"></div>
-
     <!-- What a button shows. It stays hidden until you click one. -->
     <section class="topic" id="topic" hidden></section>
-
-    <header>
-      <h1 id="name"></h1>
-      <p id="company"></p>
-      <p id="currency-note"></p>
-    </header>
 
     <!-- The background, in plain words. info.js fills it in. -->
     <section class="background" id="background" hidden></section>

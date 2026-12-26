@@ -15,6 +15,17 @@ const isFund = type === "etf";
 const symbol = type === "gic" ? "" : id.split(":")[1];
 
 
+// The row with the name and the buttons is part of the fixed top. This measures it,
+// so the rest of the page starts right below it. A long name makes the row taller.
+function measureReport() {
+  if (document.querySelector(".top").classList.contains("small")) return;
+  const row = find("report");
+  const space = parseFloat(getComputedStyle(row).marginTop);
+  document.documentElement.style.setProperty("--report-height", row.offsetHeight + space + "px");
+}
+new ResizeObserver(measureReport).observe(find("report"));
+
+
 // ---------- 2. FINDING THE COMPANY ON WIKIPEDIA ----------
 // Asks a website for information and waits for the answer.
 async function ask(start, settings) {
@@ -349,6 +360,7 @@ function showTopicButtons() {
     button.setAttribute("aria-pressed", name === openTopic);
     button.addEventListener("click", function () {
       showTopic(name === openTopic ? "" : name); // a second click closes it
+      window.scrollTo(0, 0); // it opens at the start of the page
     });
     return button;
   });

@@ -12,6 +12,7 @@
   --on-accent: #10233c;
   --brand: #3ddc97; /* the green in your logo */
   --top-height: 142px; /* how tall the top is before you scroll */
+  --report-height: 0px; /* on the details pages: the row with the name. info.js measures it. */
 }
 
 /* The font for the name and headings: Archivo, free to use on any website.
@@ -30,14 +31,14 @@
 
 /* When the page jumps to something, it stops below the fixed top. */
 html {
-  scroll-padding-top: 80px;
+  scroll-padding-top: calc(80px + var(--report-height));
   overflow-y: scroll; /* every page keeps room for a scroll bar, so the top never shifts sideways */
 }
 
 /* The whole page */
 body {
   margin: 0;
-  padding-top: var(--top-height); /* room for the fixed top */
+  padding-top: calc(var(--top-height) + var(--report-height)); /* room for the fixed top */
   padding-bottom: 80px;
   font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
@@ -73,7 +74,9 @@ body {
   right: 0;
   z-index: 5;
   border-bottom: 1px solid var(--line);
-  background-color: var(--page); /* only seen if the moving sky can't be shown */
+  /* Only seen if the moving sky can't be shown. Keep it at 99%: behind a fully solid
+     top, Chrome leaves the bottom of the moving sky black. */
+  background-color: rgba(44, 92, 150, 0.99);
 }
 
 .top-sky {
@@ -107,6 +110,7 @@ body {
 /* The two small buttons at the top right: "New here?" and the weather */
 .corner {
   position: relative;
+  z-index: 1; /* its panels open over the row with the company's name */
   display: flex;
   flex-shrink: 0;
   gap: 8px;
@@ -357,7 +361,7 @@ nav a[aria-current="page"] {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 16px;
+  gap: 0 16px;
   padding: 0 28px;
 }
 
@@ -1138,8 +1142,94 @@ details li {
   max-width: 75ch;
 }
 
-main > header {
-  margin: 20px 0;
+/* The row with the name and the four buttons. It looks like the top edge of the
+   big panel, but it belongs to the fixed top, so it stays while you scroll. */
+.report {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 24px;
+  max-width: 2200px;
+  margin: 14px auto 0;
+  padding: 12px 24px;
+  width: calc(100% - 40px);
+  border: 1px solid var(--line);
+  border-radius: 20px 20px 0 0;
+  background-color: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+}
+
+.report p {
+  margin-top: 2px;
+}
+
+.report p:empty,
+.report .buttons:empty {
+  display: none;
+}
+
+.top:has(.report) {
+  border-bottom: 0;
+}
+
+.page.under-report {
+  margin-top: 0;
+  border-top: 0;
+  border-radius: 0 0 20px 20px;
+}
+
+/* After you scroll down, the row is slimmer and a long name stays on one line. */
+.small .report {
+  order: 3;
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin: 0 -8px;
+  padding: 8px 24px;
+  width: calc(100% + 16px);
+}
+
+.small .report h1 {
+  overflow: hidden;
+  font-size: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.small .report p {
+  margin-top: 0;
+}
+
+/* Narrower windows: the buttons go to the right end, so the name has room. */
+@media (max-width: 1200px) {
+  .report {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+/* Phones: the buttons go under the name. */
+@media (max-width: 800px) {
+  .report {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 10px;
+    padding: 12px 16px;
+    width: calc(100% - 16px);
+  }
+
+  .small .report {
+    margin: 0 -4px;
+    padding: 6px 16px 8px;
+    width: calc(100% + 8px);
+  }
+
+  .small .report h1 {
+    font-size: 19px;
+  }
+
+  /* Only the name and the buttons stay, so there is room to read. */
+  .small .report p {
+    display: none;
+  }
 }
 
 /* Parts that open and close when you click them */
@@ -1309,7 +1399,7 @@ footer {
      The name is still there for people who use a screen reader. */
   .top.small {
     grid-template-columns: auto 1fr auto;
-    gap: 8px;
+    gap: 0 8px;
     padding: 0 12px;
   }
 
@@ -1443,6 +1533,15 @@ footer {
 
 /* The narrowest phones: a slightly smaller name, so it stays on one line. */
 @media (max-width: 370px) {
+  #topic-buttons {
+    gap: 4px;
+  }
+
+  #topic-buttons button {
+    padding: 8px 5px;
+    font-size: 13px;
+  }
+
   .corner .intro summary {
     width: 38px;
   }
