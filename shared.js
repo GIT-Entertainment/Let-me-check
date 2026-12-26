@@ -294,3 +294,16 @@ function sizeTop() {
 
 window.addEventListener("scroll", sizeTop, { passive: true });
 sizeTop();
+
+
+// ---------- "NEW HERE?" ----------
+// Closes the small panel when you click somewhere else or press Escape.
+const intro = document.querySelector(".intro");
+if (intro) {
+  document.addEventListener("click", function (event) {
+    if (!intro.contains(event.target)) intro.open = false;
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") intro.open = false;
+  });
+}

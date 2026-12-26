@@ -86,8 +86,8 @@ body {
    Only on a very wide monitor does it stop growing. */
 .page {
   max-width: 2200px;
-  margin: 20px auto 0;
-  padding: 20px 24px 24px;
+  margin: 14px auto 0;
+  padding: 16px 24px 24px;
   width: calc(100% - 40px);
 }
 
@@ -373,13 +373,25 @@ nav a {
   }
 }
 
-/* The search box, with the filter and the CAD / USD switch beside it if there is room */
+/* The page's name, the search box, the filter and the CAD / USD switch, in one row if there is room */
 .tools {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
-  gap: 20px 32px;
-  margin-bottom: 20px;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+.tools h1 {
+  font-size: 28px;
+}
+
+/* Words that only people who use a screen reader need */
+.for-readers {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 /* The search box, on every page */
@@ -388,22 +400,14 @@ nav a {
   z-index: 3;
   display: grid;
   gap: 6px;
-  flex: 1 1 320px;
-  max-width: 560px;
+  flex: 1 1 280px;
+  max-width: 640px;
   margin: 0;
-}
-
-#find-form label {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text);
 }
 
 #find-box {
   width: 100%;
-  min-height: 52px;
   border-color: var(--accent);
-  font-size: 18px;
 }
 
 /* The list of matches under a box, while someone types */
@@ -663,7 +667,7 @@ nav a {
 
 /* The example GICs on the GICs page */
 .starters {
-  margin: 24px 0;
+  margin: 0 0 20px;
   padding: 20px;
   border: 1px solid var(--line);
   border-top: 3px solid var(--brand);
@@ -786,29 +790,72 @@ form button {
 }
 
 #category-buttons {
-  margin-top: 20px;
+  gap: 6px;
+  margin-top: 12px;
 }
 
-/* The name of the list, with the Edit List button in the right corner */
+#category-buttons button {
+  min-height: 38px;
+  padding: 6px 9px;
+  font-size: 14px;
+}
+
+/* The name of the list and a line about it, with the Edit List button in the right corner */
 .list-top {
+  position: relative;
+  z-index: 2; /* so the "New here?" panel shows on top of the cards */
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 24px 0 12px;
+  gap: 4px 16px;
+  margin: 12px 0 10px;
 }
 
 #list-name {
   margin: 0;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+#list-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--quiet);
 }
 
 #edit-button {
   flex-shrink: 0;
+  min-height: 38px;
+  margin-left: auto;
+  padding: 6px 14px;
 }
 
-#list-note {
-  margin: 0 0 12px;
-  color: var(--quiet);
+/* "New here?" looks like a link and opens a small panel under it */
+.intro {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.intro summary {
+  padding: 8px 0;
+  font-size: 14px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.intro div {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 560px;
+  max-width: 100%;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 4px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: #0e1c32;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
 #editor {
@@ -837,7 +884,7 @@ form button {
 
 .suggest {
   position: relative;
-  z-index: 2; /* so the matches show on top of what is below */
+  z-index: 1; /* so the matches show on top of what is below */
 }
 
 .suggest input {
@@ -881,13 +928,11 @@ form button {
 /* The menu that replaces the category buttons on phones */
 #category-picker {
   display: none;
-  margin-top: 24px;
+  margin-top: 12px;
 }
 
 #category-menu {
   width: 100%;
-  min-height: 52px;
-  font-size: 18px;
   font-weight: 700;
 }
 
@@ -1058,7 +1103,40 @@ footer {
 
   #category-picker {
     display: grid;
-    gap: 6px;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* The topic menu already shows the name of the list. */
+  #list-name {
+    display: none;
+  }
+
+  .list-top {
+    flex-wrap: wrap;
+  }
+
+  /* The line about the list goes under the "New here?" link and the button. */
+  #list-note {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .tools {
+    gap: 10px 14px;
+  }
+
+  .tools h1 {
+    font-size: 24px;
+  }
+
+  #find-form {
+    flex-basis: 200px;
+  }
+
+  .controls {
+    gap: 8px 20px;
   }
 
   :root {
@@ -1157,8 +1235,8 @@ footer {
 
   .page {
     width: auto;
-    margin: 16px 8px 0;
-    padding: 20px 16px;
+    margin: 10px 8px 0;
+    padding: 14px 16px;
   }
 
   .columns {
@@ -1184,5 +1262,13 @@ footer {
 
   .site-name small {
     font-size: 8px;
+  }
+
+  .list-top {
+    column-gap: 8px;
+  }
+
+  .intro summary {
+    font-size: 13px;
   }
 }
