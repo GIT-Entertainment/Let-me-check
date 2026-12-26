@@ -1,4 +1,4 @@
-# Let me check
+# Let Me Check
 
 Pre-investment reports: plain-language background on stocks, ETFs and GICs, for people who don't day trade.
 

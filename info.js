@@ -493,7 +493,7 @@ if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
     addChoice("Show all prices in", "money", moneyChoices, showPrice);
     showStockOrFund();
   }
-  document.title = find("name").textContent + " | Let me check";
+  document.title = find("name").textContent + " | Let Me Check";
 
   companyPromise.then(function (company) {
     if (company && company !== "problem") showBackground(company);
