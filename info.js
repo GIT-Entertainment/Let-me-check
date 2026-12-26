@@ -373,10 +373,7 @@ function showStockOrFund() {
   find("name").textContent = knownName() || symbol;
   priceBox = addBox("Price over time");
 
-  const news = addBox("Latest news");
-  showWidget(news, "timeline", { feedMode: "symbol", symbol: exactSymbol(), displayMode: "regular" });
-  // The box shows only the bigger stories, so this link searches Google News for more.
-  news.after(newsLink("More headlines on Google News", isFund ? symbol + " ETF" : (knownName() || symbol) + " stock"));
+  showNews(); // see news.js
 
   if (!isFund) showMoreNumbers(exactSymbol());
   showPrice();
@@ -573,6 +570,7 @@ if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
     if (isBank) find("boxes").append(find("background"));
     if (isBank) showBank();
     else showGic();
+    showNews(); // see news.js
   } else {
     listedPromise.then(function () {
       showStockOrFund();

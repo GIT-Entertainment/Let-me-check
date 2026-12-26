@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <!-- A safety rule: the browser only runs code from this site and TradingView, and
        only talks to the services listed here. Using a new service? Add it here first. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://s3.tradingview.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://en.wikipedia.org https://www.bankofcanada.ca https://api.open-meteo.com https://geocoding-api.open-meteo.com; frame-src https://www.tradingview-widget.com https://s.tradingview.com https://www.tradingview.com; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://s3.tradingview.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://en.wikipedia.org https://www.bankofcanada.ca https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.gdeltproject.org; frame-src https://www.tradingview-widget.com https://s.tradingview.com https://www.tradingview.com; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Details | Let Me Check</title>
   <link rel="icon" href="logo.svg">
@@ -14,13 +14,14 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all the pages look. -->
-  <link rel="stylesheet" href="style.css?v=44cd0734">
-  <script src="lists.js?v=44cd0734" defer></script>
-  <script src="shared.js?v=44cd0734" defer></script>
-  <script src="search.js?v=44cd0734" defer></script>
-  <script src="sky.js?v=44cd0734" defer></script>
-  <script src="weather.js?v=44cd0734" defer></script>
-  <script src="info.js?v=44cd0734" defer></script>
+  <link rel="stylesheet" href="style.css?v=f85facb8">
+  <script src="lists.js?v=f85facb8" defer></script>
+  <script src="shared.js?v=f85facb8" defer></script>
+  <script src="search.js?v=f85facb8" defer></script>
+  <script src="sky.js?v=f85facb8" defer></script>
+  <script src="weather.js?v=f85facb8" defer></script>
+  <script src="news.js?v=f85facb8" defer></script>
+  <script src="info.js?v=f85facb8" defer></script>
 </head>
 
 <body>
@@ -100,9 +101,11 @@
 
   <footer>
     <p>This site is for information only. It is not financial advice.</p>
-    <p>This page loads from TradingView and Wikipedia, which can see which companies are viewed.</p>
-    <p>Prices can be delayed. Prices, charts and news come from
-      <a href="https://www.tradingview.com/">TradingView</a>. Company facts come from
+    <p>This page loads from TradingView, Wikipedia and GDELT, which can see which companies are viewed.</p>
+    <p>Prices can be delayed. Prices, charts and some stories come from
+      <a href="https://www.tradingview.com/">TradingView</a>. Headlines are found by
+      <a href="https://www.gdeltproject.org/">the GDELT Project</a> and belong to the news site named under each one.
+      Interest rate announcements come from the <a href="https://www.bankofcanada.ca/">Bank of Canada</a>. Company facts come from
       <a href="https://en.wikipedia.org/">Wikipedia</a>, shared under
       <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and can be incomplete or out of date.</p>
     <p>The background follows the weather in the place you choose. That place is saved only in your browser and sent to
