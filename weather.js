@@ -51,9 +51,11 @@ function daylight(weather) {
 async function loadWeather() {
   const asked = place;
 
-  // Use the last answer again if it is for this place and under 15 minutes old.
+  // Use the last answer again if it is for this place and under 30 minutes old.
   const saved = readSaved("latest-weather");
-  if (saved && saved.latitude === place.latitude && saved.longitude === place.longitude && Date.now() - saved.time < 15 * 60 * 1000) {
+  const samePlace = saved && saved.latitude === place.latitude && saved.longitude === place.longitude;
+  const age = samePlace ? (Date.now() - saved.time) / 60000 : Infinity; // in minutes
+  if (age < 30) {
     showWeather(saved.weather);
     return;
   }
@@ -82,6 +84,11 @@ async function loadWeather() {
     showWeather(latest);
   } catch (error) {
     if (asked !== place) return;
+    // The weather service may be busy. Weather from the last 3 hours is still useful.
+    if (age < 180) {
+      showWeather(saved.weather);
+      return;
+    }
     shownWeather = null;
     showWords(place.name, "", "No weather", "The weather could not load. This sky is only a picture for now.");
   }
