@@ -20,7 +20,7 @@
   <script src="tracker.js" defer></script>
 </head>
 
-<body>
+<body class="stocks">
 
   <!-- The top of every page -->
   <div class="top glass">
@@ -78,12 +78,13 @@
 
     <!-- One card for each. tracker.js makes the cards. Click one to open its page. -->
     <section>
-      <h2 id="list-name"></h2>
-      <div class="cards" id="cards"></div>
-      <p id="hidden-note"></p>
+      <div class="list-top">
+        <h2 id="list-name"></h2>
+        <button id="edit-button" type="button" aria-expanded="false" aria-controls="editor">Edit List</button>
+      </div>
 
-      <details id="editor">
-        <summary>Make this list my own</summary>
+      <!-- Hidden until you press Edit List -->
+      <div id="editor" hidden>
         <p id="count"></p>
         <ul id="edit-list"></ul>
         <!-- Finds companies by name. tracker.js does the searching. -->
@@ -113,8 +114,11 @@
           <button type="submit">Add</button>
         </form>
         <button id="reset" type="button">Go back to the starting list</button>
-      </details>
+      </div>
       <p id="message" role="status"></p>
+
+      <div class="cards" id="cards"></div>
+      <p id="hidden-note"></p>
     </section>
 
   </main>

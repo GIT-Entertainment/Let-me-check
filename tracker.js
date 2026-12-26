@@ -3,8 +3,8 @@
 
 
 // ---------- 1. WHICH PAGE IS THIS? ----------
-// Only the Stocks page has category buttons.
-const isStocksPage = find("category-buttons") !== null;
+// index.html says <body class="stocks">, etfs.html says <body class="etfs">.
+const isStocksPage = document.body.classList.contains("stocks");
 const startingLists = isStocksPage ? stockLists : etfLists;
 
 let category = startCategory();
@@ -12,13 +12,18 @@ let stocks = loadList();
 const names = loadNames();
 
 
+// Each page remembers its own category.
+function categoryStorageName() {
+  return isStocksPage ? "category" : "etf-category";
+}
+
 // Opens the category you looked at last, so coming back from a company's page
 // brings you to the same place. On a first visit it is the first category.
 // It is remembered until you close the tab.
 function startCategory() {
   let last = "";
   try {
-    last = sessionStorage.getItem("category");
+    last = sessionStorage.getItem(categoryStorageName());
   } catch (error) {
     // Nothing remembered, so start with the first one.
   }
@@ -28,8 +33,11 @@ function startCategory() {
 
 // ---------- 2. REMEMBERING YOUR LISTS ----------
 // The browser keeps your edits in its own storage, on this computer only.
+// Both pages have a "Technology" list, so the ETF ones get a different name.
+// "list-ETFs" is from before ETFs had categories, so older edits are kept.
 function storageName() {
-  return "list-" + category;
+  if (isStocksPage) return "list-" + category;
+  return category === "Popular" ? "list-ETFs" : "list-etf-" + category;
 }
 
 function loadList() {
@@ -78,7 +86,7 @@ function makeButton(text, whenClicked) {
 function chooseCategory(name) {
   category = name;
   try {
-    sessionStorage.setItem("category", name);
+    sessionStorage.setItem(categoryStorageName(), name);
   } catch (error) {
     // The category still opens. It just won't be remembered.
   }
@@ -90,7 +98,6 @@ function chooseCategory(name) {
 // Computers show a row of buttons. Phones show a menu instead, because that
 // many buttons would fill the screen. style.css picks which one you see.
 function showCategories() {
-  if (!isStocksPage) return;
   find("category-menu").value = category;
   const buttons = Object.keys(startingLists).map(function (name) {
     const button = makeButton(name, function () {
@@ -104,7 +111,8 @@ function showCategories() {
 
 // One card for each stock. Click a card to open that stock's own page.
 function showCards() {
-  find("list-name").textContent = isStocksPage ? category : "Popular ETFs";
+  find("list-name").textContent = category;
+  if (!isStocksPage) find("list-note").textContent = etfCategoryNotes[category];
   const cards = [];
   const missing = [];
 
@@ -161,7 +169,7 @@ function showCards() {
     "Not shown, because we have no " + place + " version for " + (missing.length === 1 ? "it: " : "them: ") + missing.join(", ").replace(/\.$/, "") + ".";
 }
 
-// The "Make this list my own" part: each stock with a Remove button.
+// The part that opens with the Edit List button: each stock with a Remove button.
 function showEditor() {
   find("count").textContent = stocks.length + " of " + maximum + " places used.";
   const rows = stocks.map(function (stock) {
@@ -228,7 +236,7 @@ function addStock(stock, name, other) {
   stocks.push(stock);
   if (name) names[stock] = name;
   if (other) saveOtherVersion(stock, other);
-  finishChange("Added " + (name || symbol) + ". If its card is empty or shows the wrong company, remove it and check the symbol.");
+  finishChange("Added " + (name || symbol).replace(/\.$/, "") + ". If its card is empty or shows the wrong company, remove it and check the symbol.");
 }
 
 find("add-form").addEventListener("submit", function (event) {
@@ -343,15 +351,22 @@ find("reset").addEventListener("click", function () {
 });
 
 
+// The Edit List button opens and closes the part where you change the list.
+find("edit-button").addEventListener("click", function () {
+  const editor = find("editor");
+  editor.hidden = !editor.hidden;
+  find("edit-button").setAttribute("aria-expanded", !editor.hidden);
+  find("edit-button").textContent = editor.hidden ? "Edit List" : "Done";
+});
+
+
 // ---------- 7. START ----------
-if (isStocksPage) {
-  find("category-menu").append(...Object.keys(startingLists).map(function (name) {
-    return new Option(name);
-  }));
-  find("category-menu").addEventListener("change", function () {
-    chooseCategory(find("category-menu").value);
-  });
-}
+find("category-menu").append(...Object.keys(startingLists).map(function (name) {
+  return new Option(name);
+}));
+find("category-menu").addEventListener("change", function () {
+  chooseCategory(find("category-menu").value);
+});
 addChoice("Sold in", "market", marketChoices, showCards);
 addChoice("Show all prices in", "money", moneyChoices, showCards);
 showEverything();

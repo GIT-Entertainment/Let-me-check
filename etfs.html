@@ -20,7 +20,7 @@
   <script src="tracker.js" defer></script>
 </head>
 
-<body>
+<body class="etfs">
 
   <!-- The top of every page -->
   <div class="top glass">
@@ -56,7 +56,7 @@
 
   <header>
     <h1>ETFs</h1>
-    <p>Get to know well-known funds, in plain words. Click one to learn what it is.</p>
+    <p>Get to know well-known funds, in plain words. Pick a topic, then click a fund.</p>
   </header>
 
   <main>
@@ -68,14 +68,24 @@
       <p>If one company in the basket does badly, the others can soften it. The price still goes up and down, and you can lose money.</p>
     </details>
 
+    <!-- One button for each category. The names come from lists.js.
+         On a phone, the menu below is shown instead of the buttons. -->
+    <div class="buttons" id="category-buttons"></div>
+    <label id="category-picker">
+      Pick a topic
+      <select id="category-menu"></select>
+    </label>
+
     <!-- One card for each. tracker.js makes the cards. Click one to open its page. -->
     <section>
-      <h2 id="list-name"></h2>
-      <div class="cards" id="cards"></div>
-      <p id="hidden-note"></p>
+      <div class="list-top">
+        <h2 id="list-name"></h2>
+        <button id="edit-button" type="button" aria-expanded="false" aria-controls="editor">Edit List</button>
+      </div>
+      <p id="list-note"></p>
 
-      <details id="editor">
-        <summary>Make this list my own</summary>
+      <!-- Hidden until you press Edit List -->
+      <div id="editor" hidden>
         <p id="count"></p>
         <ul id="edit-list"></ul>
         <p>Add a fund by its symbol, the short code it trades under.</p>
@@ -95,8 +105,11 @@
           <button type="submit">Add</button>
         </form>
         <button id="reset" type="button">Go back to the starting list</button>
-      </details>
+      </div>
       <p id="message" role="status"></p>
+
+      <div class="cards" id="cards"></div>
+      <p id="hidden-note"></p>
     </section>
 
   </main>
