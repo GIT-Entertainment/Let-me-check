@@ -103,9 +103,13 @@ function factRow(page, label) {
       const copy = value.cloneNode(true);
       copy.querySelectorAll("br").forEach(function (br) { br.replaceWith("\n"); });
       copy.querySelectorAll("li, div").forEach(function (part) { part.append("\n"); });
-      return copy.textContent.split("\n").map(function (line) {
-        return tidy(line);
-      }).filter(Boolean);
+      const lines = copy.textContent.split("\n").map(tidy).filter(Boolean);
+      // A line such as "(Chairman)" belongs to the name on the line before it.
+      return lines.reduce(function (entries, line) {
+        if (line.startsWith("(") && entries.length > 0) entries[entries.length - 1] += " " + line;
+        else entries.push(line);
+        return entries;
+      }, []);
     }
   }
   return [];
@@ -138,11 +142,24 @@ function matchingParts(page, words) {
 }
 
 
+// Cuts a paragraph into sentences. The browser thinks a sentence ends after "U.S."
+// or "Inc.", so those pieces are joined again.
+function sentencesOf(text) {
+  const splitter = new Intl.Segmenter("en", { granularity: "sentence" });
+  const sentences = [];
+  let joinNext = false;
+  for (const { segment } of splitter.segment(text)) {
+    if (joinNext) sentences[sentences.length - 1] += segment;
+    else sentences.push(segment);
+    joinNext = /\b(U\.S|U\.K|Inc|Corp|Co|Ltd|No|vs?|Dr|Mr|Mrs|Ms|Jr|Sr|St)\.\s*$/.test(segment);
+  }
+  return sentences;
+}
+
 // Finds sentences anywhere on the page that mention certain words, newest first.
 // A paragraph counts as new if it mentions a recent year.
 function mentions(page, words) {
   const thisYear = new Date().getFullYear();
-  const splitter = new Intl.Segmenter("en", { granularity: "sentence" });
   const found = [];
   for (const paragraph of page.querySelectorAll("p")) {
     const text = tidy(paragraph.textContent);
@@ -150,9 +167,14 @@ function mentions(page, words) {
     const years = (text.match(/\b(19|20)\d\d\b/g) || []).map(Number).filter(function (year) {
       return year <= thisYear;
     });
-    const sentences = [...splitter.segment(text)].map(function (part) { return part.segment; });
-    const matching = sentences.filter(function (sentence) { return words.test(sentence); });
-    if (years.length > 0) found.push({ text: matching.join(" "), year: Math.max(...years) });
+    const matching = sentencesOf(text).filter(function (sentence) { return words.test(sentence); }).map(function (sentence) {
+      if (!sentence.trim().endsWith(":")) return sentence;
+      // "The largest shareholders were:" means nothing without the list below it.
+      const next = paragraph.nextElementSibling;
+      if (!next || !next.matches("ul, ol")) return "";
+      return sentence.trim() + " " + [...next.querySelectorAll("li")].slice(0, 10).map(function (item) { return tidy(item.textContent); }).join("; ") + ".";
+    }).filter(Boolean);
+    if (matching.length > 0 && years.length > 0) found.push({ text: matching.join(" "), year: Math.max(...years) });
   }
   found.sort(function (a, b) { return b.year - a.year; });
   return found.slice(0, 6).map(function (item) { return item.text; });
@@ -179,7 +201,7 @@ const topics = {
   },
   Investors: {
     title: "Who is investing in the company",
-    words: /ownership|shareholder|investors|funding/i,
+    words: /ownership|shareholder|investors/i,
     mentions: /\b(shareholders?|stockholders?|investors include|invested in the company|funding round|public offering|venture capital)\b/i,
     fact: /^owners?$/i,
     factTitle: "Main owners",
