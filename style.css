@@ -403,9 +403,27 @@ nav a[aria-current="page"] {
 }
 
 /* The example GICs on the GICs page */
-#starters-cad,
-#starters-usd {
-  margin-top: 28px;
+.starters {
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--brand);
+  border-radius: 12px;
+}
+
+/* Lets a card be narrower than 300px on a very small phone */
+.starters .cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+}
+
+.starters h2 {
+  margin-top: 0;
+}
+
+.starters > p:last-child {
+  margin-bottom: 0;
+  color: var(--quiet);
+  font-size: 14px;
 }
 
 .starter {
@@ -414,7 +432,7 @@ nav a[aria-current="page"] {
   justify-items: start;
 }
 
-.starter h4 {
+.starter h3 {
   margin: 0;
   font-size: 18px;
 }
@@ -661,6 +679,10 @@ footer {
 
 /* On small screens, such as phones, use one column. */
 @media (max-width: 800px) {
+  .starters {
+    padding: 16px 12px;
+  }
+
   #category-buttons {
     display: none;
   }

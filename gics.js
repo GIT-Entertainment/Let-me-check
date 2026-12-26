@@ -178,7 +178,7 @@ function makeStarterCard(gic) {
     find("amount").focus({ preventScroll: true });
   });
 
-  card.append(make("h4", gic.bank), make("p", gic.note), label, rate, pays, checked, bankPage, button);
+  card.append(make("h3", gic.bank), make("p", gic.note), label, rate, pays, checked, bankPage, button);
   return card;
 }
 
