@@ -11,6 +11,7 @@
   --accent: #a5d4ff;
   --on-accent: #10233c;
   --brand: #3ddc97; /* the green in your logo */
+  --top-height: 142px; /* how tall the top is before you scroll */
 }
 
 /* The font for the name and headings: Archivo, free to use on any website.
@@ -27,9 +28,15 @@
   box-sizing: border-box;
 }
 
+/* When the page jumps to something, it stops below the fixed top. */
+html {
+  scroll-padding-top: 80px;
+}
+
 /* The whole page */
 body {
   margin: 0;
+  padding-top: var(--top-height); /* room for the fixed top */
   padding-bottom: 80px;
   font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
@@ -56,9 +63,12 @@ body {
   backdrop-filter: blur(24px) saturate(1.4);
 }
 
-/* The band across the top of every page */
+/* The band across the top of every page. It stays there while you scroll. */
 .top {
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 5;
   border-width: 0 0 1px;
   border-radius: 0;
@@ -282,6 +292,87 @@ nav a[aria-current="page"] {
   border-bottom-color: var(--brand);
 }
 
+/* The top after you scroll down: smaller, with everything in one row.
+   shared.js adds and removes the word "small". */
+.top.small {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 0 28px;
+  background-color: rgba(14, 28, 50, 0.86);
+}
+
+.small .top-row {
+  display: contents;
+}
+
+.small nav {
+  order: 1;
+  gap: 4px;
+  border-top: 0;
+  background-color: transparent;
+}
+
+.small #weather {
+  order: 2;
+  justify-self: end;
+}
+
+.small nav a {
+  min-width: 104px;
+  padding: 16px 12px 13px;
+  font-size: 16px;
+}
+
+.small .site-name {
+  justify-self: start;
+  gap: 10px;
+  font-size: 24px;
+}
+
+.small .site-name svg {
+  width: 36px;
+}
+
+.small .site-name small {
+  margin-top: 4px;
+  font-size: 9px;
+}
+
+.small #weather summary {
+  min-height: 38px;
+}
+
+.site-name span {
+  white-space: nowrap;
+}
+
+/* Tablets: the small top leaves out words like "Partly cloudy". */
+@media (max-width: 1000px) {
+  .small #weather-words {
+    display: none;
+  }
+
+  .small nav a {
+    min-width: 84px;
+  }
+}
+
+.site-name,
+.site-name svg,
+nav a {
+  transition: font-size 0.15s, width 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-name,
+  .site-name svg,
+  nav a {
+    transition: none;
+  }
+}
+
 /* The search box, with the filter and the CAD / USD switch beside it if there is room */
 .tools {
   display: flex;
@@ -455,6 +546,46 @@ nav a[aria-current="page"] {
   .cards {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
+}
+
+/* A list with more than 6 items gets its own scroll bar. "contain" keeps the
+   page still, even when the list reaches its end. */
+.scrolls {
+  max-height: min(70vh, 760px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--accent) transparent;
+}
+
+.cards.scrolls {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+#edit-list.scrolls {
+  max-height: 356px;
+  padding-right: 12px;
+}
+
+.table-scroll.scrolls {
+  max-height: 408px; /* ends halfway down a row, to show there is more */
+}
+
+.scrolls th {
+  position: sticky;
+  top: 0;
+  background-color: #1b3354;
+}
+
+#scroll-note {
+  margin: 8px 0 0;
+  color: var(--quiet);
+  font-size: 14px;
+}
+
+#scroll-note:empty {
+  display: none;
 }
 
 .card {
@@ -852,9 +983,33 @@ footer {
     gap: 6px;
   }
 
+  :root {
+    --top-height: 122px;
+  }
+
   .top-row {
     gap: 8px;
     padding: 12px 14px;
+  }
+
+  /* A phone has room for the logo, the menu and the weather, not the full name.
+     The name is still there for people who use a screen reader. */
+  .top.small {
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    padding: 0 12px;
+  }
+
+  .small .site-name span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .small nav {
+    gap: 0;
   }
 
   .site-name {
@@ -893,10 +1048,25 @@ footer {
     gap: 0;
   }
 
-  nav a {
+  nav a,
+  .small nav a {
     flex: 1;
     min-width: 0;
     font-size: 16px;
+  }
+
+  .small nav a {
+    padding: 14px 4px 11px;
+    font-size: 15px;
+  }
+
+  /* With a temperature to show, the place name can wait. */
+  .small #weather-place:has(~ #weather-temperature:not(:empty)) {
+    display: none;
+  }
+
+  .scrolls {
+    max-height: 65vh;
   }
 
   .rates .box {
@@ -926,4 +1096,15 @@ footer {
 
 .box.fit tr:last-child td {
   border-bottom: 0;
+}
+
+/* The narrowest phones: a slightly smaller name, so it stays on one line. */
+@media (max-width: 370px) {
+  .site-name {
+    font-size: 18px;
+  }
+
+  .site-name small {
+    font-size: 8px;
+  }
 }

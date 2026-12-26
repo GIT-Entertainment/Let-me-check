@@ -182,6 +182,21 @@ function conversionNote() {
   return "Amounts are shown in " + chosen.money + ", using the Bank of Canada rate for " + rateDate + ": 1 USD = " + usDollarInCad + " CAD. The rate changes, so the end value in " + chosen.money + " can too.";
 }
 
+// Gives a list its own scroll bar once it has more than 6 items (see lists.js).
+// The rest of the page then stays still while you scroll inside the list.
+function scrollIfLong(box, howMany, label) {
+  const long = howMany > scrollAfter;
+  box.classList.toggle("scrolls", long);
+  if (long) {
+    // Lets people who use a keyboard step into the list and scroll it.
+    box.tabIndex = 0;
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", label);
+  } else {
+    for (const name of ["tabindex", "role", "aria-label"]) box.removeAttribute(name);
+  }
+}
+
 // Puts one TradingView widget (a ready-made chart, price or news list) in a box.
 function showWidget(box, widgetName, settings) {
   const container = make("div");
@@ -265,3 +280,17 @@ function daysLeft(end) {
 function worthAfter(gic, years) {
   return gic.amount * (1 + gic.rate / 100) ** years;
 }
+
+
+// ---------- THE FIXED TOP ----------
+// The top stays in place. Scroll down and it gets smaller, with the menu next
+// to the logo. Back at the very top it is big again. style.css has both looks.
+const pageTop = document.querySelector(".top");
+
+function sizeTop() {
+  if (window.scrollY > 40) pageTop.classList.add("small");
+  if (window.scrollY < 10) pageTop.classList.remove("small");
+}
+
+window.addEventListener("scroll", sizeTop, { passive: true });
+sizeTop();

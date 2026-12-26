@@ -4,7 +4,8 @@
 // If you edit a list on the page itself, that version is used instead,
 // until you press "Go back to the starting list".
 
-const maximum = 6; // the most you can have in one list
+const maximum = 20; // the most a visitor can have in one list
+const scrollAfter = 6; // a list longer than this gets its own scroll bar
 
 const stockLists = {
   "AI": ["NASDAQ:NVDA", "NASDAQ:MSFT", "NASDAQ:GOOGL", "NASDAQ:AVGO", "NASDAQ:AMD", "NASDAQ:PLTR"],

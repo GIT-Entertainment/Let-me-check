@@ -109,12 +109,44 @@ function showCategories() {
   find("category-buttons").replaceChildren(...buttons);
 }
 
+// A price line loads only when its card comes into view, so a long list opens fast.
+const waiting = new Map();
+const seen = new IntersectionObserver(function (changes) {
+  for (const change of changes) {
+    if (!change.isIntersecting) continue;
+    seen.unobserve(change.target);
+    waiting.get(change.target)?.();
+    waiting.delete(change.target);
+  }
+}, { rootMargin: "300px" });
+
+function showPriceLine(box, name, version) {
+  if (needsConverting(currencyOf(version))) {
+    // Only this kind of TradingView box can convert a price.
+    showWidget(box, "symbol-overview", {
+      symbols: [[name, convertedSymbol(version) + "|1M"]],
+      chartType: "area",
+      dateRanges: ["1m|1D"], // one month, one point a day
+      hideDateRanges: true,
+      scalePosition: "no",
+      fontSize: "10",
+      headerFontSize: "small",
+    });
+  } else {
+    showWidget(box, "mini-symbol-overview", {
+      symbol: tradingViewSymbol(version),
+      dateRange: "1M", // the small line shows one month. Try "12M".
+    });
+  }
+}
+
 // One card for each stock. Click a card to open that stock's own page.
 function showCards() {
   find("list-name").textContent = category;
   if (!isStocksPage) find("list-note").textContent = etfCategoryNotes[category];
   const cards = [];
   const missing = [];
+  waiting.clear();
 
   for (const stock of stocks) {
     // Show the company's name if lists.js has it. For a fund that name is
@@ -140,30 +172,20 @@ function showCards() {
 
     const price = make("div");
     price.className = "price";
-    if (needsConverting(currencyOf(version))) {
-      card.classList.add("converted");
-      // Only this kind of TradingView box can convert a price.
-      showWidget(price, "symbol-overview", {
-        symbols: [[name, convertedSymbol(version) + "|1M"]],
-        chartType: "area",
-        dateRanges: ["1m|1D"], // one month, one point a day
-        hideDateRanges: true,
-        scalePosition: "no",
-        fontSize: "10",
-        headerFontSize: "small",
-      });
-    } else {
-      showWidget(price, "mini-symbol-overview", {
-        symbol: tradingViewSymbol(version),
-        dateRange: "1M", // the small line shows one month. Try "12M".
-      });
-    }
+    if (needsConverting(currencyOf(version))) card.classList.add("converted");
+    waiting.set(price, function () {
+      showPriceLine(price, name, version);
+    });
 
     card.append(link, make("p", shortNotes[stock] || ""), label, price);
     cards.push(card);
   }
 
   find("cards").replaceChildren(...cards);
+  scrollIfLong(find("cards"), cards.length, category + " list");
+  find("scroll-note").textContent = cards.length > scrollAfter ? "Scroll inside the list to see all " + cards.length + "." : "";
+  seen.disconnect();
+  for (const price of waiting.keys()) seen.observe(price);
   const place = chosen.market === "toronto" ? "Toronto" : "New York";
   find("hidden-note").textContent = missing.length === 0 ? "" :
     "Not shown, because we have no " + place + " version for " + (missing.length === 1 ? "it: " : "them: ") + missing.join(", ").replace(/\.$/, "") + ".";
@@ -183,6 +205,7 @@ function showEditor() {
     return row;
   });
   find("edit-list").replaceChildren(...rows);
+  scrollIfLong(find("edit-list"), rows.length, "Items you can remove");
 }
 
 function showEverything() {
@@ -237,6 +260,9 @@ function addStock(stock, name, other) {
   if (name) names[stock] = name;
   if (other) saveOtherVersion(stock, other);
   finishChange("Added " + (name || symbol).replace(/\.$/, "") + ". If its card is empty or shows the wrong company, remove it and check the symbol.");
+  // The new one is last, so bring it into view if the list scrolls.
+  find("cards").scrollTop = find("cards").scrollHeight;
+  find("edit-list").scrollTop = find("edit-list").scrollHeight;
 }
 
 find("add-form").addEventListener("submit", function (event) {

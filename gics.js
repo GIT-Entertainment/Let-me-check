@@ -103,6 +103,7 @@ async function showGics() {
     shown.push(row);
   }
   find("gic-rows").replaceChildren(...shown);
+  scrollIfLong(document.querySelector(".table-scroll"), shown.length, "My GICs");
 }
 
 
@@ -112,6 +113,10 @@ find("gic-form").addEventListener("submit", function (event) {
   const bank = find("bank").value.trim();
   if (!bank) {
     find("message").textContent = "Type the name of the bank.";
+    return;
+  }
+  if (gics.length >= maximum) {
+    find("message").textContent = "Your list is full (" + maximum + "). Remove one first, then add this one.";
     return;
   }
   gics.push({
