@@ -516,9 +516,9 @@ function showBank() {
   const box = addBox("Rate for 1 year");
   box.className = "box fit";
   if (example && isFresh(example)) {
-    const rate = make("p");
-    rate.append(make("strong", example.rate.toFixed(2) + "%"), " a year, in " + example.currency + ". " + example.note);
-    box.append(rate,
+    const rate = make("strong", example.rate.toFixed(2) + "%");
+    rate.className = "rate";
+    box.append(rate, make("p", "A year, in " + example.currency + ". " + example.note),
       make("p", "Checked on the bank's page on " + niceDate(new Date(example.checked + "T12:00")) + ". A bank can change its rate at any time."));
   } else {
     box.append(make("p", example ? "We could not confirm today's rate. Please see it on the bank's own page." :
@@ -569,8 +569,8 @@ if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
   showTopicButtons();
   if (gic) {
     find("name").textContent = gic.bank + (isBank ? " GICs" : " GIC");
-    // Someone who looks up a bank here wants its rate first.
-    if (isBank) find("background").before(find("boxes"));
+    // On a bank's page, the text about the bank sits beside its rate.
+    if (isBank) find("boxes").append(find("background"));
     if (isBank) showBank();
     else showGic();
   } else {

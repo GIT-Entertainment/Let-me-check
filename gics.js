@@ -146,28 +146,35 @@ async function showStarters() {
   }
 }
 
+// A card like the ones on the Stocks and ETFs pages. Click it to open the bank's page.
 function makeStarterCard(gic) {
   const card = make("div");
-  card.className = "card starter";
+  card.className = "card";
+
+  const link = make("a", gic.bank);
+  link.href = "info.html?type=gic&id=" + encodeURIComponent(gic.bank);
 
   const label = make("span", "Buy in " + gic.currency);
   label.className = "label";
 
-  const bankPage = make("a", "See today's rate at " + gic.bank);
-  bankPage.href = gic.page;
-  bankPage.target = "_blank";
-  bankPage.rel = "noopener";
+  // The small link at the bottom of the card goes to the bank's own website.
+  const source = make("a", "See today's rate at " + gic.bank);
+  source.className = "source";
+  source.href = gic.page;
+  source.target = "_blank";
+  source.rel = "noopener";
 
-  const parts = [make("h3", gic.bank), make("p", gic.note), label];
+  const price = make("div");
+  price.className = "price";
+  card.append(link, make("p", gic.note), label, price);
   if (!isFresh(gic)) {
-    parts.push(make("p", "We could not confirm today's rate. Please see it on the bank's own page."), bankPage);
-    card.append(...parts);
+    price.append(make("p", "We could not confirm today's rate. Please see it on the bank's own page."), source);
     return card;
   }
 
   const rate = make("strong", gic.rate.toFixed(2) + "%");
   const pays = make("p", showMoney(1000, gic.currency) + " becomes " + showMoney(worthAfter({ ...gic, amount: 1000 }, gic.years), gic.currency) + " after 1 year.");
-  const checked = make("p", "Checked on the bank's page on " + niceDate(new Date(gic.checked + "T12:00")) + ".");
+  const checked = make("p", "Checked " + niceDate(new Date(gic.checked + "T12:00")) + ".");
 
   // Fills in the form further down, so you can try your own amount.
   const button = make("button", "Try my own amount");
@@ -184,7 +191,7 @@ function makeStarterCard(gic) {
     find("amount").focus({ preventScroll: true });
   });
 
-  card.append(...parts, rate, pays, checked, bankPage, button);
+  price.append(rate, pays, checked, button, source);
   return card;
 }
 

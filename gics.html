@@ -11,15 +11,15 @@
   <title>GICs | Let Me Check</title>
   <link rel="icon" href="logo.svg">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=633d4f20">
-  <script src="lists.js?v=633d4f20" defer></script>
-  <script src="shared.js?v=633d4f20" defer></script>
-  <script src="search.js?v=633d4f20" defer></script>
-  <script src="search-box.js?v=633d4f20" defer></script>
-  <script src="suggest.js?v=633d4f20" defer></script>
-  <script src="sky.js?v=633d4f20" defer></script>
-  <script src="weather.js?v=633d4f20" defer></script>
-  <script src="gics.js?v=633d4f20" defer></script>
+  <link rel="stylesheet" href="style.css?v=e5a24b4a">
+  <script src="lists.js?v=e5a24b4a" defer></script>
+  <script src="shared.js?v=e5a24b4a" defer></script>
+  <script src="search.js?v=e5a24b4a" defer></script>
+  <script src="search-box.js?v=e5a24b4a" defer></script>
+  <script src="suggest.js?v=e5a24b4a" defer></script>
+  <script src="sky.js?v=e5a24b4a" defer></script>
+  <script src="weather.js?v=e5a24b4a" defer></script>
+  <script src="gics.js?v=e5a24b4a" defer></script>
 </head>
 
 <body class="gics">
@@ -72,47 +72,50 @@
   <main>
 
       <div class="list-top">
-        <p id="list-note">A steady way to save. See typical rates and what one would pay you.</p>
+        <p id="list-note">A steady way to save. See typical rates and what one would pay you. Click a bank to read about it.</p>
         <!-- Opens a small panel when you click it. shared.js closes it again. -->
         <details class="intro">
           <summary>New here? What is a GIC?</summary>
           <div>
             <p>GIC stands for guaranteed investment certificate. You leave your money with a bank for a set time, and it pays you a set rate.</p>
             <p>You know from the start what you will get. The catch is that with many GICs you can't take the money out early.</p>
+            <p>In the United States a GIC is called a CD, short for certificate of deposit. With most CDs you can take the money out early if you pay a penalty.</p>
           </div>
         </details>
       </div>
 
-    <!-- Two sections of examples for beginners. The list is in lists.js, gics.js makes the cards. -->
-    <section class="starters" id="starters-cad">
-      <h2>Canadian GICs</h2>
-      <p>Popular examples to compare, not advice. Each lasts 1 year, and you can't take the money out early.</p>
-      <div class="cards"></div>
-      <p>We check these rates every day. A bank can change its rate at any time, so look at the bank's page before you decide.</p>
-    </section>
+    <!-- Two lists of examples for beginners, side by side on a wide window.
+         The examples are in lists.js, and gics.js makes the cards. -->
+    <div class="card-groups">
+      <section id="starters-cad">
+        <h2>Canadian GICs</h2>
+        <p class="hint">Each lasts 1 year, and you can't take the money out early.</p>
+        <div class="cards"></div>
+      </section>
 
-    <section class="starters" id="starters-usd">
-      <h2>American GICs, called CDs</h2>
-      <p>CD is short for certificate of deposit. It works like a GIC and each of these lasts 1 year. You can usually take the money out early if you pay a penalty. To open one you usually need a US address and a US Social Security number.</p>
-      <div class="cards"></div>
-      <p>We check these rates every day. A bank can change its rate at any time, so look at the bank's page before you decide.</p>
-    </section>
+      <section id="starters-usd">
+        <h2>American GICs, called CDs</h2>
+        <p class="hint">Each lasts 1 year. You usually need a US address and a US Social Security number.</p>
+        <div class="cards"></div>
+      </section>
+    </div>
+    <p class="hint">Popular examples to compare, not advice. We check these rates every day. A bank can change its rate at any time, so look at the bank's page before you decide.</p>
 
     <!-- Average rates. gics.js gets them from the Bank of Canada. -->
     <section>
       <h2>Typical big bank rates, in Canadian dollars</h2>
-      <div class="rates">
-        <div class="box"><span>1 year</span><strong id="rate-1">…</strong></div>
-        <div class="box"><span>3 years</span><strong id="rate-3">…</strong></div>
-        <div class="box"><span>5 years</span><strong id="rate-5">…</strong></div>
+      <div class="cards rates">
+        <div class="card"><span>1 year</span><strong id="rate-1">…</strong></div>
+        <div class="card"><span>3 years</span><strong id="rate-3">…</strong></div>
+        <div class="card"><span>5 years</span><strong id="rate-5">…</strong></div>
       </div>
-      <p id="rates-note"></p>
-      <p>GICs also come in US dollars, with different rates. BMO, CIBC, National Bank, RBC, Scotiabank, Tangerine and TD offer both.</p>
+      <p class="hint" id="rates-note"></p>
+      <p class="hint">GICs also come in US dollars, with different rates. BMO, CIBC, National Bank, RBC, Scotiabank, Tangerine and TD offer both.</p>
     </section>
 
     <section>
       <h2>See what a GIC would pay</h2>
-      <p>Type in a GIC you have, or one you are thinking about. Then click it to see how it grows.</p>
+      <p class="hint">Type in a GIC you have, or one you are thinking about. Then click it to see how it grows.</p>
       <div class="table-scroll">
         <table>
           <thead>

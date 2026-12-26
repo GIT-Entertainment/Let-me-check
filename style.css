@@ -179,13 +179,13 @@ h3 {
 
 h1 {
   margin: 0;
-  font-size: 36px;
+  font-size: 28px;
   line-height: 1.2;
 }
 
 h2 {
-  margin: 40px 0 12px;
-  font-size: 24px;
+  margin: 32px 0 10px;
+  font-size: 20px;
 }
 
 h3 {
@@ -196,6 +196,7 @@ h3 {
 header p,
 footer {
   margin: 4px 0 0;
+  font-size: 14px;
   color: var(--quiet);
 }
 
@@ -379,10 +380,6 @@ nav a {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 28px;
-}
-
-.tools h1 {
-  font-size: 28px;
 }
 
 /* Words that only people who use a screen reader need */
@@ -627,13 +624,13 @@ nav a {
 }
 
 /* Keeps the charts in a row level, even when one description is longer. */
-.card:not(.starter) {
+.card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
-.card:not(.starter) .price {
+.card .price {
   width: 100%;
   margin-top: auto;
   padding-top: 8px;
@@ -679,65 +676,58 @@ nav a {
   font-size: 14px;
 }
 
-/* The example GICs on the GICs page */
-.starters {
-  margin: 0 0 20px;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--brand);
-  border-radius: 12px;
+/* The GIC cards have a rate and a button where the others have a price line. */
+.gics .price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
-/* These always come in threes, so they share the whole row. */
-.starters .cards {
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+.card strong,
+.box strong.rate {
+  display: block;
+  font-size: 28px;
+  line-height: 1.3;
 }
 
-.starters h2 {
-  margin-top: 0;
-}
-
-.starters > p:last-child {
-  margin-bottom: 0;
-  color: var(--quiet);
-  font-size: 14px;
-}
-
-.starter {
-  display: grid;
-  align-content: start;
-  justify-items: start;
-}
-
-.starter h3 {
-  margin: 0;
-  font-size: 18px;
-}
-
-.starter strong {
+.card button {
+  position: relative;
+  z-index: 2; /* above the link that is stretched over the card */
+  min-height: 38px;
   margin-top: 12px;
-  font-size: 32px;
-  line-height: 1.2;
+  padding: 6px 14px;
 }
 
-/* A normal link here, not one stretched over the whole card */
-.starter > a {
-  margin-top: 8px;
+.card .source {
+  position: relative;
+  z-index: 2;
+  margin: auto auto 0;
+  font-size: 13px;
   color: var(--accent);
-  text-decoration: underline;
 }
 
-.starter > a::after {
-  content: none;
+/* The Canadian and American lists sit side by side if there is room for 6 cards. */
+.card-groups {
+  display: grid;
+  gap: 24px 16px;
 }
 
-.starter button {
-  margin-top: 12px;
+.card-groups h2 {
+  margin: 0;
 }
 
-.card .price {
-  height: 212px;
-  margin-top: 8px;
+.card-groups .hint {
+  margin: 2px 0 10px;
+}
+
+@media (min-width: 1600px) {
+  .card-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-groups .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .card .price > div {
@@ -756,7 +746,7 @@ nav a {
 .columns {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 24px;
+  gap: 24px 16px;
 }
 
 /* Buttons and form fields */
@@ -804,7 +794,8 @@ form button {
 }
 
 /* The categories are the most important buttons on the page, so they are the
-   brightest, and they use the heading font. */
+   brightest, and they use the heading font. The buttons on the details pages,
+   such as Lawsuits, look the same. */
 #category-buttons {
   gap: 6px;
   margin-top: 14px;
@@ -812,6 +803,10 @@ form button {
 
 #category-buttons button {
   flex-grow: 1;
+}
+
+#category-buttons button,
+#topic-buttons button {
   min-height: 48px;
   padding: 8px 14px;
   border-color: rgba(165, 212, 255, 0.6);
@@ -823,11 +818,13 @@ form button {
   background-color: rgba(120, 180, 240, 0.26);
 }
 
-#category-buttons button:hover {
+#category-buttons button:hover,
+#topic-buttons button:hover {
   background-color: rgba(120, 180, 240, 0.45);
 }
 
-#category-buttons button[aria-pressed="true"] {
+#category-buttons button[aria-pressed="true"],
+#topic-buttons button[aria-pressed="true"] {
   border-color: var(--brand);
   color: #06251a;
   background-color: var(--brand);
@@ -1064,7 +1061,20 @@ form label {
 }
 
 .background {
-  margin-bottom: 32px;
+  margin-bottom: 24px;
+}
+
+/* The titles above the boxes on the details pages */
+#boxes h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+/* On a phone, a bank's rate comes before the text about the bank. */
+@media (max-width: 800px) {
+  #boxes .background {
+    order: 1;
+  }
 }
 
 .background h2 {
@@ -1117,20 +1127,15 @@ summary {
 }
 
 /* The GICs page */
-.rates {
-  display: grid;
+/* Three small cards in a row, on a phone too */
+.cards.rates {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
 }
 
-.rates .box {
-  display: grid;
-  height: auto;
-  padding: 16px;
-}
-
-.rates strong {
-  font-size: 28px;
+@media (min-width: 1600px) {
+  .cards.rates {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
 
 .table-scroll {
@@ -1172,10 +1177,6 @@ footer {
     margin-right: 5px;
   }
 
-  .starters {
-    padding: 16px 12px;
-  }
-
   /* Two rows of categories that slide sideways, and run to the edge of the
      panel so you can see there are more. */
   #category-buttons {
@@ -1191,10 +1192,20 @@ footer {
     overscroll-behavior-x: contain;
   }
 
-  #category-buttons button {
+  #category-buttons button,
+  #topic-buttons button {
     min-height: 44px;
     padding: 8px 12px;
     font-size: 15px;
+  }
+
+  /* All four buttons on the details pages fit in one row. */
+  #topic-buttons {
+    gap: 6px;
+  }
+
+  #topic-buttons button {
+    padding: 8px 7px;
   }
 
   /* "All, Toronto, New York" is clear without the words in front. */
@@ -1221,7 +1232,7 @@ footer {
     gap: 10px 14px;
   }
 
-  .tools h1 {
+  h1 {
     font-size: 24px;
   }
 
@@ -1319,7 +1330,7 @@ footer {
     max-height: 65vh;
   }
 
-  .rates .box {
+  .rates .card {
     padding: 12px;
   }
 
