@@ -10,6 +10,17 @@
   --line: rgba(255, 255, 255, 0.2);
   --accent: #a5d4ff;
   --on-accent: #10233c;
+  --brand: #3ddc97; /* the green in your logo */
+}
+
+/* The font for the name and headings: Archivo, free to use on any website.
+   The file is saved with your site, so visitors get it from you. */
+@font-face {
+  font-family: "Archivo";
+  src: url("heading-font.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
 }
 
 * {
@@ -18,9 +29,8 @@
 
 /* The whole page */
 body {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 16px 24px 80px;
+  margin: 0;
+  padding-bottom: 80px;
   font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.5;
@@ -46,69 +56,91 @@ body {
   backdrop-filter: blur(24px) saturate(1.4);
 }
 
+/* The band across the top of every page */
 .top {
+  position: relative;
+  z-index: 5;
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+
+.top-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px 24px;
-  padding: 10px 24px;
+  gap: 16px;
+  padding: 16px 28px;
 }
 
 .page {
+  max-width: 1160px;
+  margin: 72px auto 0;
   padding: 24px;
 }
 
-/* The big weather words, right on the sky */
+/* The small weather menu, at the top right */
 #weather {
-  display: grid;
-  justify-items: center;
-  gap: 20px;
-  padding: 36px 0 32px;
-}
-
-.weather-words {
-  text-align: center;
-  text-shadow: 0 1px 14px rgba(0, 15, 40, 0.6), 0 0 3px rgba(0, 15, 40, 0.35);
-}
-
-.weather-words p {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 500;
-}
-
-.weather-words p:empty {
-  display: none;
-}
-
-.weather-words #weather-place {
-  font-size: 32px;
-  line-height: 1.2;
-}
-
-.weather-words #weather-temperature {
-  font-size: 88px;
-  font-weight: 200;
-  line-height: 1.1;
-}
-
-.weather-words #weather-words {
-  font-size: 20px;
+  position: relative;
+  flex-shrink: 0;
 }
 
 #weather details {
-  max-width: 100%;
   margin: 0;
-  padding: 8px 20px;
+  padding: 0;
+  border: 0;
 }
 
 #weather summary {
-  padding: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: 500;
+  background-color: var(--card);
+}
+
+/* The little arrow that shows there is more to open */
+#weather summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: -4px 0 0 4px;
+  border: solid var(--quiet);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+#weather summary span:empty {
+  display: none;
+}
+
+#weather-temperature {
+  font-weight: 700;
+}
+
+.weather-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  padding: 16px;
+  background-color: rgba(14, 28, 50, 0.95);
 }
 
 #weather form {
+  flex-wrap: nowrap;
   margin: 8px 0 12px;
+}
+
+#weather label,
+#weather input {
+  width: 100%;
+  min-width: 0;
 }
 
 #weather .buttons {
@@ -124,6 +156,14 @@ body {
 }
 
 /* Headings */
+h1,
+h2,
+h3 {
+  font-family: "Archivo", sans-serif;
+  font-stretch: 112%;
+  font-weight: 700;
+}
+
 h1 {
   margin: 0;
   font-size: 36px;
@@ -150,17 +190,45 @@ a {
   color: var(--accent);
 }
 
-/* The name of the website */
+/* The name of the website, with its logo */
 .site-name {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   color: var(--text);
-  font-size: 22px;
-  font-weight: 700;
+  font-family: "Archivo", sans-serif;
+  font-size: 34px;
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
   text-decoration: none;
 }
 
-.tagline {
-  margin: 0;
-  font-size: 14px;
+.site-name svg {
+  flex-shrink: 0;
+  width: 50px;
+}
+
+.site-name path {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 7;
+}
+
+.site-name b {
+  font-weight: inherit;
+  color: var(--brand);
+}
+
+.site-name small {
+  display: block;
+  margin-top: 7px;
+  font-size: 12px;
+  font-stretch: 112%;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--quiet);
 }
 
@@ -180,22 +248,35 @@ option {
   opacity: 0.8;
 }
 
-/* The menu at the top of every page */
+/* The bar with Stocks, ETFs and GICs */
 nav {
   display: flex;
-  gap: 24px;
+  justify-content: center;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  background-color: var(--card);
 }
 
 nav a {
-  padding: 12px 0;
+  min-width: 150px;
+  padding: 14px 16px 11px;
+  border-bottom: 3px solid transparent;
+  font-family: "Archivo", sans-serif;
+  font-size: 18px;
+  font-stretch: 112%;
+  font-weight: 700;
+  text-align: center;
   color: var(--text);
   text-decoration: none;
 }
 
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
 /* The page you are on now */
 nav a[aria-current="page"] {
-  border-bottom: 3px solid var(--accent);
-  font-weight: 600;
+  border-bottom-color: var(--brand);
 }
 
 /* The filter and the CAD / USD switch, on every page */
@@ -529,22 +610,64 @@ footer {
 
 /* On small screens, such as phones, use one column. */
 @media (max-width: 800px) {
-  body {
-    padding: 8px 8px 60px;
+  .top-row {
+    gap: 8px;
+    padding: 12px 14px;
   }
 
-  .top,
+  .site-name {
+    gap: 9px;
+    font-size: 21px;
+  }
+
+  .site-name svg {
+    width: 32px;
+  }
+
+  .site-name small {
+    margin-top: 5px;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Only the place and temperature fit in the corner of a phone. */
+  #weather summary {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  #weather summary #weather-words {
+    display: none;
+  }
+
+  #weather-place {
+    max-width: 76px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  nav {
+    gap: 0;
+  }
+
+  nav a {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .rates .box {
+    padding: 12px;
+  }
+
+  .rates strong {
+    font-size: 21px;
+  }
+
   .page {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  #weather {
-    padding: 24px 0;
-  }
-
-  .weather-words #weather-temperature {
-    font-size: 72px;
+    margin: 40px 8px 0;
+    padding: 24px 16px;
   }
 
   .columns {

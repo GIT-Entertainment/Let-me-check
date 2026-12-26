@@ -1,4 +1,4 @@
-// The weather at the top of every page, in the place each visitor chooses.
+// The small weather menu at the top right of every page, in the place each visitor chooses.
 // sky.js uses it to draw the moving sky in the background.
 //
 // Weather and place names come from Open-Meteo, which is free without a key for
@@ -58,7 +58,7 @@ async function loadWeather() {
     return;
   }
 
-  showWords(place.name, "", "Checking the weather...", "");
+  showWords(place.name, "", "", "Checking the weather...");
   try {
     const answer = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + place.latitude +
       "&longitude=" + place.longitude + "&current=temperature_2m,weather_code,is_day,wind_speed_10m" +
@@ -83,7 +83,7 @@ async function loadWeather() {
   } catch (error) {
     if (asked !== place) return;
     shownWeather = null;
-    showWords(place.name, "", "The weather could not load. This sky is only a picture for now.", "");
+    showWords(place.name, "", "No weather", "The weather could not load. This sky is only a picture for now.");
   }
 }
 
@@ -95,18 +95,18 @@ function showWeather(weather) {
   showSky({ ...scene.sky, ...daylight(weather), wind: weather.wind });
   // Canada uses Celsius and the United States uses Fahrenheit, so show both.
   const fahrenheit = Math.round(weather.temperature * 9 / 5 + 32) + "°F";
-  showWords(place.name, degrees(weather.temperature), scene.words + " · " + fahrenheit, "High " + degrees(weather.high) + " · Low " + degrees(weather.low));
+  showWords(place.name, degrees(weather.temperature), scene.words, fahrenheit + " · High " + degrees(weather.high) + " · Low " + degrees(weather.low));
 }
 
 function degrees(celsius) {
   return Math.round(celsius) + "°C";
 }
 
-function showWords(name, temperature, words, highAndLow) {
+function showWords(name, temperature, words, more) {
   find("weather-place").textContent = name;
   find("weather-temperature").textContent = temperature;
   find("weather-words").textContent = words;
-  find("weather-high-low").textContent = highAndLow;
+  find("weather-more").textContent = more;
 }
 
 function choosePlace(newPlace) {
@@ -134,25 +134,29 @@ const calmPlease = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 let moving = readSetting("moving") ? readSetting("moving") === "yes" : !calmPlease;
 
 function buildChooser() {
-  const words = make("div");
-  words.className = "weather-words";
-  words.setAttribute("role", "status");
-  for (const id of ["weather-place", "weather-temperature", "weather-words", "weather-high-low"]) {
-    const line = make("p");
-    line.id = id;
-    words.append(line);
+  // The small button in the corner always shows the place, temperature and weather.
+  const words = make("summary");
+  for (const id of ["weather-place", "weather-temperature", "weather-words"]) {
+    const part = make("span");
+    part.id = id;
+    words.append(part, " ");
   }
+
+  // Everything else opens under it.
+  const menu = make("div");
+  menu.className = "weather-menu glass";
+  const more = make("p");
+  more.id = "weather-more";
 
   const chooser = make("details");
   chooser.id = "place-chooser";
-  chooser.className = "glass";
 
   const dream = make("div"); // stays empty unless showDream fills it in
   dream.id = "dream";
   dream.setAttribute("role", "status");
 
   const form = make("form");
-  const label = make("label", "City");
+  const label = make("label", "See another city");
   const input = make("input");
   input.id = "place-name";
   input.placeholder = "e.g. Vancouver";
@@ -170,10 +174,10 @@ function buildChooser() {
   const message = make("p");
   message.id = "place-message";
   message.setAttribute("role", "status");
-  const more = make("div");
-  more.className = "buttons";
-  addButton(more, "Use my current location", useMyLocation);
-  const pause = addButton(more, "", function () {
+  const extras = make("div");
+  extras.className = "buttons";
+  addButton(extras, "Use my current location", useMyLocation);
+  const pause = addButton(extras, "", function () {
     moving = !moving;
     saveSetting("moving", moving ? "yes" : "no");
     pause.textContent = moving ? "Stop the movement" : "Start the movement";
@@ -181,8 +185,19 @@ function buildChooser() {
   });
   pause.textContent = moving ? "Stop the movement" : "Start the movement";
 
-  chooser.append(make("summary", "Change the place"), dream, form, results, message, more);
-  find("weather").append(words, chooser);
+  menu.append(more, dream, form, results, message, extras);
+  chooser.append(words, menu);
+  find("weather").append(chooser);
+
+  // Clicking somewhere else, or pressing Escape, closes the menu.
+  document.addEventListener("click", function (event) {
+    if (!event.composedPath().includes(chooser)) chooser.open = false;
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape" || !chooser.open) return;
+    chooser.open = false;
+    words.focus();
+  });
 }
 
 async function searchPlaces(event) {
