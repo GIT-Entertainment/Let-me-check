@@ -464,7 +464,7 @@ const otherVersions = {
 const starterGics = [
   {
     bank: "RBC", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-26",
-    note: "Canada's largest bank. From $1,000. A limited-time rate.",
+    note: "Canada's largest bank. From $1,000.",
     page: "https://www.rbcroyalbank.com/investments/gic-rates.html",
   },
   {
