@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- Notes like this one are for you. Visitors never see them on the page. -->
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stocks | Let me check</title>
+  <!-- style.css controls how all three pages look. -->
+  <link rel="stylesheet" href="style.css">
+  <!-- These files do the work. "defer" means: run them once the page is ready. -->
+  <script src="lists.js" defer></script>
+  <script src="shared.js" defer></script>
+  <script src="sky.js" defer></script>
+  <script src="weather.js" defer></script>
+  <script src="tracker.js" defer></script>
+</head>
+
+<body>
+
+  <div class="top glass">
+  <!-- The name of your website. Clicking it opens the first page. -->
+  <div>
+    <a class="site-name" href="index.html">Let me check</a>
+    <p class="tagline">Pre-investment reports</p>
+  </div>
+
+  <!-- The menu. Each link opens another page of your website. -->
+  <nav>
+    <a href="index.html" aria-current="page">Stocks</a>
+    <a href="etfs.html">ETFs</a>
+    <a href="gics.html">GICs</a>
+  </nav>
+  </div>
+
+  <!-- The weather, right on the sky. weather.js fills it in. -->
+  <section id="weather" aria-label="Weather"></section>
+
+  <!-- Everything below sits on a dark glass panel, so it is easy to read. -->
+  <div class="page glass">
+
+  <!-- The filter and the CAD / USD switch. The buttons come from shared.js. -->
+  <div class="controls" id="controls"></div>
+
+  <header>
+    <h1>Stocks</h1>
+    <p>Get to know well-known companies, in plain words. Pick a topic, then click a company.</p>
+  </header>
+
+  <main>
+
+    <!-- Opens when you click it -->
+    <details>
+      <summary>New here? What is a stock?</summary>
+      <p>A stock is a small piece of a company. If you own one, you own a tiny part of that company.</p>
+      <p>Its price goes up and down all day, depending on what people will pay for it. You can lose money as well as make it.</p>
+    </details>
+
+    <!-- One button for each category. The names come from lists.js. -->
+    <div class="buttons" id="category-buttons"></div>
+
+    <!-- One card for each. tracker.js makes the cards. Click one to open its page. -->
+    <section>
+      <h2 id="list-name"></h2>
+      <div class="cards" id="cards"></div>
+      <p id="hidden-note"></p>
+
+      <details id="editor">
+        <summary>Make this list my own</summary>
+        <p id="count"></p>
+        <ul id="edit-list"></ul>
+        <!-- Finds companies by name. tracker.js does the searching. -->
+        <form id="search-form">
+          <label>
+            Company name
+            <input id="search-name" placeholder="e.g. Shopify" maxlength="60" autocomplete="off" required>
+          </label>
+          <button type="submit">Search</button>
+        </form>
+        <div class="buttons" id="search-results"></div>
+
+        <p>Already know the symbol? Add it here.</p>
+        <form id="add-form">
+          <label>
+            Symbol
+            <input id="new-symbol" placeholder="e.g. TSLA" maxlength="12" autocomplete="off" required>
+          </label>
+          <label>
+            Country
+            <select id="new-exchange">
+              <option value="US">United States</option>
+              <option value="TSX">Canada (Toronto)</option>
+              <option value="TSXV">Canada (small companies)</option>
+            </select>
+          </label>
+          <button type="submit">Add</button>
+        </form>
+        <button id="reset" type="button">Go back to the starting list</button>
+      </details>
+      <p id="message" role="status"></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>A US stock sold in Toronto is usually a CDR: a Canadian-dollar version that stands for a small part of one share. That is why its price is much lower.</p>
+    <p>This site is for information only. It is not financial advice.</p>
+    <p>Prices and charts load from TradingView, which can see which symbols are viewed.</p>
+    <p>Your lists are saved only in your own browser. Other visitors can't see them, and they don't follow you to another device.</p>
+    <p>Prices can be delayed. Prices come from
+      <a href="https://www.tradingview.com/">TradingView</a>.</p>
+    <p>The background follows the weather in the place you choose. That place is saved only in your browser and sent to
+      <a href="https://open-meteo.com/">Open-Meteo</a>, which provides the weather. City names come from <a href="https://www.geonames.org/">GeoNames</a>.</p>
+  </footer>
+
+  </div>
+
+</body>
+</html>

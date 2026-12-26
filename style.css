@@ -1,0 +1,563 @@
+/* This file controls how the page looks. */
+
+/* Your colors, in one place. Change one here and it changes everywhere. */
+:root {
+  --page: #2c5c96; /* only seen if the moving sky can't be shown */
+  --glass: rgba(17, 32, 56, 0.66);
+  --card: rgba(8, 18, 36, 0.42);
+  --text: #ffffff;
+  --quiet: #d3ddeb;
+  --line: rgba(255, 255, 255, 0.2);
+  --accent: #a5d4ff;
+  --on-accent: #10233c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* The whole page */
+body {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 16px 24px 80px;
+  font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background-color: var(--page);
+}
+
+/* The moving sky. It stays still behind the page while you scroll. */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* See-through panels that blur the sky behind them, like frosted glass */
+.glass {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background-color: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 10px 24px;
+}
+
+.page {
+  padding: 24px;
+}
+
+/* The big weather words, right on the sky */
+#weather {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding: 36px 0 32px;
+}
+
+.weather-words {
+  text-align: center;
+  text-shadow: 0 1px 14px rgba(0, 15, 40, 0.6), 0 0 3px rgba(0, 15, 40, 0.35);
+}
+
+.weather-words p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.weather-words p:empty {
+  display: none;
+}
+
+.weather-words #weather-place {
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.weather-words #weather-temperature {
+  font-size: 88px;
+  font-weight: 200;
+  line-height: 1.1;
+}
+
+.weather-words #weather-words {
+  font-size: 20px;
+}
+
+#weather details {
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 20px;
+}
+
+#weather summary {
+  padding: 4px 0;
+}
+
+#weather form {
+  margin: 8px 0 12px;
+}
+
+#weather .buttons {
+  margin: 8px 0;
+}
+
+#weather details p {
+  margin: 0;
+}
+
+#dream h2 {
+  margin: 8px 0 0;
+}
+
+/* Headings */
+h1 {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 40px 0 12px;
+  font-size: 24px;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+header p,
+footer {
+  margin: 4px 0 0;
+  color: var(--quiet);
+}
+
+a {
+  color: var(--accent);
+}
+
+/* The name of the website */
+.site-name {
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 14px;
+  color: var(--quiet);
+}
+
+/* Lists and date boxes follow the dark look too. */
+input,
+select {
+  color-scheme: dark;
+}
+
+option {
+  color: #ffffff;
+  background-color: #14253f;
+}
+
+::placeholder {
+  color: var(--quiet);
+  opacity: 0.8;
+}
+
+/* The menu at the top of every page */
+nav {
+  display: flex;
+  gap: 24px;
+}
+
+nav a {
+  padding: 12px 0;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* The page you are on now */
+nav a[aria-current="page"] {
+  border-bottom: 3px solid var(--accent);
+  font-weight: 600;
+}
+
+/* The filter and the CAD / USD switch, on every page */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin-bottom: 32px;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.choice span {
+  margin-right: 4px;
+  font-size: 14px;
+  color: var(--quiet);
+}
+
+.choice button {
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+/* "Buy in CAD or USD" on each card */
+.label {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* The white boxes that hold prices, charts and news */
+.box {
+  height: 480px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--card);
+}
+
+.box > div {
+  height: 100%;
+}
+
+.tradingview-widget-container__widget {
+  height: calc(100% - 32px);
+}
+
+.tradingview-widget-copyright {
+  font-size: 13px;
+  line-height: 32px;
+  text-align: center;
+}
+
+.box .problem {
+  margin: 0;
+  padding: 16px;
+  color: var(--quiet);
+}
+
+/* The cards on the Stocks and ETFs pages */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--card);
+}
+
+.card > a {
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Stretches the link over the card. The clip-path cuts out the top right
+   corner, so TradingView's logo there can still be clicked. */
+.card > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  clip-path: polygon(0 0, calc(100% - 64px) 0, calc(100% - 64px) 160px, 100% 160px, 100% 100%, 0 100%);
+}
+
+/* When a price is converted, TradingView's logo is at the bottom left instead. */
+.card.converted > a::after {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 50px), 64px calc(100% - 50px), 64px calc(100% - 120px), 0 calc(100% - 120px));
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+/* TradingView's credit sits above the stretched link, so it can be clicked too. */
+.card .tradingview-widget-copyright {
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+#search-results {
+  margin-top: 12px;
+}
+
+.card p {
+  margin: 2px 0 0;
+  color: var(--quiet);
+  font-size: 14px;
+}
+
+.card .price {
+  height: 212px;
+  margin-top: 8px;
+}
+
+.card .price > div {
+  height: 100%;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:hover {
+  background-color: var(--card);
+}
+
+/* Two columns side by side: the first is twice as wide as the second. */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* Buttons and form fields */
+button,
+input,
+select {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--text);
+  background-color: var(--card);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button:hover:enabled {
+  border-color: var(--accent);
+}
+
+/* The button of the stock you picked, and the Add button */
+button[aria-pressed="true"],
+form button {
+  border-color: var(--accent);
+  color: var(--on-accent);
+  background-color: var(--accent);
+}
+
+#category-buttons {
+  margin-top: 24px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+form label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--quiet);
+}
+
+#message {
+  min-height: 24px;
+  margin: 8px 0 0;
+}
+
+.center {
+  justify-content: center;
+}
+
+/* The part that opens when you click Lawsuits, Investments, Investors or CEO */
+.topic {
+  margin-top: 20px;
+  padding: 8px 24px 24px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background-color: var(--card);
+}
+
+.topic h2 {
+  margin-top: 16px;
+}
+
+.topic h3 {
+  margin-top: 24px;
+}
+
+.topic li {
+  margin-bottom: 8px;
+}
+
+.background {
+  margin-bottom: 32px;
+}
+
+.background h2 {
+  margin-top: 0;
+}
+
+.background p,
+.background li,
+.topic p,
+.topic li,
+details p,
+details li {
+  max-width: 75ch;
+}
+
+main > header {
+  margin: 32px 0 24px;
+}
+
+/* Parts that open and close when you click them */
+details {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#edit-list {
+  max-width: 420px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#edit-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#reset {
+  margin-top: 16px;
+}
+
+/* The GICs page */
+.rates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.rates .box {
+  display: grid;
+  height: auto;
+  padding: 16px;
+}
+
+.rates strong {
+  font-size: 28px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+footer {
+  margin-top: 48px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+/* On small screens, such as phones, use one column. */
+@media (max-width: 800px) {
+  body {
+    padding: 8px 8px 60px;
+  }
+
+  .top,
+  .page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  #weather {
+    padding: 24px 0;
+  }
+
+  .weather-words #weather-temperature {
+    font-size: 72px;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A box that is only as tall as what is in it */
+.box.fit {
+  height: auto;
+  padding: 8px 16px;
+}
+
+.box.fit tr:last-child td {
+  border-bottom: 0;
+}

@@ -1,0 +1,464 @@
+// Draws the moving sky behind every page.
+//
+// This is the most advanced file of the website. You don't need to change it.
+// weather.js tells it what the weather is by calling showSky(...).
+//
+// There are two drawings on top of each other:
+// 1. The sky and clouds, drawn by the graphics chip in your computer or phone.
+// 2. Stars, rain, snow and lightning, drawn on top.
+
+const skyPicture = document.createElement("canvas");
+const weatherPicture = document.createElement("canvas");
+for (const canvas of [weatherPicture, skyPicture]) {
+  canvas.className = "scene";
+  canvas.setAttribute("aria-hidden", "true");
+  document.body.prepend(canvas);
+}
+
+// What the sky looks like now, and what it is slowly changing to.
+// day: 0 is night, 1 is day. warm: 1 is the color of sunrise and sunset.
+// clouds, dark, fog, rain, snow and storm all go from 0 (none) to 1 (a lot).
+const calmSky = { day: 1, warm: 0, clouds: 0.3, dark: 0, fog: 0, rain: 0, snow: 0, storm: 0, wind: 10 };
+let sky = { ...calmSky };
+let nextSky = { ...calmSky };
+let skyMoving = false;
+let firstSky = true;
+
+
+// ---------- 1. THE SKY AND CLOUDS ----------
+// This small program runs once for every dot of the sky, on the graphics chip.
+const skyProgram = `
+precision highp float;
+uniform vec2 size;
+uniform float time, day, warm, clouds, dark, fog, flash, flashPlace;
+
+float random(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+float noise(vec2 p) {
+  vec2 cell = floor(p), f = fract(p);
+  f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  return mix(mix(random(cell), random(cell + vec2(1, 0)), f.x),
+             mix(random(cell + vec2(0, 1)), random(cell + vec2(1, 1)), f.x), f.y);
+}
+
+// Adds big, medium and small noise together. That is what makes clouds look real.
+const mat2 turn = mat2(1.6, 1.2, -1.2, 1.6);
+float billow(vec2 p) {
+  float sum = 0.0, part = 0.5;
+  for (int i = 0; i < 6; i++) { sum += part * noise(p); p = turn * p + 3.1; part *= 0.5; }
+  return sum;
+}
+float billowSoft(vec2 p) {
+  float sum = 0.0, part = 0.5;
+  for (int i = 0; i < 3; i++) { sum += part * noise(p); p = turn * p + 3.1; part *= 0.5; }
+  return sum;
+}
+
+// How thick the cloud is at one point
+float thickness(vec2 p, float cover) {
+  vec2 bend = vec2(billowSoft(p * 0.9 + time * 0.010), billowSoft(p * 0.9 + 7.7 - time * 0.008));
+  float n = billow(p + bend * 0.9);
+  float edge = mix(0.74, 0.22, cover);
+  return clamp((n - edge) / 0.34, 0.0, 1.0);
+}
+
+void main() {
+  vec2 spot = gl_FragCoord.xy / size;
+  float wide = size.x / size.y;
+  float up = spot.y;
+
+  // The colors of the empty sky
+  vec3 dayTop = vec3(0.10, 0.32, 0.64), dayLow = vec3(0.47, 0.70, 0.90);
+  vec3 nightTop = vec3(0.012, 0.022, 0.075), nightLow = vec3(0.085, 0.13, 0.28);
+  vec3 warmTop = vec3(0.16, 0.20, 0.42), warmMiddle = vec3(0.72, 0.42, 0.46), warmLow = vec3(0.98, 0.62, 0.34);
+  vec3 plain = mix(mix(nightLow, dayLow, day), mix(nightTop, dayTop, day), smoothstep(0.0, 0.95, up));
+  vec3 sunset = mix(mix(warmLow, warmMiddle, smoothstep(0.05, 0.45, up)), warmTop, smoothstep(0.35, 0.95, up));
+  float gray = smoothstep(0.5, 0.85, clouds);
+  vec3 color = mix(plain, sunset, warm * (1.0 - gray * 0.65));
+
+  // Under a cloudy sky the blue disappears
+  vec3 grayTop = mix(vec3(0.035, 0.045, 0.075), vec3(0.36, 0.43, 0.51), day);
+  vec3 grayLow = mix(vec3(0.085, 0.10, 0.145), vec3(0.62, 0.68, 0.74), day);
+  color = mix(color, mix(grayLow, grayTop, up), gray * 0.93);
+
+  // The sun, or the moon at night
+  vec2 lightSpot = vec2(wide > 1.0 ? 0.80 : 0.82, mix(0.80, 0.52, warm));
+  vec2 away = (spot - lightSpot) * vec2(wide, 1.0);
+  float far = length(away);
+  float open = 1.0 - smoothstep(0.35, 0.8, clouds);
+  vec3 sunColor = mix(vec3(1.0, 0.97, 0.88), vec3(1.0, 0.74, 0.42), warm);
+  float shine = max(day, warm);
+  color += sunColor * shine * open * (0.55 * exp(-far * 5.0) + 0.9 * exp(-far * far * 260.0) + 0.16 * exp(-far * 1.6));
+  float night = 1.0 - shine;
+  float moonSize = 0.030;
+  float disc = smoothstep(moonSize, moonSize - 0.004, far);
+  float moonFace = 0.80 + 0.35 * billowSoft(away * 46.0);
+  color += vec3(0.86, 0.90, 1.0) * night * open * (disc * moonFace + 0.22 * exp(-far * 7.0));
+
+  // The clouds. Lower on the screen they are farther away, so they get smaller.
+  float rise = 0.50 + up * 0.62;
+  vec2 p = vec2((spot.x - 0.5) * wide / rise, -log(rise) / 0.62 * 1.55) * 1.55;
+  p += vec2(-time, time * 0.12);
+  float cover = clouds;
+  float d = thickness(p, cover);
+
+  // Light gets weaker on its way through a cloud, so look toward the sun a few times.
+  vec2 toLight = (lightSpot - spot + vec2(0.0, 0.25)) / (far + 0.35) * vec2(1.0, -1.0) * 0.085;
+  float blocked = 0.0;
+  if (d > 0.01) {
+    for (int i = 1; i <= 4; i++) blocked += thickness(p + toLight * float(i), cover) * (1.15 - float(i) * 0.2);
+  }
+  float lit = exp(-blocked * mix(1.05, 0.75, gray)) + 0.22 * (1.0 - d);
+
+  vec3 bright = mix(vec3(0.27, 0.32, 0.45), mix(vec3(0.99, 0.99, 1.0), vec3(0.80, 0.84, 0.88), gray), day);
+  vec3 shade = mix(vec3(0.045, 0.06, 0.115), mix(vec3(0.50, 0.60, 0.74), vec3(0.34, 0.40, 0.47), gray), day);
+  bright = mix(bright, vec3(1.0, 0.74, 0.56), warm * (1.0 - gray * 0.6));
+  shade = mix(shade, vec3(0.42, 0.29, 0.42), warm * (1.0 - gray * 0.6));
+  bright *= 1.0 - dark * 0.50;
+  shade *= 1.0 - dark * 0.52;
+  color *= 1.0 - dark * 0.45;
+  vec3 cloudColor = mix(shade, bright, clamp(lit, 0.0, 1.0));
+
+  // A thin bright rim where the sun shines through the edges
+  cloudColor += sunColor * shine * open * exp(-far * 3.2) * (1.0 - d) * 0.45;
+
+  // Lightning lights up the clouds from inside, near where it strikes
+  float near = exp(-pow((spot.x - flashPlace) * wide, 2.0) * 3.0) * smoothstep(0.1, 0.8, up);
+  cloudColor += vec3(0.62, 0.68, 0.95) * flash * near * (0.35 + 0.65 * lit);
+  color += vec3(0.30, 0.34, 0.50) * flash * near * 0.5;
+
+  float seen = smoothstep(0.0, 0.55, d) * mix(0.96, 0.9, gray) * smoothstep(-0.25, 0.4, up + gray * 0.3);
+  color = mix(color, cloudColor, seen);
+
+  // High, thin clouds
+  float thin = billow(vec2(p.x * 0.45 - time * 0.25, p.y * 1.7) + 21.0);
+  color = mix(color, bright, smoothstep(0.5, 0.95, thin) * 0.28 * (1.0 - gray) * smoothstep(0.0, 0.25, clouds) * up);
+
+  // Fog moves slowly in soft layers and hides what is behind it
+  if (fog > 0.01) {
+    float layers = billow(vec2(spot.x * wide * 1.3 - time * 0.9, up * 3.2) + 4.0) * 0.6
+                 + billow(vec2(spot.x * wide * 2.6 + time * 0.5, up * 6.0 - time * 0.1) + 13.0) * 0.4;
+    vec3 fogDark = mix(vec3(0.07, 0.085, 0.12), vec3(0.42, 0.48, 0.54), day);
+    vec3 fogLight = mix(vec3(0.24, 0.27, 0.34), vec3(0.80, 0.83, 0.86), day);
+    vec3 fogColor = mix(fogDark, fogLight, smoothstep(0.22, 0.72, layers));
+    fogColor = mix(fogColor, vec3(0.90, 0.68, 0.56), warm * 0.4);
+    color = mix(color, fogColor, fog * 0.92);
+  }
+
+  // Tiny random specks stop the smooth colors from showing stripes
+  color += (random(gl_FragCoord.xy + fract(time)) - 0.5) / 160.0;
+  gl_FragColor = vec4(color, 1.0);
+}`;
+
+const chip = skyPicture.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
+const dials = {};
+let skyWorks = false;
+
+function startChip() {
+  if (!chip) return;
+  function build(kind, text) {
+    const shader = chip.createShader(kind);
+    chip.shaderSource(shader, text);
+    chip.compileShader(shader);
+    if (!chip.getShaderParameter(shader, chip.COMPILE_STATUS)) console.log(chip.getShaderInfoLog(shader));
+    return shader;
+  }
+  const program = chip.createProgram();
+  chip.attachShader(program, build(chip.VERTEX_SHADER, "attribute vec2 spot; void main() { gl_Position = vec4(spot, 0.0, 1.0); }"));
+  chip.attachShader(program, build(chip.FRAGMENT_SHADER, skyProgram));
+  chip.bindAttribLocation(program, 0, "spot");
+  chip.linkProgram(program);
+  if (!chip.getProgramParameter(program, chip.LINK_STATUS)) return;
+  chip.useProgram(program);
+  chip.bindBuffer(chip.ARRAY_BUFFER, chip.createBuffer());
+  chip.bufferData(chip.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), chip.STATIC_DRAW);
+  chip.enableVertexAttribArray(0);
+  chip.vertexAttribPointer(0, 2, chip.FLOAT, false, 0, 0);
+  for (const name of ["size", "time", "day", "warm", "clouds", "dark", "fog", "flash", "flashPlace"]) {
+    dials[name] = chip.getUniformLocation(program, name);
+  }
+  skyWorks = true;
+}
+
+// Phones and computers sometimes take the graphics chip away for a moment.
+skyPicture.addEventListener("webglcontextlost", function (event) {
+  event.preventDefault();
+  skyWorks = false;
+});
+skyPicture.addEventListener("webglcontextrestored", function () {
+  startChip();
+  fitSky();
+});
+
+
+// ---------- 2. STARS, RAIN, SNOW AND LIGHTNING ----------
+const pen = weatherPicture.getContext("2d");
+let skyWidth = 0;
+let skyHeight = 0;
+let detail = 0.6; // how sharp the clouds are. It goes down by itself on slow devices.
+let stars = [];
+let rain = [];
+let flakes = [];
+let splashes = [];
+let bolt = null;
+let flash = 0;
+let flashPlace = 0.5;
+let nextBolt = 4;
+let cloudTime = 40;
+
+function fitSky() {
+  skyWidth = window.innerWidth;
+  skyHeight = window.innerHeight;
+  const sharp = Math.min(window.devicePixelRatio || 1, 2);
+  weatherPicture.width = Math.round(skyWidth * sharp);
+  weatherPicture.height = Math.round(skyHeight * sharp);
+  pen.setTransform(sharp, 0, 0, sharp, 0, 0);
+  // Clouds are soft, so they can be drawn smaller and stretched.
+  skyPicture.width = Math.round(skyWidth * detail);
+  skyPicture.height = Math.round(skyHeight * detail);
+
+  const area = (skyWidth * skyHeight) / 1000000;
+  stars = [];
+  for (let i = 0; i < 260 * area + 60; i++) {
+    stars.push({ x: Math.random() * skyWidth, y: Math.random() ** 1.3 * skyHeight, size: 0.4 + Math.random() ** 4 * 1.3, blink: Math.random() * 7 });
+  }
+  // "near" goes from 0 (far away, small and slow) to 1 (close, big and fast)
+  rain = [];
+  for (let i = 0; i < 480 * area + 110; i++) {
+    rain.push({ x: Math.random() * skyWidth, y: Math.random() * skyHeight, near: Math.random() ** 1.8 });
+  }
+  flakes = [];
+  for (let i = 0; i < 380 * area + 90; i++) {
+    flakes.push({ x: Math.random() * skyWidth, y: Math.random() * skyHeight, near: Math.random() ** 2.2, sway: Math.random() * 7 });
+  }
+  splashes = [];
+}
+
+// One soft, round snowflake, drawn once and used many times
+const flakePicture = document.createElement("canvas");
+flakePicture.width = flakePicture.height = 64;
+const flakePen = flakePicture.getContext("2d");
+const softRound = flakePen.createRadialGradient(32, 32, 0, 32, 32, 32);
+softRound.addColorStop(0, "rgba(255, 255, 255, 1)");
+softRound.addColorStop(0.35, "rgba(255, 255, 255, 0.8)");
+softRound.addColorStop(1, "rgba(255, 255, 255, 0)");
+flakePen.fillStyle = softRound;
+flakePen.fillRect(0, 0, 64, 64);
+
+function drawStars(time) {
+  const seen = (1 - Math.max(sky.day, sky.warm * 0.8)) * Math.max(0, 1 - sky.clouds * 1.25) * (1 - sky.fog);
+  if (seen < 0.02) return;
+  pen.fillStyle = "#ffffff";
+  for (const star of stars) {
+    const low = 1 - (star.y / skyHeight) * 0.7;
+    pen.globalAlpha = seen * low * (0.62 + 0.38 * Math.sin(time * 1.3 + star.blink * 5));
+    pen.beginPath();
+    pen.arc(star.x, star.y, star.size, 0, 7);
+    pen.fill();
+  }
+  pen.globalAlpha = 1;
+}
+
+function drawRain(seconds) {
+  if (sky.rain < 0.02) return;
+  const lean = Math.min(sky.wind, 60) * 0.0045;
+  const count = Math.round(rain.length * Math.min(1, 0.25 + sky.rain * 0.75));
+  // Three groups from far to near, so each group can be drawn in one go
+  for (let group = 0; group < 3; group++) {
+    pen.beginPath();
+    for (let i = 0; i < count; i++) {
+      const drop = rain[i];
+      if (Math.min(2, Math.floor(drop.near * 3)) !== group) continue;
+      const speed = 750 + drop.near * 1150;
+      const long = 11 + drop.near * 34;
+      drop.y += speed * seconds;
+      drop.x += speed * lean * seconds;
+      if (drop.y - long > skyHeight) {
+        drop.y = -Math.random() * 120;
+        drop.x = Math.random() * (skyWidth * 1.2) - skyWidth * 0.2;
+      }
+      pen.moveTo(drop.x, drop.y);
+      pen.lineTo(drop.x - long * lean, drop.y - long);
+    }
+    pen.lineWidth = [0.7, 1.1, 1.7][group];
+    pen.strokeStyle = "rgba(214, 228, 245, " + [0.24, 0.32, 0.36][group] * (0.65 + sky.day * 0.35) + ")";
+    pen.stroke();
+  }
+  drawSplashes(seconds);
+}
+
+// Raindrops splash on the top edges of the glass panels.
+function drawSplashes(seconds) {
+  for (const panel of document.querySelectorAll(".glass")) {
+    const place = panel.getBoundingClientRect();
+    if (place.top < 0 || place.top > skyHeight) continue;
+    const count = sky.rain * place.width * seconds * 0.09;
+    for (let i = 0; i < Math.floor(count + Math.random()); i++) {
+      splashes.push({
+        x: place.left + 14 + Math.random() * (place.width - 28), y: place.top,
+        across: (Math.random() - 0.5) * 90, up: 50 + Math.random() * 90, age: 0,
+      });
+    }
+  }
+  pen.fillStyle = "rgba(225, 236, 250, 0.65)";
+  splashes = splashes.filter(function (splash) {
+    splash.age += seconds;
+    splash.up -= 520 * seconds;
+    splash.x += splash.across * seconds;
+    splash.y -= splash.up * seconds;
+    pen.fillRect(splash.x, splash.y, 1.5, 1.5);
+    return splash.age < 0.3;
+  });
+}
+
+function drawSnow(time, seconds) {
+  if (sky.snow < 0.02) return;
+  const wind = Math.min(sky.wind, 60);
+  const count = Math.round(flakes.length * Math.min(1, 0.3 + sky.snow * 0.7));
+  for (let i = 0; i < count; i++) {
+    const flake = flakes[i];
+    flake.y += (28 + flake.near * 105) * seconds;
+    flake.x += (wind * (0.5 + flake.near * 1.6) + Math.sin(time * 0.9 + flake.sway) * (8 + flake.near * 20)) * seconds;
+    if (flake.y > skyHeight + 20) flake.y = -20;
+    if (flake.x > skyWidth + 20) flake.x = -20;
+    // The closest flakes are big and out of focus, like in a photo.
+    const size = 2.2 + flake.near * 7 + (flake.near > 0.86 ? 12 : 0);
+    pen.globalAlpha = flake.near > 0.86 ? 0.3 : 0.5 + flake.near * 0.45;
+    pen.drawImage(flakePicture, flake.x - size / 2, flake.y - size / 2, size, size);
+  }
+  pen.globalAlpha = 1;
+}
+
+// A lightning bolt is a line that keeps bending, with a few thinner branches.
+function makeBolt() {
+  const lines = [];
+  function grow(x, y, end, thick) {
+    const points = [[x, y]];
+    let lean = (Math.random() - 0.5) * 0.7;
+    while (y < end) {
+      y += 6 + Math.random() * 16;
+      lean = lean * 0.75 + (Math.random() - 0.5) * 0.95;
+      x += lean * 17;
+      points.push([x, y]);
+      if (thick > 1 && Math.random() < 0.1) grow(x, y, y + skyHeight * (0.08 + Math.random() * 0.16), thick * 0.4);
+    }
+    lines.push({ points: points, thick: thick });
+  }
+  flashPlace = 0.12 + Math.random() * 0.76;
+  grow(flashPlace * skyWidth, skyHeight * 0.03, skyHeight * (0.55 + Math.random() * 0.3), 2.4);
+  return { lines: lines, age: 0 };
+}
+
+// Lightning comes about every 6 to 13 seconds. It glows once and fades instead of
+// flickering, because fast flashing can make some people ill.
+function drawLightning(seconds) {
+  if (sky.storm > 0.5 && skyMoving) {
+    nextBolt -= seconds;
+    if (nextBolt <= 0) {
+      bolt = makeBolt();
+      nextBolt = 6 + Math.random() * 7;
+    }
+  }
+  if (!bolt) {
+    flash = 0;
+    return;
+  }
+  bolt.age += seconds;
+  flash = Math.min(1, bolt.age / 0.08) * Math.exp(-Math.max(0, bolt.age - 0.08) * 2.6);
+  const seen = Math.max(0, 1 - bolt.age / 0.55);
+  pen.lineCap = pen.lineJoin = "round";
+  for (const line of bolt.lines) {
+    pen.beginPath();
+    for (const [x, y] of line.points) pen.lineTo(x, y);
+    pen.strokeStyle = "rgba(150, 170, 255, " + seen * 0.16 + ")";
+    pen.lineWidth = line.thick * 7;
+    pen.stroke();
+    pen.strokeStyle = "rgba(190, 205, 255, " + seen * 0.35 + ")";
+    pen.lineWidth = line.thick * 2.6;
+    pen.stroke();
+    pen.strokeStyle = "rgba(255, 255, 255, " + seen + ")";
+    pen.lineWidth = line.thick;
+    pen.stroke();
+  }
+  if (bolt.age > 2.5) bolt = null;
+}
+
+
+// ---------- 3. ONE MOMENT AFTER ANOTHER ----------
+let skyClock = 0;
+let lastFrame = 0;
+let frameWaiting = 0;
+let slowFrames = 0;
+let countedFrames = 0;
+
+function drawSky(seconds) {
+  skyClock += seconds;
+  // Change slowly from the old weather to the new weather.
+  const step = firstSky || !skyMoving ? 1 : 1 - Math.exp(-seconds * 1.6);
+  for (const name in nextSky) sky[name] += (nextSky[name] - sky[name]) * step;
+  firstSky = false;
+  cloudTime += seconds * (0.010 + Math.min(sky.wind, 70) * 0.0007);
+
+  pen.clearRect(0, 0, skyWidth, skyHeight);
+  drawStars(skyClock);
+  drawLightning(seconds);
+  drawSnow(skyClock, seconds);
+  drawRain(seconds);
+
+  if (skyWorks) {
+    chip.viewport(0, 0, skyPicture.width, skyPicture.height);
+    chip.uniform2f(dials.size, skyPicture.width, skyPicture.height);
+    chip.uniform1f(dials.time, cloudTime);
+    for (const name of ["day", "warm", "clouds", "dark", "fog"]) chip.uniform1f(dials[name], sky[name]);
+    chip.uniform1f(dials.flash, flash);
+    chip.uniform1f(dials.flashPlace, flashPlace);
+    chip.drawArrays(chip.TRIANGLES, 0, 3);
+  }
+}
+
+function nextMoment(now) {
+  frameWaiting = requestAnimationFrame(nextMoment);
+  const passed = now - lastFrame;
+  if (passed < 24) return; // about 30 to 40 pictures a second is smooth enough
+  lastFrame = now;
+  drawSky(Math.min(passed / 1000, 0.05));
+
+  // If this device is too slow, draw the clouds with less detail.
+  countedFrames++;
+  if (passed > 55 && passed < 1000) slowFrames++;
+  if (countedFrames === 60) {
+    if (slowFrames > 25 && detail > 0.2) {
+      detail *= 0.7;
+      skyPicture.width = Math.round(skyWidth * detail);
+      skyPicture.height = Math.round(skyHeight * detail);
+    }
+    countedFrames = slowFrames = 0;
+  }
+}
+
+function moveSky(yes) {
+  skyMoving = yes;
+  cancelAnimationFrame(frameWaiting);
+  if (yes) frameWaiting = requestAnimationFrame(nextMoment);
+  else drawSky(0);
+}
+
+function showSky(newSky) {
+  nextSky = { ...calmSky, ...newSky };
+  if (!skyMoving) drawSky(0);
+}
+
+startChip();
+fitSky();
+
+// Phones change the window's height a little while you scroll, so small changes
+// are ignored.
+window.addEventListener("resize", function () {
+  if (window.innerWidth === skyWidth && Math.abs(window.innerHeight - skyHeight) < 150) return;
+  fitSky();
+  if (!skyMoving) drawSky(0);
+});
