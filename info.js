@@ -8,7 +8,7 @@ const address = new URLSearchParams(location.search);
 const type = address.get("type"); // "stock", "etf" or "gic"
 const id = address.get("id") || "";
 
-const gic = type === "gic" ? loadGics()[id] : null;
+const gic = type === "gic" && /^\d+$/.test(id) ? loadGics()[id] : null;
 const isFund = type === "etf";
 const symbol = type === "gic" ? "" : id.split(":")[1];
 
@@ -16,8 +16,8 @@ const symbol = type === "gic" ? "" : id.split(":")[1];
 // ---------- 2. FINDING THE COMPANY ON WIKIPEDIA ----------
 // Asks a website for information and waits for the answer.
 async function ask(start, settings) {
-  // Wikipedia asks programs to say who they are.
-  const headers = start === wikipedia ? { "Api-User-Agent": "StockTrackerLearningSite/1.0" } : {};
+  // Wikipedia asks websites to say who they are.
+  const headers = start === wikipedia ? { "Api-User-Agent": "LetMeCheck/1.0 (https://letmecheck.ca)" } : {};
   const answer = await fetch(start + new URLSearchParams(settings), { headers: headers });
   if (!answer.ok) throw new Error("No answer from " + start);
   return answer.json();
