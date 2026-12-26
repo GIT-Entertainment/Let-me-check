@@ -367,7 +367,7 @@ nav a[aria-current="page"] {
   }
 }
 
-@media (min-width: 1500px) {
+@media (min-width: 1600px) {
   .cards {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
