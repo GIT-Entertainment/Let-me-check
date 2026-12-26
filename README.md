@@ -12,6 +12,8 @@ Visit it at https://letmecheck.ca
 - `style.css`: the colors and layout
 - `weather.js` and `sky.js`: the weather and the moving sky
 
+The pages load files with a code at the end, such as `style.css?v=1a2b3c4d`. Change the code in every page when a `.js` or `.css` file changes, so visitors get the new version right away.
+
 This site is for information only. It is not financial advice.
 
 Prices and charts: TradingView. Background: Wikipedia (CC BY-SA). Rates: Bank of Canada. Weather: Open-Meteo.
