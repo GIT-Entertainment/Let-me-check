@@ -7,9 +7,23 @@
 const isStocksPage = find("category-buttons") !== null;
 const startingLists = isStocksPage ? stockLists : etfLists;
 
-let category = Object.keys(startingLists)[0]; // start with the first list
+let category = startCategory();
 let stocks = loadList();
 const names = loadNames();
+
+
+// Opens the category you looked at last, so coming back from a company's page
+// brings you to the same place. On a first visit it is the first category.
+// It is remembered until you close the tab.
+function startCategory() {
+  let last = "";
+  try {
+    last = sessionStorage.getItem("category");
+  } catch (error) {
+    // Nothing remembered, so start with the first one.
+  }
+  return Object.keys(startingLists).includes(last) ? last : Object.keys(startingLists)[0];
+}
 
 
 // ---------- 2. REMEMBERING YOUR LISTS ----------
@@ -61,14 +75,26 @@ function makeButton(text, whenClicked) {
 
 
 // ---------- 4. DRAWING THE PAGE ----------
+function chooseCategory(name) {
+  category = name;
+  try {
+    sessionStorage.setItem("category", name);
+  } catch (error) {
+    // The category still opens. It just won't be remembered.
+  }
+  stocks = loadList();
+  find("message").textContent = "";
+  showEverything();
+}
+
+// Computers show a row of buttons. Phones show a menu instead, because that
+// many buttons would fill the screen. style.css picks which one you see.
 function showCategories() {
   if (!isStocksPage) return;
+  find("category-menu").value = category;
   const buttons = Object.keys(startingLists).map(function (name) {
     const button = makeButton(name, function () {
-      category = name;
-      stocks = loadList();
-      find("message").textContent = "";
-      showEverything();
+      chooseCategory(name);
     });
     button.setAttribute("aria-pressed", name === category);
     return button;
@@ -78,14 +104,14 @@ function showCategories() {
 
 // One card for each stock. Click a card to open that stock's own page.
 function showCards() {
-  find("list-name").textContent = isStocksPage ? category + " companies" : "Popular ETFs";
+  find("list-name").textContent = isStocksPage ? category : "Popular ETFs";
   const cards = [];
   const missing = [];
 
   for (const stock of stocks) {
     // Show the company's name if lists.js has it. For a fund that name is
     // the company that runs it, so ETFs show their symbol instead.
-    const name = names[stock] || (isStocksPage && wikipediaPages[stock]) || niceName(stock);
+    const name = names[stock] || (isStocksPage && companyName(stock)) || niceName(stock);
 
     const version = versionFor(stock);
     if (!version) {
@@ -145,7 +171,7 @@ function showEditor() {
     });
     button.setAttribute("aria-label", "Remove " + niceName(stock));
     button.disabled = stocks.length === 1; // always keep at least one
-    row.append((names[stock] || (isStocksPage && wikipediaPages[stock]) || "") + " " + niceName(stock), button);
+    row.append((names[stock] || (isStocksPage && companyName(stock)) || "") + " " + niceName(stock), button);
     return row;
   });
   find("edit-list").replaceChildren(...rows);
@@ -270,6 +296,14 @@ find("reset").addEventListener("click", function () {
 
 
 // ---------- 7. START ----------
+if (isStocksPage) {
+  find("category-menu").append(...Object.keys(startingLists).map(function (name) {
+    return new Option(name);
+  }));
+  find("category-menu").addEventListener("change", function () {
+    chooseCategory(find("category-menu").value);
+  });
+}
 addChoice("Sold in", "market", marketChoices, showCards);
 addChoice("Show all prices in", "money", moneyChoices, showCards);
 showEverything();

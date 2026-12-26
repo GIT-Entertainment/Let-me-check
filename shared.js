@@ -27,6 +27,12 @@ function niceName(stock) {
   return symbol + " · " + (places[exchange] || exchange);
 }
 
+// The company's name from lists.js. Some Wikipedia titles end with a note in
+// brackets, such as "Amazon (company)", and this leaves the note out.
+function companyName(stock) {
+  return (wikipediaPages[stock] || "").replace(/ \(.*\)$/, "");
+}
+
 // Stocks you add from the United States are saved as "US:TSLA".
 // BATS is an American price feed that covers stocks from every US exchange,
 // so nobody has to know which exchange a stock is on.

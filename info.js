@@ -230,7 +230,7 @@ async function showTopic(name) {
   if (openTopic !== name) return; // you clicked another button while waiting
 
   const found = company && company !== "problem" ? company : null;
-  const who = found ? found.name : gic ? gic.bank : savedName() || wikipediaPages[id] || symbol + (isFund ? " ETF" : " stock");
+  const who = found ? found.name : gic ? gic.bank : savedName() || companyName(id) || symbol + (isFund ? " ETF" : " stock");
   const parts = [make("h2", topic.title)];
 
   if (company === "problem") {
@@ -323,7 +323,7 @@ function addBox(title) {
 let priceBox;
 
 function showStockOrFund() {
-  find("name").textContent = (isFund ? fundNames[id] : savedName() || wikipediaPages[id]) || symbol;
+  find("name").textContent = (isFund ? fundNames[id] : savedName() || companyName(id)) || symbol;
   priceBox = addBox("Price over time");
 
   const news = addBox("Latest news");
