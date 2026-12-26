@@ -12,10 +12,12 @@ Visit it at https://letmecheck.ca
 - `my-lists.js`: a visitor's own lists of stocks and ETFs: reading, saving and adding
 - `suggest.js`: the list of matches under a box while someone types, in Edit List and for bank names
 - `style.css`: the colors and layout
+- `news.js` and `news-rules.js`: the news on the details pages, and which news sites we use
+- `collect-headlines.js`: collects new headlines. GitHub runs it every hour, and it saves them on the branch `headlines`
 - `weather.js` and `sky.js`: the weather and the moving sky
 
 The pages load files with a code at the end, such as `style.css?v=1a2b3c4d`. Change the code in every page when a `.js` or `.css` file changes, so visitors get the new version right away.
 
 This site is for information only. It is not financial advice.
 
-Prices and charts: TradingView. Background: Wikipedia (CC BY-SA). Rates: Bank of Canada. Weather: Open-Meteo.
+Prices and charts: TradingView. Headlines: found by the GDELT Project. Background: Wikipedia (CC BY-SA). Rates: Bank of Canada. Weather: Open-Meteo.

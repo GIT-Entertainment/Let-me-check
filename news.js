@@ -1,122 +1,12 @@
-// This file brings the latest news to the page of one stock, ETF or GIC.
+// This file shows the latest news on the page of one stock, ETF or GIC.
 // Headlines come from three places:
-//   1. GDELT, a free service that searches news sites all over the world.
-//      It allows any use, as long as the page says where the headlines come from.
+//   1. The headlines we collect every hour from the news sites in news-rules.js.
+//      They are found by GDELT, a free project that reads news sites all over the world.
 //   2. TradingView's own stories.
 //   3. The Bank of Canada's announcements, for GICs.
-// Only news sites from the list below are shown, so you always know who wrote it.
 
 
-// ---------- 1. NEWS SITES WE SHOW ----------
-// To add one, write its address and its name on a new line.
-const newsSites = {
-  "reuters.com": "Reuters",
-  "apnews.com": "Associated Press",
-  "bloomberg.com": "Bloomberg",
-  "bnnbloomberg.ca": "BNN Bloomberg",
-  "cnbc.com": "CNBC",
-  "wsj.com": "Wall Street Journal",
-  "ft.com": "Financial Times",
-  "marketwatch.com": "MarketWatch",
-  "barrons.com": "Barron's",
-  "finance.yahoo.com": "Yahoo Finance",
-  "ca.finance.yahoo.com": "Yahoo Finance Canada",
-  "businessinsider.com": "Business Insider",
-  "forbes.com": "Forbes",
-  "fortune.com": "Fortune",
-  "morningstar.com": "Morningstar",
-  "morningstar.ca": "Morningstar Canada",
-  "investors.com": "Investor's Business Daily",
-  "kiplinger.com": "Kiplinger",
-  "bankrate.com": "Bankrate",
-  "cbc.ca": "CBC",
-  "ctvnews.ca": "CTV News",
-  "globalnews.ca": "Global News",
-  "theglobeandmail.com": "The Globe and Mail",
-  "financialpost.com": "Financial Post",
-  "nationalpost.com": "National Post",
-  "thestar.com": "Toronto Star",
-  "moneysense.ca": "MoneySense",
-  "advisor.ca": "Advisor.ca",
-  "investmentexecutive.com": "Investment Executive",
-  "bbc.com": "BBC",
-  "bbc.co.uk": "BBC",
-  "theguardian.com": "The Guardian",
-  "cnn.com": "CNN",
-  "cbsnews.com": "CBS News",
-  "nbcnews.com": "NBC News",
-  "npr.org": "NPR",
-  "nytimes.com": "New York Times",
-  "washingtonpost.com": "Washington Post",
-  "usatoday.com": "USA Today",
-  "techcrunch.com": "TechCrunch",
-  "theverge.com": "The Verge",
-  "mashable.com": "Mashable",
-  "aol.com": "AOL",
-  "investinglive.com": "investingLive",
-  "ibtimes.com": "International Business Times",
-  "channelnewsasia.com": "Channel NewsAsia",
-  "businesstimes.com.sg": "The Business Times",
-  "livemint.com": "Mint",
-  "business-standard.com": "Business Standard",
-  "thehindubusinessline.com": "BusinessLine",
-  // These mostly publish one writer's view, so the page says so.
-  "fool.com": "The Motley Fool (opinion)",
-  "fool.ca": "The Motley Fool Canada (opinion)",
-  "seekingalpha.com": "Seeking Alpha (opinion)",
-  "247wallst.com": "24/7 Wall St. (opinion)",
-  // These carry announcements written by the companies themselves.
-  "globenewswire.com": "GlobeNewswire (company announcement)",
-  "businesswire.com": "Business Wire (company announcement)",
-  "prnewswire.com": "PR Newswire (company announcement)",
-  "newswire.ca": "Cision (company announcement)",
-};
-
-
-// ---------- 2. WHAT TO SEARCH FOR ----------
-// The names newspapers use, when they differ from the company's full name.
-const newsNames = {
-  "Alphabet": ["Alphabet", "Google"],
-  "Royal Bank of Canada": ["Royal Bank of Canada", "RBC"],
-  "Toronto-Dominion Bank": ["TD Bank", "Toronto-Dominion"],
-  "Bank of Montreal": ["Bank of Montreal", "BMO"],
-  "Canadian Imperial Bank of Commerce": ["CIBC"],
-  "Canadian National Railway": ["CN Rail", "Canadian National Railway"],
-  "Canadian Pacific Kansas City": ["CPKC", "Canadian Pacific"],
-  "Restaurant Brands International": ["Restaurant Brands", "Tim Hortons"],
-  "RioCan Real Estate Investment Trust": ["RioCan"],
-  "BCE": ["BCE", "Bell Canada"],
-  "Merck": ["Merck"],
-  "The Coca-Cola": ["Coca-Cola"],
-  "Loblaw": ["Loblaw"],
-  "ExxonMobil": ["Exxon Mobil", "ExxonMobil", "Exxon"],
-  "Eli Lilly and": ["Eli Lilly"],
-};
-
-// A fund has little news of its own, so we look for news about what is inside it.
-// "words" is looked for in the fund's name and in our short note about it. The first match wins.
-// "story" is what TradingView shows stories about.
-const fundTopics = [
-  { words: /cyber/i, about: "cybersecurity", search: ["cybersecurity stocks", "cybersecurity company", "cybersecurity firm", "cybersecurity"], story: "SP:SPX" },
-  { words: /semiconductor|computer chips/i, about: "computer chips", search: ["chip stocks", "semiconductor", "chipmaker", "chipmakers"], story: "NASDAQ:NDX" },
-  { words: /bitcoin/i, about: "Bitcoin", search: ["Bitcoin"], story: "BITSTAMP:BTCUSD" },
-  { words: /silver/i, about: "silver", search: ["silver prices", "silver price", "price of silver"], story: "TVC:SILVER" },
-  { words: /gold/i, about: "gold", search: ["gold prices", "gold price", "price of gold", "gold miners"], story: "TVC:GOLD" },
-  { words: /commodit/i, about: "raw materials", search: ["commodity prices", "commodities", "oil prices"], story: "TVC:USOIL" },
-  { words: /energy|\boil\b/i, about: "oil and energy", search: ["oil prices", "energy stocks", "crude oil"], story: "TVC:USOIL" },
-  { words: /bond|treasury|fixed income/i, about: "bonds and interest rates", search: ["bond yields", "Treasury yields", "bond market", "interest rates"], story: "SP:SPX" },
-  { words: /reit|real estate/i, about: "real estate companies", search: ["REIT", "REITs", "real estate stocks", "commercial real estate"], story: "SP:SPX" },
-  { words: /health|biotech|pharma/i, about: "health care companies", search: ["healthcare stocks", "biotech stocks", "drugmakers", "biotech"], story: "SP:SPX" },
-  { words: /bank|financ/i, about: "banks", search: ["bank stocks", "big banks", "bank earnings"], story: "SP:SPX" },
-  { words: /tech|nasdaq|\bAI\b|artificial intelligence|robot/i, about: "technology companies", search: ["tech stocks", "Nasdaq"], story: "NASDAQ:NDX" },
-  { words: /dividend/i, about: "dividends", search: ["dividend stocks", "dividends", "dividend"], story: "SP:SPX" },
-  { words: /canad|tsx/i, about: "the Canadian stock market", search: ["TSX", "Canadian stocks", "Bay Street"], story: "SP:SPX" },
-  { words: /emerging|china|india/i, about: "stock markets in growing economies", search: ["emerging markets", "Asian stocks", "Chinese stocks"], story: "SP:SPX" },
-  { words: /europe|EAFE|international|ex-us/i, about: "stock markets outside North America", search: ["European stocks", "Asian stocks", "global stocks"], story: "SP:SPX" },
-  { words: /world|global|all-equity|equity etf portfolio/i, about: "stock markets around the world", search: ["global stocks", "world stocks", "stock markets", "Wall Street"], story: "SP:SPX" },
-  { words: /./, about: "the stock market", search: ["S&P 500", "Wall Street", "stock market"], story: "SP:SPX" },
-];
-
+// ---------- 1. WHAT THIS PAGE'S NEWS IS ABOUT ----------
 // What each TradingView feed is called on the page.
 const storyNames = {
   "SP:SPX": "the US stock market", "NASDAQ:NDX": "the Nasdaq", "BITSTAMP:BTCUSD": "Bitcoin",
@@ -125,90 +15,65 @@ const storyNames = {
 
 // TradingView has no stories, or only very old ones, for most companies.
 // These had stories from this year when we checked all of ours on December 26, 2026.
-// Every other page gets stories about the market instead of an empty box.
+// Other pages leave that box out, so nobody sees an empty one.
 const hasStories = [
   "NASDAQ:NVDA", "NASDAQ:GOOGL", "NASDAQ:AMD", "NASDAQ:PLTR", "NASDAQ:MSFT", "NASDAQ:RKLB", "NASDAQ:SPCX",
   "NASDAQ:AAPL", "NASDAQ:AMZN", "NASDAQ:INTC", "NASDAQ:WMT", "NASDAQ:TSLA", "NASDAQ:SBUX",
   "NYSE:NET", "NYSE:PL", "NYSE:BRK.B", "NYSE:CRM", "NYSE:IBM", "NYSE:NKE",
 ];
 
-// "Suncor Energy Inc." becomes "Suncor Energy", which is how newspapers write it.
-function plainName(name) {
-  return name.replace(/["()]/g, " ").replace(/,? (Inc|Corp|Corporation|Company|Companies|Co|Ltd|Limited|plc|N\.V|S\.A)\b\.?/gi, "")
-    .replace(/ &$/, "").replace(/\s+/g, " ").trim();
-}
-
-// Decides what this page's news is about.
+// "own" is news about the item itself. "sector" is news about what it belongs to.
+// The box beside the chart shows its own news. If there is none, it shows the sector.
 function newsPlan() {
   if (gic) {
-    const name = plainName(banks[gic.bank] || gic.bank);
     const american = (isBank ? starterGics.find(function (one) { return one.bank === id; })?.currency : gicCurrency(gic)) === "USD";
-    const bankNames = gic.bank === "Marcus" ? ["Marcus by Goldman Sachs"] : [plainName(gic.bank), ...(newsNames[name] || [])];
-    const rates = american ? ["CD rates", "savings rates"] : ["GIC rates", "GIC rate", "GICs", "Bank of Canada"];
     return {
-      title: "Latest news on " + gic.bank + " and interest rates",
-      search: [...bankNames, ...rates], context: "", american: american,
-      links: "\"" + gic.bank + "\" " + (american ? "CD rates" : "GIC rates"),
+      own: Object.hasOwn(banks, gic.bank) ? bankSearch(gic.bank) : null, ownTitle: "News about " + gic.bank,
+      sector: rateSearch(american ? "US" : "Canada"), sectorTitle: "Interest rate news",
+      american: american, links: "\"" + gic.bank + "\" " + (american ? "CD rates" : "GIC rates"),
     };
   }
   if (isFund) {
-    const topic = fundTopics.find(function (one) {
-      return one.words.test((knownName() || "") + " " + (shortNotes[id] || ""));
+    // Some funds hold one company only, such as "Harvest SpaceX Enhanced High Income Shares ETF".
+    const fund = knownName() || "";
+    const single = Object.values(stockLists).flat().map(companyName).find(function (name) {
+      return /shares|yield|covered|leveraged|daily|\dx/i.test(fund) && (" " + fund + " ").includes(" " + plainName(name) + " ");
     });
-    const own = symbol.length > 3 && !symbol.includes(".") ? [symbol] : [];
+    const topic = topicOf(fund + " " + (shortNotes[id] || ""));
     return {
-      title: "Latest news on " + topic.about, note: "A fund makes little news itself, so this is news about what it holds.",
-      search: [...own, ...topic.search], context: "", story: topic.story, links: symbol + " ETF",
+      own: oneFundSearch(symbol, ""), ownTitle: "News about " + symbol,
+      sector: single ? companySearch(single, [], true) : fundSearch(topic), sectorTitle: (single ? plainName(single) : topic.about) + " news",
+      story: single ? "" : topic.story, links: symbol + " ETF",
     };
   }
   const name = plainName(knownName() || symbol);
-  const story = [id, otherVersions[id]].find(function (one) { return hasStories.includes(one); });
+  const group = Object.keys(stockLists).find(function (one) { return stockLists[one].includes(id); }) || (listed && listed.category);
   return {
-    title: "Latest news", search: newsNames[name] || [name], context: "(stock OR shares OR investors OR earnings)",
-    story: story || "SP:SPX", links: name + " stock",
+    own: companySearch(name, [], true), ownTitle: "News about " + name,
+    sector: Object.hasOwn(groupTopics, group || "") ? groupSearch(group) : fundSearch(topicOf("")), sectorTitle: (group || "Stock market") + " news",
+    story: [id, otherVersions[id]].find(function (one) { return hasStories.includes(one); }), links: name + " stock",
   };
 }
 
 
-// ---------- 3. GETTING THE HEADLINES ----------
-// GDELT answers one question every 5 seconds, so a second try has to wait.
-async function askGdelt(plan) {
-  const words = [...new Set(plan.search)].map(function (word) { return '"' + word + '"'; });
-  const question = (words.length > 1 ? "(" + words.join(" OR ") + ")" : words[0]) + " " + plan.context + " sourcelang:english";
-  const address = "https://api.gdeltproject.org/api/v2/doc/doc?" + new URLSearchParams({
-    query: question, mode: "artlist", format: "json", maxrecords: 250, timespan: "30d", sort: "hybridrel",
-  });
-  for (let turn = 1; turn <= 2; turn++) {
-    try {
-      const answer = await fetch(address, { signal: AbortSignal.timeout(15000) });
-      const text = await answer.text();
-      if (answer.ok && text.trim().startsWith("{")) return JSON.parse(text).articles || [];
-    } catch (error) {
-      // Too busy or too slow. Try once more below.
-    }
-    if (turn === 1) await new Promise(function (done) { setTimeout(done, 6000); });
-  }
-  throw new Error("No answer from GDELT");
+// ---------- 2. GETTING THE HEADLINES ----------
+const savedNews = "https://raw.githubusercontent.com/GIT-Entertainment/Let-me-check/headlines/";
+
+// Gets one saved file. A company without headlines has no file.
+async function getSaved(file) {
+  const answer = await fetch(savedNews + file + ".json", { signal: AbortSignal.timeout(8000) });
+  if (answer.status === 404) return null;
+  if (!answer.ok) throw new Error("No answer from the saved headlines");
+  return answer.json();
 }
 
-// Keeps the headlines worth showing: from a news site we know, with the
-// name or topic in the headline itself, each story once, and the newest first.
-function pickHeadlines(articles, plan) {
-  const words = plan.search.map(function (word) { return word.replace(/[^A-Za-z0-9]+/g, " ").trim().toLowerCase(); });
-  const seen = new Set();
-  return articles.map(function (article) {
-    const site = article.domain.replace(/^(www|m|amp)\./, "");
-    const day = article.seendate.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d).*/, "$1-$2-$3T$4:$5Z");
-    return { title: tidy(article.title).replace(/ ([.,:;!?%’'])/g, "$1").replace(/(\d)\. (\d)/g, "$1.$2"), link: article.url, from: Object.hasOwn(newsSites, site) ? newsSites[site] : "", date: new Date(day) };
+async function getStories(search) {
+  const oldest = new Date(Date.now() - 45 * 86400000);
+  return ((await getSaved(search.file)) || []).map(function (story) {
+    return { title: story.title, link: story.link, from: newsSites[story.site] || "", date: new Date(story.date) };
   }).filter(function (story) {
-    if (!story.from || !/^https?:\/\//.test(story.link)) return false;
-    const plain = " " + story.title.replace(/[’']s\b/g, "").replace(/[^A-Za-z0-9]+/g, " ").toLowerCase() + " ";
-    if (!words.some(function (word) { return plain.includes(" " + word + " "); })) return false;
-    const start = plain.slice(0, 60);
-    if (seen.has(start)) return false;
-    seen.add(start);
-    return true;
-  }).sort(function (a, b) { return b.date - a.date; }).slice(0, 15);
+    return story.from && /^https?:\/\//.test(story.link) && story.date > oldest;
+  });
 }
 
 // The Bank of Canada sets the rate that GIC rates follow.
@@ -225,7 +90,7 @@ async function askBankOfCanada() {
 }
 
 
-// ---------- 4. SHOWING THE NEWS ----------
+// ---------- 3. SHOWING THE NEWS ----------
 function storyList(stories) {
   const list = make("ul");
   list.className = "headlines";
@@ -270,33 +135,47 @@ function moreSources(plan) {
   return sources;
 }
 
-// Puts all the news on the page. "news" is the box beside the chart.
+// Adds a titled box with a list of stories.
+function addStories(title, stories) {
+  const box = addBox(title);
+  box.className = "box news";
+  box.append(storyList(stories));
+  return box;
+}
+
+// Puts all the news on the page.
 async function showNews() {
   const plan = newsPlan();
-  const news = addBox(plan.title);
+  const news = addBox("Latest news");
   news.className = "box news";
-  news.append(make("p", "Looking for the latest headlines…"));
+  news.append(make("p", "Loading the latest headlines…"));
 
-  // The second box: TradingView's stories, or the Bank of Canada for a GIC.
-  const second = addBox("");
-  const secondTitle = second.previousSibling;
-  const fillSecond = async function (box, title) {
-    if (gic && !plan.american) {
-      title.textContent = "From the Bank of Canada";
-      box.className = "box news";
-      box.replaceChildren(make("p", "Loading…"));
-      const stories = await askBankOfCanada().catch(function () { return []; });
-      box.replaceChildren(stories.length > 0 ? storyList(stories) : make("p", "The announcements could not load. Refresh the page in a minute."));
-      return;
-    }
-    const story = plan.story || "SP:SPX";
-    title.textContent = "TradingView stories about " + (storyNames[story] || knownName() || symbol);
-    box.className = "box";
-    box.replaceChildren();
-    showWidget(box, "timeline", { feedMode: "symbol", symbol: story, displayMode: "regular" });
+  let failed = false;
+  const get = function (search) {
+    return search ? getStories(search).catch(function () { failed = true; return []; }) : [];
   };
+  const [own, sector, updated, bank] = await Promise.all([
+    get(plan.own), get(plan.sector), getSaved("updated").catch(function () { return null; }),
+    gic && !plan.american ? askBankOfCanada().catch(function () { return []; }) : [],
+  ]);
 
-  // The third box: other places to look.
+  // Beside the chart: news about this one, or else news about its sector.
+  const first = own.length > 0 ? own : sector;
+  if (first.length > 0) {
+    news.previousSibling.textContent = own.length > 0 ? plan.ownTitle : plan.sectorTitle;
+    news.replaceChildren(storyList(first));
+    if (updated) {
+      const time = new Date(updated.time).toLocaleString("en-CA", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      news.append(make("p", "Last checked " + time + "."));
+    }
+  } else {
+    news.replaceChildren(make("p", failed ? "The headlines could not load. Refresh the page in a minute, or use the links below." :
+      "No headlines from the last few weeks. The links below may have more."));
+  }
+
+  if (own.length > 0 && sector.length > 0) addStories(plan.sectorTitle, sector);
+  if (bank.length > 0) addStories("From the Bank of Canada", bank);
+
   const places = addBox("More places to look");
   places.className = "box fit";
   const list = make("ul");
@@ -308,19 +187,8 @@ async function showNews() {
   }
   places.append(list);
 
-  let stories = [];
-  const secondReady = fillSecond(second, secondTitle);
-  try {
-    stories = pickHeadlines(await askGdelt(plan), plan);
-  } catch (error) {
-    // Handled below, the same way as finding nothing.
+  if (plan.story) {
+    const box = addBox("TradingView stories about " + (storyNames[plan.story] || knownName() || symbol));
+    showWidget(box, "timeline", { feedMode: "symbol", symbol: plan.story, displayMode: "regular" });
   }
-  await secondReady;
-  if (stories.length > 0) {
-    news.replaceChildren(...(plan.note ? [make("p", plan.note)] : []), storyList(stories));
-    return;
-  }
-  // No headlines? Move the second box up here, so this one is never empty.
-  second.parentElement.remove();
-  fillSecond(news, news.previousSibling);
 }
