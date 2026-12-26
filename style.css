@@ -402,6 +402,44 @@ nav a[aria-current="page"] {
   font-size: 14px;
 }
 
+/* The example GICs on the GICs page */
+#starters-cad,
+#starters-usd {
+  margin-top: 28px;
+}
+
+.starter {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+
+.starter h4 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.starter strong {
+  margin-top: 12px;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+/* A normal link here, not one stretched over the whole card */
+.starter > a {
+  margin-top: 8px;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.starter > a::after {
+  content: none;
+}
+
+.starter button {
+  margin-top: 12px;
+}
+
 .card .price {
   height: 212px;
   margin-top: 8px;

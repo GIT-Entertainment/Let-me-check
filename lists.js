@@ -123,11 +123,15 @@ const wikipediaPages = {
 const banks = {
   "BMO": "Bank of Montreal",
   "CIBC": "Canadian Imperial Bank of Commerce",
+  "EQ Bank": "Equitable Bank",
   "National Bank": "National Bank of Canada",
   "RBC": "Royal Bank of Canada",
   "Scotiabank": "Scotiabank",
   "Tangerine": "Tangerine Bank",
   "TD": "Toronto-Dominion Bank",
+  "Ally Bank": "Ally Financial",
+  "Capital One": "Capital One",
+  "Marcus": "Goldman Sachs",
 };
 
 
@@ -296,6 +300,51 @@ const otherVersions = {
   "TSX:EMA": "NYSE:EMA",
   "NYSE:NEE": "TSX:NEE",
 };
+
+// POPULAR GICS TO START WITH
+// Shown at the top of the GICs page: 3 from Canada and 3 from the US.
+// Examples for beginners, not advice on what to buy.
+// These rates do NOT update by themselves. To update one, open its "page",
+// change "rate", and put today's date in "checked".
+// "source" says where the rate was read.
+const starterGics = [
+  {
+    bank: "RBC", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-24",
+    note: "Canada's largest bank. From $1,000.",
+    page: "https://www.rbcroyalbank.com/investments/gic-rates.html",
+    source: "WOWA", sourcePage: "https://wowa.ca/1-year-gic-rates",
+  },
+  {
+    bank: "TD", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-24",
+    note: "A large bank with many branches. From $1,000.",
+    page: "https://www.td.com/ca/en/personal-banking/personal-investing/products/gic/non-cashable-gic/what-td-offers",
+    source: "WOWA", sourcePage: "https://wowa.ca/1-year-gic-rates",
+  },
+  {
+    bank: "EQ Bank", currency: "CAD", rate: 3.80, years: 1, checked: "2026-12-24",
+    note: "An online bank with no branches.",
+    page: "https://www.eqbank.ca/rates",
+    source: "WOWA", sourcePage: "https://wowa.ca/1-year-gic-rates",
+  },
+  {
+    bank: "Marcus", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-26",
+    note: "The online bank of Goldman Sachs. From $500.",
+    page: "https://www.marcus.com/us/en/savings/high-yield-cds/cd-rates",
+    source: "Marcus", sourcePage: "https://www.marcus.com/us/en/savings/high-yield-cds/cd-rates",
+  },
+  {
+    bank: "Ally Bank", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-23",
+    note: "An online bank. No minimum amount.",
+    page: "https://www.ally.com/bank/high-yield-cd/",
+    source: "Bankrate", sourcePage: "https://www.bankrate.com/banking/cds/best-1-year-cd-rates/",
+  },
+  {
+    bank: "Capital One", currency: "USD", rate: 4.45, years: 1, checked: "2026-12-26",
+    note: "A large American bank. No minimum amount.",
+    page: "https://www.capitalone.com/bank/cds/online-cds/",
+    source: "Bankrate", sourcePage: "https://www.bankrate.com/banking/cds/best-1-year-cd-rates/",
+  },
+];
 
 // Banks that offer GICs or term deposits in US dollars as well as Canadian.
 const usDollarBanks = ["BMO", "CIBC", "National Bank", "RBC", "Scotiabank", "Tangerine", "TD"];
