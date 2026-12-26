@@ -11,15 +11,15 @@
   <title>GICs | Let Me Check</title>
   <link rel="icon" href="logo.svg">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=e5a24b4a">
-  <script src="lists.js?v=e5a24b4a" defer></script>
-  <script src="shared.js?v=e5a24b4a" defer></script>
-  <script src="search.js?v=e5a24b4a" defer></script>
-  <script src="search-box.js?v=e5a24b4a" defer></script>
-  <script src="suggest.js?v=e5a24b4a" defer></script>
-  <script src="sky.js?v=e5a24b4a" defer></script>
-  <script src="weather.js?v=e5a24b4a" defer></script>
-  <script src="gics.js?v=e5a24b4a" defer></script>
+  <link rel="stylesheet" href="style.css?v=a1dd2081">
+  <script src="lists.js?v=a1dd2081" defer></script>
+  <script src="shared.js?v=a1dd2081" defer></script>
+  <script src="search.js?v=a1dd2081" defer></script>
+  <script src="search-box.js?v=a1dd2081" defer></script>
+  <script src="suggest.js?v=a1dd2081" defer></script>
+  <script src="sky.js?v=a1dd2081" defer></script>
+  <script src="weather.js?v=a1dd2081" defer></script>
+  <script src="gics.js?v=a1dd2081" defer></script>
 </head>
 
 <body class="gics">
@@ -38,8 +38,23 @@
         </span>
       </a>
 
-      <!-- The small weather menu. weather.js fills it in. -->
-      <section id="weather" aria-label="Weather"></section>
+      <!-- The two small buttons in the corner. Each one opens a panel under it. -->
+      <div class="corner">
+        <!-- On a phone only the question mark shows. shared.js closes the panel. -->
+        <details class="intro">
+          <summary><span class="words">New here</span>?</summary>
+          <div class="corner-menu glass">
+            <h2>What is a GIC?</h2>
+            <p>A steady way to save. See typical rates and what one would pay you. Click a bank to read about it.</p>
+            <p>GIC stands for guaranteed investment certificate. You leave your money with a bank for a set time, and it pays you a set rate.</p>
+            <p>You know from the start what you will get. The catch is that with many GICs you can't take the money out early.</p>
+            <p>In the United States a GIC is called a CD, short for certificate of deposit. With most CDs you can take the money out early if you pay a penalty.</p>
+          </div>
+        </details>
+
+        <!-- The weather. weather.js fills it in. -->
+        <section id="weather" aria-label="Weather"></section>
+      </div>
     </div>
 
     <!-- The menu. Each link opens another page of your website. -->
@@ -70,19 +85,6 @@
   </div>
 
   <main>
-
-      <div class="list-top">
-        <p id="list-note">A steady way to save. See typical rates and what one would pay you. Click a bank to read about it.</p>
-        <!-- Opens a small panel when you click it. shared.js closes it again. -->
-        <details class="intro">
-          <summary>New here? What is a GIC?</summary>
-          <div>
-            <p>GIC stands for guaranteed investment certificate. You leave your money with a bank for a set time, and it pays you a set rate.</p>
-            <p>You know from the start what you will get. The catch is that with many GICs you can't take the money out early.</p>
-            <p>In the United States a GIC is called a CD, short for certificate of deposit. With most CDs you can take the money out early if you pay a penalty.</p>
-          </div>
-        </details>
-      </div>
 
     <!-- Two lists of examples for beginners, side by side on a wide window.
          The examples are in lists.js, and gics.js makes the cards. -->

@@ -102,7 +102,7 @@ function showWeather(weather) {
   showSky({ ...scene.sky, ...daylight(weather), wind: weather.wind });
   // Canada uses Celsius and the United States uses Fahrenheit, so show both.
   const fahrenheit = Math.round(weather.temperature * 9 / 5 + 32) + "°F";
-  showWords(place.name, degrees(weather.temperature), scene.words, fahrenheit + " · High " + degrees(weather.high) + " · Low " + degrees(weather.low));
+  showWords(place.name, degrees(weather.temperature), scene.words, place.name + " · " + scene.words + " · " + fahrenheit + " · High " + degrees(weather.high) + " · Low " + degrees(weather.low));
 }
 
 function degrees(celsius) {
@@ -151,7 +151,7 @@ function buildChooser() {
 
   // Everything else opens under it.
   const menu = make("div");
-  menu.className = "weather-menu glass";
+  menu.className = "corner-menu glass";
   const more = make("p");
   more.id = "weather-more";
 

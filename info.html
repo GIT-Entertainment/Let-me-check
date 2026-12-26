@@ -14,13 +14,13 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all the pages look. -->
-  <link rel="stylesheet" href="style.css?v=e5a24b4a">
-  <script src="lists.js?v=e5a24b4a" defer></script>
-  <script src="shared.js?v=e5a24b4a" defer></script>
-  <script src="search.js?v=e5a24b4a" defer></script>
-  <script src="sky.js?v=e5a24b4a" defer></script>
-  <script src="weather.js?v=e5a24b4a" defer></script>
-  <script src="info.js?v=e5a24b4a" defer></script>
+  <link rel="stylesheet" href="style.css?v=a1dd2081">
+  <script src="lists.js?v=a1dd2081" defer></script>
+  <script src="shared.js?v=a1dd2081" defer></script>
+  <script src="search.js?v=a1dd2081" defer></script>
+  <script src="sky.js?v=a1dd2081" defer></script>
+  <script src="weather.js?v=a1dd2081" defer></script>
+  <script src="info.js?v=a1dd2081" defer></script>
 </head>
 
 <body>
@@ -39,8 +39,28 @@
         </span>
       </a>
 
-      <!-- The small weather menu. weather.js fills it in. -->
-      <section id="weather" aria-label="Weather"></section>
+      <!-- The two small buttons in the corner. Each one opens a panel under it. -->
+      <div class="corner">
+        <!-- On a phone only the question mark shows. shared.js closes the panel. -->
+        <details class="intro">
+          <summary><span class="words">New here</span>?</summary>
+          <div class="corner-menu glass">
+            <h2>What is this page?</h2>
+            <p>This page brings together what is worth knowing about one company, fund or bank before you invest.</p>
+            <ul>
+              <li><strong>Lawsuits:</strong> court cases and investigations.</li>
+              <li><strong>Investments:</strong> where the company puts its money.</li>
+              <li><strong>Investors:</strong> who owns part of the company.</li>
+              <li><strong>CEO:</strong> who makes the decisions, with news about them.</li>
+            </ul>
+            <p>Click a button to open it, and click it again to close it.</p>
+            <p>A small orange D beside a price means it is delayed, usually by about 15 minutes.</p>
+          </div>
+        </details>
+
+        <!-- The weather. weather.js fills it in. -->
+        <section id="weather" aria-label="Weather"></section>
+      </div>
     </div>
 
     <!-- The menu. Each link opens another page of your website. -->

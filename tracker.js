@@ -153,7 +153,6 @@ function showPriceLine(box, name, version) {
 // One card for each stock. Click a card to open that stock's own page.
 function showCards() {
   find("list-name").textContent = category;
-  if (!isStocksPage) find("list-note").textContent = etfCategoryNotes[category];
   const cards = [];
   const missing = [];
   waiting.clear();
@@ -524,6 +523,14 @@ find("category-buttons").append(...Object.keys(startingLists).map(function (name
     chooseCategory(name);
   });
 }));
+// The "New here?" panel on the ETFs page says what each category means.
+if (!isStocksPage) {
+  for (const name in etfCategoryNotes) {
+    const line = make("li");
+    line.append(make("strong", name + ": "), etfCategoryNotes[name]);
+    find("category-notes").append(line);
+  }
+}
 addChoice("Sold in", "market", marketChoices, showCards);
 addChoice("Show all prices in", "money", moneyChoices, showCards);
 showEverything();

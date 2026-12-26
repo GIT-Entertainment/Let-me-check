@@ -14,16 +14,16 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=e5a24b4a">
+  <link rel="stylesheet" href="style.css?v=a1dd2081">
   <!-- These files do the work. "defer" means: run them once the page is ready. -->
-  <script src="lists.js?v=e5a24b4a" defer></script>
-  <script src="shared.js?v=e5a24b4a" defer></script>
-  <script src="search.js?v=e5a24b4a" defer></script>
-  <script src="search-box.js?v=e5a24b4a" defer></script>
-  <script src="suggest.js?v=e5a24b4a" defer></script>
-  <script src="sky.js?v=e5a24b4a" defer></script>
-  <script src="weather.js?v=e5a24b4a" defer></script>
-  <script src="tracker.js?v=e5a24b4a" defer></script>
+  <script src="lists.js?v=a1dd2081" defer></script>
+  <script src="shared.js?v=a1dd2081" defer></script>
+  <script src="search.js?v=a1dd2081" defer></script>
+  <script src="search-box.js?v=a1dd2081" defer></script>
+  <script src="suggest.js?v=a1dd2081" defer></script>
+  <script src="sky.js?v=a1dd2081" defer></script>
+  <script src="weather.js?v=a1dd2081" defer></script>
+  <script src="tracker.js?v=a1dd2081" defer></script>
 </head>
 
 <body class="etfs">
@@ -42,8 +42,28 @@
         </span>
       </a>
 
-      <!-- The small weather menu. weather.js fills it in. -->
-      <section id="weather" aria-label="Weather"></section>
+      <!-- The two small buttons in the corner. Each one opens a panel under it. -->
+      <div class="corner">
+        <!-- On a phone only the question mark shows. shared.js closes the panel. -->
+        <details class="intro">
+          <summary><span class="words">New here</span>?</summary>
+          <div class="corner-menu glass">
+            <h2>What is an ETF?</h2>
+            <p>Get to know well-known funds, in plain words. Pick a topic, then click a fund.</p>
+            <p>An ETF is a basket of many investments that you buy as one. One ETF can hold hundreds of companies.</p>
+            <p>If one company in the basket does badly, the others can soften it. The price still goes up and down, and you can lose money.</p>
+            <p>On each card, the percentage is the change on the latest trading day. The line shows the past month, so one can be green while the other is red. Green means up, red means down.</p>
+            <p>If you use the switch to show all prices in CAD or USD, a converted price shows its change over the past month instead.</p>
+            <p>A small orange D beside a price means it is delayed, usually by about 15 minutes.</p>
+            <h3>What the categories mean</h3>
+            <!-- The words come from etfCategoryNotes in lists.js. -->
+            <ul id="category-notes"></ul>
+          </div>
+        </details>
+
+        <!-- The weather. weather.js fills it in. -->
+        <section id="weather" aria-label="Weather"></section>
+      </div>
     </div>
 
     <!-- The menu. Each link opens another page of your website. -->
@@ -71,6 +91,9 @@
 
   <!-- The filter and the CAD / USD switch. The buttons come from shared.js. -->
   <div class="controls" id="controls"></div>
+
+  <!-- Opens the part where you change the list -->
+  <button id="edit-button" type="button" aria-expanded="false" aria-controls="editor">Edit List</button>
   </div>
 
   <main>
@@ -81,23 +104,9 @@
 
     <!-- One card for each. tracker.js makes the cards. Click one to open its page. -->
     <section>
-      <div class="list-top">
-        <h2 id="list-name"></h2>
-        <p id="list-note"></p>
-        <!-- Opens a small panel when you click it. shared.js closes it again. -->
-        <details class="intro">
-          <summary>New here? What is an ETF?</summary>
-          <div>
-            <p>Get to know well-known funds, in plain words. Pick a topic, then click a fund.</p>
-            <p>An ETF is a basket of many investments that you buy as one. One ETF can hold hundreds of companies.</p>
-            <p>If one company in the basket does badly, the others can soften it. The price still goes up and down, and you can lose money.</p>
-            <p>On each card, the percentage is the change on the latest trading day. The line shows the past month, so one can be green while the other is red. Green means up, red means down.</p>
-            <p>If you use the switch to show all prices in CAD or USD, a converted price shows its change over the past month instead.</p>
-            <p>A small orange D beside a price means it is delayed, usually by about 15 minutes.</p>
-          </div>
-        </details>
-        <button id="edit-button" type="button" aria-expanded="false" aria-controls="editor">Edit List</button>
-      </div>
+      <!-- The green category button shows which list this is, so only people who
+           use a screen reader need this heading. -->
+      <h2 class="for-readers" id="list-name"></h2>
 
       <!-- Hidden until you press Edit List -->
       <!-- Three parts: the search, adding by symbol, and the list. style.css puts them side by side. -->

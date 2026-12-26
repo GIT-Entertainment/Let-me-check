@@ -310,6 +310,8 @@ if (intro) {
     if (!intro.contains(event.target)) intro.open = false;
   });
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") intro.open = false;
+    if (event.key !== "Escape" || !intro.open) return;
+    intro.open = false;
+    intro.querySelector("summary").focus();
   });
 }
