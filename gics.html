@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- Notes like this one are for you. Visitors never see them on the page. -->
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GICs | Let me check</title>
+  <!-- style.css controls how all three pages look. -->
+  <link rel="stylesheet" href="style.css">
+  <script src="lists.js" defer></script>
+  <script src="shared.js" defer></script>
+  <script src="sky.js" defer></script>
+  <script src="weather.js" defer></script>
+  <script src="gics.js" defer></script>
+</head>
+
+<body>
+
+  <div class="top glass">
+  <!-- The name of your website. Clicking it opens the first page. -->
+  <div>
+    <a class="site-name" href="index.html">Let me check</a>
+    <p class="tagline">Pre-investment reports</p>
+  </div>
+
+  <!-- The menu. Each link opens another page of your website. -->
+  <nav>
+    <a href="index.html">Stocks</a>
+    <a href="etfs.html">ETFs</a>
+    <a href="gics.html" aria-current="page">GICs</a>
+  </nav>
+  </div>
+
+  <!-- The weather, right on the sky. weather.js fills it in. -->
+  <section id="weather" aria-label="Weather"></section>
+
+  <!-- Everything below sits on a dark glass panel, so it is easy to read. -->
+  <div class="page glass">
+
+  <!-- The filter and the CAD / USD switch. The buttons come from shared.js. -->
+  <div class="controls" id="controls"></div>
+
+  <header>
+    <h1>GICs</h1>
+    <p>A steady way to save. See typical rates and what one would pay you.</p>
+  </header>
+
+  <main>
+
+    <!-- Opens when you click it -->
+    <details>
+      <summary>New here? What is a GIC?</summary>
+      <p>GIC stands for guaranteed investment certificate. You leave your money with a bank for a set time, and it pays you a set rate.</p>
+      <p>You know from the start what you will get. The catch is that with many GICs you can't take the money out early.</p>
+    </details>
+
+    <!-- Average rates. gics.js gets them from the Bank of Canada. -->
+    <section>
+      <h2>Typical big bank rates, in Canadian dollars</h2>
+      <div class="rates">
+        <div class="box"><span>1 year</span><strong id="rate-1">…</strong></div>
+        <div class="box"><span>3 years</span><strong id="rate-3">…</strong></div>
+        <div class="box"><span>5 years</span><strong id="rate-5">…</strong></div>
+      </div>
+      <p id="rates-note"></p>
+      <p>GICs also come in US dollars, with different rates. BMO, CIBC, National Bank, RBC, Scotiabank, Tangerine and TD offer both.</p>
+    </section>
+
+    <section>
+      <h2>See what a GIC would pay</h2>
+      <p>Type in a GIC you have, or one you are thinking about. Then click it to see how it grows.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Bank</th><th>Buy in</th><th>Amount</th><th>Rate</th><th>Ends on</th><th>Days left</th><th>Worth at the end</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="gic-rows"></tbody>
+        </table>
+      </div>
+
+      <p id="conversion-note"></p>
+
+      <form id="gic-form">
+        <label>Bank <input id="bank" list="bank-names" maxlength="40" autocomplete="off" required></label>
+        <label>Amount ($) <input id="amount" type="number" min="1" step="0.01" required></label>
+        <label>Currency
+          <select id="currency">
+            <option>CAD</option>
+            <option>USD</option>
+          </select>
+        </label>
+        <label>Rate (% a year) <input id="rate" type="number" min="0" max="30" step="0.01" required></label>
+        <label>Start date <input id="start" type="date" required></label>
+        <label>Length (years) <input id="years" type="number" min="1" max="10" step="1" required></label>
+        <button type="submit">Add GIC</button>
+      </form>
+      <!-- Suggestions for the Bank box. The names come from lists.js. -->
+      <datalist id="bank-names"></datalist>
+      <p id="message" role="status"></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>This site is for information only. It is not financial advice.</p>
+    <p>The GICs you add are saved only in your own browser. Other visitors can't see them, and they don't follow you to another device.</p>
+    <p>"Worth at the end" assumes interest is added once a year and stays in the GIC. Your bank's terms may differ.</p>
+    <p>Rates come from the <a href="https://www.bankofcanada.ca/rates/interest-rates/posted-interest-rates-offered-by-chartered-banks/">Bank of Canada</a>.</p>
+    <p>The background follows the weather in the place you choose. That place is saved only in your browser and sent to
+      <a href="https://open-meteo.com/">Open-Meteo</a>, which provides the weather. City names come from <a href="https://www.geonames.org/">GeoNames</a>.</p>
+  </footer>
+
+  </div>
+
+</body>
+</html>

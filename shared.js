@@ -1,0 +1,254 @@
+// Small helpers that more than one page uses.
+
+// Finds a part of the page by its id.
+function find(id) {
+  return document.getElementById(id);
+}
+
+// Makes a new piece of the page, such as make("p", "Hello").
+function make(tag, text) {
+  const element = document.createElement(tag);
+  if (text) element.textContent = text;
+  return element;
+}
+
+// "TSX:SU" becomes "SU · Toronto", which is nicer to read.
+const places = {
+  US: "United States",
+  NASDAQ: "United States",
+  NYSE: "United States",
+  AMEX: "United States",
+  TSX: "Toronto",
+  TSXV: "Toronto (small companies)",
+};
+
+function niceName(stock) {
+  const [exchange, symbol] = stock.split(":");
+  return symbol + " · " + (places[exchange] || exchange);
+}
+
+// Stocks you add from the United States are saved as "US:TSLA".
+// BATS is an American price feed that covers stocks from every US exchange,
+// so nobody has to know which exchange a stock is on.
+function tradingViewSymbol(stock) {
+  return stock.replace(/^US:/, "BATS:");
+}
+
+
+// ---------- THE BUTTONS AT THE TOP ----------
+// What you choose is remembered in this browser and used on every page.
+function readSetting(name) {
+  try {
+    return localStorage.getItem(name) || "";
+  } catch (error) {
+    return "";
+  }
+}
+
+function saveSetting(name, value) {
+  try {
+    localStorage.setItem(name, value);
+  } catch (error) {
+    // The choice still works on this page. It just won't be remembered.
+  }
+}
+
+const chosen = {
+  market: readSetting("market"), // "" (all), "toronto" or "us"
+  gicCurrency: readSetting("gicCurrency"), // "" (all), "CAD" or "USD"
+  money: readSetting("money"), // the master switch: "" (off), "CAD" or "USD"
+};
+
+const marketChoices = { "": "All", toronto: "Toronto (TSX)", us: "New York (NYSE, Nasdaq)" };
+const gicChoices = { "": "All", CAD: "CAD", USD: "USD" };
+const moneyChoices = { "": "Off", CAD: "CAD", USD: "USD" };
+
+// Adds one row of buttons, such as All / Toronto / New York.
+function addChoice(label, setting, choices, whenChanged) {
+  const group = make("div");
+  group.className = "choice";
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", label);
+  group.append(make("span", label));
+  for (const value in choices) {
+    const button = make("button", choices[value]);
+    button.type = "button";
+    button.setAttribute("aria-pressed", chosen[setting] === value);
+    button.addEventListener("click", function () {
+      chosen[setting] = value;
+      saveSetting(setting, value);
+      for (const other of group.querySelectorAll("button")) {
+        other.setAttribute("aria-pressed", other === button);
+      }
+      whenChanged();
+    });
+    group.append(button);
+  }
+  find("controls").append(group);
+}
+
+
+// ---------- CANADIAN OR US DOLLARS? ----------
+function currencyOf(stock) {
+  return stock.startsWith("TSX") ? "CAD" : "USD";
+}
+
+// The other version of a stock, from lists.js or saved when you searched for it.
+function otherVersion(stock) {
+  if (Object.hasOwn(otherVersions, stock)) return otherVersions[stock];
+  try {
+    return (JSON.parse(localStorage.getItem("other-versions")) || {})[stock] || "";
+  } catch (error) {
+    return "";
+  }
+}
+
+// The version that matches the market you chose, or "" if there is none.
+function versionFor(stock) {
+  if (chosen.market === "") return stock;
+  const wanted = chosen.market === "toronto" ? "CAD" : "USD";
+  return [stock, otherVersion(stock)].find(function (version) {
+    return version && currencyOf(version) === wanted;
+  }) || "";
+}
+
+// The label that says which currency you can buy it in.
+function buyIn(stock) {
+  if (otherVersion(stock)) return "Buy in CAD or USD";
+  const currency = currencyOf(stock);
+  // For stocks you added yourself, only one version has been looked at.
+  if (!Object.hasOwn(shortNotes, stock)) return "Buy in " + currency + " (" + (currency === "CAD" ? "USD" : "CAD") + " not checked)";
+  return "Buy in " + currency + " only";
+}
+
+// True when the master switch asks for a different currency.
+function needsConverting(currency) {
+  return chosen.money !== "" && chosen.money !== currency;
+}
+
+// TradingView can do the sum itself: a price times, or divided by,
+// how many Canadian dollars one US dollar costs.
+function convertedSymbol(stock) {
+  const symbol = tradingViewSymbol(stock);
+  if (!needsConverting(currencyOf(stock))) return symbol;
+  return symbol + (chosen.money === "CAD" ? "*" : "/") + "FX_IDC:USDCAD";
+}
+
+// For GICs we do the sum here, with the Bank of Canada's daily rate.
+let usDollarInCad = 0;
+let rateDate = "";
+
+// Gets the rate once. Gives back false if it could not be loaded.
+async function loadRate() {
+  if (usDollarInCad > 0) return true;
+  try {
+    const answer = await fetch("https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?recent=1");
+    const latest = (await answer.json()).observations[0];
+    usDollarInCad = Number(latest.FXUSDCAD.v) || 0;
+    rateDate = latest.d;
+  } catch (error) {
+    // Amounts then stay in their own currency.
+  }
+  return usDollarInCad > 0;
+}
+
+// Writes an amount, such as "$1,000.00 CAD", converted if the switch asks for it.
+function showMoney(amount, currency) {
+  let shown = currency;
+  if (needsConverting(currency) && usDollarInCad > 0) {
+    shown = chosen.money;
+    amount = shown === "CAD" ? amount * usDollarInCad : amount / usDollarInCad;
+  }
+  return "$" + amount.toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + shown;
+}
+
+// One line that explains where converted GIC amounts come from.
+function conversionNote() {
+  if (chosen.money === "") return "";
+  if (usDollarInCad === 0) return "The exchange rate could not load, so amounts are in their own currency. Refresh to try again.";
+  return "Amounts are shown in " + chosen.money + ", using the Bank of Canada rate for " + rateDate + ": 1 USD = " + usDollarInCad + " CAD. The rate changes, so the end value in " + chosen.money + " can too.";
+}
+
+// Puts one TradingView widget (a ready-made chart, price or news list) in a box.
+function showWidget(box, widgetName, settings) {
+  const container = make("div");
+  container.className = "tradingview-widget-container";
+
+  const inner = make("div");
+  inner.className = "tradingview-widget-container__widget";
+
+  const script = make("script");
+  script.src = "https://s3.tradingview.com/external-embedding/embed-widget-" + widgetName + ".js";
+  script.async = true;
+  script.textContent = JSON.stringify({
+    width: "100%",
+    height: "100%",
+    locale: "en",
+    colorTheme: "dark",
+    isTransparent: true,
+    ...settings,
+  });
+  script.onerror = function () {
+    const problem = make("p", "This part could not load. Check your internet connection or ad blocker, then refresh.");
+    problem.className = "problem";
+    container.replaceChildren(problem);
+  };
+
+  // TradingView's boxes are free as long as this credit and their logo stay.
+  const credit = make("div");
+  credit.className = "tradingview-widget-copyright";
+  const link = make("a", "Data by TradingView");
+  link.href = "https://www.tradingview.com/";
+  link.target = "_blank";
+  link.rel = "noopener nofollow";
+  credit.append(link);
+
+  container.append(inner, credit, script);
+  box.replaceChildren(container);
+}
+
+
+// ---------- GICs ----------
+function gicCurrency(gic) {
+  return gic.currency || "CAD"; // GICs saved before this choice existed were in CAD
+}
+
+function gicBuyIn(gic) {
+  if (usDollarBanks.includes(gic.bank)) return "CAD or USD";
+  return gicCurrency(gic) + " (other not checked)";
+}
+
+// The browser keeps your GICs in its own storage, on this computer only.
+function loadGics() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("my-gics"));
+    if (Array.isArray(saved)) return saved;
+  } catch (error) {
+    // Nothing usable was saved, so start with an empty list.
+  }
+  return [];
+}
+
+// Adds the years to the start date.
+function endDate(gic) {
+  const [year, month, day] = gic.start.split("-").map(Number);
+  const end = new Date(year + gic.years, month - 1, day);
+  // February 29 does not exist every year, so use February 28 instead.
+  if (end.getMonth() !== month - 1) end.setDate(0);
+  return end;
+}
+
+function niceDate(date) {
+  return date.toLocaleDateString("en-CA", { year: "numeric", month: "short", day: "numeric" });
+}
+
+function daysLeft(end) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return Math.max(0, Math.round((end - today) / (1000 * 60 * 60 * 24)));
+}
+
+// Interest is added once a year, so each year multiplies the amount again.
+function worthAfter(gic, years) {
+  return gic.amount * (1 + gic.rate / 100) ** years;
+}

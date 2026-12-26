@@ -1,0 +1,506 @@
+// This file runs the page for one stock, ETF or GIC.
+// Lines that start with // are notes for you. The browser skips them.
+
+
+// ---------- 1. WHAT SHOULD THIS PAGE SHOW? ----------
+// The web address ends with something like ?type=stock&id=NASDAQ:NVDA
+const address = new URLSearchParams(location.search);
+const type = address.get("type"); // "stock", "etf" or "gic"
+const id = address.get("id") || "";
+
+const gic = type === "gic" ? loadGics()[id] : null;
+const isFund = type === "etf";
+const symbol = type === "gic" ? "" : id.split(":")[1];
+
+
+// ---------- 2. FINDING THE COMPANY ON WIKIPEDIA ----------
+// Asks a website for information and waits for the answer.
+async function ask(start, settings) {
+  // Wikipedia asks programs to say who they are.
+  const headers = start === wikipedia ? { "Api-User-Agent": "StockTrackerLearningSite/1.0" } : {};
+  const answer = await fetch(start + new URLSearchParams(settings), { headers: headers });
+  if (!answer.ok) throw new Error("No answer from " + start);
+  return answer.json();
+}
+
+const wikipedia = "https://en.wikipedia.org/w/api.php?";
+
+// Lets the browser and Wikipedia reuse an answer for a day (86,400 seconds),
+// so many visitors don't mean many requests.
+const reuse = { maxage: 86400, smaxage: 86400 };
+
+// Finds the title of the right Wikipedia page, or "" if there is none.
+async function findTitle() {
+  if (gic) {
+    if (Object.hasOwn(banks, gic.bank)) return banks[gic.bank];
+    const found = await ask(wikipedia, {
+      action: "query", list: "search", srsearch: gic.bank + " bank Canada", srlimit: 1, format: "json", origin: "*", ...reuse,
+    });
+    return found.query.search.length > 0 ? found.query.search[0].title : "";
+  }
+  if (Object.hasOwn(wikipediaPages, id)) return wikipediaPages[id];
+
+  // Not in lists.js, so look up the symbol in Wikidata, Wikipedia's fact list.
+  // The Q codes are Wikidata's names for Nasdaq, New York, Toronto and TSX Venture.
+  const unitedStates = "wd:Q82059 wd:Q13677";
+  const exchanges = {
+    US: unitedStates, NASDAQ: unitedStates, NYSE: unitedStates, TSX: "wd:Q818723", TSXV: "wd:Q7671764",
+  }[id.split(":")[0]];
+  if (!exchanges || !/^[A-Z0-9.-]+$/.test(symbol)) return "";
+  const found = await ask("https://query.wikidata.org/sparql?", {
+    format: "json",
+    query: `SELECT ?title WHERE {
+      ?company p:P414 ?listing.
+      ?listing ps:P414 ?exchange; pq:P249 "${symbol}".
+      VALUES ?exchange { ${exchanges} }
+      FILTER NOT EXISTS { ?listing pq:P582 ?ended }
+      ?page schema:about ?company; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?title.
+      ?company wikibase:sitelinks ?fame.
+    } ORDER BY DESC(?fame) LIMIT 1`,
+  });
+  const rows = found.results.bindings;
+  return rows.length > 0 ? rows[0].title.value : "";
+}
+
+// Gets the whole Wikipedia page, so the four buttons can pick parts from it.
+async function getCompany() {
+  const title = await findTitle();
+  if (!title) return null;
+  const answer = await ask(wikipedia, {
+    action: "parse", page: title, prop: "text", redirects: 1, format: "json", formatversion: 2, origin: "*", ...reuse,
+  });
+  const page = new DOMParser().parseFromString(answer.parse.text, "text/html");
+  // Take out footnotes, edit links and other bits we don't want to read.
+  page.querySelectorAll("sup, style, .mw-editsection, .hatnote, .noprint").forEach(function (part) {
+    part.remove();
+  });
+  return {
+    title: answer.parse.title,
+    name: title.replace(/ \(.*\)$/, ""), // "Target (store)" becomes "Target"
+    page: page,
+    link: "https://en.wikipedia.org/wiki/" + encodeURIComponent(answer.parse.title.replaceAll(" ", "_")),
+  };
+}
+
+// Turns line breaks and odd spaces into single normal spaces.
+function tidy(text) {
+  return text.replace(/\s+/g, " ").trim();
+}
+
+// Reads one row of the fact box at the side of a Wikipedia page.
+function factRow(page, label) {
+  for (const row of page.querySelectorAll(".infobox tr")) {
+    const heading = row.querySelector("th");
+    const value = row.querySelector("td");
+    if (heading && value && label.test(tidy(heading.textContent))) {
+      // Each line or list item becomes one entry.
+      const copy = value.cloneNode(true);
+      copy.querySelectorAll("br").forEach(function (br) { br.replaceWith("\n"); });
+      copy.querySelectorAll("li, div").forEach(function (part) { part.append("\n"); });
+      return copy.textContent.split("\n").map(function (line) {
+        return tidy(line);
+      }).filter(Boolean);
+    }
+  }
+  return [];
+}
+
+// Finds the parts of a Wikipedia page whose heading matches, and copies the start of each.
+function matchingParts(page, words) {
+  const parts = [];
+  for (const heading of page.querySelectorAll("h2, h3, h4")) {
+    if (!words.test(heading.textContent)) continue;
+    const paragraphs = [];
+    const items = [];
+    // Walk down the page until the next heading.
+    let next = (heading.closest(".mw-heading") || heading).nextElementSibling;
+    while (next && !next.matches(".mw-heading, h2, h3, h4")) {
+      if (next.matches("p") && tidy(next.textContent)) paragraphs.push(tidy(next.textContent));
+      for (const item of next.querySelectorAll("li")) items.push(tidy(item.textContent));
+      next = next.nextElementSibling;
+    }
+    if (paragraphs.length + items.length > 0) {
+      parts.push({
+        heading: tidy(heading.textContent),
+        paragraphs: paragraphs.slice(0, 2),
+        items: items.slice(0, 15),
+        anchor: heading.id,
+      });
+    }
+  }
+  return parts.slice(0, 5);
+}
+
+
+// Finds sentences anywhere on the page that mention certain words, newest first.
+// A paragraph counts as new if it mentions a recent year.
+function mentions(page, words) {
+  const thisYear = new Date().getFullYear();
+  const splitter = new Intl.Segmenter("en", { granularity: "sentence" });
+  const found = [];
+  for (const paragraph of page.querySelectorAll("p")) {
+    const text = tidy(paragraph.textContent);
+    if (!words.test(text)) continue;
+    const years = (text.match(/\b(19|20)\d\d\b/g) || []).map(Number).filter(function (year) {
+      return year <= thisYear;
+    });
+    const sentences = [...splitter.segment(text)].map(function (part) { return part.segment; });
+    const matching = sentences.filter(function (sentence) { return words.test(sentence); });
+    if (years.length > 0) found.push({ text: matching.join(" "), year: Math.max(...years) });
+  }
+  found.sort(function (a, b) { return b.year - a.year; });
+  return found.slice(0, 6).map(function (item) { return item.text; });
+}
+
+
+// ---------- 3. THE FOUR BUTTONS ----------
+// "words" finds the right parts of the Wikipedia page by their headings.
+// "mentions" finds sentences anywhere on the page.
+// "news" is what gets added to the news search.
+const topics = {
+  Lawsuits: {
+    title: "Lawsuits and controversies",
+    words: /lawsuit|litigation|legal|antitrust|controvers|criticism|settlement|fraud/i,
+    mentions: /\b(lawsuits?|sued|class action|antitrust|fined)\b/i,
+    news: "lawsuit",
+  },
+  Investments: {
+    title: "Where the company is investing",
+    mentions: /\b(invested|invests|investing|to invest|acquired|acquires|to acquire|acquisition of|stake in|joint venture)\b/i,
+    fact: /^(subsidiaries|divisions)$/i,
+    factTitle: "Companies and divisions it owns",
+    news: "invests OR acquisition OR stake",
+  },
+  Investors: {
+    title: "Who is investing in the company",
+    words: /ownership|shareholder|investors|funding/i,
+    mentions: /\b(shareholders?|stockholders?|investors include|invested in the company|funding round|public offering|venture capital)\b/i,
+    fact: /^owners?$/i,
+    factTitle: "Main owners",
+    news: "shareholders OR investors",
+  },
+  CEO: {
+    title: "CEO and board",
+    words: /leadership|management|board of directors|governance|executives/i,
+    fact: /^key people$/i,
+    factTitle: "Key people",
+    news: "CEO OR board",
+  },
+};
+
+const companyPromise = getCompany().catch(function () {
+  return "problem";
+});
+
+// A link that opens in a new tab.
+function outsideLink(text, href) {
+  const link = make("a", text);
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener";
+  const line = make("p");
+  line.append(link);
+  return line;
+}
+
+// "when:90d" means: only news from the last 90 days.
+function newsLink(text, search) {
+  return outsideLink(text, "https://news.google.com/search?q=" + encodeURIComponent(search + " when:90d"));
+}
+
+// Yahoo Finance adds letters to Canadian symbols: SU on the TSX is SU.TO.
+function yahooLink(text, part) {
+  const ending = { TSX: ".TO", TSXV: ".V" }[id.split(":")[0]] || "";
+  const yahooSymbol = symbol.replace(".", "-") + ending;
+  return outsideLink(text, "https://finance.yahoo.com/quote/" + encodeURIComponent(yahooSymbol) + "/" + part + "/");
+}
+
+let openTopic = "";
+
+async function showTopic(name) {
+  openTopic = name;
+  showTopicButtons();
+  const box = find("topic");
+  box.hidden = name === "";
+  if (name === "") return;
+
+  const topic = topics[name];
+  box.replaceChildren(make("h2", topic.title), make("p", "Loading…"));
+  const company = await companyPromise;
+  if (openTopic !== name) return; // you clicked another button while waiting
+
+  const found = company && company !== "problem" ? company : null;
+  const who = found ? found.name : gic ? gic.bank : savedName() || wikipediaPages[id] || symbol + (isFund ? " ETF" : " stock");
+  const parts = [make("h2", topic.title)];
+
+  if (company === "problem") {
+    parts.push(make("p", "The company facts could not load. Check your internet connection, wait a minute, then refresh."));
+  } else if (!found) {
+    parts.push(make("p", "No Wikipedia page was found for this one, so here are news links instead."));
+  } else if (type !== "stock") {
+    parts.push(make("p", "This is about " + found.name + (isFund ? ", the company that runs this fund." : ".")));
+  }
+
+  // News first, because it is the newest.
+  parts.push(newsLink("Latest news: " + who + " " + name.toLowerCase().replace("ceo", "CEO and board"), '"' + who + '" (' + topic.news + ")"));
+  if (name === "Investors" && type === "stock") parts.push(yahooLink("See the biggest shareholders on Yahoo Finance", "holders"));
+  if (name === "Investments" && isFund) parts.push(yahooLink("See what is inside this fund on Yahoo Finance", "holdings"));
+
+  if (found) {
+    const facts = topic.fact ? factRow(found.page, topic.fact) : [];
+    if (facts.length > 0) {
+      parts.push(make("h3", topic.factTitle));
+      const list = make("ul");
+      for (const fact of facts.slice(0, 12)) {
+        const item = make("li", fact);
+        if (name === "CEO") {
+          // "Jensen Huang (president and CEO)" becomes just "Jensen Huang".
+          const person = fact.split(/[(,]/)[0].trim();
+          const link = newsLink("News about " + person, '"' + person + '" ' + who).firstChild;
+          item.append(" · ", link);
+        }
+        list.append(item);
+      }
+      parts.push(list);
+    }
+    const sentences = topic.mentions ? mentions(found.page, topic.mentions) : [];
+    if (sentences.length > 0) {
+      parts.push(make("h3", "What Wikipedia mentions, newer items first"));
+      const list = make("ul");
+      for (const text of sentences) list.append(make("li", text));
+      parts.push(list, outsideLink("Read the whole Wikipedia page", found.link));
+    }
+    const sections = topic.words ? matchingParts(found.page, topic.words) : [];
+    for (const section of sections) {
+      parts.push(make("h3", section.heading));
+      for (const text of section.paragraphs) parts.push(make("p", text));
+      if (section.items.length > 0) {
+        const list = make("ul");
+        for (const text of section.items) list.append(make("li", text));
+        parts.push(list);
+      }
+      parts.push(outsideLink("Read more on Wikipedia", found.link + "#" + encodeURIComponent(section.anchor)));
+    }
+    if (facts.length + sections.length + sentences.length === 0) {
+      parts.push(make("p", "Wikipedia has nothing about this for " + who + ". The links above are the best place to look."));
+    }
+  }
+
+  const close = make("button", "Close");
+  close.type = "button";
+  close.addEventListener("click", function () {
+    showTopic("");
+  });
+  parts.push(close);
+  box.replaceChildren(...parts);
+}
+
+function showTopicButtons() {
+  const buttons = Object.keys(topics).map(function (name) {
+    const button = make("button", name);
+    button.type = "button";
+    button.setAttribute("aria-pressed", name === openTopic);
+    button.addEventListener("click", function () {
+      showTopic(name === openTopic ? "" : name); // a second click closes it
+    });
+    return button;
+  });
+  find("topic-buttons").replaceChildren(...buttons);
+}
+
+
+// ---------- 4. THE BOXES ----------
+// Adds a titled box to the page and gives it back, so it can be filled.
+function addBox(title) {
+  const part = make("div");
+  const box = make("div");
+  box.className = "box";
+  part.append(make("h3", title), box);
+  find("boxes").append(part);
+  return box;
+}
+
+let priceBox;
+
+function showStockOrFund() {
+  find("name").textContent = (isFund ? fundNames[id] : savedName() || wikipediaPages[id]) || symbol;
+  priceBox = addBox("Price over time");
+
+  const news = addBox("Latest news");
+  showWidget(news, "timeline", { feedMode: "symbol", symbol: tradingViewSymbol(id), displayMode: "regular" });
+  // The box shows only the bigger stories, so this link searches Google News for more.
+  news.after(newsLink("More headlines on Google News", symbol + (isFund ? " ETF" : " stock")));
+
+  if (!isFund) showMoreNumbers(tradingViewSymbol(id));
+  showPrice();
+}
+
+// The price line, and the lines under the name. Runs again when you use the
+// buttons at the top.
+function showPrice() {
+  const version = versionFor(id) || id; // no version in that market? Show the one there is.
+  const currency = currencyOf(version);
+  const notes = [buyIn(id) + "."];
+  if (!versionFor(id)) {
+    notes.push("We have no " + (chosen.market === "toronto" ? "Toronto" : "New York") + " version, so this is the " + currency + " one.");
+  }
+  if (currency === "CAD" && currencyOf(id) === "USD") {
+    notes.push("This is the Toronto version, usually called a CDR. It stands for a small part of one share, so its price is lower.");
+  }
+  if (needsConverting(currency)) {
+    notes.push("The price is converted from " + currency + " to " + chosen.money + "." + (isFund ? "" : " Company numbers further down are not converted."));
+  }
+  find("company").textContent = niceName(version) + (shortNotes[id] ? " · " + shortNotes[id] : "");
+  find("currency-note").textContent = notes.join(" ");
+
+  // A simple line. The buttons on it change how far back it goes.
+  showWidget(priceBox, "symbol-overview", {
+    symbols: [[symbol, convertedSymbol(version) + "|12M"]],
+    dateRanges: ["1m|1D", "12m|1D", "60m|1W", "all|1M"],
+    chartType: "area",
+    scalePosition: "right",
+  });
+}
+
+// The name saved when you added this one by searching.
+function savedName() {
+  try {
+    return (JSON.parse(localStorage.getItem("names")) || {})[id];
+  } catch (error) {
+    return "";
+  }
+}
+
+// Company numbers stay closed until you ask, with the words explained.
+function showMoreNumbers(symbolForChart) {
+  const words = [
+    ["Market capitalization", "What the whole company is worth: the price of one share times the number of shares."],
+    ["P/E ratio", "The share price compared with a year of profit per share. A high number means people pay a lot for each dollar of profit."],
+    ["Total revenue", "All the money that came in, before paying any costs."],
+    ["Net margin", "How much of every $100 of sales is left as profit. 20% means $20."],
+    ["TTM", "Short for trailing twelve months: the last 12 months."],
+    ["B and T", "Billion and trillion."],
+  ];
+  const part = make("details");
+  part.append(make("summary", "Company numbers, with the words explained"));
+  const list = make("ul");
+  for (const [word, meaning] of words) {
+    const item = make("li");
+    item.append(make("strong", word), ": " + meaning);
+    list.append(item);
+  }
+  const box = make("div");
+  box.className = "box";
+  part.append(list, box);
+  part.addEventListener("toggle", function () {
+    if (part.open && !box.hasChildNodes()) {
+      showWidget(box, "financials", { symbol: symbolForChart, displayMode: "regular" });
+    }
+  });
+  find("boxes").after(part);
+}
+
+// Takes out the "how to say it" part, such as (/ɛn.ˈvɪd.i.ə/, en-VID-ee-ə).
+function withoutPronunciation(text) {
+  return text.replace(/ \((?=[^)]*[ˈəɪɛː])[^)]*\)/, "");
+}
+
+// The start of the Wikipedia page, and a few quick facts from its fact box.
+function showBackground(company) {
+  const box = find("background");
+  const title = isFund ? "Who runs this fund" : gic ? "About the bank" : "What this company does";
+  const parts = [make("h2", title)];
+
+  // Real paragraphs of the introduction, which ends at the first heading.
+  const intro = [];
+  for (const part of company.page.querySelectorAll("p, .mw-heading, h2")) {
+    if (!part.matches("p")) break;
+    if (!part.closest("table") && tidy(part.textContent)) intro.push(withoutPronunciation(tidy(part.textContent)));
+  }
+  for (const text of intro.slice(0, isFund || gic ? 1 : 2)) parts.push(make("p", text));
+
+  const facts = [
+    ["Started", /^founded$/i],
+    ["Head office", /^headquarters$/i],
+    ["People working there", /^number of employees$/i],
+  ];
+  const list = make("ul");
+  for (const [label, words] of facts) {
+    const value = factRow(company.page, words).join(" ");
+    if (!value) continue;
+    const item = make("li");
+    item.append(make("strong", label + ": "), value.replace(/\(\d{4}-\d\d-\d\d\)/, "").replace(/ ,/g, ","));
+    list.append(item);
+  }
+  if (list.hasChildNodes()) parts.push(list);
+  parts.push(outsideLink("Read more on Wikipedia", company.link));
+  box.replaceChildren(...parts);
+  box.hidden = false;
+}
+
+// Makes a table from rows of text. The first row is the headings.
+function makeTable(rows) {
+  const table = make("table");
+  rows.forEach(function (texts, place) {
+    const row = make("tr");
+    for (const text of texts) row.append(make(place === 0 ? "th" : "td", text));
+    table.append(row);
+  });
+  return table;
+}
+
+async function showGic() {
+  if (chosen.money !== "") await loadRate();
+  find("boxes").replaceChildren(); // start again when a button at the top is used
+  const currency = gicCurrency(gic);
+  find("currency-note").textContent = conversionNote();
+  const end = endDate(gic);
+  const worth = worthAfter(gic, gic.years);
+
+  const growth = [["After", "Worth", "Interest so far"]];
+  for (let year = 1; year <= gic.years; year++) {
+    const value = worthAfter(gic, year);
+    growth.push([year + (year === 1 ? " year" : " years"), showMoney(value, currency), showMoney(value - gic.amount, currency)]);
+  }
+  const growthBox = addBox("How it grows");
+  const factsBox = addBox("The details");
+  growthBox.className = factsBox.className = "box fit";
+  growthBox.append(makeTable(growth));
+  factsBox.append(makeTable([
+    ["What", "Yours"],
+    ["This bank offers", gicBuyIn(gic)],
+    ["Amount", showMoney(gic.amount, currency)],
+    ["Rate", gic.rate + "% a year"],
+    ["Length", gic.years + (gic.years === 1 ? " year" : " years")],
+    ["Ends on", niceDate(end)],
+    ["Days left", String(daysLeft(end) || "Finished")],
+    ["Worth at the end", showMoney(worth, currency)],
+  ]));
+  growthBox.after(make("p", "This assumes interest is added once a year and stays in the GIC. Your bank's terms may differ."));
+}
+
+
+// ---------- 5. START ----------
+if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
+  find("menu-" + type).setAttribute("aria-current", "page");
+  showTopicButtons();
+  if (gic) {
+    find("name").textContent = gic.bank + " GIC";
+    addChoice("Show all amounts in", "money", moneyChoices, showGic);
+    showGic();
+  } else {
+    addChoice("Sold in", "market", marketChoices, showPrice);
+    addChoice("Show all prices in", "money", moneyChoices, showPrice);
+    showStockOrFund();
+  }
+  document.title = find("name").textContent + " | Let me check";
+
+  companyPromise.then(function (company) {
+    if (company && company !== "problem") showBackground(company);
+    // No Wikipedia page? TradingView has a short description too.
+    else if (!gic) showWidget(addBox(isFund ? "About this fund" : "About the company"), "symbol-profile", { symbol: tradingViewSymbol(id) });
+  });
+} else {
+  find("name").textContent = "Nothing to show here";
+  find("company").textContent = "Go back to Stocks, ETFs or GICs in the menu and click one.";
+}

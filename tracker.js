@@ -1,0 +1,275 @@
+// This file runs the Stocks page and the ETFs page.
+// Lines that start with // are notes for you. The browser skips them.
+
+
+// ---------- 1. WHICH PAGE IS THIS? ----------
+// Only the Stocks page has category buttons.
+const isStocksPage = find("category-buttons") !== null;
+const startingLists = isStocksPage ? stockLists : etfLists;
+
+let category = Object.keys(startingLists)[0]; // start with the first list
+let stocks = loadList();
+const names = loadNames();
+
+
+// ---------- 2. REMEMBERING YOUR LISTS ----------
+// The browser keeps your edits in its own storage, on this computer only.
+function storageName() {
+  return "list-" + category;
+}
+
+function loadList() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageName()));
+    if (Array.isArray(saved) && saved.length > 0) return saved;
+  } catch (error) {
+    // Nothing usable was saved, so carry on with the starting list.
+  }
+  return [...startingLists[category]];
+}
+
+// Names of companies you added by searching, such as "TSX:SHOP": "Shopify".
+function loadNames() {
+  try {
+    return JSON.parse(localStorage.getItem("names")) || {};
+  } catch (error) {
+    return {};
+  }
+}
+
+// Saves the list, tells you what happened, and draws the page again.
+function finishChange(text) {
+  try {
+    localStorage.setItem(storageName(), JSON.stringify(stocks));
+    localStorage.setItem("names", JSON.stringify(names));
+  } catch (error) {
+    text += " Your browser could not save this change.";
+  }
+  showEverything();
+  find("message").textContent = text;
+}
+
+
+// ---------- 3. SMALL HELPERS ----------
+function makeButton(text, whenClicked) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = text;
+  button.addEventListener("click", whenClicked);
+  return button;
+}
+
+
+// ---------- 4. DRAWING THE PAGE ----------
+function showCategories() {
+  if (!isStocksPage) return;
+  const buttons = Object.keys(startingLists).map(function (name) {
+    const button = makeButton(name, function () {
+      category = name;
+      stocks = loadList();
+      find("message").textContent = "";
+      showEverything();
+    });
+    button.setAttribute("aria-pressed", name === category);
+    return button;
+  });
+  find("category-buttons").replaceChildren(...buttons);
+}
+
+// One card for each stock. Click a card to open that stock's own page.
+function showCards() {
+  find("list-name").textContent = isStocksPage ? category + " companies" : "Popular ETFs";
+  const cards = [];
+  const missing = [];
+
+  for (const stock of stocks) {
+    // Show the company's name if lists.js has it. For a fund that name is
+    // the company that runs it, so ETFs show their symbol instead.
+    const name = names[stock] || (isStocksPage && wikipediaPages[stock]) || niceName(stock);
+
+    const version = versionFor(stock);
+    if (!version) {
+      missing.push(name);
+      continue;
+    }
+
+    const card = make("div");
+    card.className = "card";
+
+    // The link is stretched over the whole card in style.css, except the
+    // corner with TradingView's logo, which must stay clickable.
+    const link = make("a", name);
+    link.href = "info.html?type=" + (isStocksPage ? "stock" : "etf") + "&id=" + encodeURIComponent(stock);
+
+    const label = make("span", buyIn(stock));
+    label.className = "label";
+
+    const price = make("div");
+    price.className = "price";
+    if (needsConverting(currencyOf(version))) {
+      card.classList.add("converted");
+      // Only this kind of TradingView box can convert a price.
+      showWidget(price, "symbol-overview", {
+        symbols: [[name, convertedSymbol(version) + "|1M"]],
+        chartType: "area",
+        dateRanges: ["1m|1D"], // one month, one point a day
+        hideDateRanges: true,
+        scalePosition: "no",
+        fontSize: "10",
+        headerFontSize: "small",
+      });
+    } else {
+      showWidget(price, "mini-symbol-overview", {
+        symbol: tradingViewSymbol(version),
+        dateRange: "1M", // the small line shows one month. Try "12M".
+      });
+    }
+
+    card.append(link, make("p", shortNotes[stock] || ""), label, price);
+    cards.push(card);
+  }
+
+  find("cards").replaceChildren(...cards);
+  const place = chosen.market === "toronto" ? "Toronto" : "New York";
+  find("hidden-note").textContent = missing.length === 0 ? "" :
+    "Not shown, because we have no " + place + " version for " + (missing.length === 1 ? "it: " : "them: ") + missing.join(", ").replace(/\.$/, "") + ".";
+}
+
+// The "Make this list my own" part: each stock with a Remove button.
+function showEditor() {
+  find("count").textContent = stocks.length + " of " + maximum + " places used.";
+  const rows = stocks.map(function (stock) {
+    const row = document.createElement("li");
+    const button = makeButton("Remove", function () {
+      removeStock(stock);
+    });
+    button.setAttribute("aria-label", "Remove " + niceName(stock));
+    button.disabled = stocks.length === 1; // always keep at least one
+    row.append((names[stock] || (isStocksPage && wikipediaPages[stock]) || "") + " " + niceName(stock), button);
+    return row;
+  });
+  find("edit-list").replaceChildren(...rows);
+}
+
+function showEverything() {
+  showCategories();
+  showCards();
+  showEditor();
+}
+
+
+// ---------- 5. EDITING A LIST ----------
+function removeStock(stock) {
+  stocks = stocks.filter(function (other) {
+    return other !== stock;
+  });
+  finishChange("Removed " + niceName(stock) + ".");
+}
+
+// Remembers that "US:SHOP" and "TSX:SHOP" are the same company.
+function saveOtherVersion(stock, other) {
+  try {
+    const saved = JSON.parse(localStorage.getItem("other-versions")) || {};
+    saved[stock] = other;
+    localStorage.setItem("other-versions", JSON.stringify(saved));
+  } catch (error) {
+    // Then only one version is shown.
+  }
+}
+
+// Adds a stock, or says why it can't. The name and the other version are optional.
+function addStock(stock, name, other) {
+  const symbol = stock.split(":")[1];
+  // "US:MSFT" and "NASDAQ:MSFT" are the same stock.
+  const same = stocks.some(function (other) {
+    return other.split(":")[1] === symbol && places[other.split(":")[0]] === places[stock.split(":")[0]];
+  });
+  let problem = "";
+
+  if (!/^[A-Z0-9.-]+$/.test(symbol)) {
+    problem = "Type just the symbol, such as TSLA.";
+  } else if (same) {
+    problem = (name || symbol) + " is already on this list.";
+  } else if (stocks.length >= maximum) {
+    problem = "This list is full (" + maximum + "). Remove one first, then add " + (name || symbol) + ".";
+  }
+
+  if (problem) {
+    find("message").textContent = problem;
+    return;
+  }
+
+  stocks.push(stock);
+  if (name) names[stock] = name;
+  if (other) saveOtherVersion(stock, other);
+  finishChange("Added " + (name || symbol) + ". If its card is empty or shows the wrong company, remove it and check the symbol.");
+}
+
+find("add-form").addEventListener("submit", function (event) {
+  event.preventDefault(); // stops the page from reloading
+  addStock(find("new-exchange").value + ":" + find("new-symbol").value.trim().toUpperCase());
+});
+
+
+// ---------- 6. SEARCHING BY NAME ----------
+// Asks Wikidata, Wikipedia's fact list, for companies with this name that
+// trade in New York or Toronto. The Q codes are its names for the exchanges.
+async function searchCompanies(text) {
+  const query = `SELECT DISTINCT ?company ?name ?symbol ?place ?fame WHERE {
+    SERVICE wikibase:mwapi {
+      bd:serviceParam wikibase:endpoint "www.wikidata.org"; wikibase:api "EntitySearch";
+        mwapi:search ${JSON.stringify(text)}; mwapi:language "en"; mwapi:limit "20".
+      ?company wikibase:apiOutputItem mwapi:item.
+    }
+    VALUES (?exchange ?place) { (wd:Q82059 "US") (wd:Q13677 "US") (wd:Q818723 "TSX") }
+    ?company p:P414 ?listing; wikibase:sitelinks ?fame; rdfs:label ?name.
+    ?listing ps:P414 ?exchange; pq:P249 ?symbol.
+    FILTER(LANG(?name) = "en")
+    FILTER NOT EXISTS { ?listing pq:P582 ?ended }
+  } ORDER BY DESC(?fame) LIMIT 6`;
+  const answer = await fetch("https://query.wikidata.org/sparql?" + new URLSearchParams({ format: "json", query: query }));
+  if (!answer.ok) throw new Error("No answer from Wikidata");
+  return (await answer.json()).results.bindings;
+}
+
+// The ETFs page has no search box, because Wikidata knows few funds.
+if (find("search-form")) {
+  find("search-form").addEventListener("submit", async function (event) {
+    event.preventDefault();
+    const text = find("search-name").value.trim();
+    const results = find("search-results");
+    results.replaceChildren(make("p", "Searching…"));
+    try {
+      const companies = await searchCompanies(text);
+      if (companies.length === 0) {
+        results.replaceChildren(make("p", "Nothing found for " + text + ". Try the full company name, or add it by symbol below."));
+        return;
+      }
+      results.replaceChildren(...companies.map(function (company) {
+        const name = company.name.value;
+        const stock = company.place.value + ":" + company.symbol.value.toUpperCase();
+        // Is the same company also in the results from the other country?
+        const twin = companies.find(function (other) {
+          return other.company.value === company.company.value && other.place.value !== company.place.value;
+        });
+        const other = twin ? twin.place.value + ":" + twin.symbol.value.toUpperCase() : "";
+        return makeButton("Add " + name + " (" + niceName(stock) + ")", function () {
+          addStock(stock, name, other);
+        });
+      }));
+    } catch (error) {
+      results.replaceChildren(make("p", "The search did not work. Wait a minute and try again, or add it by symbol below."));
+    }
+  });
+}
+
+find("reset").addEventListener("click", function () {
+  stocks = [...startingLists[category]];
+  finishChange("The starting list is back.");
+});
+
+
+// ---------- 7. START ----------
+addChoice("Sold in", "market", marketChoices, showCards);
+addChoice("Show all prices in", "money", moneyChoices, showCards);
+showEverything();

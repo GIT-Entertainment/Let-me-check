@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Notes like this one are for you. Visitors never see them on the page. -->
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Details | Let me check</title>
+  <!-- style.css controls how all the pages look. -->
+  <link rel="stylesheet" href="style.css">
+  <script src="lists.js" defer></script>
+  <script src="shared.js" defer></script>
+  <script src="sky.js" defer></script>
+  <script src="weather.js" defer></script>
+  <script src="info.js" defer></script>
+</head>
+
+<body>
+
+  <div class="top glass">
+  <!-- The name of your website. Clicking it opens the first page. -->
+  <div>
+    <a class="site-name" href="index.html">Let me check</a>
+    <p class="tagline">Pre-investment reports</p>
+  </div>
+
+  <!-- The menu. Each link opens another page of your website. -->
+  <nav>
+    <a id="menu-stock" href="index.html">Stocks</a>
+    <a id="menu-etf" href="etfs.html">ETFs</a>
+    <a id="menu-gic" href="gics.html">GICs</a>
+  </nav>
+  </div>
+
+  <!-- The weather, right on the sky. weather.js fills it in. -->
+  <section id="weather" aria-label="Weather"></section>
+
+  <!-- Everything below sits on a dark glass panel, so it is easy to read. -->
+  <div class="page glass">
+
+  <!-- The filter and the CAD / USD switch. The buttons come from shared.js. -->
+  <div class="controls" id="controls"></div>
+
+  <!-- This one page is used for every stock, ETF and GIC.
+       info.js reads the end of the web address to know which one to show. -->
+  <main>
+
+    <!-- The four buttons, at the top center -->
+    <div class="buttons center" id="topic-buttons"></div>
+
+    <!-- What a button shows. It stays hidden until you click one. -->
+    <section class="topic" id="topic" hidden></section>
+
+    <header>
+      <h1 id="name"></h1>
+      <p id="company"></p>
+      <p id="currency-note"></p>
+    </header>
+
+    <!-- The background, in plain words. info.js fills it in. -->
+    <section class="background" id="background" hidden></section>
+
+    <!-- info.js adds the boxes that fit: a chart for a stock, sums for a GIC. -->
+    <div class="columns" id="boxes"></div>
+
+  </main>
+
+  <footer>
+    <p>This site is for information only. It is not financial advice.</p>
+    <p>This page loads from TradingView and Wikipedia, which can see which companies are viewed.</p>
+    <p>Prices can be delayed. Prices, charts and news come from
+      <a href="https://www.tradingview.com/">TradingView</a>. Company facts come from
+      <a href="https://en.wikipedia.org/">Wikipedia</a>, shared under
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and can be incomplete or out of date.</p>
+    <p>The background follows the weather in the place you choose. That place is saved only in your browser and sent to
+      <a href="https://open-meteo.com/">Open-Meteo</a>, which provides the weather. City names come from <a href="https://www.geonames.org/">GeoNames</a>.</p>
+  </footer>
+
+  </div>
+
+</body>
+</html>
