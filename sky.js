@@ -18,6 +18,17 @@ for (const canvas of [weatherPicture, skyPicture]) {
 // What the sky looks like now, and what it is slowly changing to.
 // day: 0 is night, 1 is day. warm: 1 is the color of sunrise and sunset.
 // clouds, dark, fog, rain, snow and storm all go from 0 (none) to 1 (a lot).
+// The top of the page is see-through. It gets its own copy of the sky, in exactly the
+// same place, so you see the weather there but not the cards that slide under it.
+const topBox = document.createElement("div");
+topBox.className = "top-sky";
+const topPicture = document.createElement("canvas");
+topPicture.setAttribute("aria-hidden", "true");
+topBox.append(topPicture);
+document.querySelector(".top").prepend(topBox);
+const topPen = topPicture.getContext("2d");
+let topHeight = 0;
+
 const calmSky = { day: 1, warm: 0, clouds: 0.3, dark: 0, fog: 0, rain: 0, snow: 0, storm: 0, wind: 10 };
 let sky = { ...calmSky };
 let nextSky = { ...calmSky };
@@ -221,6 +232,13 @@ function fitSky() {
   skyPicture.width = Math.round(skyWidth * detail);
   skyPicture.height = Math.round(skyHeight * detail);
 
+  // As tall as the top of the page before you scroll. style.css knows how tall that is.
+  topHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--top-height"));
+  topPicture.width = weatherPicture.width;
+  topPicture.height = Math.round(topHeight * sharp);
+  topPicture.style.width = skyPicture.clientWidth + "px";
+  topPicture.style.height = topHeight + "px";
+
   const area = (skyWidth * skyHeight) / 1000000;
   stars = [];
   for (let i = 0; i < 260 * area + 60; i++) {
@@ -417,6 +435,16 @@ function drawSky(seconds) {
     chip.uniform1f(dials.flash, flash);
     chip.uniform1f(dials.flashPlace, flashPlace);
     chip.drawArrays(chip.TRIANGLES, 0, 3);
+  }
+  drawTop();
+}
+
+// Copies the strip of sky behind the top.
+function drawTop() {
+  topPen.clearRect(0, 0, topPicture.width, topPicture.height);
+  for (const picture of skyWorks ? [skyPicture, weatherPicture] : [weatherPicture]) {
+    const strip = picture.height * topHeight / skyPicture.clientHeight;
+    topPen.drawImage(picture, 0, 0, picture.width, strip, 0, 0, topPicture.width, topPicture.height);
   }
 }
 

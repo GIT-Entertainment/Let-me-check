@@ -64,15 +64,27 @@ body {
   backdrop-filter: blur(24px) saturate(1.4);
 }
 
-/* The band across the top of every page. It stays there while you scroll. */
+/* The band across the top of every page. It stays there while you scroll.
+   It looks see-through, because it has its own copy of the sky behind the words. */
 .top {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 5;
-  border-width: 0 0 1px;
-  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--page); /* only seen if the moving sky can't be shown */
+}
+
+.top-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.top-sky canvas {
+  display: block;
 }
 
 .top-row {
@@ -315,7 +327,6 @@ nav {
   justify-content: center;
   gap: 16px;
   border-top: 1px solid var(--line);
-  background-color: var(--card);
 }
 
 nav a {
@@ -348,7 +359,6 @@ nav a[aria-current="page"] {
   align-items: center;
   gap: 16px;
   padding: 0 28px;
-  background-color: rgba(14, 28, 50, 0.86);
 }
 
 .small .top-row {
@@ -359,7 +369,6 @@ nav a[aria-current="page"] {
   order: 1;
   gap: 4px;
   border-top: 0;
-  background-color: transparent;
 }
 
 .small .corner {
