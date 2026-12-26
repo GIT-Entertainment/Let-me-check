@@ -2,7 +2,7 @@
 
 Pre-investment reports: plain-language background on stocks, ETFs and GICs, for people who don't day trade.
 
-Visit it at https://git-entertainment.github.io/Let-me-check/
+Visit it at https://letmecheck.ca
 
 - `index.html`, `etfs.html`, `gics.html`: the three main pages
 - `info.html`: the page for one stock, ETF or GIC
