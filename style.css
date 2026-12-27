@@ -948,8 +948,8 @@ nav a {
   height: 220px;
 }
 
-/* A converted price needs a little more room, so its line stays above TradingView's logo. */
-.card.converted .price {
+/* These boxes need a little more room, so their line stays above TradingView's logo. */
+.card.logo-left .price {
   height: 246px;
 }
 
@@ -969,9 +969,43 @@ nav a {
   clip-path: polygon(0 0, calc(100% - 64px) 0, calc(100% - 64px) 160px, 100% 160px, 100% 100%, 0 100%);
 }
 
-/* When a price is converted, TradingView's logo is at the bottom left instead. */
-.card.converted > a::after {
+/* In the boxes for converted and after-hours prices, TradingView's logo is at the bottom left. */
+.card.logo-left > a::after {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 50px), 64px calc(100% - 50px), 64px calc(100% - 120px), 0 calc(100% - 120px));
+}
+
+/* The night look: a dark blue sky with small stars, while the card's market is closed.
+   Each line that starts with radial-gradient is one star: its size, then where it is.
+   They stay near the edges, away from the words and numbers. */
+.card.night {
+  background:
+    radial-gradient(1.2px 1.2px at 93% 5%, #fff, transparent),
+    radial-gradient(1px 1px at 78% 1.5%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.6px 1.6px at 96% 24%, rgba(200, 222, 255, 0.95), transparent),
+    radial-gradient(1px 1px at 98% 36%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.3px 1.3px at 90% 39%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 97% 47%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1.4px 1.4px at 95% 58%, rgba(200, 222, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 2% 40%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.2px 1.2px at 3% 66%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 55% 2%, rgba(255, 255, 255, 0.7), transparent),
+    linear-gradient(180deg, rgba(5, 9, 30, 0.86), rgba(20, 28, 68, 0.78) 70%, rgba(38, 42, 92, 0.74));
+}
+
+/* The small moon and note under a line that includes after-hours trading */
+.card .after-hours {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.after-hours::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+  border-radius: 50%;
+  box-shadow: inset -3px -2px 0 0 #ffe9a8;
 }
 
 .card:hover {

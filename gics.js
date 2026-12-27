@@ -248,6 +248,7 @@ function startGicEditor(currency) {
 function makeStarterCard(gic) {
   const card = make("div");
   card.className = "card";
+  card.classList.toggle("night", isClosed("toronto")); // the same night look as the other pages
 
   const link = make("a", gic.bank);
   link.href = "info.html?type=gic&id=" + encodeURIComponent(gic.bank);
@@ -315,3 +316,10 @@ addChoice("GICs in", "gicCurrency", gicChoices, showAllGics);
 addChoice("Show all amounts in", "money", moneyChoices, showAllGics);
 showRates();
 showAllGics();
+
+// The cards change their look when the Toronto market opens or closes.
+function showNight() {
+  for (const card of document.querySelectorAll(".card")) card.classList.toggle("night", isClosed("toronto"));
+}
+showNight();
+document.addEventListener("market-change", showNight);
