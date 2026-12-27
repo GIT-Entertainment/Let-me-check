@@ -417,7 +417,6 @@ function showStockOrFund() {
 
   showNews(); // see news.js
 
-  if (!isFund) showMoreNumbers(exactSymbol());
   showPrice();
 }
 
@@ -435,7 +434,7 @@ function showPrice() {
     notes.push("This is the Toronto version, usually called a CDR. It stands for a small part of one share, so its price is lower.");
   }
   if (needsConverting(currency)) {
-    notes.push("It is converted from " + currency + ", because you chose " + chosen.money + " on the list page." + (isFund ? "" : " Company numbers further down are not converted."));
+    notes.push("It is converted from " + currency + ", because you chose " + chosen.money + " on the list page." + (isFund ? "" : " The numbers under Earnings and Dividends are not converted."));
   }
   find("company").textContent = niceName(version) + (shortNotes[id] ? " · " + shortNotes[id] : "");
   find("currency-note").textContent = notes.join(" ");
@@ -513,35 +512,6 @@ function savedName() {
   } catch (error) {
     return "";
   }
-}
-
-// Company numbers stay closed until you ask, with the words explained.
-function showMoreNumbers(symbolForChart) {
-  const words = [
-    ["Market capitalization", "What the whole company is worth: the price of one share times the number of shares."],
-    ["P/E ratio", "The share price compared with a year of profit per share. A high number means people pay a lot for each dollar of profit."],
-    ["Total revenue", "All the money that came in, before paying any costs."],
-    ["Net margin", "How much of every $100 of sales is left as profit. 20% means $20."],
-    ["TTM", "Short for trailing twelve months: the last 12 months."],
-    ["B and T", "Billion and trillion."],
-  ];
-  const part = make("details");
-  part.append(make("summary", "Company numbers, with the words explained"));
-  const list = make("ul");
-  for (const [word, meaning] of words) {
-    const item = make("li");
-    item.append(make("strong", word), ": " + meaning);
-    list.append(item);
-  }
-  const box = make("div");
-  box.className = "box";
-  part.append(list, box);
-  part.addEventListener("toggle", function () {
-    if (part.open && !box.hasChildNodes()) {
-      showWidget(box, "financials", { symbol: symbolForChart, displayMode: "regular" });
-    }
-  });
-  find("boxes").after(part);
 }
 
 // Takes out the "how to say it" part, such as (/ɛn.ˈvɪd.i.ə/, en-VID-ee-ə).
