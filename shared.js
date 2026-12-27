@@ -67,7 +67,7 @@ const chosen = {
 };
 
 const marketChoices = { "": "All", toronto: "Toronto (TSX)", us: "New York (NYSE, Nasdaq)" };
-const gicChoices = { "": "All", CAD: "CAD", USD: "USD" };
+const gicChoices = { "": "All", CAD: "Canadian", USD: "American" };
 const moneyChoices = { "": "Original currency", CAD: "CAD", USD: "USD" };
 
 // Adds one row of buttons, such as All / Toronto / New York.

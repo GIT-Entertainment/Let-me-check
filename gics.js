@@ -313,8 +313,10 @@ suggest(find("bank"), function (text) {
 });
 startGicEditor("CAD");
 startGicEditor("USD");
-addChoice("GICs in", "gicCurrency", gicChoices, showAllGics);
-addChoice("Show all amounts in", "money", moneyChoices, showAllGics);
+// The first row chooses which GICs you see. The second only changes the currency of the
+// dollar amounts. The words in front of the buttons say so, also on a phone.
+addChoice("Show GICs", "gicCurrency", gicChoices, showAllGics);
+addChoice("Amounts in", "money", { ...moneyChoices, "": "Original" }, showAllGics);
 showRates();
 showAllGics();
 

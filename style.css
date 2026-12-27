@@ -753,7 +753,7 @@ button.plus:hover,
 }
 
 @media (min-width: 801px) and (max-width: 900px) {
-  .choice span {
+  body:has(#edit-button) .choice span {
     display: none;
   }
 }
@@ -2203,6 +2203,11 @@ footer {
   .choice[aria-label="Sold in"] span,
   .choice[aria-label^="Show all"] span {
     display: none;
+  }
+
+  /* On the GICs page the words stay, and the buttons of both rows start at the same place. */
+  .choice span {
+    min-width: 68px;
   }
 
   .tools {
