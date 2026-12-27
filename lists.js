@@ -616,52 +616,52 @@ const otherVersions = {
 // last in the lists, because we never guess a rate.
 const bankGics = [
   {
-    bank: "RBC", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-26",
+    bank: "RBC", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-27",
     note: "Canada's largest bank. From $1,000.",
     page: "https://www.rbcroyalbank.com/investments/gic-rates.html",
   },
   {
-    bank: "TD", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-26",
+    bank: "TD", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-27",
     note: "A large bank with many branches. From $1,000.",
     page: "https://www.td.com/ca/en/personal-banking/personal-investing/products/gic/non-cashable-gic/what-td-offers",
   },
   {
-    bank: "EQ Bank", currency: "CAD", rate: 3.80, years: 1, checked: "2026-12-26",
+    bank: "EQ Bank", currency: "CAD", rate: 3.80, years: 1, checked: "2026-12-27",
     note: "An online bank with no branches.",
     page: "https://www.eqbank.ca/rates",
   },
   {
-    bank: "Marcus", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-26",
+    bank: "Marcus", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-27",
     note: "The online bank of Goldman Sachs. From $500.",
     page: "https://www.marcus.com/us/en/savings/high-yield-cds/cd-rates",
   },
   {
-    bank: "Ally Bank", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-26",
+    bank: "Ally Bank", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-27",
     note: "An online bank. No minimum amount.",
     page: "https://www.ally.com/bank/high-yield-cd/",
   },
   {
-    bank: "Capital One", currency: "USD", rate: 4.70, years: 1, checked: "2026-12-26",
+    bank: "Capital One", currency: "USD", rate: 4.70, years: 1, checked: "2026-12-27",
     note: "A large American bank. No minimum amount.",
     page: "https://www.capitalone.com/bank/cds/online-cds/",
   },
   {
-    bank: "Scotiabank", currency: "CAD", rate: 2.45, years: 1, checked: "2026-12-26",
+    bank: "Scotiabank", currency: "CAD", rate: 2.45, years: 1, checked: "2026-12-27",
     note: "A large bank with many branches. From $500.",
     page: "https://www.scotiabank.com/ca/en/personal/rates-prices/gic-rates.html",
   },
   {
-    bank: "National Bank", currency: "CAD", rate: 3.35, years: 1, checked: "2026-12-26",
+    bank: "National Bank", currency: "CAD", rate: 3.35, years: 1, checked: "2026-12-27",
     note: "A large bank based in Montreal.",
     page: "https://www.nbc.ca/personal/savings-investments/gic/non-redeemable.html",
   },
   {
-    bank: "Tangerine", currency: "CAD", rate: 3.75, years: 1, checked: "2026-12-26",
+    bank: "Tangerine", currency: "CAD", rate: 3.75, years: 1, checked: "2026-12-27",
     note: "An online bank that belongs to Scotiabank.",
     page: "https://www.tangerine.ca/en/personal/invest/guaranteed-investments/gic",
   },
   {
-    bank: "Oaken", currency: "CAD", rate: 3.95, years: 1, checked: "2026-12-26",
+    bank: "Oaken", currency: "CAD", rate: 3.95, years: 1, checked: "2026-12-27",
     note: "The online savings brand of Home Trust. From $100.",
     page: "https://www.oaken.com/en/rates",
   },
@@ -681,12 +681,12 @@ const bankGics = [
     page: "https://www.simplii.com/en/rates/gic-rates.html",
   },
   {
-    bank: "Citi", currency: "USD", rate: 4.50, years: 1, checked: "2026-12-26",
+    bank: "Citi", currency: "USD", rate: 4.50, years: 1, checked: "2026-12-27",
     note: "A large American bank. From $500.",
     page: "https://www.citi.com/banking/current-interest-rates/cd?type=fixed-rate-cd",
   },
   {
-    bank: "Sallie Mae", currency: "USD", rate: 4.65, years: 1, checked: "2026-12-26",
+    bank: "Sallie Mae", currency: "USD", rate: 4.65, years: 1, checked: "2026-12-27",
     note: "Best known for student loans. From $2,500.",
     page: "https://www.salliemae.com/savings/certificates-of-deposit/",
   },
