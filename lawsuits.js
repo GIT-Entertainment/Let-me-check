@@ -264,6 +264,125 @@ const officialLawsuits = {
         "Belgium's customs office says Nike paid too little tax on products it brought in, starting in its 2018 business year. Nike disagrees. It says a loss could be large, and that a decision could take several years."],
     ],
   },
+  "TSX:QSR": {
+    filed: "2026-10-29", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1618756/000161875626000056/qsr-20260930.htm",
+    cases: [
+      ["Burger King workers", "Open",
+        "Former workers sued over a rule that stopped Burger King restaurants from hiring each other's staff. They say it broke competition law. Talks to settle failed in March 2026."],
+      ["The purchase of Carrols", "Settlement agreed, waiting for the court's approval",
+        "Former owners of Carrols, a large restaurant operator, sued in October 2024 over how Restaurant Brands bought the company. The two sides agreed to settle in July 2026."],
+    ],
+  },
+  "TSX:L": {
+    filed: "2026-11-18", through: "2026-10-10",
+    report: "https://dis-prod.assetful.loblaw.ca/content/dam/loblaw-companies-limited/creative-assets/loblaw-ca/investor-relations-reports/annual/2026/LCL_Q3%202026_RTS.pdf",
+    cases: [
+      ["Opioid medicines", "Open in some provinces",
+        "British Columbia sued many companies, including two owned by Loblaw, for the cost of the opioid crisis. A trial is planned for February 2028. Similar cases are open in Alberta and Saskatchewan. Loblaw says they have no merit."],
+      ["Shoppers Drug Mart store owners", "Mostly decided in Shoppers' favour",
+        "Store owners said Shoppers broke its contract with them. Courts turned down most of their claims, but found that Shoppers kept some money from drug makers that it should have passed on."],
+    ],
+  },
+  "NYSE:MCD": {
+    filed: "2026-11-06", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm",
+    opening: "This report says nothing major has changed since McDonald's yearly report from February 2026, which we link to below. That report names no single big case. It lists common kinds of claims, from restaurant owners, suppliers, workers and customers, and says McDonald's does not expect them to do serious harm.",
+    cases: [],
+  },
+  "NYSE:KO": {
+    filed: "2026-10-28", through: "2026-10-02",
+    report: "https://www.sec.gov/Archives/edgar/data/21344/000162828026067844/ko-20261002.htm",
+    cases: [
+      ["US taxes", "Coca-Cola is appealing",
+        "The US tax office says Coca-Cola paid too little tax for 2007 to 2009. A tax court mostly agreed. Coca-Cola paid $6.0 billion in 2024 and wants it back. An appeals court heard the case in June 2026, and the report gives no decision yet."],
+    ],
+  },
+  "NASDAQ:PEP": {
+    filed: "2026-10-08", through: "2026-09-05",
+    report: "https://www.sec.gov/Archives/edgar/data/77476/000007747626000048/pep-20260905.htm",
+    cases: [
+      ["Plastic waste", "Two dismissed and on appeal, two open",
+        "New York State, Baltimore, Los Angeles County and the US Virgin Islands sued over plastic pollution. Courts dismissed the New York case in 2024 and the last part of the Baltimore case in July 2026. PepsiCo does not expect serious harm."],
+    ],
+  },
+  "NASDAQ:SBUX": {
+    filed: "2026-11-12", through: "2026-09-27",
+    report: "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm",
+    opening: "Starbucks names no single big case. It says it faces lawsuits about unions, jobs, injuries to customers, shareholders and consumer claims, and that it does not expect any of them to do serious harm.",
+    cases: [],
+  },
+  "NASDAQ:TSLA": {
+    filed: "2026-10-22", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm",
+    cases: [
+      ["Deadly Autopilot crash in 2019", "Tesla lost, and is appealing",
+        "In August 2025 a jury said Tesla was one third to blame for a crash in Florida. Tesla was ordered to pay its share of $129 million for the harm done, plus $200 million as a punishment."],
+      ["What Tesla said about self-driving", "Open",
+        "Car buyers say Tesla made its driving technology sound better than it is. In October 2026 an appeals court ruled that one case can't go on as a group lawsuit in its current form. Another began in June 2026."],
+      ["Investors, from 2025", "Open",
+        "Investors say Tesla misled them about Autopilot, Full Self-Driving and Robotaxi. Tesla asked the court in April 2026 to dismiss the case."],
+      ["Treatment of workers", "Open",
+        "California's civil rights office sued over race discrimination and harassment at Tesla, and a trial began in September 2026. A US government office has a similar case."],
+      ["Shareholders against Tesla's leaders", "Dismissed, and the shareholders are appealing",
+        "Shareholders sued directors on the company's behalf over Elon Musk's other companies, X and xAI. A court dismissed the lawsuits in April 2026."],
+      ["Government questions", "Ongoing",
+        "US safety, financial and justice authorities have asked for information about crashes, driving technology and other topics. Tesla says no ongoing investigation has found wrongdoing, as far as it knows."],
+    ],
+  },
+  "NYSE:F": {
+    filed: "2026-10-29", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/37996/000003799626000191/f-20260930.htm",
+    cases: [
+      ["Versata software", "Ford lost in part, and part goes back to trial",
+        "A jury decided in 2022 that Ford broke its contract and used Versata's trade secrets. In May 2026 an appeals court brought back $82 million of the award, and ordered a new trial over how much the trade secrets were worth."],
+      ["Gearboxes in Australia", "Ford lost, and the amount is not decided",
+        "Owners of Focus, Fiesta and EcoSport cars sued over faulty automatic gearboxes. A trial in September 2026 looked at how much Ford should pay."],
+      ["Taxes in Brazil", "Ford is appealing",
+        "Tax authorities say Ford owes tax linked to its old factory in Bahia. Ford has put up about $400 million as security, and thinks the chance of losing is remote."],
+      ["Mustang fire", "Finished, Ford lost",
+        "A jury awarded $103 million to the owner of a 2016 Mustang that caught fire. Ford's last appeal failed in September 2026, and it has paid."],
+    ],
+  },
+  "NYSE:UBER": {
+    filed: "2026-11-04", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm",
+    cases: [
+      ["Are drivers employees? California", "Open",
+        "California sued in May 2020 and says drivers should have been treated as employees. Voters changed the law in November 2020, so the case is only about the time before that."],
+      ["Are drivers employees? Switzerland and France", "Uber is fighting the decisions",
+        "Swiss courts treated drivers and food couriers as employees. Authorities in both countries want Uber to pay into social security."],
+      ["New Jersey job insurance", "Open",
+        "New Jersey says Uber owes money to its job loss insurance for 2019 to 2023. Uber already paid for 2014 to 2018."],
+    ],
+  },
+  "TSX:CNR": {
+    filed: "2026-10-30", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/16868/000001686826000041/a2026q3fsnotes.htm",
+    opening: "CN names no single big lawsuit. It says it faces claims over injuries, illness, accidents and damage, and had $277 million set aside for them.",
+    cases: [
+      ["Old industrial site in Illinois", "CN says it is not responsible",
+        "The US environment agency says CN could have to help pay to clean up a former zinc plant. CN gave its answer in August 2025, and nothing new had happened by October 2026."],
+    ],
+  },
+  "TSX:CP": {
+    filed: "2026-10-29", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/16875/000001687526000033/cp-20260930.htm",
+    cases: [
+      ["Lac-Mégantic train disaster, 2013", "CPKC won, and the last steps are being finished",
+        "Quebec, residents and insurers sued over the accident, which involved another railway's train. Courts found CPKC was not the cause. In May 2026 the Supreme Court of Canada refused to hear an appeal."],
+      ["Land sale in Calgary", "A new trial is ordered",
+        "A court had told CPKC and Alberta to pay a property developer $165 million plus interest. In July 2025 an appeals court set that aside and ordered a new trial."],
+      ["Taxes in Mexico", "CPKC is appealing",
+        "Mexico's tax office wants about $528 million for 2014, including interest and penalties. CPKC expects to win. It also asked for an international panel to decide, in March 2026."],
+    ],
+  },
+  "TSX:AC": {
+    filed: "2026-10-29", through: "2026-09-30",
+    report: "https://content.presspage.com/uploads/3167/43d7de7b-0a28-4e05-a60a-6dd5288d4e50/q32026aircanadaconsolidatedfinancialstatementsnotes-english.pdf",
+    opening: "Air Canada's report names no lawsuit. It says the airline set aside $28 million in the spring of 2026 for a legal matter, plus $41 million in interest, but does not say what it is about.",
+    cases: [],
+  },
 };
 
 // After this many days a newer report is probably out.
