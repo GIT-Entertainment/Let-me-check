@@ -32,18 +32,18 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=0ce8fbbd">
+  <link rel="stylesheet" href="style.css?v=8322b55c">
   <!-- These files do the work. "defer" means: run them once the page is ready. -->
-  <script src="lists.js?v=0ce8fbbd" defer></script>
-  <script src="shared.js?v=0ce8fbbd" defer></script>
-  <script src="search.js?v=0ce8fbbd" defer></script>
-  <script src="my-lists.js?v=0ce8fbbd" defer></script>
-  <script src="search-box.js?v=0ce8fbbd" defer></script>
-  <script src="suggest.js?v=0ce8fbbd" defer></script>
-  <script src="sky.js?v=0ce8fbbd" defer></script>
-  <script src="weather.js?v=0ce8fbbd" defer></script>
-  <script src="market-hours.js?v=0ce8fbbd" defer></script>
-  <script src="tracker.js?v=0ce8fbbd" defer></script>
+  <script src="lists.js?v=8322b55c" defer></script>
+  <script src="shared.js?v=8322b55c" defer></script>
+  <script src="search.js?v=8322b55c" defer></script>
+  <script src="my-lists.js?v=8322b55c" defer></script>
+  <script src="search-box.js?v=8322b55c" defer></script>
+  <script src="suggest.js?v=8322b55c" defer></script>
+  <script src="sky.js?v=8322b55c" defer></script>
+  <script src="weather.js?v=8322b55c" defer></script>
+  <script src="market-hours.js?v=8322b55c" defer></script>
+  <script src="tracker.js?v=8322b55c" defer></script>
 </head>
 
 <body class="stocks">
@@ -111,7 +111,7 @@
   <div class="controls" id="controls"></div>
 
   <!-- Opens the part where you change the list. On a phone it goes beside "My Watch List". -->
-  <button id="edit-button" class="edit-button" type="button" aria-expanded="false" aria-controls="editor">Edit Watch List</button>
+  <button id="edit-button" class="edit-button" type="button" aria-expanded="false" aria-controls="editor" aria-label="Edit: My Watch List">Edit</button>
   </div>
 
   <main>
@@ -124,7 +124,7 @@
 
     <!-- One card for each. tracker.js makes the cards. Click one to open its page. -->
     <section>
-      <!-- On a phone, tracker.js puts the Edit Watch List button here, beside the name. -->
+      <!-- On a phone, tracker.js puts the Edit button here, beside the name. -->
       <div id="list-head" class="list-head">
         <!-- The green category button shows which list this is, so only people who
              use a screen reader need its name here. tracker.js fills it in. -->
@@ -140,7 +140,7 @@
         </div>
       </div>
 
-      <!-- Hidden until you press Edit Watch List -->
+      <!-- Hidden until you press Edit -->
       <!-- Three parts: the search, adding by symbol, and the list. style.css puts them side by side. -->
       <div id="editor" class="editor" hidden>
         <div class="edit-search">

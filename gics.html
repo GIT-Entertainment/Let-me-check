@@ -29,17 +29,17 @@
   <!-- The picture on an iPhone's home screen, when someone saves the website there -->
   <link rel="apple-touch-icon" href="phone-icon.png">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=0ce8fbbd">
-  <script src="lists.js?v=0ce8fbbd" defer></script>
-  <script src="shared.js?v=0ce8fbbd" defer></script>
-  <script src="search.js?v=0ce8fbbd" defer></script>
-  <script src="my-lists.js?v=0ce8fbbd" defer></script>
-  <script src="search-box.js?v=0ce8fbbd" defer></script>
-  <script src="suggest.js?v=0ce8fbbd" defer></script>
-  <script src="sky.js?v=0ce8fbbd" defer></script>
-  <script src="weather.js?v=0ce8fbbd" defer></script>
-  <script src="market-hours.js?v=0ce8fbbd" defer></script>
-  <script src="gics.js?v=0ce8fbbd" defer></script>
+  <link rel="stylesheet" href="style.css?v=8322b55c">
+  <script src="lists.js?v=8322b55c" defer></script>
+  <script src="shared.js?v=8322b55c" defer></script>
+  <script src="search.js?v=8322b55c" defer></script>
+  <script src="my-lists.js?v=8322b55c" defer></script>
+  <script src="search-box.js?v=8322b55c" defer></script>
+  <script src="suggest.js?v=8322b55c" defer></script>
+  <script src="sky.js?v=8322b55c" defer></script>
+  <script src="weather.js?v=8322b55c" defer></script>
+  <script src="market-hours.js?v=8322b55c" defer></script>
+  <script src="gics.js?v=8322b55c" defer></script>
 </head>
 
 <body class="gics">
@@ -106,17 +106,17 @@
 
   <main>
 
-    <!-- Two lists, side by side on a wide window. Each has its own Edit Watch List button.
+    <!-- Two lists, side by side on a wide window. Each has its own Edit button.
          The banks are in lists.js, and gics.js makes the cards. -->
     <div class="card-groups">
       <section id="starters-cad">
         <div class="group-head">
           <h2>Canadian GICs</h2>
-          <button class="edit-button" type="button" aria-expanded="false" aria-controls="editor-cad">Edit Watch List</button>
+          <button class="edit-button" type="button" aria-expanded="false" aria-controls="editor-cad">Edit</button>
         </div>
         <p class="hint">Each lasts 1 year, and you can't take the money out early.</p>
 
-        <!-- Hidden until you press Edit Watch List -->
+        <!-- Hidden until you press Edit -->
         <div id="editor-cad" class="editor" hidden>
           <div class="edit-search">
             <!-- Every GIC shows under the box when you click it, highest rate first. -->
@@ -146,11 +146,11 @@
       <section id="starters-usd">
         <div class="group-head">
           <h2>American GICs, called CDs</h2>
-          <button class="edit-button" type="button" aria-expanded="false" aria-controls="editor-usd">Edit Watch List</button>
+          <button class="edit-button" type="button" aria-expanded="false" aria-controls="editor-usd">Edit</button>
         </div>
         <p class="hint">Each lasts 1 year. You usually need a US address and a US Social Security number.</p>
 
-        <!-- Hidden until you press Edit Watch List -->
+        <!-- Hidden until you press Edit -->
         <div id="editor-usd" class="editor" hidden>
           <div class="edit-search">
             <!-- Every GIC shows under the box when you click it, highest rate first. -->

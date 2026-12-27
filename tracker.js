@@ -174,7 +174,7 @@ function showCards() {
     "Not shown, because we have no " + place + " version for " + (missing.length === 1 ? "it: " : "them: ") + missing.join(", ").replace(/\.$/, "") + ".";
 }
 
-// The part that opens with the Edit Watch List button: each stock with a Remove button.
+// The part that opens with the Edit button: each stock with a Remove button.
 function showEditor() {
   find("count").textContent = stocks.length + " of " + maximum + " places used.";
   find("remove-all").disabled = stocks.length === 0;
@@ -405,12 +405,13 @@ find("reset").addEventListener("click", function () {
 });
 
 
-// The Edit Watch List button opens and closes the part where you change the list.
+// The Edit button opens and closes the part where you change the list.
 find("edit-button").addEventListener("click", function () {
   const editor = find("editor");
   editor.hidden = !editor.hidden;
   find("edit-button").setAttribute("aria-expanded", !editor.hidden);
-  find("edit-button").textContent = editor.hidden ? "Edit Watch List" : "Done";
+  find("edit-button").textContent = editor.hidden ? "Edit" : "Done";
+  find("edit-button").setAttribute("aria-label", find("edit-button").textContent + ": My Watch List");
 });
 
 // On a phone the button is beside the name of the list. On a wider

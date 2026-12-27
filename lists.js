@@ -697,7 +697,7 @@ const bankGics = [
   },
 ];
 
-// The GICs you see until you change a list with the Edit Watch List button: this many from each
+// The GICs you see until you change a list with the Edit button: this many from each
 // country, with the highest rates confirmed today or yesterday. my-lists.js picks them.
 const startingGicCount = 3;
 

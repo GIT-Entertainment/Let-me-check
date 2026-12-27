@@ -12,7 +12,7 @@
   --accent: #a5d4ff;
   --on-accent: #10233c;
   --brand: #3ddc97; /* the green in your logo */
-  --strawberry: #d3213f; /* the Edit Watch List button */
+  --strawberry: #d3213f; /* the Edit button */
   --notice: #ffd45e; /* notes that must not be missed */
   --top-height: 142px; /* how tall the top is before you scroll */
   --report-height: 0px; /* on the details pages: the row with the name. info.js measures it. */
@@ -586,7 +586,7 @@ nav a[aria-current="page"] {
   border-top: 1px solid var(--line);
 }
 
-/* A match in the search box at the top or in Edit Watch List: the name, and a plus to add it */
+/* A match in the search box at the top or in the Edit part: the name, and a plus to add it */
 .result {
   display: flex;
   align-items: center;
@@ -696,7 +696,7 @@ button.plus:hover,
   font-size: 13px;
 }
 
-/* A laptop: a little less space, so this and the Edit Watch List button stay in one row. */
+/* A laptop: a little less space, so this and the Edit button stay in one row. */
 @media (min-width: 801px) and (max-width: 1599px) {
   .tools,
   .controls {
@@ -712,7 +712,7 @@ button.plus:hover,
   }
 }
 
-/* Tablets and small windows: Edit Watch List goes beside the search box, like on a phone,
+/* Tablets and small windows: Edit goes beside the search box, like on a phone,
    and the filter and the switch get a row of their own. */
 @media (min-width: 801px) and (max-width: 1400px) {
   body:has(#edit-button) .controls {
@@ -1137,7 +1137,7 @@ button.plus:hover,
 }
 
 /* The top of a list: its name, then the line about the market. On a phone the
-   Edit Watch List button is beside the name, and the line goes under them. */
+   Edit button is beside the name, and the line goes under them. */
 .list-head {
   display: flex;
   flex-wrap: wrap;
@@ -1307,7 +1307,7 @@ button.plus:hover,
   gap: 24px 16px;
 }
 
-/* The heading, with the Edit Watch List button at the right end */
+/* The heading, with the Edit button at the right end */
 .group-head {
   display: flex;
   align-items: center;
@@ -2173,7 +2173,7 @@ footer {
     width: calc(100vw - 50px);
   }
 
-  /* The search box has the first row to itself. Edit Watch List is beside the name of the list. */
+  /* The search box has the first row to itself. Edit is beside the name of the list. */
   #find-form {
     flex-basis: 0;
     min-width: 0;
