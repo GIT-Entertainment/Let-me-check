@@ -1323,6 +1323,11 @@ form label {
   margin-bottom: 8px;
 }
 
+/* Where a lawsuit stands, such as "Settled". Not green, because green means good news. */
+.topic .status {
+  color: var(--accent);
+}
+
 .background {
   margin-bottom: 24px;
 }

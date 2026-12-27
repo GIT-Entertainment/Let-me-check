@@ -293,15 +293,23 @@ async function showTopic(name) {
     box.replaceChildren(make("h2", topic.title), ...topic.parts(), closeButton());
     return;
   }
+  // The official summaries are part of this site, so they show right away. See lawsuits.js.
+  let official = [];
+  if (name === "Lawsuits") {
+    await listedPromise; // for the company's other symbol
+    if (openTopic !== name) return;
+    official = lawsuitParts();
+    if (official.length > 0) box.replaceChildren(make("h2", topic.title), ...official, make("p", "Loading more…"));
+  }
   const company = await companyPromise;
   if (openTopic !== name) return; // you clicked another button while waiting
 
   const found = company && company !== "problem" ? company : null;
   const who = found ? found.name : gic ? gic.bank : knownName() || symbol + (isFund ? " ETF" : " stock");
-  const parts = [make("h2", topic.title)];
+  const parts = [make("h2", topic.title), ...official];
 
   if (company === "problem") {
-    parts.push(make("p", "The company facts could not load. Check your internet connection, wait a minute, then refresh."));
+    parts.push(make("p", (official.length > 0 ? "Wikipedia" : "The company facts") + " could not load. Check your internet connection, wait a minute, then refresh."));
   } else if (!found) {
     parts.push(make("p", "No Wikipedia page was found for this one, so here are news links instead."));
   } else if (type !== "stock") {
@@ -313,7 +321,11 @@ async function showTopic(name) {
   if (name === "Investors" && type === "stock") parts.push(yahooLink("See the biggest shareholders on Yahoo Finance", "holders"));
   if (name === "Investments" && isFund) parts.push(yahooLink("See what is inside this fund on Yahoo Finance", "holdings"));
 
+  // What Wikipedia says. With an official summary above it, it stays closed until you ask.
+  const allParts = parts;
   if (found) {
+    const parts = official.length > 0 ? [] : allParts;
+    if (name === "Lawsuits") parts.push(make("p", "The rest comes from Wikipedia. We have not checked it against official records."));
     const facts = topic.fact ? factRow(found.page, topic.fact) : [];
     if (facts.length > 0) {
       parts.push(make("h3", topic.factTitle));
@@ -351,9 +363,14 @@ async function showTopic(name) {
     if (facts.length + sections.length + sentences.length === 0) {
       parts.push(make("p", "Wikipedia has nothing about this for " + who + ". The links above are the best place to look."));
     }
+    if (official.length > 0) {
+      const more = make("details");
+      more.append(make("summary", "More from Wikipedia, including older cases"), ...parts);
+      allParts.push(more);
+    }
   }
 
-  box.replaceChildren(...parts, closeButton());
+  box.replaceChildren(...allParts, closeButton());
 }
 
 function closeButton() {
