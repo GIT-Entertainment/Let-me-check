@@ -1023,6 +1023,32 @@ const officialLawsuits = {
         "Xcel's Colorado company agreed to pay $640 million over the Marshall Fire. It did not admit fault, and all the settlements were signed by September 2026."],
     ],
   },
+  "TSX:ATD": {
+    filed: "2026-06-22", through: "2026-04-26", yearly: true,
+    report: "https://corporate.couche-tard.com/image/2026+AIF+-+April+26+2026+-+EN.pdf",
+    opening: "The report names no single lawsuit. It says the company faces a number of cases that are normal for a retailer, including class actions, and does not believe that losing them would do serious harm to its finances.",
+    cases: [],
+  },
+  "TSX:ATZ": {
+    filed: "2026-05-07", through: "2026-03-01", yearly: true,
+    report: "https://s21.q4cdn.com/489771965/files/doc_financials/2026/q4/Aritzia-Inc-2026-AIF-Final.pdf",
+    opening: "The report says the company does not know of any lawsuit, open or threatened, that would be important to investors.",
+    cases: [],
+  },
+  "TSX:MRU": {
+    filed: "2026-12-11", through: "2026-09-26", yearly: true,
+    report: "https://corpo.metro.ca/userfiles/file/PDF/Rapport-Annuel/2026/en/annual_report_2026_EN.pdf",
+    cases: [
+      ["Bread prices", "Open",
+        "Class actions followed a Competition Bureau investigation, begun in 2017, into how bread is supplied and sold. It involves several suppliers and stores. Metro says it does not believe it broke the law, and is fighting the cases."],
+      ["Opioid medicines, settled cases", "Settled",
+        "Metro's companies Pro Doc and Jean Coutu were among many sued over opioids. A Quebec settlement was approved in December 2025, and one with British Columbia in November 2026. They did not admit fault."],
+      ["Opioid medicines, other cases", "Open",
+        "Patients, cities and First Nations have filed similar proposed class actions in western Canada. Metro says they have no merit."],
+      ["Jean Coutu pharmacy owners", "Open",
+        "A group of pharmacy owners wants to cancel parts of their contracts, including fees on medicine sales. A Quebec court let the class action go ahead in 2018, and Metro is fighting it."],
+    ],
+  },
 };
 
 // After this many days a newer report is probably out.
