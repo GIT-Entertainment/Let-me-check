@@ -11,6 +11,7 @@ Visit it at https://letmecheck.ca
 - `search.js` and `search-box.js`: the searching, and the search box on the three main pages
 - `my-lists.js`: a visitor's own lists of stocks, ETFs and GICs: reading, saving and adding
 - `suggest.js`: the list of matches under a box while someone types, in Edit List and for bank names
+- `market-hours.js`: the line that says if the stock markets are open, with their holidays. Add Toronto's new holidays every December.
 - `money.js`: the Earnings and Dividends buttons on the details pages
 - `dividends.js`: past dividend payments, from official announcements
 - `fund.js` and `fund-numbers.js`: the fee, size, payouts and biggest holdings on the ETF pages, from the fund companies' own pages

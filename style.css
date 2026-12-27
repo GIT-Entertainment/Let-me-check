@@ -908,6 +908,14 @@ nav a {
   background-color: #1b3354;
 }
 
+#market-line {
+  margin-bottom: 8px;
+}
+
+#market-line:empty {
+  display: none;
+}
+
 #scroll-note {
   margin: 8px 0 0;
   color: var(--quiet);
