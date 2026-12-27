@@ -18,10 +18,11 @@ function categoryStorageName(type = pageKind) {
 // ---------- 2. REMEMBERING YOUR LISTS ----------
 // The browser keeps your edits in its own storage, on this computer only.
 // Both pages have a "Technology" list, so the ETF ones get a different name.
-// "list-ETFs" is from before ETFs had categories, so older edits are kept.
+// "list-ETFs" is from before ETFs had categories, and the "Most active" list still uses it
+// (it was called "Popular" until December 2026), so older edits are kept.
 function storageName(type = pageKind, name = category) {
   if (type === "stock") return "list-" + name;
-  return name === "Popular" ? "list-ETFs" : "list-etf-" + name;
+  return name === "Most active" ? "list-ETFs" : "list-etf-" + name;
 }
 
 // With nothing in the brackets, this is the list that is open now.
@@ -83,7 +84,7 @@ function bestCategory(item, stock) {
   const all = Object.keys(startingListsOf[item.type]);
   return all.find(function (name) {
     return isOnList(stock, loadList(item.type, name));
-  }) || (all.includes(item.category) ? item.category : all[0]); // for ETFs, the first is Popular
+  }) || (all.includes(item.category) ? item.category : all[0]); // for ETFs, the first is Most active
 }
 
 const listNames = { stock: "Stock list", etf: "ETF list" };
