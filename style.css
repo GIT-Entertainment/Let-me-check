@@ -288,8 +288,58 @@ body:not(.ready) .page > * {
 }
 
 #weather form {
-  flex-wrap: nowrap;
+  display: block;
   margin: 8px 0 12px;
+}
+
+/* The cities under the box, two in a row */
+#place-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#place-results[hidden] {
+  display: none;
+}
+
+#place-results button {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: 4px 12px;
+  line-height: 18px;
+  text-align: left;
+  color: var(--text);
+  border-color: var(--line);
+  background-color: var(--card);
+}
+
+#place-results button > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#place-results button > span {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--quiet);
+}
+
+#place-results button:hover,
+#place-results button:focus-visible {
+  border-color: var(--accent);
+}
+
+#place-results p {
+  grid-column: 1 / -1;
+  padding: 4px 0;
+  font-size: 14px;
+  color: var(--quiet);
 }
 
 #weather label,
@@ -2457,6 +2507,17 @@ html:has(.no-top) {
   backdrop-filter: none;
 }
 
+.typing-sideways .top:has(.strip),
+.typing-sideways .top:has(.strip) .corner-menu {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.typing-sideways #weather form.strip {
+  visibility: visible;
+}
+
+.typing-sideways #weather form.strip,
 .typing-sideways #find-form.strip,
 .typing-sideways .suggest.strip {
   position: fixed;
@@ -2565,3 +2626,24 @@ html:has(.no-top) {
   overflow: auto hidden;
 }
 
+.strip #place-results {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 39px;
+  margin: 0;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+
+.strip #place-results button {
+  flex: none;
+  max-width: 220px;
+  min-height: 0;
+  padding: 0 12px;
+}
+
+.strip #place-results p {
+  align-self: center;
+  white-space: nowrap;
+}

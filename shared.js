@@ -452,6 +452,7 @@ function typeCalmly(input, list) {
       return;
     }
     input.focus({ preventScroll: true });
+    if (input.closest(".top")) return; // the top is always in sight
     const space = input.closest("label") ? 34 : 18; // a box with a word above it needs more
     const goal = window.scrollY + input.getBoundingClientRect().top - smallTop - space;
     window.scrollTo({ top: Math.max(0, goal), behavior: lessMotion.matches ? "auto" : "smooth" });

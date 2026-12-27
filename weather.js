@@ -130,7 +130,8 @@ function showWords(name, temperature, words, more) {
 function choosePlace(newPlace) {
   place = newPlace;
   saveSetting("place", JSON.stringify(place));
-  find("place-results").replaceChildren();
+  find("place-name").value = "";
+  find("place-name").blur(); // closes a phone's keyboard
   find("place-message").textContent = "";
   saveSetting("location-refused", "no");
   showPlaceHeading();
@@ -148,6 +149,7 @@ function showPlaceHeading() {
   else if (place.name === hereName) words = "Look out the window";
   find("place-heading").replaceChildren(...(words ? [make("h2", words)] : []));
   find("place-label").classList.toggle("for-readers", refused); // the heading says it already
+  showCities();
 }
 
 
@@ -194,16 +196,16 @@ function buildChooser() {
   input.id = "place-name";
   input.placeholder = "e.g. Vancouver";
   input.maxLength = 60;
-  input.required = true;
+  input.type = "search";
+  input.autocomplete = "off";
+  input.spellcheck = false;
   label.append(labelWords, input);
-  const search = make("button", "Search");
-  search.type = "submit";
-  form.append(label, search);
-  form.addEventListener("submit", searchPlaces);
-
   const results = make("div");
   results.id = "place-results";
-  results.className = "buttons";
+  form.append(label, results);
+  input.addEventListener("input", showCities);
+  form.addEventListener("submit", chooseFirstCity);
+  typeCalmly(input, results); // in shared.js
   const message = make("p");
   message.id = "place-message";
   message.setAttribute("role", "status");
@@ -218,7 +220,7 @@ function buildChooser() {
   });
   pause.textContent = moving ? "Stop the movement" : "Start the movement";
 
-  menu.append(more, heading, form, results, message, extras);
+  menu.append(more, heading, form, message, extras);
   chooser.append(words, menu);
   find("weather").append(chooser);
   showPlaceHeading();
@@ -234,38 +236,90 @@ function buildChooser() {
   });
 }
 
-async function searchPlaces(event) {
-  event.preventDefault(); // stops the page from reloading
-  const name = find("place-name").value.trim();
-  if (!name) return;
-  const message = find("place-message");
-  find("place-results").replaceChildren();
-  message.textContent = "Searching…";
+// "Québec" and "quebec" are the same to someone who types.
+function plainLetters(text) {
+  return text.normalize("NFD").replace(/[\u0300-\u036f'’.]/g, "").toLowerCase().trim();
+}
+
+let cityTurn = 0; // goes up with each letter, so a slow answer can't replace a newer one
+
+// Shows cities under the box and filters them with every letter. Well-known cities come
+// from cities.js, right away. Smaller places come from Open-Meteo a moment later.
+// An empty box shows six suggestions, but only to someone who didn't share their location.
+async function showCities() {
+  const thisTurn = ++cityTurn;
+  const typed = plainLetters(find("place-name").value);
+  if (!typed) {
+    showCityButtons(readSetting("location-refused") === "yes" ? bigCities.slice(0, 6) : []);
+    return;
+  }
+
+  const starts = bigCities.filter(function ([name]) { return plainLetters(name).startsWith(typed); });
+  const inside = bigCities.filter(function ([name]) { return plainLetters(name).includes(" " + typed); });
+  const known = [...starts, ...inside].slice(0, 6);
+  const askMore = typed.length > 2 && known.length < 6;
+  showCityButtons(known, askMore ? "Searching…" : "No city found. Try one more letter.");
+  if (!askMore) return;
+
+  await new Promise(function (done) { setTimeout(done, 300); }); // wait until they stop typing
+  if (thisTurn !== cityTurn) return;
   try {
-    const answer = await fetch("https://geocoding-api.open-meteo.com/v1/search?count=5&name=" + encodeURIComponent(name));
+    const answer = await fetch("https://geocoding-api.open-meteo.com/v1/search?count=30&name=" + encodeURIComponent(find("place-name").value.trim()),
+      { signal: AbortSignal.timeout(15000) });
     if (!answer.ok) throw new Error("No answer");
-    const cities = (await answer.json()).results || [];
-    if (find("place-name").value.trim() !== name) return; // something else was typed
-    find("place-results").replaceChildren(); // in case Search was clicked twice
-    message.textContent = cities.length === 0 ? "No city found with that name. Check the spelling." : "Which one?";
-    for (const city of cities) {
-      const fullName = [city.name, city.admin1, city.country].filter(Boolean).join(", ");
-      addButton(find("place-results"), fullName, function () {
-        choosePlace({ name: city.name, latitude: city.latitude, longitude: city.longitude });
+    // Only towns and cities, the biggest first. Villages show once their full name is typed.
+    const places = ((await answer.json()).results || []).filter(function (city) {
+      return city.feature_code.startsWith("PPL") && (city.population > 5000 || plainLetters(city.name) === typed);
+    });
+    places.sort(function (a, b) { return (b.population || 0) - (a.population || 0); });
+    const found = places.map(function (city) {
+      return [city.name, [city.admin1, city.country].filter(Boolean).join(", "), city.latitude, city.longitude];
+    });
+    if (thisTurn !== cityTurn) return; // something else was typed
+    const fitting = found.filter(function ([name]) { return plainLetters(name).includes(typed); });
+    const all = [...known];
+    for (const city of fitting.length || known.length ? fitting : found) { // no fit: maybe a spelling mistake
+      const already = all.some(function (other) {
+        return Math.abs(other[2] - city[2]) < 0.3 && Math.abs(other[3] - city[3]) < 0.3;
       });
+      if (!already) all.push(city);
     }
+    showCityButtons(all.slice(0, 6), "No city found with that name. Check the spelling.");
   } catch (error) {
-    message.textContent = "The search could not load. Try again in a minute.";
+    if (thisTurn === cityTurn) showCityButtons(known, "The search could not load. Try again in a minute.");
   }
 }
 
+// note: the words that show when there is no city.
+function showCityButtons(list, note) {
+  const results = find("place-results");
+  results.replaceChildren();
+  for (const [name, where, latitude, longitude] of list) {
+    const button = addButton(results, "", function () {
+      choosePlace({ name, latitude, longitude });
+    });
+    button.append(make("strong", name), make("span", where));
+  }
+  if (list.length === 0 && note) results.append(make("p", note));
+  results.hidden = results.children.length === 0;
+  results.scrollTop = 0;
+  results.scrollLeft = 0;
+}
+
+// Enter chooses the first city.
+function chooseFirstCity(event) {
+  event.preventDefault(); // stops the page from reloading
+  if (find("place-name").value.trim()) find("place-results").querySelector("button")?.click();
+}
+
 // What visitors see if they say no to sharing their location, or if the
-// browser can't find it. The city search is right below these words.
+// browser can't find it: the city search, with six cities to choose from.
 function askForCity() {
   find("place-message").textContent = "";
   saveSetting("location-refused", "yes");
   showPlaceHeading();
-  find("place-name").focus();
+  // On a phone the keyboard would cover the suggestions, so it waits for a tap.
+  if (matchMedia("(pointer: fine)").matches) find("place-name").focus();
 }
 
 // The browser asks the visitor for permission first.
