@@ -1,7 +1,7 @@
 // YOUR STARTING LISTS
 // This is the easiest file to edit. Each line is written as "EXCHANGE:SYMBOL".
 // Each list starts with the 6 most active: the most money changing hands per day,
-// averaged over 30 days, from TradingView's figures on December 26, 2026.
+// averaged over 30 days, from TradingView's figures on December 27, 2026.
 // Where a category has large Canadian names it is 3 from Toronto, then 3 from the US.
 // Funds that multiply the daily moves, and funds that work like savings accounts, are left out.
 // This is not advice on what to buy, and the order changes over time.
