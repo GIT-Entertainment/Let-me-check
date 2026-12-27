@@ -60,7 +60,7 @@ async function loadWeather() {
     return;
   }
 
-  showWords(place.name, "", "", "Checking the weather...");
+  showWords(place.name, "", "", "Checking the weather…");
   try {
     const answer = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + place.latitude +
       "&longitude=" + place.longitude + "&current=temperature_2m,weather_code,is_day,wind_speed_10m" +
@@ -222,7 +222,7 @@ async function searchPlaces(event) {
   if (!name) return;
   const message = find("place-message");
   find("place-results").replaceChildren();
-  message.textContent = "Searching...";
+  message.textContent = "Searching…";
   try {
     const answer = await fetch("https://geocoding-api.open-meteo.com/v1/search?count=5&name=" + encodeURIComponent(name));
     if (!answer.ok) throw new Error("No answer");
@@ -257,7 +257,7 @@ function useMyLocation() {
     return;
   }
   find("dream").replaceChildren();
-  message.textContent = "Waiting for your browser...";
+  message.textContent = "Waiting for your browser…";
   navigator.geolocation.getCurrentPosition(function (position) {
     // One decimal is within about 10 km. That is enough for weather, and more private.
     choosePlace({

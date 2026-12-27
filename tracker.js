@@ -381,9 +381,9 @@ async function findMatches(text) {
   // One line for each country it trades in.
   const rows = [];
   if (found.length === 0) {
-    rows.note = "Nothing found for " + text.trim() + ". Check the spelling, or add it by its symbol.";
+    rows.note = "Nothing found for \u201c" + text.trim() + "\u201d. Check the spelling, or add it by its symbol.";
   } else if (guessed) {
-    rows.note = "Nothing found for " + text.trim() + ". These are spelled almost the same.";
+    rows.note = "Nothing found for \u201c" + text.trim() + "\u201d. These are spelled almost the same.";
   }
   for (const item of found) {
     for (const stock of [item.us, item.toronto]) {

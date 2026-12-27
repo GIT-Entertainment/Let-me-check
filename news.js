@@ -168,7 +168,7 @@ async function showNews() {
     news.replaceChildren(storyList(first));
     if (updated) {
       const time = new Date(updated.time).toLocaleString("en-CA", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-      news.append(make("p", "Last checked " + time + "."));
+      news.append(make("p", "Last checked " + endDot(time)));
     }
   } else {
     news.replaceChildren(make("p", failed ? "The headlines could not load. Refresh the page in a minute, or use the links below." :

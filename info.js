@@ -102,7 +102,7 @@ function tidy(text) {
   return text.replace(/\s+/g, " ").trim();
 }
 
-// Some names already end with a dot, such as "EQB Inc.", so they don't get a second one.
+// Some names and times already end with a dot, such as "EQB Inc." and "8:30 p.m.", so they don't get a second one.
 function endDot(name) {
   return name.endsWith(".") ? name : name + ".";
 }
