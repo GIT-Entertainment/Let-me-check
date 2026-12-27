@@ -72,8 +72,11 @@ function sideBySide(tip, table, words, note, above = []) {
     item.append(make("strong", word + ": "), meaning);
     list.append(item);
   }
+  // The tip goes under the table, so that the tops of both sides are level.
+  const under = make("p", tip);
+  under.className = "hint";
   const left = make("div");
-  left.append(make("h3", "The latest numbers"), make("p", tip), ...table);
+  left.append(make("h3", "The latest numbers"), ...table, under);
   const right = make("div");
   right.append(...above, make("h3", "What the words mean"), list, make("p", note));
   const both = make("div");
@@ -198,7 +201,7 @@ function historyParts(stock) {
   const from = make("p", "From the announcements of ");
   from.className = "hint";
   from.append(outsideLink(known.source[0], known.source[1]).querySelector("a"), ". Checked " + day(known.checked) + ".");
-  return [title, ...(known.note ? [make("p", known.note)] : []), box, from];
+  return [title, box, from, ...(known.note ? [make("p", known.note)] : [])];
 }
 
 // Some companies are private, so nobody outside gets to see these numbers.
