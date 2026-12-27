@@ -21,7 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      # The long code is one exact version of GitHub's checkout tool (v4.4.0), so nobody can swap it.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false # only the last step gets the key that can save files
       - name: Get the headlines saved last time
         run: |
           mkdir ../saved
