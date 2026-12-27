@@ -18,6 +18,7 @@ const places = {
   NASDAQ: "United States",
   NYSE: "United States",
   AMEX: "United States",
+  CBOE: "United States",
   TSX: "Toronto",
   TSXV: "Toronto (small companies)",
 };

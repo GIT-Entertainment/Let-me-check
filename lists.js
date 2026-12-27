@@ -1,6 +1,10 @@
 // YOUR STARTING LISTS
 // This is the easiest file to edit. Each line is written as "EXCHANGE:SYMBOL".
-// These are well-known names to start with, not advice on what to buy.
+// Each list starts with the 6 most active: the most money changing hands per day,
+// averaged over 30 days, from TradingView's figures on December 26, 2026.
+// Where a category has large Canadian names it is 3 from Toronto, then 3 from the US.
+// Funds that multiply the daily moves, and funds that work like savings accounts, are left out.
+// This is not advice on what to buy, and the order changes over time.
 // If you edit a list on the page itself, that version is used instead,
 // until you press "Go back to the starting list".
 
@@ -8,42 +12,42 @@ const maximum = 20; // the most a visitor can have in one list
 const scrollAfter = 6; // a list longer than this gets its own scroll bar
 
 const stockLists = {
-  "AI": ["NASDAQ:NVDA", "NASDAQ:MSFT", "NASDAQ:GOOGL", "NASDAQ:AVGO", "NASDAQ:AMD", "NASDAQ:PLTR"],
-  "Cybersecurity": ["NASDAQ:CRWD", "NASDAQ:PANW", "NASDAQ:FTNT", "NASDAQ:ZS", "NYSE:NET", "NASDAQ:OKTA"],
-  "Oil and minerals": ["NYSE:XOM", "NYSE:CVX", "TSX:SU", "TSX:CNQ", "TSX:CCO", "NYSE:FCX"],
-  "Medicine": ["NYSE:LLY", "NYSE:JNJ", "NYSE:PFE", "NYSE:MRK", "NYSE:NVO", "NYSE:UNH"],
-  "Space": ["NASDAQ:SPCX", "NASDAQ:RKLB", "NASDAQ:ASTS", "NYSE:PL", "NYSE:LMT", "NYSE:NOC"],
-  "Banks and finance": ["TSX:RY", "TSX:TD", "TSX:MFC", "NYSE:JPM", "NYSE:V", "NYSE:BRK.B"],
-  "Technology": ["NASDAQ:AAPL", "TSX:SHOP", "TSX:CSU", "NYSE:CRM", "NYSE:IBM", "NASDAQ:INTC"],
-  "Shopping and brands": ["NASDAQ:AMZN", "NASDAQ:WMT", "NASDAQ:COST", "TSX:DOL", "TSX:CTC.A", "NYSE:NKE"],
-  "Food and drink": ["TSX:QSR", "TSX:L", "NYSE:MCD", "NYSE:KO", "NASDAQ:PEP", "NASDAQ:SBUX"],
-  "Cars and transport": ["NASDAQ:TSLA", "NYSE:F", "NYSE:UBER", "TSX:CNR", "TSX:CP", "TSX:AC"],
-  "Real estate": ["TSX:REI.UN", "TSX:CAR.UN", "TSX:FSV", "NYSE:O", "NYSE:PLD", "NYSE:SPG"],
-  "Phone and internet": ["TSX:BCE", "TSX:T", "TSX:RCI.B", "NYSE:VZ", "NYSE:T", "NASDAQ:TMUS"],
-  "Power and utilities": ["TSX:FTS", "TSX:H", "TSX:EMA", "NYSE:NEE", "NYSE:DUK", "NYSE:SO"],
+  "AI": ["NASDAQ:NVDA", "NASDAQ:AMD", "NASDAQ:AVGO", "NASDAQ:MSFT", "NASDAQ:META", "NASDAQ:GOOGL"],
+  "Cybersecurity": ["NASDAQ:PANW", "NASDAQ:CRWD", "NYSE:NET", "NASDAQ:FTNT", "NASDAQ:ZS", "NASDAQ:OKTA"],
+  "Oil and minerals": ["TSX:CNQ", "TSX:ENB", "TSX:SU", "NYSE:XOM", "NYSE:CVX", "NYSE:LNG"],
+  "Medicine": ["NYSE:LLY", "NYSE:UNH", "NASDAQ:MRNA", "NYSE:JNJ", "NYSE:ABBV", "NYSE:MRK"],
+  "Space": ["NASDAQ:SPCX", "NYSE:BA", "NASDAQ:RKLB", "NYSE:LMT", "NASDAQ:ASTS", "NYSE:NOC"],
+  "Banks and finance": ["TSX:RY", "TSX:TD", "TSX:BMO", "NYSE:BRK.B", "NYSE:V", "NYSE:JPM"],
+  "Technology": ["TSX:SHOP", "TSX:CSU", "TSX:CLS", "NASDAQ:MU", "NASDAQ:AAPL", "NASDAQ:SNDK"],
+  "Shopping and brands": ["TSX:ATD", "TSX:ATZ", "TSX:DOL", "NASDAQ:AMZN", "NASDAQ:WMT", "NASDAQ:COST"],
+  "Food and drink": ["TSX:QSR", "TSX:L", "TSX:MRU", "NYSE:KO", "NASDAQ:PEP", "NYSE:MCD"],
+  "Cars and transport": ["TSX:CNR", "TSX:CP", "TSX:MG", "NASDAQ:TSLA", "NYSE:UBER", "NYSE:UNP"],
+  "Real estate": ["TSX:FSV", "TSX:CAR.UN", "TSX:REI.UN", "NYSE:WELL", "NASDAQ:EQIX", "NYSE:AMT"],
+  "Phone and internet": ["TSX:BCE", "TSX:RCI.B", "TSX:T", "NYSE:T", "NYSE:VZ", "NASDAQ:TMUS"],
+  "Power and utilities": ["TSX:FTS", "TSX:H", "TSX:EMA", "NASDAQ:CEG", "NYSE:NEE", "NASDAQ:XEL"],
 };
 
 const etfLists = {
-  "Most active": ["TSX:XEQT", "TSX:VFV", "TSX:XIC", "AMEX:SPY", "AMEX:VTI", "NASDAQ:QQQ"],
-  "Canadian market": ["TSX:XIC", "TSX:XIU", "TSX:VCN", "TSX:ZCN", "TSX:XMD", "AMEX:EWC"],
-  "US market": ["TSX:VFV", "TSX:ZSP", "TSX:XUU", "AMEX:VOO", "AMEX:VTI", "AMEX:DIA"],
-  "World": ["TSX:XEQT", "TSX:VEQT", "TSX:XEF", "AMEX:VT", "NASDAQ:VXUS", "AMEX:VWO"],
-  "Dividends": ["TSX:VDY", "TSX:XEI", "TSX:CDZ", "AMEX:SCHD", "AMEX:VYM", "AMEX:VIG"],
-  "Bonds": ["TSX:ZAG", "TSX:XBB", "TSX:XSB", "NASDAQ:BND", "AMEX:AGG", "NASDAQ:TLT"],
-  "Technology": ["TSX:XIT", "TSX:TEC", "TSX:XQQ", "AMEX:VGT", "AMEX:XLK", "NASDAQ:SMH"],
-  "Real estate": ["TSX:ZRE", "TSX:XRE", "TSX:VRE", "AMEX:VNQ", "AMEX:SCHH", "AMEX:XLRE"],
-  "Gold and commodities": ["TSX:CGL.C", "TSX:SVR", "TSX:XGD", "AMEX:GLD", "AMEX:SLV", "NASDAQ:PDBC"],
+  "Most active": ["TSX:XIU", "TSX:ZEB", "TSX:VFV", "AMEX:SPY", "NASDAQ:QQQ", "AMEX:VOO"],
+  "Canadian market": ["TSX:XIU", "AMEX:EWC", "CBOE:BBCA", "TSX:XIC", "TSX:HXT", "TSX:ZCN"],
+  "US market": ["TSX:VFV", "TSX:XSP", "TSX:XQQ", "AMEX:SPY", "NASDAQ:QQQ", "AMEX:VOO"],
+  "World": ["TSX:XEQT", "TSX:VEQT", "TSX:XEF", "AMEX:EEM", "AMEX:EFA", "CBOE:IEFA"],
+  "Dividends": ["TSX:VDY", "TSX:XDIV", "TSX:XEI", "AMEX:SCHD", "AMEX:VIG", "AMEX:VYM"],
+  "Bonds": ["TSX:ZAG", "TSX:XBB", "TSX:VAB", "NASDAQ:TLT", "AMEX:HYG", "AMEX:LQD"],
+  "Technology": ["TSX:CHPS", "TSX:XCHP", "TSX:TEC", "NASDAQ:SOXX", "NASDAQ:SMH", "AMEX:XLK"],
+  "Real estate": ["TSX:XRE", "TSX:ZRE", "TSX:ZXLR", "AMEX:IYR", "AMEX:VNQ", "AMEX:XLRE"],
+  "Gold and commodities": ["TSX:XGD", "TSX:CGL", "TSX:ZGLD", "AMEX:GLD", "AMEX:GDX", "AMEX:SLV"],
 };
 
 // One line in plain words about each ETF category, shown under its name.
 const etfCategoryNotes = {
-  "Most active": "Well-known funds that many people start by reading about.",
+  "Most active": "Among the funds that change hands the most: 3 in Toronto and 3 in the US.",
   "Canadian market": "Funds that hold many Canadian companies at once.",
   "US market": "Funds that hold many American companies at once.",
   "World": "Funds that spread your money over many countries.",
   "Dividends": "A dividend is cash that a company pays to its owners. These funds pick companies that pay them.",
   "Bonds": "A bond is a loan to a government or a company that pays interest. Bond prices can fall too.",
-  "Technology": "Funds that hold mostly technology companies.",
+  "Technology": "Funds that hold mostly technology companies, such as makers of computer chips.",
   "Real estate": "Funds that own companies which rent out buildings, such as malls and apartments.",
   "Gold and commodities": "Commodities are raw materials, such as gold, silver and oil. Their prices can move a lot.",
 };
@@ -132,6 +136,26 @@ const wikipediaPages = {
   "NYSE:NEE": "NextEra Energy",
   "NYSE:DUK": "Duke Energy",
   "NYSE:SO": "Southern Company",
+  "NASDAQ:META": "Meta Platforms",
+  "NYSE:LNG": "Cheniere Energy",
+  "TSX:ENB": "Enbridge",
+  "NASDAQ:MRNA": "Moderna",
+  "NYSE:ABBV": "AbbVie",
+  "NYSE:BA": "Boeing",
+  "TSX:BMO": "Bank of Montreal",
+  "TSX:CLS": "Celestica",
+  "NASDAQ:MU": "Micron Technology",
+  "NASDAQ:SNDK": "Sandisk",
+  "TSX:ATD": "Alimentation Couche-Tard",
+  "TSX:ATZ": "Aritzia",
+  "TSX:MRU": "Metro Inc.",
+  "TSX:MG": "Magna International",
+  "NYSE:UNP": "Union Pacific Corporation",
+  "NYSE:WELL": "Welltower",
+  "NASDAQ:EQIX": "Equinix",
+  "NYSE:AMT": "American Tower",
+  "NASDAQ:CEG": "Constellation Energy",
+  "NASDAQ:XEL": "Xcel Energy",
   "TSX:XEQT": "BlackRock",
   "TSX:VFV": "The Vanguard Group",
   "TSX:XIC": "BlackRock",
@@ -182,6 +206,25 @@ const wikipediaPages = {
   "AMEX:GLD": "State Street Corporation",
   "AMEX:SLV": "BlackRock",
   "NASDAQ:PDBC": "Invesco",
+  "TSX:ZEB": "Bank of Montreal",
+  "CBOE:BBCA": "JPMorgan Chase",
+  "TSX:HXT": "Global X Investments Canada Inc.",
+  "TSX:XSP": "BlackRock",
+  "AMEX:EEM": "BlackRock",
+  "AMEX:EFA": "BlackRock",
+  "CBOE:IEFA": "BlackRock",
+  "TSX:XDIV": "BlackRock",
+  "TSX:VAB": "The Vanguard Group",
+  "AMEX:HYG": "BlackRock",
+  "AMEX:LQD": "BlackRock",
+  "TSX:CHPS": "Global X Investments Canada Inc.",
+  "TSX:XCHP": "BlackRock",
+  "NASDAQ:SOXX": "BlackRock",
+  "TSX:ZXLR": "Bank of Montreal",
+  "AMEX:IYR": "BlackRock",
+  "TSX:CGL": "BlackRock",
+  "TSX:ZGLD": "Bank of Montreal",
+  "AMEX:GDX": "VanEck",
 };
 
 // Banks you can choose from on the GICs page, and their Wikipedia pages.
@@ -315,6 +358,26 @@ const shortNotes = {
   "NYSE:NEE": "Florida power company, large in wind and solar",
   "NYSE:DUK": "Power for homes in several US states",
   "NYSE:SO": "Power and gas in the southern US",
+  "NASDAQ:META": "The owner of Facebook, Instagram and WhatsApp",
+  "NYSE:LNG": "Cools American natural gas and ships it abroad",
+  "TSX:ENB": "Canadian company that moves oil and gas by pipeline",
+  "NASDAQ:MRNA": "Makes vaccines, including for COVID-19",
+  "NYSE:ABBV": "Makes medicines, and the owner of Botox",
+  "NYSE:BA": "Makes passenger jets, military aircraft and spacecraft",
+  "TSX:BMO": "A large bank in Canada and the United States",
+  "TSX:CLS": "Canadian maker of equipment for data centres",
+  "NASDAQ:MU": "Makes memory chips for computers and phones",
+  "NASDAQ:SNDK": "Makes memory cards and computer storage",
+  "TSX:ATD": "The owner of Circle K and Couche-Tard stores",
+  "TSX:ATZ": "Canadian chain of women's clothing stores",
+  "TSX:MRU": "Metro and Food Basics grocery stores in Canada",
+  "TSX:MG": "Canadian maker of car parts",
+  "NYSE:UNP": "Moves goods by train in the western US",
+  "NYSE:WELL": "Owns homes for seniors and medical buildings",
+  "NASDAQ:EQIX": "Rents space in data centres around the world",
+  "NYSE:AMT": "Rents out cell phone towers around the world",
+  "NASDAQ:CEG": "The largest owner of US nuclear power plants",
+  "NASDAQ:XEL": "Power and gas for homes in eight US states",
   "TSX:XEQT": "Companies from around the world, in one fund",
   "TSX:VFV": "500 large American companies, priced in CAD",
   "TSX:XIC": "A broad mix of Canadian companies",
@@ -365,6 +428,25 @@ const shortNotes = {
   "AMEX:GLD": "Follows the price of gold",
   "AMEX:SLV": "Follows the price of silver",
   "NASDAQ:PDBC": "A mix of materials, such as oil, metals and crops",
+  "TSX:ZEB": "The large Canadian banks, each with a similar share",
+  "CBOE:BBCA": "Canadian companies, sold in the US in USD",
+  "TSX:HXT": "Follows 60 of the largest Canadian companies",
+  "TSX:XSP": "500 large American companies, protected from currency swings",
+  "AMEX:EEM": "Companies in growing economies, such as China and India",
+  "AMEX:EFA": "Large companies in Europe, Japan and Australia",
+  "CBOE:IEFA": "Companies of all sizes in Europe, Japan and Australia",
+  "TSX:XDIV": "Canadian companies with steady dividends",
+  "TSX:VAB": "A broad mix of Canadian bonds, run by Vanguard",
+  "AMEX:HYG": "Loans to riskier American companies, at higher interest",
+  "AMEX:LQD": "Loans to large, steadier American companies",
+  "TSX:CHPS": "Companies that make computer chips, including for AI",
+  "TSX:XCHP": "Companies that make computer chips, priced in CAD",
+  "NASDAQ:SOXX": "Companies that make computer chips",
+  "TSX:ZXLR": "Large American real estate companies, priced in CAD",
+  "AMEX:IYR": "A mix of American real estate companies",
+  "TSX:CGL": "Follows the price of gold, protected from currency swings",
+  "TSX:ZGLD": "Follows the price of gold, run by BMO",
+  "AMEX:GDX": "Companies that mine gold",
 };
 
 // The full names of the funds, shown on each fund's own page.
@@ -419,6 +501,25 @@ const fundNames = {
   "AMEX:GLD": "SPDR Gold Shares",
   "AMEX:SLV": "iShares Silver Trust",
   "NASDAQ:PDBC": "Invesco Optimum Yield Diversified Commodity Strategy No K-1 ETF",
+  "TSX:ZEB": "BMO Equal Weight Banks Index ETF",
+  "CBOE:BBCA": "JPMorgan BetaBuilders Canada ETF",
+  "TSX:HXT": "Global X S&P/TSX 60 Index Corporate Class ETF",
+  "TSX:XSP": "iShares Core S&P 500 Index ETF (CAD-Hedged)",
+  "AMEX:EEM": "iShares MSCI Emerging Markets ETF",
+  "AMEX:EFA": "iShares MSCI EAFE ETF",
+  "CBOE:IEFA": "iShares Core MSCI EAFE ETF",
+  "TSX:XDIV": "iShares Core MSCI Canadian Quality Dividend Index ETF",
+  "TSX:VAB": "Vanguard Canadian Aggregate Bond Index ETF",
+  "AMEX:HYG": "iShares iBoxx $ High Yield Corporate Bond ETF",
+  "AMEX:LQD": "iShares iBoxx $ Investment Grade Corporate Bond ETF",
+  "TSX:CHPS": "Global X Artificial Intelligence Semiconductor Index ETF",
+  "TSX:XCHP": "iShares Semiconductor Index ETF",
+  "NASDAQ:SOXX": "iShares Semiconductor ETF",
+  "TSX:ZXLR": "BMO SPDR Real Estate Select Sector Index ETF",
+  "AMEX:IYR": "iShares U.S. Real Estate ETF",
+  "TSX:CGL": "iShares Gold Bullion ETF (CAD-Hedged)",
+  "TSX:ZGLD": "BMO Gold Bullion ETF",
+  "AMEX:GDX": "VanEck Gold Miners ETF",
 };
 
 
@@ -486,10 +587,24 @@ const otherVersions = {
   "TSX:FTS": "NYSE:FTS",
   "TSX:EMA": "NYSE:EMA",
   "NYSE:NEE": "TSX:NEE",
+  "NASDAQ:META": "TSX:META",
+  "NYSE:ABBV": "TSX:ABBV",
+  "NYSE:BA": "TSX:BA",
+  "NASDAQ:MU": "TSX:MU",
+  "NASDAQ:SNDK": "TSX:SNDK",
+  "NYSE:UNP": "TSX:UNP",
+  "NASDAQ:CEG": "TSX:CEGS",
+  "TSX:ENB": "NYSE:ENB",
+  "TSX:BMO": "NYSE:BMO",
+  "TSX:CLS": "NYSE:CLS",
+  "TSX:MG": "NYSE:MGA",
   // These funds have a US-dollar version that is also sold in Toronto.
   "TSX:ZSP": "TSX:ZSP.U",
   "TSX:XUU": "TSX:XUU.U",
   "TSX:XEF": "TSX:XEF.U",
+  "TSX:HXT": "TSX:HXT.U",
+  "TSX:CHPS": "TSX:CHPS.U",
+  "TSX:ZGLD": "TSX:ZGLD.U",
   "TSX:TEC": "TSX:TEC.U",
 };
 
@@ -582,11 +697,9 @@ const bankGics = [
   },
 ];
 
-// The GICs you see until you change a list with the Edit List button
-const startingGics = {
-  CAD: ["RBC", "TD", "EQ Bank"],
-  USD: ["Marcus", "Ally Bank", "Capital One"],
-};
+// The GICs you see until you change a list with the Edit List button: this many from each
+// country, with the highest rates confirmed today or yesterday. my-lists.js picks them.
+const startingGicCount = 3;
 
 // Banks that offer GICs or term deposits in US dollars as well as Canadian.
 const usDollarBanks = ["BMO", "CIBC", "National Bank", "RBC", "Scotiabank", "Tangerine", "TD"];

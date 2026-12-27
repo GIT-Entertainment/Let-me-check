@@ -234,7 +234,13 @@ function startGicEditor(currency) {
   });
 
   group.querySelector(".reset").addEventListener("click", function () {
-    saveGicList(group, currency, startingGics[currency], "The starting list is back.");
+    try {
+      localStorage.removeItem("gic-list-" + currency); // so the highest rates show again, every day
+      group.querySelector(".edit-message").textContent = "The starting list is back.";
+    } catch (error) {
+      group.querySelector(".edit-message").textContent = "Your browser could not save this change.";
+    }
+    showStarters();
   });
 }
 
