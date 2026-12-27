@@ -2141,8 +2141,25 @@ footer {
     gap: 8px 14px;
   }
 
+  /* The name of a list and its button share one border, in the button's red. */
+  .list-title,
+  .group-head {
+    display: flex;
+    flex-basis: calc(100% + 12px); /* the border goes a little past the cards */
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 -6px;
+    padding: 6px 6px 6px 10px;
+    border: 2px solid var(--strawberry);
+    border-radius: 14px;
+  }
+
+  .card-groups .hint {
+    margin-top: 8px;
+  }
+
   .list-head h2 {
-    flex: 1;
     font-size: min(20px, 4.7vw); /* stays on one line on a very narrow phone */
   }
 
@@ -2220,6 +2237,7 @@ footer {
   }
 
   .edit-button {
+    flex-shrink: 0;
     min-height: 42px;
   }
 

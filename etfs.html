@@ -32,18 +32,18 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=c03065b6">
+  <link rel="stylesheet" href="style.css?v=982022b0">
   <!-- These files do the work. "defer" means: run them once the page is ready. -->
-  <script src="lists.js?v=c03065b6" defer></script>
-  <script src="shared.js?v=c03065b6" defer></script>
-  <script src="search.js?v=c03065b6" defer></script>
-  <script src="my-lists.js?v=c03065b6" defer></script>
-  <script src="search-box.js?v=c03065b6" defer></script>
-  <script src="suggest.js?v=c03065b6" defer></script>
-  <script src="sky.js?v=c03065b6" defer></script>
-  <script src="weather.js?v=c03065b6" defer></script>
-  <script src="market-hours.js?v=c03065b6" defer></script>
-  <script src="tracker.js?v=c03065b6" defer></script>
+  <script src="lists.js?v=982022b0" defer></script>
+  <script src="shared.js?v=982022b0" defer></script>
+  <script src="search.js?v=982022b0" defer></script>
+  <script src="my-lists.js?v=982022b0" defer></script>
+  <script src="search-box.js?v=982022b0" defer></script>
+  <script src="suggest.js?v=982022b0" defer></script>
+  <script src="sky.js?v=982022b0" defer></script>
+  <script src="weather.js?v=982022b0" defer></script>
+  <script src="market-hours.js?v=982022b0" defer></script>
+  <script src="tracker.js?v=982022b0" defer></script>
 </head>
 
 <body class="etfs">
@@ -131,7 +131,9 @@
       <div id="list-head" class="list-head">
         <!-- The green category button shows which list this is, so only people who
              use a screen reader need its name here. tracker.js fills it in. -->
-        <h2>My Watch List<span class="for-readers" id="list-name"></span></h2>
+        <div class="list-title" id="list-title">
+          <h2>My Watch List<span class="for-readers" id="list-name"></span></h2>
+        </div>
 
         <!-- Says if the stock markets are open. market-hours.js fills it in. -->
         <div class="market-notes hint">

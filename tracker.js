@@ -418,7 +418,7 @@ find("edit-button").addEventListener("click", function () {
 const phoneWidth = matchMedia("(max-width: 800px)"); // the same width as in style.css
 function placeEditButton() {
   const button = find("edit-button");
-  if (phoneWidth.matches) find("list-head").querySelector("h2").after(button);
+  if (phoneWidth.matches) find("list-title").append(button);
   else document.querySelector(".tools").append(button);
 }
 placeEditButton();
