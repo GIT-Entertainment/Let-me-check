@@ -90,7 +90,7 @@ async function getCompany() {
   const page = new DOMParser().parseFromString(answer.parse.text, "text/html");
   if (!gic && !isFund && !Object.hasOwn(wikipediaPages, id) && !isSameCompany(page)) return null;
   // Take out footnotes, edit links and other bits we don't want to read.
-  page.querySelectorAll("sup, style, .mw-editsection, .hatnote, .noprint").forEach(function (part) {
+  page.querySelectorAll("sup, style, .geo-inline, .mw-editsection, .hatnote, .noprint").forEach(function (part) {
     part.remove();
   });
   return {
@@ -104,6 +104,11 @@ async function getCompany() {
 // Turns line breaks and odd spaces into single normal spaces.
 function tidy(text) {
   return text.replace(/\s+/g, " ").trim();
+}
+
+// Some names already end with a dot, such as "EQB Inc.", so they don't get a second one.
+function endDot(name) {
+  return name.endsWith(".") ? name : name + ".";
 }
 
 // Reads one row of the fact box at the side of a Wikipedia page.
@@ -313,7 +318,7 @@ async function showTopic(name) {
   } else if (!found) {
     parts.push(make("p", "No Wikipedia page was found for this one, so here are news links instead."));
   } else if (type !== "stock") {
-    parts.push(make("p", "This is about " + found.name + (isFund ? ", the company that runs this fund." : ".")));
+    parts.push(make("p", "This is about " + (isFund ? found.name + ", the company that runs this fund." : endDot(found.name))));
   }
 
   // News first, because it is the newest.
@@ -361,7 +366,7 @@ async function showTopic(name) {
       parts.push(outsideLink("Read more on Wikipedia", found.link + "#" + encodeURIComponent(section.anchor)));
     }
     if (facts.length + sections.length + sentences.length === 0) {
-      parts.push(make("p", "Wikipedia has nothing about this for " + who + ". The links above are the best place to look."));
+      parts.push(make("p", "Wikipedia has nothing about this for " + endDot(who) + " The links above are the best place to look."));
     }
     if (official.length > 0) {
       const more = make("details");
@@ -521,6 +526,19 @@ function withoutPronunciation(text) {
   return text.replace(/ \((?=[^)]*[ˈəɪɛː])[^)]*\)/, "");
 }
 
+// Makes one line of a row of the fact box, without its hidden dates and repeats.
+function tidyFact(lines, places) {
+  let text = "";
+  for (const line of lines) {
+    // Two head offices, such as "Montreal, Quebec, Canada" and "Toronto, Ontario, Canada"
+    const newPlace = places && /, \w+( \w+)?$/.test(text) && line.includes(",");
+    text += (text && (newPlace ? "; " : " ")) + line;
+  }
+  return tidy(text.replace(/\((\d{4})(-\d\d)*\)/g, function (all, year, rest, start) {
+    return rest || text.slice(0, start).includes(year) ? "" : all;
+  })).replace(/ ([,;])/g, "$1");
+}
+
 // The start of the Wikipedia page, and a few quick facts from its fact box.
 function showBackground(company) {
   const box = find("background");
@@ -542,10 +560,10 @@ function showBackground(company) {
   ];
   const list = make("ul");
   for (const [label, words] of facts) {
-    const value = factRow(company.page, words).join(" ");
-    if (!value) continue;
+    const lines = factRow(company.page, words);
+    if (lines.length === 0) continue;
     const item = make("li");
-    item.append(make("strong", label + ": "), value.replace(/\(\d{4}-\d\d-\d\d\)/, "").replace(/ ,/g, ","));
+    item.append(make("strong", label + ": "), tidyFact(lines, label === "Head office"));
     list.append(item);
   }
   if (list.hasChildNodes()) parts.push(list);
@@ -690,10 +708,28 @@ if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
   }
   if (gic) document.title = find("name").textContent + " | Let Me Check";
 
+  // The chart loads out of sight until the background text above it is there, or for 3
+  // seconds at most. Text that arrives even later goes under the chart. So the chart never
+  // moves down while someone is looking at it.
+  const boxes = find("boxes");
+  const note = make("p", "Loading…");
+  note.className = "hint loading-note";
+  boxes.classList.add("waiting");
+  boxes.before(note);
+  const showBoxes = function () {
+    boxes.classList.remove("waiting");
+    note.remove();
+  };
+  setTimeout(showBoxes, 3000);
+
   companyPromise.then(function (company) {
-    if (company && company !== "problem") showBackground(company);
+    if (company && company !== "problem") {
+      if (!boxes.classList.contains("waiting")) (isBank ? boxes : boxes.parentElement).append(find("background"));
+      showBackground(company);
+    }
     // No Wikipedia page? TradingView has a short description too.
     else if (!gic) showWidget(addBox(isFund ? "About this fund" : "About the company"), "symbol-profile", { symbol: exactSymbol() });
+    showBoxes();
   });
 } else {
   find("name").textContent = "Nothing to show here";

@@ -116,12 +116,51 @@ body::after {
   background: linear-gradient(rgb(var(--sky-top)), rgba(var(--sky-top), 0.65) 35px, rgba(var(--sky-top), 0.25) 75px, rgba(var(--sky-top), 0) 120px);
 }
 
+/* By day the sky is so bright that the words on it are hard to read, so this dims the sky
+   behind them. The weather still shows. sky.js decides when. */
+.top.bright .top-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: rgba(5, 16, 36, var(--dim));
+}
+
 .top-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding: 16px 28px;
+}
+
+/* Shows the page only once everything has its place, so nothing jumps while it loads.
+   "ready" comes from shared.js. If something breaks, the page still shows after 3 seconds. */
+body:not(.ready) .page > *,
+main:has(.waiting),
+main:has(.waiting) + footer {
+  visibility: hidden;
+}
+
+/* What a button opens shows right away. */
+body.ready .topic {
+  visibility: visible;
+}
+
+body:not(.ready) .page > * {
+  animation: show 0s 3s forwards;
+}
+
+/* Only for people who wait longer than a second */
+.loading-note {
+  visibility: hidden;
+  animation: show 0s 1.2s forwards;
+}
+
+@keyframes show {
+  to {
+    visibility: visible;
+  }
 }
 
 /* The big panel. It fills the window, with a thin strip of sky around it.
@@ -686,6 +725,37 @@ button.plus:hover,
   min-height: 36px;
   padding: 5px 10px;
   font-size: 13px;
+}
+
+/* A laptop: a little less space, so this and the Edit List button stay in one row. */
+@media (min-width: 801px) and (max-width: 1500px) {
+  .tools,
+  .controls {
+    column-gap: 16px;
+  }
+
+  #find-form {
+    flex-basis: 170px;
+  }
+
+  .choice button {
+    padding: 5px 8px;
+  }
+}
+
+/* Tablets and small windows: Edit List goes beside the search box, like on a phone,
+   and the filter and the switch get a row of their own. */
+@media (min-width: 801px) and (max-width: 1350px) {
+  body:has(#edit-button) .controls {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+
+@media (min-width: 801px) and (max-width: 900px) {
+  .choice span {
+    display: none;
+  }
 }
 
 /* The buttons above the price line on the details pages */
@@ -1956,6 +2026,7 @@ summary {
 }
 
 .table-scroll {
+  position: relative; /* keeps the hidden heading of the last column inside the box */
   overflow-x: auto;
 }
 
@@ -2238,10 +2309,19 @@ footer {
   border-bottom: 0;
 }
 
-/* Phones: the place name is in the panel that opens, so the corner has room. */
+/* Phones: the place name is in the panel that opens, so the corner has room.
+   Until the temperature is there, a dash holds its place. */
 @media (max-width: 480px) {
-  #weather-place:has(~ #weather-temperature:not(:empty)) {
+  #weather-place {
     display: none;
+  }
+
+  #weather summary #weather-temperature:empty {
+    display: inline;
+  }
+
+  #weather-temperature:empty::before {
+    content: "–°C";
   }
 }
 

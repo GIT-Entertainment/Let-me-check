@@ -238,11 +238,26 @@ function siteOf(address) {
   return address.toLowerCase().replace(/^(www|m|amp)\./, "");
 }
 
-// Each story once, at most 4 from one site, the newest first.
+// Law firms pay to publish adverts on the announcement sites, looking for people who want
+// to sue a company. They look like news but aren't, so we leave them out. This looks only
+// at the announcement sites, so real news about a lawsuit still shows.
+const lawFirmNames = "\\bLLP\\b|\\blaw (?:firm|offices|group)\\b|SBS Law|Kaskela Law|SueWallSt|Shareholders Foundation|Kahn Swick|" +
+  "Berger Montague|Hagens Berman|Halper Sadeh|Levi & Korsinsky|Class Action Firm";
+const lawFirmWords = "(?:investor|shareholder|stock|lawsuit|equity|securities|investigation|deadline) (?:alert|notice|deadline|action reminder|investigation)\\b|" +
+  "lead plaintiff|class action (?:lawsuit|deadline|notice|investigation)|(?:filing of a|securities|fraud) class action|" +
+  "investors? .*(?:opportunity to lead|seek to lead|encouraged to contact|losses)|securities (?:fraud|law violations)|insiders breach their|scrutinized over";
+const lawFirmPattern = new RegExp(lawFirmNames + "|" + lawFirmWords, "i");
+
+function isLawFirmAdvert(story) {
+  return (newsSites[story.site] || "").includes("company announcement") && lawFirmPattern.test(story.title);
+}
+
+// Each story once, at most 4 from one site, the newest first, and no adverts.
 function bestStories(stories, most) {
   const seen = new Set();
   const perSite = {};
   return stories.sort(function (a, b) { return b.date.localeCompare(a.date); }).filter(function (story) {
+    if (isLawFirmAdvert(story)) return false;
     const start = story.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").slice(0, 60);
     if (seen.has(start)) return false;
     seen.add(start);

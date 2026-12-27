@@ -161,9 +161,10 @@ const dividendHistory = {
     ],
   },
   "TSX:FTS": {
-    pays: true, money: "CAD", checked: "2026-12-26",
+    pays: true, money: "CAD", checked: "2026-12-27",
     source: ["Fortis", "https://fortisinc.com/investors/share-information"],
     payments: [
+      ["2027-03-01", 0.665],
       ["2026-12-01", 0.665],
       ["2026-09-01", 0.64],
       ["2026-06-01", 0.64],
@@ -1304,7 +1305,8 @@ const dividendHistory = {
   },
   "TSX:CHPS": {
     pays: true, money: "CAD", checked: "2026-12-27",
-    source: ["Global X", "https://www.globalx.ca/news/press-releases/global-x-announces-december-2025-distributions-for-its-suite-of-etfs"],
+    source: ["Global X", "https://www.globalx.ca/news/press-releases/global-x-announces-december-2026-annual-quarterly-monthly-upcoming-semi-monthly-distributions-for-its-suite-of-etfs"],
+    note: "The amount can be zero. For December 2026 it paid nothing.",
     payments: [
       ["2026-01-08", 0.00497],
     ],

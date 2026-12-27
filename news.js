@@ -69,7 +69,9 @@ async function getSaved(file) {
 
 async function getStories(search) {
   const oldest = new Date(Date.now() - 45 * 86400000);
-  return ((await getSaved(search.file)) || []).map(function (story) {
+  return ((await getSaved(search.file)) || []).filter(function (story) {
+    return !isLawFirmAdvert(story);
+  }).map(function (story) {
     return { title: story.title, link: story.link, from: newsSites[story.site] || "", date: new Date(story.date) };
   }).filter(function (story) {
     return story.from && /^https?:\/\//.test(story.link) && story.date > oldest;
