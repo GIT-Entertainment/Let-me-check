@@ -411,6 +411,22 @@ find("edit-button").addEventListener("click", function () {
   find("edit-button").textContent = editor.hidden ? "Edit List" : "Done";
 });
 
+// On a phone the button is right under the categories, beside the market line. On a wider
+// screen it is at the end of the row with the search box. This also runs when a phone is turned.
+const phoneWidth = matchMedia("(max-width: 800px)"); // the same width as in style.css
+function placeEditButton() {
+  const button = find("edit-button");
+  const marketNotes = document.querySelector(".market-notes");
+  if (phoneWidth.matches) {
+    find("list-head").append(marketNotes, button);
+  } else {
+    document.querySelector(".tools").append(button);
+    find("cards").before(marketNotes);
+  }
+}
+placeEditButton();
+phoneWidth.addEventListener("change", placeEditButton);
+
 
 // ---------- 7. START ----------
 find("category-buttons").append(...Object.keys(startingLists).map(function (name) {

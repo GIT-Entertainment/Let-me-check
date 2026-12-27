@@ -1167,6 +1167,23 @@ button.plus:hover,
   margin: 0;
 }
 
+/* Only filled on a phone: the market line, and Edit List at the right end */
+.list-head:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.list-head .market-notes {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.list-head .edit-button {
+  flex-shrink: 0;
+}
+
 #scroll-note {
   margin: 8px 0 0;
   color: var(--quiet);
@@ -2134,13 +2151,13 @@ footer {
     clip-path: inset(50%);
   }
 
-  /* The matches use the full width, also under the Edit List button. */
+  /* The matches use the full width. */
   #find-results {
     right: auto;
     width: calc(100vw - 50px);
   }
 
-  /* The search box and Edit List share the first row. */
+  /* The search box has the first row to itself. Edit List is under the categories. */
   #find-form {
     flex-basis: 0;
     min-width: 0;
