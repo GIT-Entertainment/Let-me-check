@@ -422,6 +422,7 @@ function showPrice() {
   }
   find("company").textContent = niceName(version) + (shortNotes[id] ? " · " + shortNotes[id] : "");
   find("currency-note").textContent = notes.join(" ");
+  find("short-line").textContent = symbol + " · " + (chosen.money || currency);
 
   showPeriods(version);
 }
@@ -580,6 +581,7 @@ function showBank() {
   const example = bankGics.find(function (one) { return one.bank === id; });
   const offers = usDollarBanks.includes(id) ? "CAD and USD" : example ? example.currency : "CAD";
   find("company").textContent = "Offers GICs in " + offers + ".";
+  find("short-line").textContent = offers;
   const box = addBox("Rate for 1 year");
   box.className = "box fit";
   if (example && isFresh(example)) {
@@ -604,6 +606,7 @@ async function showGic() {
   if (chosen.money !== "") await loadRate();
   const currency = gicCurrency(gic);
   find("currency-note").textContent = conversionNote() || "Amounts are in " + currency + ".";
+  find("short-line").textContent = chosen.money || currency;
   const end = endDate(gic);
   const worth = worthAfter(gic, gic.years);
 

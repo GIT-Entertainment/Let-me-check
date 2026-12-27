@@ -1322,31 +1322,67 @@ details li {
   border-bottom: 0;
 }
 
+/* The panel starts higher up, hidden behind the row. So when the row gets smaller, you see
+   more of the panel there, and not a strip of sky. */
 .page.under-report {
-  margin-top: 0;
+  --hidden: calc(var(--report-height) + 40px);
+  margin-top: calc(-1 * var(--hidden));
+  padding-top: calc(var(--hidden) + 16px);
   border-top: 0;
   border-radius: 0 0 20px 20px;
 }
 
-/* After you scroll down, the row is slimmer and a long name stays on one line. */
+/* After you scroll down, the row is one slim line: the name, a few words such as
+   "NVDA · USD", and smaller buttons. The longer lines are back at the top of the page. */
+#short-line {
+  display: none;
+}
+
 .small .report {
   order: 3;
   grid-column: 1 / -1;
   justify-self: center;
   margin: 0 -8px;
-  padding: 8px 24px;
+  padding: 5px 24px 6px;
   width: calc(100% + 16px);
+}
+
+.small .report-name {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
 }
 
 .small .report h1 {
   overflow: hidden;
-  font-size: 22px;
+  font-size: 18px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .small .report p {
-  margin-top: 0;
+  display: none;
+}
+
+.small .report #short-line {
+  display: block;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.small #topic-buttons button {
+  min-height: 34px;
+  padding: 4px 12px;
+  font-size: 14px;
+}
+
+/* Only while getting smaller. Growing back is instant, so the page below doesn't move. */
+@media (prefers-reduced-motion: no-preference) {
+  .small .report,
+  .small .report h1,
+  .small #topic-buttons button {
+    transition: font-size 0.15s, min-height 0.15s, padding 0.15s;
+  }
 }
 
 /* Narrower windows: the buttons go to the right end, so the name has room. */
@@ -1365,11 +1401,6 @@ details li {
   #topic-buttons {
     justify-content: start;
   }
-
-  /* Only the name and the buttons stay, so there is room to read. */
-  .small .report p {
-    display: none;
-  }
 }
 
 /* Phones: two rows of three buttons. */
@@ -1382,12 +1413,12 @@ details li {
 
   .small .report {
     margin: 0 -4px;
-    padding: 6px 16px 8px;
+    padding: 4px 16px 8px;
     width: calc(100% + 8px);
   }
 
-  .small .report h1 {
-    font-size: 19px;
+  .small #topic-buttons button {
+    padding: 4px;
   }
 
   #topic-buttons {
