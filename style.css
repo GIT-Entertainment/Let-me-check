@@ -1088,8 +1088,30 @@ form button {
   color: var(--quiet);
 }
 
+/* How many are on the list, with Remove all above the other Remove buttons */
+.edit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 420px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* With a longer list there is a scroll bar, so this moves in line with the buttons below. */
+.edit-head:has(+ .scrolls) {
+  padding-right: 12px;
+}
+
 .count {
-  margin: 0 0 4px;
+  margin: 0;
+}
+
+/* The line that shows when a list is empty */
+.cards .empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 24px 0;
 }
 
 /* Tablets: search and symbol side by side, with the list below them */
@@ -1197,6 +1219,15 @@ form label {
 
 #popup strong {
   font-size: 18px;
+}
+
+#popup button {
+  justify-self: start;
+  margin-top: 8px;
+  border-color: currentColor;
+  font-weight: 700;
+  color: inherit;
+  background: none;
 }
 
 #popup a {

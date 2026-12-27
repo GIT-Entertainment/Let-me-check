@@ -158,7 +158,7 @@ async function showStarters(newest = "") {
     group.hidden = chosen.gicCurrency !== "" && chosen.gicCurrency !== currency;
     const list = highestFirst(loadGicList(currency).map(gicOf));
     const box = group.querySelector(".cards");
-    box.replaceChildren(...list.map(makeStarterCard));
+    box.replaceChildren(...(list.length > 0 ? list.map(makeStarterCard) : [emptyLine("a GIC")]));
     scrollIfLong(box, list.length, gicListNames[currency]);
     const place = list.findIndex(function (gic) { return gic.bank === newest; });
     if (place >= 0) box.scrollTop = box.children[place].offsetTop - box.children[0].offsetTop;
@@ -170,12 +170,12 @@ async function showStarters(newest = "") {
 function showGicEditor(group, currency, list) {
   const all = bankGics.filter(function (gic) { return gic.currency === currency; });
   group.querySelector(".count").textContent = list.length + " of " + all.length + " GICs on your list.";
+  group.querySelector(".remove-all").disabled = list.length === 0;
   const rows = list.map(function (gic) {
     const row = make("li", gic.bank + " · " + rateText(gic));
     const button = make("button", "Remove");
     button.type = "button";
     button.setAttribute("aria-label", "Remove " + gic.bank);
-    button.disabled = list.length === 1; // always keep at least one
     button.addEventListener("click", function () {
       saveGicList(group, currency, loadGicList(currency).filter(function (bank) { return bank !== gic.bank; }), "Removed " + gic.bank + ".");
     });
@@ -221,6 +221,15 @@ function startGicEditor(currency) {
           addGic(gic.bank);
         },
       };
+    });
+  });
+
+  // Empties this list. Undo puts everything back.
+  group.querySelector(".remove-all").addEventListener("click", function () {
+    const before = loadGicList(currency);
+    saveGicList(group, currency, [], "");
+    showPopup("Removed all from " + gicListNames[currency], before.length + (before.length === 1 ? " GIC." : " GICs."), null, function () {
+      saveGicList(group, currency, before, "");
     });
   });
 

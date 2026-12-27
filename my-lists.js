@@ -28,7 +28,7 @@ function storageName(type = pageKind, name = category) {
 function loadList(type = pageKind, name = category) {
   try {
     const saved = JSON.parse(localStorage.getItem(storageName(type, name)));
-    if (Array.isArray(saved) && saved.length > 0) return saved;
+    if (Array.isArray(saved)) return saved; // it can be empty, after Remove all
   } catch (error) {
     // Nothing usable was saved, so carry on with the starting list.
   }
@@ -165,7 +165,7 @@ function loadGicList(currency) {
     if (Array.isArray(saved)) {
       // Leave out a bank that is no longer in lists.js.
       const known = saved.filter(function (bank) { return gicOf(bank)?.currency === currency; });
-      if (known.length > 0) return known;
+      if (known.length > 0 || saved.length === 0) return known; // it can be empty, after Remove all
     }
   } catch (error) {
     // Nothing usable was saved, so carry on with the starting list.
@@ -224,9 +224,11 @@ function matchingGics(text, currency = "") {
 // ---------- 5. THE SMALL MESSAGE ----------
 // A small message at the bottom of the window. It goes away by itself.
 // other is for a list on the other page. Then there is a link to open it.
+// undo is a function that takes back what you just did. Then there is an Undo button,
+// and the message stays longer.
 let popupTimer;
 
-function showPopup(title, text, other) {
+function showPopup(title, text, other, undo) {
   const box = find("popup");
   box.replaceChildren(make("strong", title), make("span", text));
   if (other) {
@@ -242,9 +244,25 @@ function showPopup(title, text, other) {
     });
     box.append(link);
   }
+  if (undo) {
+    const button = make("button", "Undo");
+    button.type = "button";
+    button.addEventListener("click", function () {
+      box.classList.remove("showing");
+      undo();
+    });
+    box.append(button);
+  }
   box.classList.add("showing");
   clearTimeout(popupTimer);
   popupTimer = setTimeout(function () {
     box.classList.remove("showing");
-  }, 8000);
+  }, undo ? 20000 : 8000);
+}
+
+// The line that shows in place of the cards when a list is empty
+function emptyLine(what) {
+  const line = make("p", "This list is empty. Press Edit List to add " + what + ", or use the plus in the search box.");
+  line.className = "empty";
+  return line;
 }

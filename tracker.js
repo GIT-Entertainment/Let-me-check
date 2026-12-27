@@ -147,6 +147,7 @@ function showCards() {
     cards.push(card);
   }
 
+  if (stocks.length === 0) cards.push(emptyLine(isStocksPage ? "a company" : "an ETF"));
   find("cards").replaceChildren(...cards);
   scrollIfLong(find("cards"), cards.length, category + " list");
   find("scroll-note").textContent = cards.length > scrollAfter ? "Scroll inside the list to see all " + cards.length + "." : "";
@@ -160,13 +161,13 @@ function showCards() {
 // The part that opens with the Edit List button: each stock with a Remove button.
 function showEditor() {
   find("count").textContent = stocks.length + " of " + maximum + " places used.";
+  find("remove-all").disabled = stocks.length === 0;
   const rows = stocks.map(function (stock) {
     const row = document.createElement("li");
     const button = makeButton("Remove", function () {
       removeStock(stock);
     });
     button.setAttribute("aria-label", "Remove " + niceName(stock));
-    button.disabled = stocks.length === 1; // always keep at least one
     row.append((names[stock] || (isStocksPage && companyName(stock)) || "") + " " + niceName(stock), button);
     return row;
   });
@@ -188,6 +189,18 @@ function removeStock(stock) {
   });
   finishChange("Removed " + niceName(stock) + ".");
 }
+
+// Empties the open list. Undo puts everything back, also if you opened another list since.
+find("remove-all").addEventListener("click", function () {
+  const name = category;
+  const before = stocks;
+  stocks = [];
+  finishChange("");
+  showPopup("Removed all from " + name, before.length + (before.length === 1 ? " item." : " items.") + " Your other lists are the same as before.", null, function () {
+    saveList(storageName(pageKind, name), before);
+    chooseCategory(name);
+  });
+});
 
 // The new one is last, so bring it into view if the list scrolls.
 function showNewest() {
