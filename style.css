@@ -697,7 +697,7 @@ button.plus:hover,
 }
 
 /* A laptop: a little less space, so this and the Edit button stay in one row. */
-@media (min-width: 801px) and (max-width: 1599px) {
+@media (min-width: 1001px) and (max-width: 1599px), (min-width: 801px) and (max-width: 1000px) and (min-height: 501px) {
   .tools,
   .controls {
     column-gap: 16px;
@@ -712,16 +712,16 @@ button.plus:hover,
   }
 }
 
-/* Tablets and small windows: Edit goes beside the search box, like on a phone,
-   and the filter and the switch get a row of their own. */
-@media (min-width: 801px) and (max-width: 1400px) {
-  body:has(#edit-button) .controls {
+/* Tablets and small windows: the filter and the switch get a row of their own. On the
+   GICs page they are shorter, so they fit beside the search box. */
+@media (min-width: 801px) and (max-width: 1270px) {
+  body:not(.gics) .controls {
     order: 1;
     flex-basis: 100%;
   }
 }
 
-@media (min-width: 801px) and (max-width: 900px) {
+@media (min-width: 801px) and (max-width: 900px) and (min-height: 501px) {
   .choice span {
     display: none;
   }
@@ -1136,8 +1136,20 @@ button.plus:hover,
   background-color: #1b3354;
 }
 
-/* The top of a list: its name, then the line about the market. On a phone the
-   Edit button is beside the name, and the line goes under them. */
+/* The name of a list and its Edit button share one border, in the button's red. */
+.list-title,
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  width: fit-content;
+  padding: 4px 4px 4px 14px;
+  border: 2px solid var(--strawberry);
+  border-radius: 14px;
+}
+
+/* The top of a list: its name with Edit, then the line about the market. On a phone the
+   line goes under them. */
 .list-head {
   display: flex;
   flex-wrap: wrap;
@@ -1307,19 +1319,12 @@ button.plus:hover,
   gap: 24px 16px;
 }
 
-/* The heading, with the Edit button at the right end */
-.group-head {
-  display: flex;
-  align-items: center;
-  gap: 8px 16px;
-}
-
 .card-groups h2 {
   margin: 0;
 }
 
 .card-groups .hint {
-  margin: 2px 0 10px;
+  margin: 8px 0 10px;
 }
 
 @media (min-width: 1600px) {
@@ -1792,7 +1797,7 @@ form label {
 }
 
 /* On a phone, a bank's rate comes before the text about the bank. */
-@media (max-width: 800px) {
+@media (max-width: 800px), (max-width: 1000px) and (max-height: 500px) {
   #boxes .background {
     order: 1;
   }
@@ -1936,8 +1941,9 @@ details li {
   }
 }
 
-/* Phones: two rows of three buttons. */
-@media (max-width: 800px) {
+/* Phones: two rows of three buttons. (A phone held sideways is wider, but not tall. These
+   sizes include it, so it looks the same as upright.) */
+@media (max-width: 800px), (max-width: 1000px) and (max-height: 500px) {
   .report {
     margin-top: calc(10px * (1 - var(--p)));
     padding: calc(12px - 8px * var(--p)) 16px calc(12px - 4px * var(--p));
@@ -1953,6 +1959,13 @@ details li {
   #topic-buttons {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* A phone held sideways: all six in one row, because there is little height. */
+@media (min-width: 600px) and (max-width: 1000px) and (max-height: 500px) {
+  #topic-buttons {
+    grid-template-columns: repeat(6, 1fr);
   }
 }
 
@@ -2025,7 +2038,7 @@ footer {
 }
 
 /* On small screens, such as phones, use one column. */
-@media (max-width: 800px) {
+@media (max-width: 800px), (max-width: 1000px) and (max-height: 500px) {
   /* A little taller, so they are easy to tap */
   .choice button {
     min-height: 40px;
@@ -2091,22 +2104,14 @@ footer {
     gap: 8px 14px;
   }
 
-  /* The name of a list and its button share one border, in the button's red. */
+  /* The border is as wide as the cards, and a little more. */
   .list-title,
   .group-head {
-    display: flex;
-    flex-basis: calc(100% + 12px); /* the border goes a little past the cards */
-    align-items: center;
+    flex-basis: calc(100% + 12px);
     justify-content: space-between;
-    gap: 8px;
+    width: auto;
     margin: 0 -6px;
     padding: 6px 6px 6px 10px;
-    border: 2px solid var(--strawberry);
-    border-radius: 14px;
-  }
-
-  .card-groups .hint {
-    margin-top: 8px;
   }
 
   .list-head h2 {

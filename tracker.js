@@ -414,18 +414,6 @@ find("edit-button").addEventListener("click", function () {
   find("edit-button").setAttribute("aria-label", find("edit-button").textContent + ": My Watch List");
 });
 
-// On a phone the button is beside the name of the list. On a wider
-// screen it is at the end of the row with the search box. This also runs when a phone is turned.
-const phoneWidth = matchMedia("(max-width: 800px)"); // the same width as in style.css
-function placeEditButton() {
-  const button = find("edit-button");
-  if (phoneWidth.matches) find("list-title").append(button);
-  else document.querySelector(".tools").append(button);
-}
-placeEditButton();
-phoneWidth.addEventListener("change", placeEditButton);
-
-
 // ---------- 7. START ----------
 find("category-buttons").append(...Object.keys(startingLists).map(function (name) {
   return makeButton(name, function () {
