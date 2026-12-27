@@ -551,6 +551,14 @@ new ResizeObserver(function () {
   drawSky(0);
 }).observe(topBox.parentElement);
 
+// Safari can run this file before style.css is there. Then the sizes above are wrong, so
+// this checks them once everything has loaded.
+window.addEventListener("load", function () {
+  if (topPicture.style.width === skyPicture.clientWidth + "px" && topBox.parentElement.offsetHeight <= topHeight + 1 && topHeight < window.innerHeight) return;
+  fitTop();
+  drawSky(0);
+});
+
 // Phones change the window's height a little while you scroll, so small changes
 // are ignored.
 window.addEventListener("resize", function () {

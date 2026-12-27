@@ -30,21 +30,21 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all the pages look. -->
-  <link rel="stylesheet" href="style.css?v=22a4b7b5">
-  <script src="lists.js?v=22a4b7b5" defer></script>
-  <script src="shared.js?v=22a4b7b5" defer></script>
-  <script src="search.js?v=22a4b7b5" defer></script>
-  <script src="my-lists.js?v=22a4b7b5" defer></script>
-  <script src="sky.js?v=22a4b7b5" defer></script>
-  <script src="weather.js?v=22a4b7b5" defer></script>
-  <script src="news-rules.js?v=22a4b7b5" defer></script>
-  <script src="news.js?v=22a4b7b5" defer></script>
-  <script src="dividends.js?v=22a4b7b5" defer></script>
-  <script src="money.js?v=22a4b7b5" defer></script>
-  <script src="fund-numbers.js?v=22a4b7b5" defer></script>
-  <script src="fund.js?v=22a4b7b5" defer></script>
-  <script src="lawsuits.js?v=22a4b7b5" defer></script>
-  <script src="info.js?v=22a4b7b5" defer></script>
+  <link rel="stylesheet" href="style.css?v=0ce8fbbd">
+  <script src="lists.js?v=0ce8fbbd" defer></script>
+  <script src="shared.js?v=0ce8fbbd" defer></script>
+  <script src="search.js?v=0ce8fbbd" defer></script>
+  <script src="my-lists.js?v=0ce8fbbd" defer></script>
+  <script src="sky.js?v=0ce8fbbd" defer></script>
+  <script src="weather.js?v=0ce8fbbd" defer></script>
+  <script src="news-rules.js?v=0ce8fbbd" defer></script>
+  <script src="news.js?v=0ce8fbbd" defer></script>
+  <script src="dividends.js?v=0ce8fbbd" defer></script>
+  <script src="money.js?v=0ce8fbbd" defer></script>
+  <script src="fund-numbers.js?v=0ce8fbbd" defer></script>
+  <script src="fund.js?v=0ce8fbbd" defer></script>
+  <script src="lawsuits.js?v=0ce8fbbd" defer></script>
+  <script src="info.js?v=0ce8fbbd" defer></script>
 </head>
 
 <body class="details">
@@ -102,11 +102,13 @@
          view while the rest of the page scrolls. -->
     <header class="report" id="report">
       <div class="report-name">
-        <h1 id="name"></h1>
-        <!-- Shows after you scroll down, in place of the two longer lines -->
-        <p id="short-line"></p>
-        <p id="company"></p>
-        <p id="currency-note"></p>
+        <div class="name-lines">
+          <h1 id="name"></h1>
+          <p id="company"></p>
+          <p id="currency-note"></p>
+        </div>
+        <!-- Shows after you scroll down, in place of the three lines above -->
+        <p id="slim-line" aria-hidden="true"><span id="slim-name"></span><span id="short-line"></span></p>
       </div>
       <div class="buttons center" id="topic-buttons"></div>
       <div id="add-button"></div>

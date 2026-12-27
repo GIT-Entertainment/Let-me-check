@@ -15,15 +15,11 @@ const isFund = type === "etf";
 const symbol = type === "gic" ? "" : id.split(":")[1];
 
 
-// The row with the name and the buttons is part of the fixed top. This measures it,
-// so the rest of the page starts right below it. A long name makes the row taller.
-function measureReport() {
-  if (document.querySelector(".top").classList.contains("small")) return;
-  const row = find("report");
-  const space = parseFloat(getComputedStyle(row).marginTop);
-  document.documentElement.style.setProperty("--report-height", row.offsetHeight + space + "px");
+// The name is in the top twice: the big one, and the one in the slim line after you scroll.
+function showName(name) {
+  find("name").textContent = name;
+  find("slim-name").textContent = name;
 }
-new ResizeObserver(measureReport).observe(find("report"));
 
 
 // ---------- 2. FINDING THE COMPANY ON WIKIPEDIA ----------
@@ -417,7 +413,7 @@ function addBox(title) {
 let priceBox;
 
 function showStockOrFund() {
-  find("name").textContent = knownName() || symbol;
+  showName(knownName() || symbol);
   priceBox = addBox("Price over time");
 
   showNews(); // see news.js
@@ -694,7 +690,7 @@ if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
   showTopicButtons();
   showPlus();
   if (gic) {
-    find("name").textContent = gic.bank + (isBank ? " GICs" : " GIC");
+    showName(gic.bank + (isBank ? " GICs" : " GIC"));
     // On a bank's page, the text about the bank sits beside its rate.
     if (isBank) find("boxes").append(find("background"));
     if (isBank) showBank();
@@ -732,6 +728,6 @@ if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
     showBoxes();
   });
 } else {
-  find("name").textContent = "Nothing to show here";
+  showName("Nothing to show here");
   find("company").textContent = "Go back to Stocks, ETFs or GICs in the menu and click one.";
 }

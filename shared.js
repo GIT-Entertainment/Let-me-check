@@ -335,35 +335,66 @@ function worthAfter(gic, years) {
 
 
 // ---------- THE FIXED TOP ----------
-// The top stays in place. Scroll down and it gets smaller, with the menu next
-// to the logo. Back at the very top it is big again. style.css has both looks.
+// The top stays in place. Scroll down and it gets smaller, with the menu next to the logo.
+// It shrinks exactly as far as you scroll, so it moves together with the page, and it grows
+// back the same way. This only says how far it is, from 0 (big) to 1 (small). All the sizes
+// are in style.css, where they use --p.
 const pageTop = document.querySelector(".top");
+const report = pageTop.querySelector(".report"); // only on the details pages
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let shrinkBy = 85; // how many pixels shorter the small top is
+let measuredFor = "";
 
-// On the details pages the top gets a lot smaller. If that happens too early, there is an
-// empty gap under it. So there it waits until you have scrolled as far as it will shrink.
-function whenToShrink() {
-  if (!pageTop.querySelector(".report")) return 40;
-  const big = pageTop.offsetHeight;
-  pageTop.classList.add("small", "measuring");
-  const small = pageTop.offsetHeight;
-  pageTop.classList.remove("small", "measuring");
-  const longest = document.documentElement.scrollHeight - window.innerHeight;
-  return Math.max(40, Math.min(big - small, longest - 20));
+function moveTop() {
+  let part = Math.min(1, Math.max(0, window.scrollY / shrinkBy));
+  if (lessMotion.matches) part = Math.floor(part); // for people who asked for no movement
+  pageTop.style.setProperty("--p", part.toFixed(3));
 }
 
-let shrinkAt = 40;
-
-function sizeTop() {
-  if (pageTop.classList.contains("small")) {
-    if (window.scrollY < shrinkAt - 30) pageTop.classList.remove("small");
-  } else if (window.scrollY > 40) {
-    shrinkAt = whenToShrink();
-    if (window.scrollY > shrinkAt) pageTop.classList.add("small");
+// Measures the big top and the small one. The browser shows nothing of this, because
+// moveTop() puts everything back before it draws.
+function measureTop() {
+  const setSize = document.documentElement.style;
+  pageTop.style.setProperty("--p", 0);
+  if (report) {
+    pageTop.style.setProperty("--name-height", report.querySelector(".name-lines").offsetHeight + "px");
+    // The rest of the page starts right below the row with the name.
+    const space = parseFloat(getComputedStyle(report).marginTop);
+    setSize.setProperty("--report-height", report.offsetHeight + space + "px");
   }
+  const big = pageTop.offsetHeight;
+  pageTop.style.setProperty("--p", 1);
+  shrinkBy = Math.max(1, big - pageTop.offsetHeight);
+  moveTop();
 }
 
-window.addEventListener("scroll", sizeTop, { passive: true });
-sizeTop();
+// Measures again only if the window or the words changed, and not while the top moves.
+function measureIfNew() {
+  const now = window.innerWidth + (report ? report.textContent : "");
+  if (now === measuredFor) return;
+  measuredFor = now;
+  measureTop();
+}
+
+window.addEventListener("scroll", moveTop, { passive: true });
+window.addEventListener("resize", measureIfNew);
+if (report) {
+  const watch = new ResizeObserver(measureIfNew);
+  watch.observe(report);
+  watch.observe(report.querySelector(".name-lines")); // the name can arrive later
+}
+document.fonts.ready.then(measureTop);
+window.addEventListener("load", measureTop); // by then style.css is surely there
+measureIfNew();
+
+// On a phone the menu moves in between the logo and the corner, so it needs to know how
+// wide the corner is. That changes when the weather loads.
+const corner = pageTop.querySelector(".corner");
+if (corner) {
+  new ResizeObserver(function () {
+    pageTop.style.setProperty("--corner-width", corner.offsetWidth + "px");
+  }).observe(corner);
+}
 
 
 // ---------- "NEW HERE?" ----------
