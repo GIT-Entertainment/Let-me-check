@@ -149,7 +149,7 @@ function fillForm(gic) {
 
 // ---------- 5. THE TWO LISTS OF GICS ----------
 // Reading and saving these lists is in my-lists.js, because the search box needs it too.
-// Draws the cards and the Edit List panels, highest rate first.
+// Draws the cards and the Edit Watch List panels, highest rate first.
 // newest is a bank that was just added, so its card can be brought into view.
 async function showStarters(newest = "") {
   if (chosen.money !== "") await loadRate();
@@ -166,7 +166,7 @@ async function showStarters(newest = "") {
   }
 }
 
-// The part that opens with the Edit List button: each bank with a Remove button.
+// The part that opens with the Edit Watch List button: each bank with a Remove button.
 function showGicEditor(group, currency, list) {
   const all = bankGics.filter(function (gic) { return gic.currency === currency; });
   group.querySelector(".count").textContent = list.length + " of " + all.length + " GICs on your list.";
@@ -199,12 +199,12 @@ function startGicEditor(currency) {
   const editor = group.querySelector(".editor");
   const box = group.querySelector(".search-bank");
   const message = group.querySelector(".edit-message");
-  button.setAttribute("aria-label", "Edit List: " + gicListNames[currency]);
+  button.setAttribute("aria-label", "Edit Watch List: " + gicListNames[currency]);
 
   button.addEventListener("click", function () {
     editor.hidden = !editor.hidden;
     button.setAttribute("aria-expanded", !editor.hidden);
-    button.textContent = editor.hidden ? "Edit List" : "Done";
+    button.textContent = editor.hidden ? "Edit Watch List" : "Done";
     button.setAttribute("aria-label", button.textContent + ": " + gicListNames[currency]);
   });
 

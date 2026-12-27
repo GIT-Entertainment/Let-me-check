@@ -91,26 +91,6 @@ function hasExtraPrice(stock) {
   return !weekend && (minute >= 240 && minute < 570 || minute >= 780 && minute < 1215);
 }
 
-// Phones hide their scroll bars. So a box that is wider than the screen gets a small bar
-// of our own at the bottom, which shows that there is more to the left or right.
-function addSlideBar(view) {
-  const bar = make("span");
-  bar.className = "slide-bar";
-  bar.setAttribute("aria-hidden", "true"); // it is only a picture of where you are
-  const handle = make("span");
-  bar.append(handle);
-  view.append(bar);
-
-  function draw() {
-    const hasOwnBar = view.offsetHeight - view.clientHeight > 4; // a computer that shows real scroll bars
-    bar.hidden = view.scrollWidth <= view.clientWidth + 1 || hasOwnBar;
-    handle.style.width = 100 * view.clientWidth / view.scrollWidth + "%";
-    handle.style.marginLeft = 100 * Math.max(0, view.scrollLeft) / view.scrollWidth + "%";
-  }
-  view.addEventListener("scroll", draw, { passive: true });
-  new ResizeObserver(draw).observe(view); // also when a phone is turned
-}
-
 // TradingView's table is long, so it sits in a small window that shows one part of it.
 function tableWindow(stock, name) {
   const view = make("div");

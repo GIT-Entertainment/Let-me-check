@@ -32,18 +32,18 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=0d62b423">
+  <link rel="stylesheet" href="style.css?v=c03065b6">
   <!-- These files do the work. "defer" means: run them once the page is ready. -->
-  <script src="lists.js?v=0d62b423" defer></script>
-  <script src="shared.js?v=0d62b423" defer></script>
-  <script src="search.js?v=0d62b423" defer></script>
-  <script src="my-lists.js?v=0d62b423" defer></script>
-  <script src="search-box.js?v=0d62b423" defer></script>
-  <script src="suggest.js?v=0d62b423" defer></script>
-  <script src="sky.js?v=0d62b423" defer></script>
-  <script src="weather.js?v=0d62b423" defer></script>
-  <script src="market-hours.js?v=0d62b423" defer></script>
-  <script src="tracker.js?v=0d62b423" defer></script>
+  <script src="lists.js?v=c03065b6" defer></script>
+  <script src="shared.js?v=c03065b6" defer></script>
+  <script src="search.js?v=c03065b6" defer></script>
+  <script src="my-lists.js?v=c03065b6" defer></script>
+  <script src="search-box.js?v=c03065b6" defer></script>
+  <script src="suggest.js?v=c03065b6" defer></script>
+  <script src="sky.js?v=c03065b6" defer></script>
+  <script src="weather.js?v=c03065b6" defer></script>
+  <script src="market-hours.js?v=c03065b6" defer></script>
+  <script src="tracker.js?v=c03065b6" defer></script>
 </head>
 
 <body class="etfs">
@@ -113,26 +113,35 @@
   <!-- The filter and the CAD / USD switch. The buttons come from shared.js. -->
   <div class="controls" id="controls"></div>
 
-  <!-- Opens the part where you change the list. On a phone it goes under the categories. -->
-  <button id="edit-button" class="edit-button" type="button" aria-expanded="false" aria-controls="editor">Edit List</button>
+  <!-- Opens the part where you change the list. On a phone it goes beside "My Watch List". -->
+  <button id="edit-button" class="edit-button" type="button" aria-expanded="false" aria-controls="editor">Edit Watch List</button>
   </div>
 
   <main>
 
     <!-- One button for each category. The names come from lists.js.
-         On a phone, the buttons slide sideways. -->
-    <div class="buttons" id="category-buttons" role="group" aria-label="Categories"></div>
+         On a phone, the buttons slide sideways, with a small bar under them. -->
+    <div class="categories" id="categories">
+      <div class="buttons" id="category-buttons" role="group" aria-label="Categories"></div>
+    </div>
 
     <!-- One card for each. tracker.js makes the cards. Click one to open its page. -->
     <section>
-      <!-- The green category button shows which list this is, so only people who
-           use a screen reader need this heading. -->
-      <h2 class="for-readers" id="list-name"></h2>
+      <!-- On a phone, tracker.js puts the Edit Watch List button here, beside the name. -->
+      <div id="list-head" class="list-head">
+        <!-- The green category button shows which list this is, so only people who
+             use a screen reader need its name here. tracker.js fills it in. -->
+        <h2>My Watch List<span class="for-readers" id="list-name"></span></h2>
 
-      <!-- On a phone, tracker.js puts the market line and the Edit List button here. -->
-      <div id="list-head" class="list-head"></div>
+        <!-- Says if the stock markets are open. market-hours.js fills it in. -->
+        <div class="market-notes hint">
+          <p id="starter-line" hidden>Our most active picks, until you edit the list.</p>
+          <p id="market-line"></p>
+          <p id="after-hours" hidden>Lines of US ETFs include after-hours trading.</p>
+        </div>
+      </div>
 
-      <!-- Hidden until you press Edit List -->
+      <!-- Hidden until you press Edit Watch List -->
       <!-- Three parts: the search, adding by symbol, and the list. style.css puts them side by side. -->
       <div id="editor" class="editor" hidden>
         <div class="edit-search">
@@ -174,12 +183,6 @@
           </div>
           <ul id="edit-list" class="edit-list"></ul>
         </div>
-      </div>
-
-      <!-- Says if the stock markets are open. market-hours.js fills it in. -->
-      <div class="market-notes hint">
-        <p id="market-line"></p>
-        <p id="after-hours" hidden>Lines of US ETFs include after-hours trading.</p>
       </div>
 
       <div class="cards" id="cards"></div>

@@ -89,7 +89,7 @@ function bestCategory(item, stock) {
   }) || (all.includes(item.category) ? item.category : all[0]); // for ETFs, the first is Most active
 }
 
-const listNames = { stock: "Stock list", etf: "ETF list" };
+const listNames = { stock: "Stock watch list", etf: "ETF watch list" };
 
 // Puts a stock or ETF in the right list. The answer is "added", "there" or "full".
 function putInList(item, stock) {
@@ -148,7 +148,7 @@ function addItem(item, stock) {
 
 // ---------- 4. YOUR LISTS OF GICS ----------
 // There are two, one for each currency. Each is a list of bank names from lists.js.
-const gicListNames = { CAD: "Canadian GICs", USD: "American GICs" };
+const gicListNames = { CAD: "Canadian GIC watch list", USD: "American GIC watch list" };
 
 function gicOf(bank) {
   return bankGics.find(function (gic) { return gic.bank === bank; });
@@ -232,7 +232,7 @@ function matchingGics(text, currency = "") {
 
 
 // ---------- 5. THE PLUS BUTTON ----------
-// The search box, Edit List and the details pages all use it.
+// The search box, Edit Watch List and the details pages all use it.
 // The check from the website's logo, in the same shape as in the pages.
 function logoCheck() {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -245,7 +245,7 @@ function logoCheck() {
 }
 
 // The plus button. It turns into the logo's check once the item is in your list.
-// stock is the version to add, such as "TSX:SHOP". Edit List has a line for each version,
+// stock is the version to add, such as "TSX:SHOP". Edit Watch List has a line for each version,
 // so there onlyThis is true, and the check shows only if that version is in your list.
 function makePlus(item, stock, onlyThis = false) {
   const toFind = onlyThis ? { type: item.type, us: stock } : item;
@@ -328,7 +328,7 @@ function showPopup(title, text, other, undo) {
 
 // The line that shows in place of the cards when a list is empty
 function emptyLine(what) {
-  const line = make("p", "This list is empty. Press Edit List to add " + what + ", or use the plus in the search box.");
+  const line = make("p", "This list is empty. Press Edit Watch List to add " + what + ", or use the plus in the search box.");
   line.className = "empty";
   return line;
 }

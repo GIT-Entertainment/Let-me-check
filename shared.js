@@ -259,6 +259,29 @@ function showWidget(box, widgetName, settings, loadingText) {
 }
 
 
+// ---------- BOXES THAT SLIDE SIDEWAYS ----------
+// Phones hide their scroll bars. So a box that is wider than the screen gets a small bar
+// of our own at the bottom, which shows that there is more to the left or right.
+// The bar goes inside the box, unless you name another place for it.
+function addSlideBar(view, place = view) {
+  const bar = make("span");
+  bar.className = "slide-bar";
+  bar.setAttribute("aria-hidden", "true"); // it is only a picture of where you are
+  const handle = make("span");
+  bar.append(handle);
+  place.append(bar);
+
+  function draw() {
+    const hasOwnBar = view.offsetHeight - view.clientHeight > 4; // a computer that shows real scroll bars
+    bar.hidden = view.scrollWidth <= view.clientWidth + 1 || hasOwnBar;
+    handle.style.width = 100 * view.clientWidth / view.scrollWidth + "%";
+    handle.style.marginLeft = 100 * Math.max(0, view.scrollLeft) / view.scrollWidth + "%";
+  }
+  view.addEventListener("scroll", draw, { passive: true });
+  new ResizeObserver(draw).observe(view); // also when a phone is turned
+}
+
+
 // ---------- GICs ----------
 function gicCurrency(gic) {
   return gic.currency || "CAD"; // GICs saved before this choice existed were in CAD

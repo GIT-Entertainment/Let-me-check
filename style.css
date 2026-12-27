@@ -12,7 +12,7 @@
   --accent: #a5d4ff;
   --on-accent: #10233c;
   --brand: #3ddc97; /* the green in your logo */
-  --strawberry: #d3213f; /* the Edit List button */
+  --strawberry: #d3213f; /* the Edit Watch List button */
   --notice: #ffd45e; /* notes that must not be missed */
   --top-height: 142px; /* how tall the top is before you scroll */
   --report-height: 0px; /* on the details pages: the row with the name. info.js measures it. */
@@ -622,7 +622,7 @@ nav a {
   border-top: 1px solid var(--line);
 }
 
-/* A match in the search box at the top or in Edit List: the name, and a plus to add it */
+/* A match in the search box at the top or in Edit Watch List: the name, and a plus to add it */
 .result {
   display: flex;
   align-items: center;
@@ -727,7 +727,7 @@ button.plus:hover,
   font-size: 13px;
 }
 
-/* A laptop: a little less space, so this and the Edit List button stay in one row. */
+/* A laptop: a little less space, so this and the Edit Watch List button stay in one row. */
 @media (min-width: 801px) and (max-width: 1500px) {
   .tools,
   .controls {
@@ -743,7 +743,7 @@ button.plus:hover,
   }
 }
 
-/* Tablets and small windows: Edit List goes beside the search box, like on a phone,
+/* Tablets and small windows: Edit Watch List goes beside the search box, like on a phone,
    and the filter and the switch get a row of their own. */
 @media (min-width: 801px) and (max-width: 1350px) {
   body:has(#edit-button) .controls {
@@ -912,6 +912,17 @@ button.plus:hover,
 /* Here the bar has its own place under the credit. */
 :is(.slides, .expanded) > .slide-bar {
   margin-top: 0;
+}
+
+/* Under the categories */
+.categories > .slide-bar {
+  position: static;
+  width: auto;
+  margin: 10px 0 0;
+  padding: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
 }
 
 .box.expanded:has(> .slide-bar:not([hidden])) {
@@ -1156,32 +1167,29 @@ button.plus:hover,
   background-color: #1b3354;
 }
 
+/* The top of a list: its name, then the line about the market. On a phone the
+   Edit Watch List button is beside the name, and the line goes under them. */
+.list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-bottom: 8px;
+}
+
+.list-head h2 {
+  margin: 0;
+}
+
 .hint.market-notes {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 16px;
-  margin-bottom: 8px;
+  margin: 0;
 }
 
 .hint.market-notes p {
   margin: 0;
-}
-
-/* Only filled on a phone: the market line, and Edit List at the right end */
-.list-head:not(:empty) {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 12px;
-}
-
-.list-head .market-notes {
-  flex: 1;
-  margin-bottom: 0;
-}
-
-.list-head .edit-button {
-  flex-shrink: 0;
 }
 
 #scroll-note {
@@ -1330,7 +1338,7 @@ button.plus:hover,
   gap: 24px 16px;
 }
 
-/* The heading, with the Edit List button at the right end */
+/* The heading, with the Edit Watch List button at the right end */
 .group-head {
   display: flex;
   align-items: center;
@@ -2095,17 +2103,64 @@ footer {
     margin-right: 5px;
   }
 
+  /* The list pages are separate boxes on a phone: the search with its filters,
+     the categories, and your watch list. */
+  .page:has(> .tools) {
+    padding: 0;
+    border: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .tools,
+  .categories,
+  .categories + section,
+  main:not(:has(.categories)),
+  .tools ~ footer {
+    margin: 0 0 10px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background-color: var(--glass);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    backdrop-filter: blur(24px) saturate(1.4);
+  }
+
+  /* Above the other boxes, so the matches of the search can cover them */
+  .tools {
+    position: relative;
+    z-index: 3;
+  }
+
+  .card-groups {
+    margin-top: 0;
+  }
+
+  .list-head {
+    gap: 8px 14px;
+  }
+
+  .list-head h2 {
+    flex: 1;
+    font-size: min(20px, 4.7vw); /* stays on one line on a very narrow phone */
+  }
+
+  .list-head .market-notes {
+    flex-basis: 100%;
+  }
+
   /* Two rows of categories that slide sideways, and run to the edge of the
-     panel so you can see there are more. */
+     box so you can see there are more. Nothing else on the page slides. */
   #category-buttons {
     display: grid;
     grid-template-rows: auto auto;
     grid-auto-flow: column;
     grid-auto-columns: max-content;
-    margin: 12px -16px;
-    padding: 0 16px;
+    margin: 0 -14px;
+    padding: 0 14px;
     overflow-x: auto;
-    scroll-padding: 0 16px;
+    scroll-padding: 0 14px;
     scrollbar-width: none;
     overscroll-behavior-x: contain;
   }
@@ -2157,7 +2212,7 @@ footer {
     width: calc(100vw - 50px);
   }
 
-  /* The search box has the first row to itself. Edit List is under the categories. */
+  /* The search box has the first row to itself. Edit Watch List is beside the name of the list. */
   #find-form {
     flex-basis: 0;
     min-width: 0;

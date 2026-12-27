@@ -118,7 +118,9 @@ function hasAfterHours(version) {
 
 // One card for each stock. Click a card to open that stock's own page.
 function showCards() {
-  find("list-name").textContent = category;
+  find("list-name").textContent = ": " + category;
+  // Until you change a list, it holds our picks and not yours. This line says so.
+  find("starter-line").hidden = JSON.stringify(stocks) !== JSON.stringify(startingLists[category]);
   const cards = [];
   const missing = [];
   const versions = [];
@@ -172,7 +174,7 @@ function showCards() {
     "Not shown, because we have no " + place + " version for " + (missing.length === 1 ? "it: " : "them: ") + missing.join(", ").replace(/\.$/, "") + ".";
 }
 
-// The part that opens with the Edit List button: each stock with a Remove button.
+// The part that opens with the Edit Watch List button: each stock with a Remove button.
 function showEditor() {
   find("count").textContent = stocks.length + " of " + maximum + " places used.";
   find("remove-all").disabled = stocks.length === 0;
@@ -403,26 +405,21 @@ find("reset").addEventListener("click", function () {
 });
 
 
-// The Edit List button opens and closes the part where you change the list.
+// The Edit Watch List button opens and closes the part where you change the list.
 find("edit-button").addEventListener("click", function () {
   const editor = find("editor");
   editor.hidden = !editor.hidden;
   find("edit-button").setAttribute("aria-expanded", !editor.hidden);
-  find("edit-button").textContent = editor.hidden ? "Edit List" : "Done";
+  find("edit-button").textContent = editor.hidden ? "Edit Watch List" : "Done";
 });
 
-// On a phone the button is right under the categories, beside the market line. On a wider
+// On a phone the button is beside the name of the list. On a wider
 // screen it is at the end of the row with the search box. This also runs when a phone is turned.
 const phoneWidth = matchMedia("(max-width: 800px)"); // the same width as in style.css
 function placeEditButton() {
   const button = find("edit-button");
-  const marketNotes = document.querySelector(".market-notes");
-  if (phoneWidth.matches) {
-    find("list-head").append(marketNotes, button);
-  } else {
-    document.querySelector(".tools").append(button);
-    find("cards").before(marketNotes);
-  }
+  if (phoneWidth.matches) find("list-head").querySelector("h2").after(button);
+  else document.querySelector(".tools").append(button);
 }
 placeEditButton();
 phoneWidth.addEventListener("change", placeEditButton);
@@ -434,6 +431,7 @@ find("category-buttons").append(...Object.keys(startingLists).map(function (name
     chooseCategory(name);
   });
 }));
+addSlideBar(find("category-buttons"), find("categories"));
 // The "New here?" panel on the ETFs page says what each category means.
 if (!isStocksPage) {
   for (const name in etfCategoryNotes) {

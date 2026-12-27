@@ -1,11 +1,11 @@
 // Shows a list of matches under a box while someone types in it.
-// The Edit List box (tracker.js) and the Bank box (gics.js) use it.
+// The Edit Watch List box (tracker.js) and the Bank box (gics.js) use it.
 //
 // input:   the box people type in. It sits inside <div class="suggest">.
 // getRows: gets the typed text and gives back the matches. Each one has a name,
 //          a note, and a pick function that runs when someone chooses it.
 //          A bank also has a rate, which goes at the right end of the line.
-//          In Edit List each one also has a plus, made by makePlus in my-lists.js.
+//          In Edit Watch List each one also has a plus, made by makePlus in my-lists.js.
 function suggest(input, getRows) {
   const area = input.closest(".suggest");
   const list = make("div");
