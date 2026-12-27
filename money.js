@@ -143,12 +143,10 @@ function dividendTable(stock) {
   const view = tableWindow(stock, "Dividend");
   view.classList.add("dividend-lines");
   addSlideBar(view);
-  function showPart() {
-    view.scrollLeft = 0;
-    view.scrollTop = view.scrollHeight;
-  }
-  requestAnimationFrame(showPart);
-  return [view, sizeButton(view, "numbers", showPart)];
+  // style.css moves the table up to the right lines. So when it closes, nothing may stay scrolled.
+  return [view, sizeButton(view, "numbers", function () {
+    view.scrollTo(0, 0);
+  })];
 }
 
 // Side by side on a computer, the two boxes under Dividends end at the same height.
@@ -162,7 +160,6 @@ function endLevel(numbers, payments) {
     const sideBySide = matchMedia("(min-width: 1000px)").matches;
     // 250 is the numbers box with its button, see .dividend-lines in style.css
     numbers.style.setProperty("--extra", (sideBySide ? Math.max(0, tall - 250) : 0) + "px");
-    if (!numbers.classList.contains("expanded")) numbers.scrollTop = numbers.scrollHeight;
   });
   watcher.observe(payments);
   if (payments.nextElementSibling?.matches("button")) watcher.observe(payments.nextElementSibling);
@@ -244,7 +241,9 @@ const dashNote = "A dash (\u2014) means TradingView has no number for it.";
 function currencyLine(stock, hasPrice) {
   const currency = currencyOf(stock);
   if (!needsConverting(currency)) return [];
-  return [make("p", "You chose " + chosen.money + ", but the numbers here are not converted." + (hasPrice ? " The price is in " + currency + "." : ""))];
+  const note = make("p", "You chose " + chosen.money + ", but the numbers here are not converted." + (hasPrice ? " The price is in " + currency + "." : ""));
+  note.className = "notice";
+  return [note];
 }
 
 function earningsParts() {

@@ -13,6 +13,7 @@
   --on-accent: #10233c;
   --brand: #3ddc97; /* the green in your logo */
   --strawberry: #d3213f; /* the Edit List button */
+  --notice: #ffd45e; /* notes that must not be missed */
   --top-height: 142px; /* how tall the top is before you scroll */
   --report-height: 0px; /* on the details pages: the row with the name. info.js measures it. */
 }
@@ -849,6 +850,18 @@ button.plus:hover,
 }
 
 /* A small window on a long table. money.js scrolls it to the right part. */
+/* A note that must not be missed, such as "not converted" */
+.notice {
+  width: fit-content;
+  padding: 10px 16px;
+  border: 1px solid var(--notice);
+  border-left-width: 6px;
+  border-radius: 8px;
+  color: var(--notice);
+  background-color: rgba(8, 18, 36, 0.75);
+  font-weight: 700;
+}
+
 /* The numbers box is as tall as the words beside it, and never under 260px.
    The All numbers button under it makes it as tall as all the numbers. */
 .side-by-side > div:has(> .numbers) {
@@ -913,19 +926,20 @@ button.plus:hover,
   height: 100%;
 }
 
-/* Under Dividends: only the dividend lines, until you press All numbers. The table is twice as wide as the box,
-   so its right half fills it, and the credit sits right under the lines. */
+/* Under Dividends: only the dividend lines, until you press All numbers. The table is
+   twice as wide as the box and moved up, so its bottom right part fills the box and the
+   credit sits right under the lines. Nothing scrolls here, so the lines can't move away. */
 .box.dividend-lines:not(.expanded) {
   --extra: 0px; /* room under the lines, so this box ends level with the payments (endLevel in money.js) */
   flex: none;
   height: calc(206px + var(--extra));
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
 .box.dividend-lines:not(.expanded) > div {
   width: 200%;
   height: calc(902px + var(--extra));
-  margin-left: -100%;
+  margin: -697px 0 0 -100%;
   overflow: hidden;
 }
 
@@ -950,10 +964,6 @@ button.plus:hover,
 
   .box.numbers {
     overflow-y: hidden;
-  }
-
-  .box.numbers.dividend-lines:not(.expanded) {
-    overflow: hidden;
   }
 
   /* Starts at Income Statement by moving the table up, because nothing scrolls here. */
