@@ -13,6 +13,7 @@ Visit it at https://letmecheck.ca
 - `suggest.js`: the list of matches under a box while someone types, in Edit List and for bank names
 - `money.js`: the Earnings and Dividends buttons on the details pages
 - `dividends.js`: past dividend payments, from official announcements
+- `fund.js` and `fund-numbers.js`: the fee, size, payouts and biggest holdings on the ETF pages, from the fund companies' own pages
 - `lawsuits.js`: lawsuits and investigations, from the companies' official reports
 - `style.css`: the colors and layout
 - `news.js` and `news-rules.js`: the news on the details pages, and which news sites we use

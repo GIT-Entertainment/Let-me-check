@@ -417,7 +417,8 @@ function showStockOrFund() {
 
   showNews(); // see news.js
 
-  if (!isFund) showMoreNumbers(exactSymbol());
+  if (isFund) showFundNumbers(exactSymbol()); // see fund.js
+  else showMoreNumbers(exactSymbol());
   showPrice();
 }
 
