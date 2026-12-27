@@ -27,7 +27,7 @@ function quickNumbers(stock) {
 }
 
 // TradingView's table is long, so it sits in a small window that starts at the right
-// part. You can scroll inside it, or press Expand, to see the rest.
+// part. You can scroll inside it, or press All numbers, to see the rest.
 // Each part's place: how far down, and on which side when the window is narrow.
 const tableParts = { Earnings: { down: 400, right: false }, Dividends: { down: 704, right: true } };
 
@@ -46,14 +46,14 @@ function numbersTable(stock, name) {
   }
   requestAnimationFrame(showPart); // it can only scroll once it is on the page
 
-  // Expand shows all the numbers. Contract goes back to the size it started with.
-  const button = make("button", "Expand");
+  // "All numbers" shows the whole table. "Fewer numbers" goes back to the size it started with.
+  const button = make("button", "All numbers");
   button.type = "button";
   button.setAttribute("aria-expanded", "false");
   button.addEventListener("click", function () {
     const place = button.getBoundingClientRect().top;
     const expanded = view.classList.toggle("expanded");
-    button.textContent = expanded ? "Contract" : "Expand";
+    button.textContent = expanded ? "Fewer numbers" : "All numbers";
     button.setAttribute("aria-expanded", expanded);
     if (expanded) return;
     showPart();
@@ -112,7 +112,7 @@ function earningsParts() {
 
   parts.push(
     quickNumbers(company.stock),
-    sideBySide("The box starts at Income Statement. Scroll inside it, or press Expand, to see the rest.", numbersTable(company.stock, "Earnings"), [
+    sideBySide("The box starts at Income Statement. Scroll inside it, or press All numbers, to see the rest.", numbersTable(company.stock, "Earnings"), [
       ["Upcoming earnings", "the day the next report is expected. The company can change it."],
       ["Total revenue", "all the money that came in, before paying any costs. For a bank, TradingView also counts interest before the bank pays its savers, so it is higher than the number the bank reports."],
       ["Net income", "the profit: what was left after paying every cost. A minus sign means a loss."],
@@ -145,7 +145,7 @@ function dividendParts() {
   if (!company.stock) return [...parts, ...noStock(who, "dividend")];
 
   parts.push(
-    sideBySide("Look under Dividends. Scroll inside the box, or press Expand, to see the rest.", numbersTable(company.stock, "Dividends"), [
+    sideBySide("Look under Dividends. Scroll inside the box, or press All numbers, to see the rest.", numbersTable(company.stock, "Dividends"), [
       ["Dividend yield", "what a year of payments adds up to, compared with the price. 2% means about $2 a year for every $100 of " + (isFund ? "the fund" : "stock") + "."],
       ...(isFund ? [] : [["Dividends per share (FY)", "what was paid for one share over the company's last full financial year. 0.00 means it paid no dividend that year."]]),
       ["Next or last payment amount", "what one " + (isFund ? "unit of the fund" : "share") + " gets in one payment."],

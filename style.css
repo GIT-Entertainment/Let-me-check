@@ -753,7 +753,7 @@ nav a {
 
 /* A small window on a long table. money.js scrolls it to the right part. */
 /* The numbers box is as tall as the words beside it, and never under 260px.
-   The Expand button under it makes it as tall as all the numbers. */
+   The All numbers button under it makes it as tall as all the numbers. */
 .side-by-side > div:has(> .numbers) {
   display: flex;
   flex-direction: column;
