@@ -146,7 +146,7 @@ function showPlaceHeading() {
   const refused = readSetting("location-refused") === "yes";
   let words = "";
   if (refused) words = "Choose your favourite city";
-  else if (place.name === hereName) words = "Look out the window";
+  else if (place.name === hereName) words = "Looking out the window";
   find("place-heading").replaceChildren(...(words ? [make("h2", words)] : []));
   find("place-label").classList.toggle("for-readers", refused); // the heading says it already
   showCities();
