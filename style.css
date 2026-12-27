@@ -943,12 +943,15 @@ nav a {
   background-color: #1b3354;
 }
 
-#market-line {
+.hint.market-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
   margin-bottom: 8px;
 }
 
-#market-line:empty {
-  display: none;
+.hint.market-notes p {
+  margin: 0;
 }
 
 #scroll-note {
@@ -983,9 +986,18 @@ nav a {
   height: 220px;
 }
 
-/* These boxes need a little more room, so their line stays above TradingView's logo. */
-.card.logo-left .price {
-  height: 246px;
+/* TradingView's box starts with its own name for the stock. The card already has the
+   name, so the box is pulled up by that one line. The credit stays where it is. */
+.card .price .tradingview-widget-container {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card .price .tradingview-widget-container iframe {
+  flex: none;
+  height: calc(100% - 32px + 40px) !important;
+  margin-top: -40px;
 }
 
 .card > a {
@@ -994,19 +1006,14 @@ nav a {
   text-decoration: none;
 }
 
-/* Stretches the link over the card. The clip-path cuts out the top right
-   corner, so TradingView's logo there can still be clicked. */
+/* Stretches the link over the card. The clip-path cuts out the place at the bottom
+   left, so TradingView's logo there can still be clicked. */
 .card > a::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
-  clip-path: polygon(0 0, calc(100% - 64px) 0, calc(100% - 64px) 160px, 100% 160px, 100% 100%, 0 100%);
-}
-
-/* In the boxes for converted and after-hours prices, TradingView's logo is at the bottom left. */
-.card.logo-left > a::after {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 50px), 64px calc(100% - 50px), 64px calc(100% - 120px), 0 calc(100% - 120px));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 46px), 64px calc(100% - 46px), 64px calc(100% - 98px), 0 calc(100% - 98px));
 }
 
 /* The night look: a dark blue sky with small stars, while the card's market is closed.
@@ -1027,13 +1034,8 @@ nav a {
     linear-gradient(180deg, rgba(5, 9, 30, 0.86), rgba(20, 28, 68, 0.78) 70%, rgba(38, 42, 92, 0.74));
 }
 
-/* The small moon and note under a line that includes after-hours trading */
-.card .after-hours {
-  margin-top: 6px;
-  font-size: 13px;
-}
-
-.after-hours::before {
+/* The small moon in front of the note about after-hours trading */
+#after-hours::before {
   content: "";
   display: inline-block;
   width: 10px;

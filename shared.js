@@ -204,6 +204,9 @@ function scrollIfLong(box, howMany, label) {
   }
 }
 
+// One color for every price line. Up and down are already said by the green or red change.
+const lineColors = { lineColor: "#7cc0ff", topColor: "rgba(124, 192, 255, 0.3)", bottomColor: "rgba(124, 192, 255, 0)" };
+
 // Puts one TradingView widget (a ready-made chart, price or news list) in a box.
 // loadingText is optional: a short note that fills the box until TradingView's part arrives.
 function showWidget(box, widgetName, settings, loadingText) {

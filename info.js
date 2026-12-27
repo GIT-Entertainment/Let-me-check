@@ -491,6 +491,7 @@ function showPriceLine(version, range) {
     dateRanges: [range],
     hideDateRanges: true,
     chartType: "area",
+    ...lineColors,
     scalePosition: "right",
   }, "Loading prices…");
 }

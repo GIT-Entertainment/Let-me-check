@@ -87,46 +87,33 @@ const seen = new IntersectionObserver(function (changes) {
   }
 }, { rootMargin: "300px" });
 
-// TradingView's logo sits at the bottom left, on top of the dates. Large, invisible
-// dates leave an empty strip there, so the logo covers nothing.
-const roomForLogo = { fontSize: "20", fontColor: "rgba(0, 0, 0, 0)" };
-
-function showPriceLine(box, name, version) {
-  if (hasAfterHours(version)) {
-    // This kind of box also draws trading outside market hours, usually as a gray line.
-    // The big price in it stays the official closing price.
-    showWidget(box, "symbol-overview", {
-      symbols: [[name, tradingViewSymbol(version) + "|1D"]],
-      chartType: "area",
-      hideDateRanges: true,
-      hideSymbolLogo: true,
-      scalePosition: "no",
-      ...roomForLogo,
-      headerFontSize: "small",
-    }, "Loading prices…");
-  } else if (needsConverting(currencyOf(version))) {
-    // Only this kind of TradingView box can convert a price.
-    showWidget(box, "symbol-overview", {
-      symbols: [[name, convertedSymbol(version) + "|1M"]],
-      chartType: "area",
-      dateRanges: ["1m|1D"], // one month, one point a day
-      hideDateRanges: true,
-      scalePosition: "no",
-      ...roomForLogo,
-      headerFontSize: "small",
-    }, "Loading prices…");
-  } else {
-    showWidget(box, "mini-symbol-overview", {
-      symbol: tradingViewSymbol(version),
-      dateRange: "1M", // the small line shows one month. Try "12M".
-    }, "Loading prices…");
-  }
+// Every card uses the same kind of TradingView box with the same settings, so all cards
+// look the same. It is the only kind that has a line and can also convert a price.
+function showPriceLine(box, version) {
+  // A converted price has only one point a day. So once you choose CAD or USD, every
+  // card shows the past month. Without that choice, every card shows the latest day.
+  const wholeMonth = chosen.money !== "";
+  showWidget(box, "symbol-overview", {
+    symbols: [["Price", convertedSymbol(version) + (wholeMonth ? "|1M" : "|1D")]],
+    ...(wholeMonth && { dateRanges: ["1m|1D"] }), // one month, one point a day
+    hideDateRanges: true,
+    chartType: "area",
+    ...lineColors,
+    hideSymbolLogo: true, // TradingView has no company logo for a converted price
+    hideMarketStatus: true, // the line above the cards says if the market is open
+    headerFontSize: "small",
+    scalePosition: "no",
+    // TradingView's logo sits at the bottom left, on top of the dates. Large, invisible
+    // dates leave an empty strip there, so the logo covers nothing.
+    fontSize: "20",
+    fontColor: "rgba(0, 0, 0, 0)",
+  }, "Loading prices…");
 }
 
-// True for a US stock while the US market is closed. Toronto has no price changes after
-// closing, and TradingView can't show them for a converted price.
+// True for a US stock while the US market is closed: its line goes on into after-hours
+// trading. Toronto has no price changes after closing.
 function hasAfterHours(version) {
-  return isClosed("us") && marketOf(version) === "us" && !needsConverting(currencyOf(version));
+  return chosen.money === "" && isClosed("us") && marketOf(version) === "us";
 }
 
 // One card for each stock. Click a card to open that stock's own page.
@@ -154,7 +141,7 @@ function showCards() {
     card.className = "card";
 
     // The link is stretched over the whole card in style.css, except the
-    // corner with TradingView's logo, which must stay clickable.
+    // place with TradingView's logo, which must stay clickable.
     const link = make("a", name);
     link.href = "info.html?type=" + (isStocksPage ? "stock" : "etf") + "&id=" + encodeURIComponent(stock);
 
@@ -163,25 +150,19 @@ function showCards() {
 
     const price = make("div");
     price.className = "price";
-    const afterHours = hasAfterHours(version);
-    if (afterHours || needsConverting(currencyOf(version))) card.classList.add("logo-left");
     card.classList.toggle("night", isClosed(marketOf(version)));
     waiting.set(price, function () {
-      showPriceLine(price, name, version);
+      showPriceLine(price, version);
     });
 
     card.append(link, make("p", shortNotes[stock] || ""), label, price);
-    if (afterHours) {
-      const note = make("p", "Line includes after-hours trading");
-      note.className = "after-hours";
-      card.append(note);
-    }
     cards.push(card);
   }
 
   if (stocks.length === 0) cards.push(emptyLine(isStocksPage ? "a company" : "an ETF"));
   find("cards").replaceChildren(...cards);
   showMarketLine(versions);
+  find("after-hours").hidden = !versions.some(hasAfterHours);
   scrollIfLong(find("cards"), cards.length, category + " list");
   find("scroll-note").textContent = cards.length > scrollAfter ? "Scroll inside the list to see all " + cards.length + "." : "";
   seen.disconnect();
