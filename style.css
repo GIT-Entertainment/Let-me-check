@@ -2,6 +2,7 @@
 
 /* Your colors, in one place. Change one here and it changes everywhere. */
 :root {
+  color-scheme: dark; /* tells browsers that this website is always dark */
   --page: #2c5c96; /* only seen if the moving sky can't be shown */
   --glass: rgba(17, 32, 56, 0.66);
   --card: rgba(8, 18, 36, 0.42);
@@ -309,10 +310,9 @@ a {
   color: var(--quiet);
 }
 
-/* Lists and date boxes follow the dark look too. */
-input,
-select {
-  color-scheme: dark;
+/* TradingView's boxes stay see-through only if they are left out of the dark setting. */
+iframe {
+  color-scheme: light;
 }
 
 option {
@@ -505,6 +505,17 @@ nav a {
 .suggestions .result + .result,
 .suggestions button + button {
   border-top: 1px solid var(--line);
+}
+
+/* A bank has its rate at the right end of the line. */
+.suggestions .with-rate {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+}
+
+.suggestions .with-rate .row-rate {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
 }
 
 .suggestions a:hover,
@@ -731,7 +742,7 @@ nav a {
   border-radius: 12px;
 }
 
-#edit-list.scrolls {
+.edit-list.scrolls {
   max-height: 356px;
   padding-right: 12px;
 }
@@ -854,6 +865,13 @@ nav a {
   gap: 24px 16px;
 }
 
+/* The heading, with the Edit List button at the right end */
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+}
+
 .card-groups h2 {
   margin: 0;
 }
@@ -957,12 +975,13 @@ form button {
   font-weight: 700;
   font-stretch: 100%;
   white-space: nowrap;
-  background-color: rgba(120, 180, 240, 0.26);
+  color: #ffffff;
+  background-color: #2a4668; /* not see-through, so the names stay easy to read everywhere */
 }
 
 #category-buttons button:hover,
 #topic-buttons button:hover {
-  background-color: rgba(120, 180, 240, 0.45);
+  background-color: #3b608b;
 }
 
 #category-buttons button[aria-pressed="true"],
@@ -980,7 +999,7 @@ form button {
 }
 
 /* At the right end of the row with the search box and the filters */
-#edit-button {
+.edit-button {
   min-height: 38px;
   margin-left: auto;
   padding: 5px 16px;
@@ -988,7 +1007,7 @@ form button {
   font-weight: 600;
 }
 
-#editor {
+.editor {
   margin-bottom: 16px;
   padding: 16px;
   border: 1px solid var(--line);
@@ -997,15 +1016,15 @@ form button {
   gap: 20px 32px;
 }
 
-#editor[hidden] {
+.editor[hidden] {
   display: none;
 }
 
-#editor form {
+.editor form {
   margin: 0;
 }
 
-#editor .suggest label {
+.editor .suggest label {
   display: grid;
   gap: 4px;
   font-size: 14px;
@@ -1014,7 +1033,7 @@ form button {
 
 .suggest {
   position: relative;
-  z-index: 1; /* so the matches show on top of what is below */
+  z-index: 3; /* so the matches show on top of what is below */
 }
 
 .suggest input {
@@ -1027,13 +1046,13 @@ form button {
   color: var(--quiet);
 }
 
-#count {
+.count {
   margin: 0 0 4px;
 }
 
 /* Tablets: search and symbol side by side, with the list below them */
 @media (min-width: 801px) {
-  #editor {
+  .editor {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
   }
@@ -1045,11 +1064,23 @@ form button {
 
 /* Computers: the list on the left, the search in the middle, the symbol on the right */
 @media (min-width: 1200px) {
-  #editor {
+  .editor {
     grid-template-columns: 420px minmax(0, 1fr) auto;
   }
 
   .edit-items {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+/* On the GICs page each list has half the window, so its panel has two columns. */
+@media (min-width: 801px) {
+  .card-groups .editor {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-groups .edit-items {
     grid-column: 1;
     grid-row: 1;
   }
@@ -1336,14 +1367,14 @@ summary {
   font-weight: 600;
 }
 
-#edit-list {
+.edit-list {
   max-width: 420px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-#edit-list li {
+.edit-list li {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1351,7 +1382,7 @@ summary {
   border-bottom: 1px solid var(--line);
 }
 
-#reset {
+.reset {
   margin-top: 16px;
 }
 
@@ -1473,7 +1504,7 @@ footer {
     max-width: none;
   }
 
-  #edit-button {
+  .edit-button {
     min-height: 42px;
   }
 

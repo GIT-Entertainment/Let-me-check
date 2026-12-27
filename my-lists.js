@@ -1,4 +1,4 @@
-// Your own lists of stocks and ETFs: reading them, saving them and adding to them.
+// Your own lists of stocks, ETFs and GICs: reading them, saving them and adding to them.
 // The Stocks, ETFs and GICs pages all use this, so the search box can add to a list
 // from any of them.
 
@@ -143,7 +143,85 @@ function addItem(item, stock) {
 }
 
 
-// ---------- 4. THE SMALL MESSAGE ----------
+// ---------- 4. YOUR LISTS OF GICS ----------
+// There are two, one for each currency. Each is a list of bank names from lists.js.
+const gicListNames = { CAD: "Canadian GICs", USD: "American GICs" };
+
+function gicOf(bank) {
+  return bankGics.find(function (gic) { return gic.bank === bank; });
+}
+
+// Highest rate first. A rate that is not confirmed is never ranked, so it goes last.
+// Banks with the same rate are in alphabetical order.
+function highestFirst(list) {
+  return [...list].sort(function (a, b) {
+    return (isFresh(b) ? b.rate : 0) - (isFresh(a) ? a.rate : 0) || a.bank.localeCompare(b.bank);
+  });
+}
+
+function loadGicList(currency) {
+  try {
+    const saved = JSON.parse(localStorage.getItem("gic-list-" + currency));
+    if (Array.isArray(saved)) {
+      // Leave out a bank that is no longer in lists.js.
+      const known = saved.filter(function (bank) { return gicOf(bank)?.currency === currency; });
+      if (known.length > 0) return known;
+    }
+  } catch (error) {
+    // Nothing usable was saved, so carry on with the starting list.
+  }
+  return [...startingGics[currency]];
+}
+
+function isOnGicList(bank) {
+  return loadGicList(gicOf(bank).currency).includes(bank);
+}
+
+// Adds a bank to the list for its currency, and tells you.
+function addGic(bank) {
+  const gic = gicOf(bank);
+  const list = loadGicList(gic.currency);
+  let title = "Added to " + gicListNames[gic.currency];
+  let text = bank + ": " + rateText(gic) + (isFresh(gic) ? " for 1 year." : ".");
+  if (list.includes(bank)) title = "Already in " + gicListNames[gic.currency];
+  else if (list.length >= maximum) {
+    title = gicListNames[gic.currency] + " is full";
+    text = "It has " + maximum + " already. Remove one there first.";
+  } else if (!saveList("gic-list-" + gic.currency, [...list, bank])) {
+    title = "Not added";
+    text = "Your browser does not allow this website to save your list.";
+  }
+  if (pageKind === "gic") showStarters(bank); // in gics.js
+  showPopup(title, text, pageKind === "gic" ? null : { type: "gic" });
+}
+
+function rateText(gic) {
+  return isFresh(gic) ? gic.rate.toFixed(2) + "%" : "rate not checked";
+}
+
+// The rate at the right end of a line in a list of matches
+function addRate(line, text) {
+  const rate = make(text.endsWith("%") ? "strong" : "span", text);
+  rate.classList.add("row-rate");
+  line.classList.add("with-rate");
+  line.append(rate);
+}
+
+// The GICs that match what someone typed, highest rate first. An empty box gives them all.
+// "GIC" and "CD" are in every name, so those words don't count.
+function matchingGics(text, currency = "") {
+  const words = plain(text).split(" ").filter(function (word) {
+    return word && !["gi", "gic", "gics", "cd", "cds"].includes(word);
+  });
+  return highestFirst(bankGics.filter(function (gic) {
+    const name = " " + plain(gic.bank + " " + banks[gic.bank]);
+    return (currency === "" || gic.currency === currency) &&
+      words.every(function (word) { return name.includes(" " + word); });
+  }));
+}
+
+
+// ---------- 5. THE SMALL MESSAGE ----------
 // A small message at the bottom of the window. It goes away by itself.
 // other is for a list on the other page. Then there is a link to open it.
 let popupTimer;
@@ -153,8 +231,9 @@ function showPopup(title, text, other) {
   box.replaceChildren(make("strong", title), make("span", text));
   if (other) {
     const link = make("a", "Open that list");
-    link.href = other.type === "stock" ? "index.html" : "etfs.html";
+    link.href = { stock: "index.html", etf: "etfs.html", gic: "gics.html" }[other.type];
     link.addEventListener("click", function () {
+      if (other.type === "gic") return; // the GICs page has no categories
       try {
         sessionStorage.setItem(categoryStorageName(other.type), other.category);
       } catch (error) {

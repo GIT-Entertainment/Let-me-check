@@ -191,13 +191,18 @@ const banks = {
   "CIBC": "Canadian Imperial Bank of Commerce",
   "EQ Bank": "Equitable Bank",
   "National Bank": "National Bank of Canada",
+  "Oaken": "Home Capital Group",
   "RBC": "Royal Bank of Canada",
   "Scotiabank": "Scotiabank",
+  "Simplii": "Simplii Financial",
   "Tangerine": "Tangerine Bank",
   "TD": "Toronto-Dominion Bank",
   "Ally Bank": "Ally Financial",
   "Capital One": "Capital One",
+  "Citi": "Citigroup",
   "Marcus": "Goldman Sachs",
+  "Sallie Mae": "Sallie Mae",
+  "Synchrony": "Synchrony Financial",
 };
 
 
@@ -211,10 +216,14 @@ const companyStocks = {
   "National Bank of Canada": { name: "National Bank of Canada", stock: "TSX:NA" },
   "Royal Bank of Canada": { name: "Royal Bank of Canada", stock: "TSX:RY" },
   "Scotiabank": { name: "Scotiabank", stock: "TSX:BNS" },
+  "Simplii Financial": { name: "CIBC", stock: "TSX:CM", owns: "Simplii belongs to CIBC." },
   "Tangerine Bank": { name: "Scotiabank", stock: "TSX:BNS", owns: "Tangerine belongs to Scotiabank." },
   "Toronto-Dominion Bank": { name: "Toronto-Dominion Bank", stock: "TSX:TD" },
   "Ally Financial": { name: "Ally Financial", stock: "NYSE:ALLY" },
   "Capital One": { name: "Capital One", stock: "NYSE:COF" },
+  "Citigroup": { name: "Citigroup", stock: "NYSE:C" },
+  "Sallie Mae": { name: "Sallie Mae", stock: "NASDAQ:SLM" },
+  "Synchrony Financial": { name: "Synchrony Financial", stock: "NYSE:SYF" },
   "Goldman Sachs": { name: "Goldman Sachs", stock: "NYSE:GS", owns: "Marcus belongs to Goldman Sachs." },
   "BlackRock": { name: "BlackRock", stock: "NYSE:BLK" },
   "Charles Schwab Corporation": { name: "Charles Schwab", stock: "NYSE:SCHW" },
@@ -484,14 +493,13 @@ const otherVersions = {
   "TSX:TEC": "TSX:TEC.U",
 };
 
-// POPULAR GICS TO START WITH
-// Shown at the top of the GICs page: 3 from Canada and 3 from the US.
-// Examples for beginners, not advice on what to buy.
-// Claude checks each "rate" every day on the bank's own page and updates the
-// "checked" date. A rate that could not be confirmed is written as null.
-// The website hides any rate that was not checked today or yesterday, and
-// shows a link to the bank instead, so it never shows an old rate as current.
-const starterGics = [
+// GICS ON THE GICS PAGE
+// One 1-year GIC from each bank, that you can't take out early. The rates are read from
+// the banks' own pages every day. "checked" is the last day a rate was confirmed, and the
+// website hides a rate that is older than yesterday.
+// null means we can't read that bank's rate. It shows "rate not checked", and is always
+// last in the lists, because we never guess a rate.
+const bankGics = [
   {
     bank: "RBC", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-26",
     note: "Canada's largest bank. From $1,000.",
@@ -522,7 +530,63 @@ const starterGics = [
     note: "A large American bank. No minimum amount.",
     page: "https://www.capitalone.com/bank/cds/online-cds/",
   },
+  {
+    bank: "Scotiabank", currency: "CAD", rate: 2.45, years: 1, checked: "2026-12-26",
+    note: "A large bank with many branches. From $500.",
+    page: "https://www.scotiabank.com/ca/en/personal/rates-prices/gic-rates.html",
+  },
+  {
+    bank: "National Bank", currency: "CAD", rate: 3.35, years: 1, checked: "2026-12-26",
+    note: "A large bank based in Montreal.",
+    page: "https://www.nbc.ca/personal/savings-investments/gic/non-redeemable.html",
+  },
+  {
+    bank: "Tangerine", currency: "CAD", rate: 3.75, years: 1, checked: "2026-12-26",
+    note: "An online bank that belongs to Scotiabank.",
+    page: "https://www.tangerine.ca/en/personal/invest/guaranteed-investments/gic",
+  },
+  {
+    bank: "Oaken", currency: "CAD", rate: 3.95, years: 1, checked: "2026-12-26",
+    note: "The online savings brand of Home Trust. From $100.",
+    page: "https://www.oaken.com/en/rates",
+  },
+  {
+    bank: "BMO", currency: "CAD", rate: null, years: 1, checked: "",
+    note: "Canada's oldest bank.",
+    page: "https://www.bmo.com/main/personal/investments/gic/gic-rates/",
+  },
+  {
+    bank: "CIBC", currency: "CAD", rate: null, years: 1, checked: "",
+    note: "A large bank with many branches.",
+    page: "https://www.cibc.com/en/interest-rates/gic-rates.html",
+  },
+  {
+    bank: "Simplii", currency: "CAD", rate: null, years: 1, checked: "",
+    note: "The online bank of CIBC.",
+    page: "https://www.simplii.com/en/rates/gic-rates.html",
+  },
+  {
+    bank: "Citi", currency: "USD", rate: 4.50, years: 1, checked: "2026-12-26",
+    note: "A large American bank. From $500.",
+    page: "https://www.citi.com/banking/current-interest-rates/cd?type=fixed-rate-cd",
+  },
+  {
+    bank: "Sallie Mae", currency: "USD", rate: 4.65, years: 1, checked: "2026-12-26",
+    note: "Best known for student loans. From $2,500.",
+    page: "https://www.salliemae.com/savings/certificates-of-deposit/",
+  },
+  {
+    bank: "Synchrony", currency: "USD", rate: null, years: 1, checked: "",
+    note: "An online bank.",
+    page: "https://www.synchrony.com/banking/products/cd",
+  },
 ];
+
+// The GICs you see until you change a list with the Edit List button
+const startingGics = {
+  CAD: ["RBC", "TD", "EQ Bank"],
+  USD: ["Marcus", "Ally Bank", "Capital One"],
+};
 
 // Banks that offer GICs or term deposits in US dollars as well as Canadian.
 const usDollarBanks = ["BMO", "CIBC", "National Bank", "RBC", "Scotiabank", "Tangerine", "TD"];

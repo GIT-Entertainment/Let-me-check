@@ -13,6 +13,16 @@ function closeResults() {
 async function showResults() {
   const text = findBox.value;
   const message = find("find-message");
+  if (pageKind === "gic") {
+    // All the banks show as soon as someone clicks the box, highest rate first.
+    // The currency filter counts only until something is typed.
+    const found = matchingGics(text, plain(text) ? "" : chosen.gicCurrency);
+    if (found.length > 0) {
+      showRows(found.map(function (gic) { return makeResult({ type: "gic", name: gic.bank }); }));
+      message.textContent = "";
+      return;
+    }
+  }
   if (!plain(text)) {
     closeResults();
     message.textContent = "";
@@ -29,21 +39,25 @@ async function showResults() {
   if (findBox.value !== text) return; // more was typed while we waited
 
   others = others.slice(0, 4);
-  if (pageKind !== "gic") own = own.slice(0, 7); // there are only a few banks, so show them all
+  own = own.slice(0, 7);
 
   const rows = own.map(makeResult);
   if (others.length > 0) {
     const note = make("p", (own.length === 0 ? nothingHere(text.trim()) + " " : "") + "Found in another section:");
     rows.push(note, ...others.map(makeResult));
   }
-  findResults.replaceChildren(...rows);
-  findResults.scrollTop = 0;
-  findResults.hidden = rows.length === 0;
+  showRows(rows);
   message.textContent = rows.length > 0 ? "" : nothingHere(text.trim()) + " " + {
     stock: "Check the spelling, or try the symbol. Some companies are private, so nobody can buy their stock, and very small ones are not in our list.",
     etf: "Check the spelling, or try the symbol. Very small funds are not in our list.",
     gic: "We only cover " + Object.keys(banks).length + " banks so far. You can still add a GIC from any bank yourself, further down this page.",
   }[pageKind];
+}
+
+function showRows(rows) {
+  findResults.replaceChildren(...rows);
+  findResults.scrollTop = 0;
+  findResults.hidden = rows.length === 0;
 }
 
 function nothingHere(text) {
@@ -55,14 +69,18 @@ function nothingHere(text) {
 function makeResult(item) {
   const link = make("a");
   link.href = resultAddress(item);
-  let about = "GIC · " + banks[item.name];
-  if (item.type !== "gic") {
+  let about;
+  if (item.type === "gic") {
+    const inDollars = { CAD: "Canadian dollars", USD: "US dollars" }[gicOf(item.name).currency];
+    about = "GIC in " + inDollars + (banks[item.name] === item.name ? "" : " · " + banks[item.name]);
+  } else {
     const symbols = [item.us, item.toronto].filter(Boolean).map(function (stock) {
       return stock.split(":")[1] + " (" + places[stock.split(":")[0]] + ")";
     });
     about = (item.type === "etf" ? "ETF" : "Stock") + " · " + symbols.join(", ");
   }
   link.append(make("strong", item.name), make("span", about));
+  if (item.type === "gic") addRate(link, rateText(gicOf(item.name)));
   const row = make("div");
   row.className = "result";
   row.append(link, makePlus(item));
@@ -75,7 +93,7 @@ function makePlus(item) {
   button.type = "button";
   button.className = "plus";
   function show() {
-    const isIn = item.type !== "gic" && versionInList(item) !== "";
+    const isIn = item.type === "gic" ? isOnGicList(item.name) : versionInList(item) !== "";
     button.classList.toggle("done", isIn);
     button.textContent = isIn ? "\u2713" : "+";
     button.title = isIn ? "In your list" : "Add to my list";
@@ -83,38 +101,30 @@ function makePlus(item) {
   }
   button.addEventListener("click", function () {
     if (item.type === "gic") {
-      addBank(item.name);
-      return;
+      addGic(item.name);
+    } else {
+      addItem(item, versionInList(item) || resultStock(item));
     }
-    addItem(item, versionInList(item) || resultStock(item));
     show();
   });
   show();
   return button;
 }
 
-// A GIC needs an amount, so the plus opens the form on the GICs page with the
-// bank already filled in.
-function addBank(name) {
-  if (pageKind !== "gic") {
-    location.href = "gics.html?add=" + encodeURIComponent(name);
-    return;
-  }
-  closeResults();
-  findBox.value = "";
-  fillForm(name); // in gics.js
-}
-
 // Get the lists as soon as someone clicks the box, so the first answer is quick.
 findBox.addEventListener("focus", function () {
   loadSearchLists().catch(function () {});
-  if (findBox.value) showResults();
+  if (findBox.value || pageKind === "gic") showResults();
+});
+findBox.addEventListener("click", function () {
+  if (findResults.hidden && (findBox.value || pageKind === "gic")) showResults();
 });
 findBox.addEventListener("input", showResults);
 
 // Enter opens the first result.
 find("find-form").addEventListener("submit", async function (event) {
   event.preventDefault();
+  if (!plain(findBox.value)) return;
   await showResults();
   const first = findResults.querySelector("a");
   if (first && !findResults.hidden) first.click();

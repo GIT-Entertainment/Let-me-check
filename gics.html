@@ -8,19 +8,22 @@
        only talks to the services listed here. Using a new service? Add it here first. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://s3.tradingview.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://en.wikipedia.org https://www.bankofcanada.ca https://api.open-meteo.com https://geocoding-api.open-meteo.com; frame-src https://www.tradingview-widget.com https://s.tradingview.com https://www.tradingview.com; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- This website is already dark. These two lines ask phones and dark mode tools to leave its colors alone. -->
+  <meta name="color-scheme" content="dark">
+  <meta name="darkreader-lock">
   <title>GICs | Let Me Check</title>
   <link rel="icon" href="logo.svg">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=082f454e">
-  <script src="lists.js?v=082f454e" defer></script>
-  <script src="shared.js?v=082f454e" defer></script>
-  <script src="search.js?v=082f454e" defer></script>
-  <script src="my-lists.js?v=082f454e" defer></script>
-  <script src="search-box.js?v=082f454e" defer></script>
-  <script src="suggest.js?v=082f454e" defer></script>
-  <script src="sky.js?v=082f454e" defer></script>
-  <script src="weather.js?v=082f454e" defer></script>
-  <script src="gics.js?v=082f454e" defer></script>
+  <link rel="stylesheet" href="style.css?v=4aa3c16b">
+  <script src="lists.js?v=4aa3c16b" defer></script>
+  <script src="shared.js?v=4aa3c16b" defer></script>
+  <script src="search.js?v=4aa3c16b" defer></script>
+  <script src="my-lists.js?v=4aa3c16b" defer></script>
+  <script src="search-box.js?v=4aa3c16b" defer></script>
+  <script src="suggest.js?v=4aa3c16b" defer></script>
+  <script src="sky.js?v=4aa3c16b" defer></script>
+  <script src="weather.js?v=4aa3c16b" defer></script>
+  <script src="gics.js?v=4aa3c16b" defer></script>
 </head>
 
 <body class="gics">
@@ -87,22 +90,72 @@
 
   <main>
 
-    <!-- Two lists of examples for beginners, side by side on a wide window.
-         The examples are in lists.js, and gics.js makes the cards. -->
+    <!-- Two lists, side by side on a wide window. Each has its own Edit List button.
+         The banks are in lists.js, and gics.js makes the cards. -->
     <div class="card-groups">
       <section id="starters-cad">
-        <h2>Canadian GICs</h2>
+        <div class="group-head">
+          <h2>Canadian GICs</h2>
+          <button class="edit-button" type="button" aria-expanded="false" aria-controls="editor-cad">Edit List</button>
+        </div>
         <p class="hint">Each lasts 1 year, and you can't take the money out early.</p>
+
+        <!-- Hidden until you press Edit List -->
+        <div id="editor-cad" class="editor" hidden>
+          <div class="edit-search">
+            <!-- Every GIC shows under the box when you click it, highest rate first. -->
+            <div class="suggest">
+              <label>
+                Bank
+                <input class="search-bank" placeholder="e.g. Oaken" maxlength="60" autocomplete="off">
+              </label>
+            </div>
+            <p class="hint">Click the box to see them all, then click one to add it.</p>
+            <p class="edit-message" role="status"></p>
+            <button class="reset" type="button">Go back to the starting list</button>
+          </div>
+
+          <div class="edit-items">
+            <p class="count"></p>
+            <ul class="edit-list"></ul>
+          </div>
+        </div>
+
         <div class="cards"></div>
       </section>
 
       <section id="starters-usd">
-        <h2>American GICs, called CDs</h2>
+        <div class="group-head">
+          <h2>American GICs, called CDs</h2>
+          <button class="edit-button" type="button" aria-expanded="false" aria-controls="editor-usd">Edit List</button>
+        </div>
         <p class="hint">Each lasts 1 year. You usually need a US address and a US Social Security number.</p>
+
+        <!-- Hidden until you press Edit List -->
+        <div id="editor-usd" class="editor" hidden>
+          <div class="edit-search">
+            <!-- Every GIC shows under the box when you click it, highest rate first. -->
+            <div class="suggest">
+              <label>
+                Bank
+                <input class="search-bank" placeholder="e.g. Citi" maxlength="60" autocomplete="off">
+              </label>
+            </div>
+            <p class="hint">Click the box to see them all, then click one to add it.</p>
+            <p class="edit-message" role="status"></p>
+            <button class="reset" type="button">Go back to the starting list</button>
+          </div>
+
+          <div class="edit-items">
+            <p class="count"></p>
+            <ul class="edit-list"></ul>
+          </div>
+        </div>
+
         <div class="cards"></div>
       </section>
     </div>
-    <p class="hint">Popular examples to compare, not advice. We check these rates every day. A bank can change its rate at any time, so look at the bank's page before you decide.</p>
+    <p class="hint">These are examples to compare, not advice. The highest rate is first. We check the rates every day. A bank can change its rate at any time, so look at the bank's page before you decide.</p>
 
     <!-- Average rates. gics.js gets them from the Bank of Canada. -->
     <section>
@@ -156,7 +209,7 @@
 
   <footer>
     <p>This site is for information only. It is not financial advice.</p>
-    <p>The GICs you add are saved only in your own browser. Other visitors can't see them, and they don't follow you to another device.</p>
+    <p>Your lists and the GICs you add are saved only in your own browser. Other visitors can't see them, and they don't follow you to another device.</p>
     <p>"Worth at the end" assumes interest is added once a year and stays in the GIC. Your bank's terms may differ.</p>
     <p>Rates come from the <a href="https://www.bankofcanada.ca/rates/interest-rates/posted-interest-rates-offered-by-chartered-banks/">Bank of Canada</a>.</p>
     <p>The background follows the weather in the place you choose. That place is saved only in your browser and sent to

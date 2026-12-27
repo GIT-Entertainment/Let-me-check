@@ -133,37 +133,100 @@ find("gic-form").addEventListener("submit", function (event) {
 
 
 // Fills in what we know about a bank's GIC, so only a few boxes are left to type.
-// The cards and the plus button in the search box use it.
-function fillForm(bank) {
-  const known = starterGics.find(function (gic) {
-    return gic.bank === bank && isFresh(gic);
-  });
+// The button on each card uses it.
+function fillForm(gic) {
   find("gic-form").reset();
-  find("bank").value = bank;
+  find("bank").value = gic.bank;
+  find("currency").value = gic.currency;
+  find("years").value = gic.years;
   find("start").value = new Date().toLocaleDateString("en-CA"); // today, as 2026-12-31
-  if (known) {
-    find("currency").value = known.currency;
-    find("rate").value = known.rate;
-    find("years").value = known.years;
-  }
-  find("message").textContent = "Type an amount " + (known ? "" : "and the rate ") + "for " + bank + ", then press Add GIC.";
+  if (isFresh(gic)) find("rate").value = gic.rate;
+  find("message").textContent = "Type an amount " + (isFresh(gic) ? "" : "and the rate ") + "for " + gic.bank + ", then press Add GIC.";
   find("gic-form").scrollIntoView({ block: "center" });
   find("amount").focus({ preventScroll: true });
 }
 
 
-// ---------- 5. POPULAR GICS TO START WITH ----------
-// Draws the cards from the list in lists.js.
-async function showStarters() {
+// ---------- 5. THE TWO LISTS OF GICS ----------
+// Reading and saving these lists is in my-lists.js, because the search box needs it too.
+// Draws the cards and the Edit List panels, highest rate first.
+// newest is a bank that was just added, so its card can be brought into view.
+async function showStarters(newest = "") {
   if (chosen.money !== "") await loadRate();
   for (const currency of ["CAD", "USD"]) {
     const group = find("starters-" + currency.toLowerCase());
     group.hidden = chosen.gicCurrency !== "" && chosen.gicCurrency !== currency;
-    const cards = starterGics.filter(function (gic) {
-      return gic.currency === currency;
-    }).map(makeStarterCard);
-    group.querySelector(".cards").replaceChildren(...cards);
+    const list = highestFirst(loadGicList(currency).map(gicOf));
+    const box = group.querySelector(".cards");
+    box.replaceChildren(...list.map(makeStarterCard));
+    scrollIfLong(box, list.length, gicListNames[currency]);
+    const place = list.findIndex(function (gic) { return gic.bank === newest; });
+    if (place >= 0) box.scrollTop = box.children[place].offsetTop - box.children[0].offsetTop;
+    showGicEditor(group, currency, list);
   }
+}
+
+// The part that opens with the Edit List button: each bank with a Remove button.
+function showGicEditor(group, currency, list) {
+  const all = bankGics.filter(function (gic) { return gic.currency === currency; });
+  group.querySelector(".count").textContent = list.length + " of " + all.length + " GICs on your list.";
+  const rows = list.map(function (gic) {
+    const row = make("li", gic.bank + " · " + rateText(gic));
+    const button = make("button", "Remove");
+    button.type = "button";
+    button.setAttribute("aria-label", "Remove " + gic.bank);
+    button.disabled = list.length === 1; // always keep at least one
+    button.addEventListener("click", function () {
+      saveGicList(group, currency, loadGicList(currency).filter(function (bank) { return bank !== gic.bank; }), "Removed " + gic.bank + ".");
+    });
+    row.append(button);
+    return row;
+  });
+  group.querySelector(".edit-list").replaceChildren(...rows);
+  scrollIfLong(group.querySelector(".edit-list"), rows.length, "Items you can remove");
+}
+
+function saveGicList(group, currency, list, text) {
+  const saved = saveList("gic-list-" + currency, list);
+  group.querySelector(".edit-message").textContent = saved ? text : "Your browser could not save this change.";
+  showStarters();
+}
+
+// Makes the button, the search box and the reset button of one list work.
+function startGicEditor(currency) {
+  const group = find("starters-" + currency.toLowerCase());
+  const button = group.querySelector(".edit-button");
+  const editor = group.querySelector(".editor");
+  const box = group.querySelector(".search-bank");
+  const message = group.querySelector(".edit-message");
+  button.setAttribute("aria-label", "Edit List: " + gicListNames[currency]);
+
+  button.addEventListener("click", function () {
+    editor.hidden = !editor.hidden;
+    button.setAttribute("aria-expanded", !editor.hidden);
+    button.textContent = editor.hidden ? "Edit List" : "Done";
+    button.setAttribute("aria-label", button.textContent + ": " + gicListNames[currency]);
+  });
+
+  suggest(box, function (text) {
+    const found = matchingGics(text, currency);
+    message.textContent = found.length > 0 ? "" : "No bank found for \u201c" + text.trim() + "\u201d in this list.";
+    return found.map(function (gic) {
+      return {
+        name: gic.bank,
+        note: isOnGicList(gic.bank) ? gic.note.replace(/\.$/, "") + " · already on this list" : gic.note,
+        rate: rateText(gic),
+        pick: function () {
+          box.value = "";
+          addGic(gic.bank);
+        },
+      };
+    });
+  });
+
+  group.querySelector(".reset").addEventListener("click", function () {
+    saveGicList(group, currency, startingGics[currency], "The starting list is back.");
+  });
 }
 
 // A card like the ones on the Stocks and ETFs pages. Click it to open the bank's page.
@@ -187,24 +250,24 @@ function makeStarterCard(gic) {
   const price = make("div");
   price.className = "price";
   card.append(link, make("p", gic.note), label, price);
-  if (!isFresh(gic)) {
-    price.append(make("p", "We could not confirm today's rate. Please see it on the bank's own page."), source);
-    return card;
-  }
-
-  const rate = make("strong", gic.rate.toFixed(2) + "%");
-  const pays = make("p", showMoney(1000, gic.currency) + " becomes " + showMoney(worthAfter({ ...gic, amount: 1000 }, gic.years), gic.currency) + " after 1 year.");
-  const checked = make("p", "Checked " + niceDate(new Date(gic.checked + "T12:00")) + ".");
 
   // Fills in the form further down, so you can try your own amount.
   const button = make("button", "Try my own amount");
   button.type = "button";
   button.setAttribute("aria-label", "Try my own amount with " + gic.bank);
   button.addEventListener("click", function () {
-    fillForm(gic.bank);
+    fillForm(gic);
   });
 
-  price.append(rate, pays, checked, button, source);
+  if (isFresh(gic)) {
+    price.append(
+      make("strong", rateText(gic)),
+      make("p", showMoney(1000, gic.currency) + " becomes " + showMoney(worthAfter({ ...gic, amount: 1000 }, gic.years), gic.currency) + " after 1 year."),
+      make("p", "Checked " + niceDate(new Date(gic.checked + "T12:00")) + "."));
+  } else {
+    price.append(make("p", "Rate not checked. Please see it on the bank's own page."));
+  }
+  price.append(button, source);
   return card;
 }
 
@@ -231,14 +294,9 @@ suggest(find("bank"), function (text) {
     };
   });
 });
+startGicEditor("CAD");
+startGicEditor("USD");
 addChoice("GICs in", "gicCurrency", gicChoices, showAllGics);
 addChoice("Show all amounts in", "money", moneyChoices, showAllGics);
 showRates();
 showAllGics();
-
-// The plus button on the Stocks and ETFs pages opens gics.html?add=RBC.
-const bankToAdd = new URLSearchParams(location.search).get("add");
-if (Object.hasOwn(banks, bankToAdd)) {
-  history.replaceState(null, "", "gics.html"); // so a refresh doesn't fill it in again
-  fillForm(bankToAdd);
-}

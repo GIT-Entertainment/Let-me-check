@@ -532,7 +532,7 @@ function makeTable(rows) {
 
 // The page about a bank, which opens from the search box on the GICs page.
 function showBank() {
-  const example = starterGics.find(function (one) { return one.bank === id; });
+  const example = bankGics.find(function (one) { return one.bank === id; });
   const offers = usDollarBanks.includes(id) ? "CAD and USD" : example ? example.currency : "CAD";
   find("company").textContent = "Offers GICs in " + offers + ".";
   const box = addBox("Rate for 1 year");

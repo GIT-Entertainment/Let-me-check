@@ -26,7 +26,7 @@ const hasStories = [
 // The box beside the chart shows its own news. If there is none, it shows the sector.
 function newsPlan() {
   if (gic) {
-    const american = (isBank ? starterGics.find(function (one) { return one.bank === id; })?.currency : gicCurrency(gic)) === "USD";
+    const american = (isBank ? bankGics.find(function (one) { return one.bank === id; })?.currency : gicCurrency(gic)) === "USD";
     return {
       own: Object.hasOwn(banks, gic.bank) ? bankSearch(gic.bank) : null, ownTitle: "News about " + gic.bank,
       sector: rateSearch(american ? "US" : "Canada"), sectorTitle: "Interest rate news",

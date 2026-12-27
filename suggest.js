@@ -4,6 +4,7 @@
 // input:   the box people type in. It sits inside <div class="suggest">.
 // getRows: gets the typed text and gives back the matches. Each one has a name,
 //          a note, and a pick function that runs when someone chooses it.
+//          A bank also has a rate, which goes at the right end of the line.
 function suggest(input, getRows) {
   const area = input.closest(".suggest");
   const list = make("div");
@@ -25,6 +26,7 @@ function suggest(input, getRows) {
       const button = make("button");
       button.type = "button";
       button.append(make("strong", row.name), make("span", row.note));
+      if (row.rate) addRate(button, row.rate);
       button.addEventListener("click", function () {
         row.pick();
         input.focus();
@@ -38,6 +40,9 @@ function suggest(input, getRows) {
 
   input.addEventListener("input", show);
   input.addEventListener("focus", show);
+  input.addEventListener("click", function () {
+    if (list.hidden) show(); // a second click opens it again
+  });
 
   area.addEventListener("keydown", async function (event) {
     if (event.key === "Escape") {

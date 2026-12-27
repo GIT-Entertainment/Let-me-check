@@ -439,8 +439,20 @@ function drawSky(seconds) {
     chip.uniform1f(dials.flash, flash);
     chip.uniform1f(dials.flashPlace, flashPlace);
     chip.drawArrays(chip.TRIANGLES, 0, 3);
+    if (seconds === 0 || skyDrawn % 40 === 0) matchPageColor();
+    skyDrawn++;
   }
   drawTop();
+}
+
+// On an iPhone, Safari doesn't draw the sky behind its toolbar at the bottom. It shows the
+// page's plain color there, so this gives the page the color of the bottom of the sky.
+let skyDrawn = 0;
+const pixel = new Uint8Array(4);
+
+function matchPageColor() {
+  chip.readPixels(Math.floor(skyPicture.width / 2), 0, 1, 1, chip.RGBA, chip.UNSIGNED_BYTE, pixel);
+  document.body.style.backgroundColor = `rgb(${pixel[0]}, ${pixel[1]}, ${pixel[2]})`;
 }
 
 // Copies the strip of sky behind the top.
