@@ -1,12 +1,14 @@
 // Lawsuits and investigations, for the Lawsuits button on the details pages.
-// Every summary was read in the company's own report to the US regulator (the SEC), never
-// guessed. We only say what the report says. A claim in a lawsuit is not a proven fact.
+// Every summary was read in the company's own official report, never guessed. For most
+// companies that is a report to the US regulator (the SEC). We only say what the report says. A claim in a lawsuit is not a proven fact.
 //
-// filed:   the day the company handed in the report
+// filed:   the date of the report
 // through: the last day the report covers
 // report:  the page where anyone can check it
 // opening: used when the report names no big case
 // cases:   the title, where it stands, and what it is about
+//
+// yearly:  true for a report that comes out once a year
 //
 // Companies report every three months. When a new report comes out, read it and update
 // everything here. The page warns visitors by itself when a report is getting old.
@@ -134,10 +136,139 @@ const officialLawsuits = {
     opening: "Okta reported no major legal cases as of October 31, 2026.",
     cases: [],
   },
+  "NASDAQ:AAPL": {
+    filed: "2026-11-03", through: "2026-09-26",
+    report: "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    cases: [
+      ["US government and the iPhone", "Open",
+        "The US Justice Department and several states sued in March 2024. They claim Apple built or tried to build an illegal monopoly in smartphones. Other lawsuits make similar claims and ask for money."],
+      ["Epic Games and the App Store", "At the US Supreme Court",
+        "In April 2025 a judge ruled that Apple broke an order about letting apps link to other ways to pay, and banned fees on those purchases. An appeals court said in December 2025 that Apple can charge some fee. In June 2026 the Supreme Court agreed to look at one part of the case."],
+      ["Europe: rules for app makers", "Apple is appealing",
+        "The European Commission fined Apple €500 million in April 2025. It said Apple stopped app makers from pointing customers to offers outside the App Store."],
+      ["Europe: other app stores", "Ongoing",
+        "The Commission is also checking if Apple's contract terms for app makers and other app stores break its rules. It shared its first findings in April 2025."],
+    ],
+  },
+  "TSX:SHOP": {
+    filed: "2026-11-03", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000068/shop-20260930.htm",
+    opening: "Shopify says it has no major lawsuits or claims open, and does not know of any that it expects to do serious harm.",
+    cases: [],
+  },
+  "TSX:CSU": {
+    filed: "2026-11-06", through: "2026-09-30",
+    report: "https://www.csisoftware.com/wp-content/uploads/2026/11/CSI-Financial-Statement-Q326-Final.pdf",
+    opening: "Constellation Software's report names no single big case. It says the company faces lawsuits and claims from time to time, and that it does not expect them to do serious harm.",
+    cases: [],
+  },
+  "NYSE:CRM": {
+    filed: "2026-12-03", through: "2026-10-31",
+    report: "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000260/crm-20261031.htm",
+    cases: [
+      ["Backpage and sex trafficking", "Open, and several cases are on hold",
+        "Hundreds of people have sued Salesforce. They say its software helped the website Backpage, and that Backpage's business led to them being trafficked. Salesforce says a US law on internet companies protects it, and it is fighting the cases."],
+      ["Slack's investors, from 2019", "Finished, with no trial",
+        "Investors said Slack, which Salesforce now owns, misled them when its shares first went on sale. The federal case ended in Slack's favour in November 2025. The investors dropped the state case in 2026."],
+    ],
+  },
+  "NYSE:IBM": {
+    filed: "2026-10-22", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/51143/000005114326000095/ibm-20260930.htm",
+    opening: "IBM's report names no single big case. It says the company faces many kinds of claims, such as claims about patents, jobs, privacy and contracts, and that the money it set aside for them in these three months was small for its size.",
+    cases: [],
+  },
+  "NASDAQ:INTC": {
+    filed: "2026-10-30", through: "2026-09-26",
+    report: "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm",
+    cases: [
+      ["VLSI and patents", "Open, with wins and losses on both sides",
+        "VLSI says Intel's chips use its patented inventions. A US jury awarded VLSI about $949 million in 2022, and that case has no final decision yet. An earlier award of $2.2 billion was undone on appeal. Intel has set aside about $1.0 billion."],
+      ["Europe: payments to computer makers", "Intel is appealing",
+        "The European Commission says Intel paid to hold back products with rival chips. In December 2025 a court lowered the fine to €237 million. Intel has set aside $312 million."],
+      ["EireOg and patents", "Mostly on hold",
+        "EireOg sued Intel's customers over Intel chips, and claims more than $2.0 billion. In the first trial, in April 2026, a jury found that Cisco did not use the patented inventions."],
+      ["Investors, from 2024", "Dismissed, and the investors are appealing",
+        "Investors said Intel misled them about its chip-making business. A court sided with Intel in July 2025."],
+      ["The US government's stake in Intel", "Open",
+        "A shareholder sued Intel's directors and the US Commerce Department in March 2026, to undo the August 2025 deal that gave the government shares. Intel asked the court to dismiss it."],
+      ["Security flaws in chips", "Intel won, and customers are appealing",
+        "Customers sued over a flaw called Downfall. A US court sided with Intel in September 2026. Two older cases about other flaws are still open in Canada."],
+    ],
+  },
+  "NASDAQ:AMZN": {
+    filed: "2026-10-30", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+    cases: [
+      ["Unfair competition", "Open",
+        "Since 2020 the US government, several states and private groups have sued in the US, Canada and the UK. They claim Amazon fixed prices and built a monopoly, and some ask for billions of dollars. Amazon denies it."],
+      ["US government: online ads", "Open",
+        "In August 2026 the Federal Trade Commission and 22 states sued. They claim Amazon misled advertisers about the lowest prices in its ad auctions. Texas filed its own lawsuit. Amazon denies it."],
+      ["Xockets and patents", "Open",
+        "Xockets says Amazon's cloud computers use its patented inventions. It sued in June 2025. A US trade agency started its own investigation in June 2026."],
+      ["Face, voice and other body data", "Open",
+        "Lawsuits in Illinois claim that products such as Alexa and Amazon Photos collected body data without following the state's law. Amazon denies it."],
+      ["Audible credits", "Open",
+        "Customers in the US and Ontario say it is against the law for Audible credits to expire. Amazon denies it."],
+    ],
+  },
+  "NASDAQ:WMT": {
+    filed: "2026-11-30", through: "2026-10-31",
+    report: "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm",
+    cases: [
+      ["Opioid medicines", "Many settled, some still open",
+        "Walmart's pharmacies were sued over the opioid crisis. In August 2026 courts closed two lawsuits after small settlements, including one by the US Justice Department. Other cases in the US and Canada go on."],
+      ["Equal pay at Asda in the UK", "Open",
+        "About 77,000 current and former store workers say their work is worth the same pay as warehouse work. Walmart sold Asda in 2021, but agreed to cover part of the cost. A new hearing began in November 2026."],
+      ["Spark delivery drivers", "Partly settled",
+        "In 2026 Walmart settled with the Federal Trade Commission and some states over how drivers were paid. Lawsuits about whether drivers are employees go on."],
+      ["Mexico: suppliers", "Walmart is appealing",
+        "Mexico's competition regulator fined Walmart's company there about $5 million in December 2024, over payments it asked from suppliers."],
+      ["India: Flipkart", "Ongoing",
+        "Two Indian authorities are looking at Flipkart, which Walmart mostly owns. One is about rules for foreign investors, and the other about fair competition."],
+    ],
+  },
+  "NASDAQ:COST": {
+    filed: "2026-12-16", through: "2026-11-22",
+    report: "https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm",
+    cases: [
+      ["Refunds of US import taxes", "Open",
+        "Members sued in 2026. They want back the import taxes (tariffs) that they say Costco passed on to them in higher prices."],
+      ["Opioid medicines", "Some still open",
+        "Costco's pharmacies were sued over the opioid crisis. Many of these cases were settled or dismissed. Costco is fighting the rest."],
+      ["Privacy on Costco.com", "Open",
+        "Customers say trackers on the website shared private information. In November 2024 a judge let most of the case go on."],
+      ["Workers' pay and second jobs", "Open",
+        "Workers in California and Washington State sued over breaks, pay and limits on second jobs. The case about second jobs goes to trial in March 2027."],
+      ["Kirkland tequila", "Dismissed, and a customer is appealing",
+        "Customers claimed the tequila was not made only from agave, as its label says. A judge dismissed the case in October 2026."],
+    ],
+  },
+  "TSX:DOL": {
+    filed: "2026-12-10", through: "2026-11-01",
+    report: "https://www.dollarama.com/en-CA/corp/wp-content/uploads/2026/12/Q3FY27-DOL-MDA-ENG.pdf",
+    opening: "Dollarama's report names no lawsuit. It lists lawsuits only as one of the general risks of its business.",
+    cases: [],
+  },
+  "TSX:CTC.A": {
+    filed: "2026-02-18", through: "2026-01-03", yearly: true,
+    report: "https://s201.q4cdn.com/326551073/files/doc_financials/2025/ar/AIF-EN.pdf",
+    opening: "Canadian Tire's yearly report names no single big case. It says the company is part of a number of legal and regulatory matters, and that it does not expect them to do serious harm.",
+    cases: [],
+  },
+  "NYSE:NKE": {
+    filed: "2026-10-02", through: "2026-08-31",
+    report: "https://www.sec.gov/Archives/edgar/data/320187/000032018726000193/nke-20260831.htm",
+    cases: [
+      ["Belgium: import taxes", "Nike is appealing",
+        "Belgium's customs office says Nike paid too little tax on products it brought in, starting in its 2018 business year. Nike disagrees. It says a loss could be large, and that a decision could take several years."],
+    ],
+  },
 };
 
 // After this many days a newer report is probably out.
 const reportIsOldAfter = 100;
+const yearlyReportIsOldAfter = 400;
 
 // The official part of the Lawsuits section, or an empty list if we have no summary yet.
 function lawsuitParts() {
@@ -150,9 +281,10 @@ function lawsuitParts() {
   const filed = new Date(official.filed + "T12:00");
 
   const parts = [make("h3", "From the company's official report")];
-  parts.push(make("p", "Filed on " + niceDate(filed) + ", for the period that ended on " +
+  parts.push(make("p", "Report from " + niceDate(filed) + ", for the period that ended on " +
     niceDate(new Date(official.through + "T12:00")) + ". Claims in a lawsuit are not proven facts."));
-  if (new Date() - filed > reportIsOldAfter * 24 * 60 * 60 * 1000) {
+  const oldAfter = official.yearly ? yearlyReportIsOldAfter : reportIsOldAfter;
+  if (new Date() - filed > oldAfter * 24 * 60 * 60 * 1000) {
     parts.push(make("p", "A newer report is probably out, so some of this may have changed."));
   }
   if (official.opening) parts.push(make("p", official.opening));
