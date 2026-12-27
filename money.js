@@ -148,6 +148,22 @@ function dividendTable(stock) {
   return [view];
 }
 
+// Side by side on a computer, the two boxes under Dividends end at the same height.
+// style.css keeps the payments box at least as tall as the numbers box. Here the numbers
+// box grows if the payments box is taller. All payments doesn't change the numbers box.
+function endLevel(numbers, payments) {
+  const watcher = new ResizeObserver(function () {
+    if (payments.classList.contains("expanded")) return;
+    const button = payments.nextElementSibling;
+    const tall = payments.offsetHeight + (button?.matches("button") ? button.offsetHeight : 0); // 0 if hidden
+    const sideBySide = matchMedia("(min-width: 1000px)").matches;
+    numbers.style.setProperty("--extra", (sideBySide ? Math.max(0, tall - 206) : 0) + "px");
+    numbers.scrollTop = numbers.scrollHeight;
+  });
+  watcher.observe(payments);
+  if (payments.nextElementSibling?.matches("button")) watcher.observe(payments.nextElementSibling);
+}
+
 // The strip at the bottom of a table. "All numbers" shows the whole table, and
 // "Fewer numbers" goes back to the size it started with. It hides when everything fits.
 function sizeButton(view, what, whenSmaller) {
@@ -169,7 +185,7 @@ function sizeButton(view, what, whenSmaller) {
   new ResizeObserver(function () {
     if (view.classList.contains("expanded")) return;
     const inside = view.querySelector(".tradingview-widget-container, table");
-    button.hidden = inside.offsetHeight <= view.clientHeight + 1;
+    button.hidden = !inside || inside.offsetHeight <= view.clientHeight + 1;
   }).observe(view);
   return button;
 }
@@ -270,14 +286,19 @@ function dividendParts() {
   }
   if (!company.stock) return [...parts, ...noStock(who, "dividend")];
 
+  const numbers = dividendTable(company.stock);
+  const payments = historyParts(company.stock);
+  requestAnimationFrame(function () {
+    endLevel(numbers[0], payments[1]); // [1] is the box, after its title
+  });
   parts.push(
     ...currencyLine(company.stock, false),
-    sideBySide(dividendTable(company.stock), [
+    sideBySide(numbers, [
       ["Dividend yield", "what a year of payments adds up to, compared with the price. 2% means about $2 a year for every $100 of " + (isFund ? "the fund" : "stock") + "."],
       ...(isFund ? [] : [["Dividends per share (FY)", "what was paid for one share over the company's last full financial year. 0.00 means it paid no dividend that year."]]),
       ["Next or last payment amount", "what one " + (isFund ? "unit of the fund" : "share") + " gets in one payment."],
       ...(isFund ? [] : [["Dividend payout ratio", "how much of the profit is paid out. 40% means $40 of every $100 of profit."]]),
-    ], dashNote + " The next payment date is often only on TradingView's own page, linked under Look further." + (isFund ? "" : " No dividend yield and 0.00 per share together mean the company pays no dividend."), historyParts(company.stock), [
+    ], dashNote + " The next payment date is often only on TradingView's own page, linked under Look further." + (isFund ? "" : " No dividend yield and 0.00 per share together mean the company pays no dividend."), payments, [
       make("h3", "Look further"),
       tradingViewPage("How often it pays, the next dates and past payments, on TradingView", company.stock, isFund ? "analysis" : "financials-dividends"),
       newsLink("Latest news: " + who + (isFund ? " distributions" : " dividend"), '"' + who + '" ' + (isFund ? "(distribution OR distributions)" : "dividend")),
@@ -294,15 +315,16 @@ function historyParts(stock) {
   const answer = make("span", !known ? "not confirmed yet" : known.pays ? "YES" : "NO");
   if (known) answer.className = known.pays ? "yes" : "no";
   title.append(answer);
+  const box = make("div");
+  box.className = "box history";
   if (!known) {
-    return [title, make("p", "We haven't checked the past payments of this one yet. TradingView's page under Look further shows them.")];
+    box.append(make("p", "We haven't checked the past payments of this one yet. TradingView's page under Look further shows them."));
+    return [title, box];
   }
 
   const day = function (date) {
     return new Date(date + "T12:00").toLocaleDateString("en-CA", { year: "numeric", month: "short", day: "numeric" });
   };
-  const box = make("div");
-  box.className = "box history";
   if (known.pays) {
     const table = make("table");
     const head = make("tr");

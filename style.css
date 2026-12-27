@@ -904,14 +904,15 @@ nav a {
 /* Under Dividends: only the dividend lines. The table is twice as wide as the box,
    so its right half fills it, and the credit sits right under the lines. */
 .box.numbers.dividend-lines {
+  --extra: 0px; /* room under the lines, so this box ends level with the payments (endLevel in money.js) */
   flex: none;
-  height: 206px;
+  height: calc(206px + var(--extra));
   overflow-x: hidden;
 }
 
 .box.dividend-lines > div {
   width: 200%;
-  height: 902px;
+  height: calc(902px + var(--extra));
   margin-left: -100%;
   overflow: hidden;
 }
@@ -922,6 +923,7 @@ nav a {
 
 .dividend-lines .tradingview-widget-copyright {
   position: relative; /* on top of the empty bottom of the table */
+  top: var(--extra);
   width: 50%;
   margin: -38px 0 0 50%;
 }
@@ -1613,6 +1615,13 @@ form label {
 
 .box.history.expanded:has(+ button) {
   max-height: none;
+}
+
+/* Beside the numbers box: never shorter than that box */
+@media (min-width: 1000px) {
+  .box.history {
+    min-height: 206px;
+  }
 }
 
 .history tr:last-child td {
