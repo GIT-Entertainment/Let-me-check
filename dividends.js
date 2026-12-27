@@ -1320,4 +1320,26 @@ const dividendHistory = {
       ["2022-12-23", 0.4762],
     ],
   },
+  "TSX:ATZ": {
+    pays: false, checked: "2026-12-27",
+    source: ["Aritzia", "https://investors.aritzia.com/investor-resources/faqs/default.aspx"],
+    payments: [],
+  },
+  "NYSE:BA": {
+    pays: false, checked: "2026-12-27",
+    source: ["Boeing", "https://investors.boeing.com/investors/news/press-release-details/2026/Boeing-Reports-Third-Quarter-Results/default.aspx"],
+    payments: [],
+  },
+  "AMEX:SLV": {
+    pays: false, checked: "2026-12-27",
+    source: ["iShares Silver Trust", "https://www.sec.gov/Archives/edgar/data/1330568/000143774926006059/slv20251231_10k.htm"],
+    payments: [],
+  },
+  "TSX:MRU": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["METRO", "https://corpo.metro.ca/en/media/newsroom/2026/dividend-notice-2026.html"],
+    payments: [
+      ["2026-11-10", 0.4075],
+    ],
+  },
 };
