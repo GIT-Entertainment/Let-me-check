@@ -1891,6 +1891,20 @@ footer {
   }
 }
 
+/* The tables under "Fund numbers". Long names go to a second line. */
+.side-by-side:has(.fund-table) {
+  row-gap: 20px;
+}
+
+.fund-table td {
+  white-space: normal;
+}
+
+.fund-table :is(th, td):last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
 /* A box that is only as tall as what is in it */
 .box.fit {
   height: auto;
