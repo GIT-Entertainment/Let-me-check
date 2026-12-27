@@ -48,7 +48,7 @@ const etfCategoryNotes = {
   "Dividends": "A dividend is cash that a company pays to its owners. These funds pick companies that pay them.",
   "Bonds": "A bond is a loan to a government or a company that pays interest. Bond prices can fall too.",
   "Technology": "Funds that hold mostly technology companies, such as makers of computer chips.",
-  "Real estate": "Funds that own companies which rent out buildings, such as malls and apartments.",
+  "Real estate": "Funds that own companies that rent out buildings, such as malls and apartments.",
   "Gold and commodities": "Commodities are raw materials, such as gold, silver and oil. Their prices can move a lot.",
 };
 

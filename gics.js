@@ -17,7 +17,7 @@ async function showRates() {
       find("rate-" + years).textContent = latest[rateCodes[years]].v + "%";
     }
     find("rates-note").textContent =
-      "Posted rates from the Bank of Canada for " + latest.d + ". Smaller or online banks may offer different rates.";
+      "Posted rates from the Bank of Canada for " + niceDate(new Date(latest.d + "T12:00")) + ". Smaller or online banks may offer different rates.";
   } catch (error) {
     for (const years in rateCodes) find("rate-" + years).textContent = "–";
     find("rates-note").textContent = "The rates could not load. Check your internet connection, then refresh.";

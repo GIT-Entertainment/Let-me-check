@@ -240,10 +240,10 @@ function earningsParts() {
     sideBySide(earningsTable(company.stock), [
       ["Upcoming earnings", "the day the next report is expected. The company can change it."],
       ["Total revenue", "all the money that came in, before paying any costs. For a bank, TradingView also counts interest before the bank pays its savers, so it is higher than the number the bank reports."],
-      ["Net income", "the profit: what was left after paying every cost. A minus sign means a loss."],
-      ["EPS", "short for earnings per share: the profit divided by the number of shares."],
+      ["Net income", "the profit, which is what was left after paying every cost. A minus sign means a loss."],
+      ["EPS", "short for earnings per share, which is the profit divided by the number of shares."],
       ["Net margin", "how much of every $100 of sales is left as profit. 20% means $20."],
-      ["Market capitalization", "what the whole company is worth: the price of one share times the number of shares."],
+      ["Market capitalization", "what the whole company is worth, which is the price of one share times the number of shares."],
       ["P/E ratio", "the share price compared with a year of profit per share. A high number means people pay a lot for each dollar of profit."],
       ["TTM", "the last 12 months."],
       ["FQ", "the last 3 months that were reported."],

@@ -134,7 +134,7 @@ const dividendHistory = {
   },
   "TSX:T": {
     pays: true, money: "CAD", checked: "2026-12-26",
-    source: ["TELUS", "https://www.telus.com/en/about/investor-relations/dividend-information"],
+    source: ["Telus", "https://www.telus.com/en/about/investor-relations/dividend-information"],
     payments: [
       ["2027-01-04", 0.1875],
       ["2026-10-01", 0.1875],
@@ -1339,7 +1339,7 @@ const dividendHistory = {
   },
   "TSX:MRU": {
     pays: true, money: "CAD", checked: "2026-12-27",
-    source: ["METRO", "https://corpo.metro.ca/en/media/newsroom/2026/dividend-notice-2026.html"],
+    source: ["Metro", "https://corpo.metro.ca/en/media/newsroom/2026/dividend-notice-2026.html"],
     payments: [
       ["2026-11-10", 0.4075],
     ],

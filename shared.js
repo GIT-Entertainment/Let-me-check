@@ -186,7 +186,7 @@ function showMoney(amount, currency) {
 function conversionNote() {
   if (chosen.money === "") return "";
   if (usDollarInCad === 0) return "The exchange rate could not load, so amounts are in their own currency. Refresh to try again.";
-  return "Amounts are shown in " + chosen.money + ", using the Bank of Canada rate for " + rateDate + ": 1 USD = " + usDollarInCad + " CAD. The rate changes, so the end value in " + chosen.money + " can too.";
+  return "Amounts are shown in " + chosen.money + ", using the Bank of Canada rate for " + niceDate(new Date(rateDate + "T12:00")) + ": 1 USD = " + usDollarInCad + " CAD. The rate changes, so the end value in " + chosen.money + " can change too.";
 }
 
 // Gives a list its own scroll bar once it has more than 6 items (see lists.js).
