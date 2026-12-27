@@ -751,6 +751,72 @@ nav a {
   }
 }
 
+/* On a phone this box and the numbers table are wider than the screen, and you slide
+   them sideways. Everything in the box moves together, and no number is cut off. */
+.box.quick {
+  display: flex;
+  flex-direction: column;
+  overflow: auto hidden;
+}
+
+.box.quick > div {
+  min-width: 560px;
+}
+
+.box.quick > div > div {
+  height: 100%;
+}
+
+.box.quick,
+.box.numbers {
+  container-type: inline-size; /* so that 100cqw below means the width of the box */
+  overscroll-behavior-x: contain; /* sliding to the end doesn't go back a page */
+}
+
+/* The credit and the bar stay in view while you slide. */
+:is(.box.quick, .box.numbers:not(.dividend-lines)) .tradingview-widget-copyright {
+  position: sticky;
+  left: 0;
+  width: 100cqw;
+}
+
+.slide-bar {
+  position: sticky;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  display: block;
+  box-sizing: border-box;
+  width: 100cqw;
+  height: 16px;
+  margin-top: -16px;
+  padding: 6px 12px;
+  background: linear-gradient(var(--line), var(--line)) 12px 6px / calc(100% - 24px) 4px no-repeat #0b1930;
+  pointer-events: none; /* your finger slides the box itself */
+}
+
+.slide-bar[hidden] {
+  display: none;
+}
+
+.slide-bar > span {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--accent);
+}
+
+/* Here the bar has its own place under the credit. */
+.box.quick > div {
+  flex: 1;
+  min-height: 0;
+}
+
+.box.quick > .slide-bar {
+  flex: none;
+  margin-top: 0;
+}
+
 /* A small window on a long table. money.js scrolls it to the right part. */
 /* The numbers box is as tall as the words beside it, and never under 260px.
    The All numbers button under it makes it as tall as all the numbers. */

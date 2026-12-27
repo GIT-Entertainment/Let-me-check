@@ -22,8 +22,34 @@ function companyBehind() {
 function quickNumbers(stock) {
   const box = make("div");
   box.className = "box quick";
-  showWidget(box, "symbol-info", { symbol: stock });
+  box.tabIndex = 0; // lets people who use a keyboard slide it
+  box.setAttribute("role", "region");
+  box.setAttribute("aria-label", "Price and main numbers from TradingView");
+  const numbers = make("div");
+  box.append(numbers);
+  showWidget(numbers, "symbol-info", { symbol: stock });
+  addSlideBar(box);
   return box;
+}
+
+// Phones hide their scroll bars. So a box that is wider than the screen gets a small bar
+// of our own at the bottom, which shows that there is more to the left or right.
+function addSlideBar(view) {
+  const bar = make("span");
+  bar.className = "slide-bar";
+  bar.setAttribute("aria-hidden", "true"); // it is only a picture of where you are
+  const handle = make("span");
+  bar.append(handle);
+  view.append(bar);
+
+  function draw() {
+    const hasOwnBar = view.offsetHeight - view.clientHeight > 4; // a computer that shows real scroll bars
+    bar.hidden = view.scrollWidth <= view.clientWidth + 1 || hasOwnBar;
+    handle.style.width = 100 * view.clientWidth / view.scrollWidth + "%";
+    handle.style.marginLeft = 100 * Math.max(0, view.scrollLeft) / view.scrollWidth + "%";
+  }
+  view.addEventListener("scroll", draw, { passive: true });
+  new ResizeObserver(draw).observe(view); // also when a phone is turned
 }
 
 // TradingView's table is long, so it sits in a small window that shows one part of it.
@@ -43,6 +69,7 @@ function tableWindow(stock, name) {
 // or press All numbers, to see the rest.
 function earningsTable(stock) {
   const view = tableWindow(stock, "Earnings");
+  addSlideBar(view);
   function showPart() {
     view.scrollTop = 400;
   }
