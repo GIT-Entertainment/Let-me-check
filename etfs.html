@@ -17,17 +17,18 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=2e34414b">
+  <link rel="stylesheet" href="style.css?v=f23cc016">
   <!-- These files do the work. "defer" means: run them once the page is ready. -->
-  <script src="lists.js?v=2e34414b" defer></script>
-  <script src="shared.js?v=2e34414b" defer></script>
-  <script src="search.js?v=2e34414b" defer></script>
-  <script src="my-lists.js?v=2e34414b" defer></script>
-  <script src="search-box.js?v=2e34414b" defer></script>
-  <script src="suggest.js?v=2e34414b" defer></script>
-  <script src="sky.js?v=2e34414b" defer></script>
-  <script src="weather.js?v=2e34414b" defer></script>
-  <script src="tracker.js?v=2e34414b" defer></script>
+  <script src="lists.js?v=f23cc016" defer></script>
+  <script src="shared.js?v=f23cc016" defer></script>
+  <script src="search.js?v=f23cc016" defer></script>
+  <script src="my-lists.js?v=f23cc016" defer></script>
+  <script src="search-box.js?v=f23cc016" defer></script>
+  <script src="suggest.js?v=f23cc016" defer></script>
+  <script src="sky.js?v=f23cc016" defer></script>
+  <script src="weather.js?v=f23cc016" defer></script>
+  <script src="market-hours.js?v=f23cc016" defer></script>
+  <script src="tracker.js?v=f23cc016" defer></script>
 </head>
 
 <body class="etfs">
@@ -155,6 +156,9 @@
           <ul id="edit-list" class="edit-list"></ul>
         </div>
       </div>
+
+      <!-- Says if the stock markets are open. market-hours.js fills it in. -->
+      <p id="market-line" class="hint"></p>
 
       <div class="cards" id="cards"></div>
       <p id="scroll-note"></p>

@@ -112,6 +112,7 @@ function showCards() {
   find("list-name").textContent = category;
   const cards = [];
   const missing = [];
+  const versions = [];
   waiting.clear();
 
   for (const stock of stocks) {
@@ -124,6 +125,8 @@ function showCards() {
       missing.push(name);
       continue;
     }
+
+    versions.push(version);
 
     const card = make("div");
     card.className = "card";
@@ -149,6 +152,7 @@ function showCards() {
 
   if (stocks.length === 0) cards.push(emptyLine(isStocksPage ? "a company" : "an ETF"));
   find("cards").replaceChildren(...cards);
+  showMarketLine(versions);
   scrollIfLong(find("cards"), cards.length, category + " list");
   find("scroll-note").textContent = cards.length > scrollAfter ? "Scroll inside the list to see all " + cards.length + "." : "";
   seen.disconnect();
