@@ -87,7 +87,18 @@ function makeResult(item) {
   return row;
 }
 
-// The plus button. It turns into a check mark once the item is in your list.
+// The check from the website's logo, in the same shape as in the pages.
+function logoCheck() {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 48 48");
+  svg.setAttribute("aria-hidden", "true");
+  const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  line.setAttribute("d", "M5 26l12 13L40 9M26 8h15v15");
+  svg.append(line);
+  return svg;
+}
+
+// The plus button. It turns into the logo's check once the item is in your list.
 function makePlus(item) {
   const button = make("button");
   button.type = "button";
@@ -95,7 +106,7 @@ function makePlus(item) {
   function show() {
     const isIn = item.type === "gic" ? isOnGicList(item.name) : versionInList(item) !== "";
     button.classList.toggle("done", isIn);
-    button.textContent = isIn ? "\u2713" : "+";
+    button.replaceChildren(isIn ? logoCheck() : "+");
     button.title = isIn ? "In your list" : "Add to my list";
     button.setAttribute("aria-label", item.name + (isIn ? " is in your list" : ": add to my list"));
   }

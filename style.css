@@ -595,18 +595,27 @@ nav a {
 }
 
 .suggestions .plus {
+  position: relative;
   flex-shrink: 0;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  margin: 6px 10px 6px 4px;
+  width: 32px;
+  min-height: 0;
+  height: 32px;
+  margin: 6px 14px 6px 8px;
   padding: 0;
   border: 1px solid var(--brand);
   border-radius: 8px;
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1;
   color: var(--brand);
+}
+
+/* You can also press a little outside the button. That helps on a phone. */
+.suggestions .plus::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
 }
 
 .suggestions .plus:hover,
@@ -615,9 +624,17 @@ nav a {
   background-color: rgba(61, 220, 151, 0.2);
 }
 
+/* Already in your list: the check from the logo, in the logo's green */
 .suggestions .plus.done {
-  color: #06251a;
-  background-color: var(--brand);
+  border-color: transparent;
+}
+
+.plus svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 7;
 }
 
 .suggestions span {
