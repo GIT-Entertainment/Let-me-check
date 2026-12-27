@@ -423,10 +423,55 @@ function showPrice() {
   find("company").textContent = niceName(version) + (shortNotes[id] ? " · " + shortNotes[id] : "");
   find("currency-note").textContent = notes.join(" ");
 
-  // A simple line. The buttons on it change how far back it goes.
+  showPeriods(version);
+}
+
+// How far back the price line can go. After the | is how often it has a point:
+// "1w|15" is one week with a point every 15 minutes, and 1D, 1W and 1M are a day, week and month.
+const periods = {
+  "1 day": "1d|1",
+  "1 week": "1w|15",
+  "1 month": "1m|30",
+  "3 months": "3m|60",
+  "6 months": "6m|120",
+  "This year": "ytd|1D",
+  "1 year": "12m|1D",
+  "5 years": "60m|1W",
+  "All": "all|1M",
+};
+
+// The buttons above the price line. They are our own, because TradingView's don't fit on a phone.
+function showPeriods(version) {
+  const converted = needsConverting(currencyOf(version));
+  const row = make("div");
+  row.className = "choice periods";
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label", "How far back the price goes");
+  for (const name in periods) {
+    let range = periods[name];
+    if (converted) {
+      // A converted price has only one point a day, so one day would be empty.
+      if (name === "1 day") continue;
+      range = range.replace(/\|\d+$/, "|1D");
+    }
+    const button = make("button", name);
+    button.type = "button";
+    button.addEventListener("click", function () {
+      for (const other of row.children) other.setAttribute("aria-pressed", other === button);
+      showPriceLine(version, range);
+    });
+    row.append(button);
+  }
+  priceBox.before(row);
+  priceBox.parentElement.classList.add("with-periods");
+  [...row.children].find(function (button) { return button.textContent === "1 year"; }).click(); // the one it starts with
+}
+
+function showPriceLine(version, range) {
   showWidget(priceBox, "symbol-overview", {
-    symbols: [[symbol, convertedSymbol(version) + "|12M"]],
-    dateRanges: ["1m|1D", "12m|1D", "60m|1W", "all|1M"],
+    symbols: [[symbol, convertedSymbol(version) + "|" + range.split("|")[0].toUpperCase()]],
+    dateRanges: [range],
+    hideDateRanges: true,
     chartType: "area",
     scalePosition: "right",
   });

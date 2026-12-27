@@ -635,6 +635,26 @@ nav a {
   font-size: 13px;
 }
 
+/* The buttons above the price line on the details pages */
+.periods {
+  margin-bottom: 10px;
+}
+
+/* On a computer they share the line with the heading, so the chart stays level with the
+   box beside it. The heading sets the height of the line. */
+@media (min-width: 1360px) {
+  .with-periods {
+    position: relative;
+  }
+
+  .with-periods .periods {
+    position: absolute;
+    top: -4px;
+    right: 0;
+    margin: 0;
+  }
+}
+
 /* The flags on the main CAD / USD switch */
 .choice img {
   width: 24px;
@@ -1449,6 +1469,19 @@ footer {
   .choice button {
     min-height: 40px;
     padding: 5px 9px;
+  }
+
+  /* Two even rows of buttons */
+  .periods {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .periods button {
+    padding: 5px 0;
+    font-size: min(13px, 3.4vw); /* a little smaller on a very narrow phone */
+    white-space: nowrap;
   }
 
   #find-box {

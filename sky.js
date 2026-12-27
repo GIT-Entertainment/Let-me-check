@@ -445,14 +445,21 @@ function drawSky(seconds) {
   drawTop();
 }
 
-// On an iPhone, Safari doesn't draw the sky behind its toolbar at the bottom. It shows the
-// page's plain color there, so this gives the page the color of the bottom of the sky.
+// An iPhone doesn't draw the sky behind its clock or behind Safari's toolbar. It shows plain
+// colors there: the color of .top behind the clock, and the color of the page at the bottom.
+// So this gives them the colors of the top and the bottom of the sky.
 let skyDrawn = 0;
 const pixel = new Uint8Array(4);
 
+function skyColor(height) {
+  chip.readPixels(Math.floor(skyPicture.width / 2), height, 1, 1, chip.RGBA, chip.UNSIGNED_BYTE, pixel);
+  return pixel[0] + ", " + pixel[1] + ", " + pixel[2];
+}
+
 function matchPageColor() {
-  chip.readPixels(Math.floor(skyPicture.width / 2), 0, 1, 1, chip.RGBA, chip.UNSIGNED_BYTE, pixel);
-  document.body.style.backgroundColor = `rgb(${pixel[0]}, ${pixel[1]}, ${pixel[2]})`;
+  document.body.style.backgroundColor = "rgb(" + skyColor(0) + ")";
+  // 99%, because Chrome leaves the bottom of the sky black behind a fully solid top.
+  topBox.parentElement.style.backgroundColor = "rgba(" + skyColor(skyPicture.height - 1) + ", 0.99)";
 }
 
 // Copies the strip of sky behind the top.
