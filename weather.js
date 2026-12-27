@@ -206,6 +206,9 @@ function buildChooser() {
   input.addEventListener("input", showCities);
   form.addEventListener("submit", chooseFirstCity);
   typeCalmly(input, results); // in shared.js
+  chooser.addEventListener("toggle", function () {
+    if (chooser.open) getWorldCities();
+  });
   const message = make("p");
   message.id = "place-message";
   message.setAttribute("role", "status");
@@ -243,9 +246,26 @@ function plainLetters(text) {
 
 let cityTurn = 0; // goes up with each letter, so a slow answer can't replace a newer one
 
-// Shows cities under the box and filters them with every letter. Well-known cities come
-// from cities.js, right away. Smaller places come from Open-Meteo a moment later.
-// An empty box shows six suggestions, but only to someone who didn't share their location.
+// world-cities.json has about 12,100 more cities, the best known first. It loads when someone
+// opens the menu, so it never slows down the page.
+let worldCities;
+function getWorldCities() {
+  worldCities ??= fetch("/world-cities.json").then(function (answer) {
+    if (!answer.ok) throw new Error("No answer");
+    return answer.json();
+  }).then(function (list) {
+    return list.map(function (city) { return { city, letters: plainLetters(city[0]) }; });
+  }).catch(function () {
+    worldCities = undefined; // try again next time
+    return [];
+  });
+  return worldCities;
+}
+
+// Shows up to six cities that start with the typed letters: the well-known ones from
+// cities.js first, then the others. If those are fewer than six, Open-Meteo knows
+// the small towns too. An empty box shows six suggestions, but only to someone who didn't
+// share their location.
 async function showCities() {
   const thisTurn = ++cityTurn;
   const typed = plainLetters(find("place-name").value);
@@ -254,11 +274,14 @@ async function showCities() {
     return;
   }
 
-  const starts = bigCities.filter(function ([name]) { return plainLetters(name).startsWith(typed); });
-  const inside = bigCities.filter(function ([name]) { return plainLetters(name).includes(" " + typed); });
-  const known = [...starts, ...inside].slice(0, 6);
+  const known = bigCities.filter(function ([name]) { return plainLetters(name).startsWith(typed); });
+  for (const { city, letters } of await getWorldCities()) {
+    if (known.length >= 6) break;
+    if (letters.startsWith(typed)) known.push(city);
+  }
+  if (thisTurn !== cityTurn) return; // something else was typed
   const askMore = typed.length > 2 && known.length < 6;
-  showCityButtons(known, askMore ? "Searching…" : "No city found. Try one more letter.");
+  showCityButtons(known.slice(0, 6), askMore ? "Searching…" : "No city found. Try one more letter.");
   if (!askMore) return;
 
   await new Promise(function (done) { setTimeout(done, 300); }); // wait until they stop typing
@@ -267,18 +290,17 @@ async function showCities() {
     const answer = await fetch("https://geocoding-api.open-meteo.com/v1/search?count=30&name=" + encodeURIComponent(find("place-name").value.trim()),
       { signal: AbortSignal.timeout(15000) });
     if (!answer.ok) throw new Error("No answer");
-    // Only towns and cities, the biggest first. Villages show once their full name is typed.
     const places = ((await answer.json()).results || []).filter(function (city) {
-      return city.feature_code.startsWith("PPL") && (city.population > 5000 || plainLetters(city.name) === typed);
+      return city.feature_code.startsWith("PPL"); // only towns and cities, no islands or airports
     });
     places.sort(function (a, b) { return (b.population || 0) - (a.population || 0); });
     const found = places.map(function (city) {
       return [city.name, [city.admin1, city.country].filter(Boolean).join(", "), city.latitude, city.longitude];
     });
-    if (thisTurn !== cityTurn) return; // something else was typed
-    const fitting = found.filter(function ([name]) { return plainLetters(name).includes(typed); });
+    if (thisTurn !== cityTurn) return;
+    const fitting = found.filter(function ([name]) { return plainLetters(name).startsWith(typed); });
     const all = [...known];
-    for (const city of fitting.length || known.length ? fitting : found) { // no fit: maybe a spelling mistake
+    for (const city of fitting.length || known.length ? fitting : found) { // no fit: maybe another name for it
       const already = all.some(function (other) {
         return Math.abs(other[2] - city[2]) < 0.3 && Math.abs(other[3] - city[3]) < 0.3;
       });

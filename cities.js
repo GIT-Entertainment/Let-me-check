@@ -1,5 +1,5 @@
-// Well-known cities for the weather menu. weather.js shows matches from this list right
-// away, and asks Open-Meteo for smaller places. Places checked with Open-Meteo, 2026-12-27.
+// Well-known cities for the weather menu. weather.js shows matches from this list
+// first, and then from world-cities.json. Places checked with Open-Meteo, 2026-12-27.
 //
 // The first six are the suggestions for someone who doesn't share their location.
 // Each line: name, where it is, latitude, longitude.
