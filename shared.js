@@ -293,9 +293,27 @@ function worthAfter(gic, years) {
 // to the logo. Back at the very top it is big again. style.css has both looks.
 const pageTop = document.querySelector(".top");
 
+// On the details pages the top gets a lot smaller. If that happens too early, there is an
+// empty gap under it. So there it waits until you have scrolled as far as it will shrink.
+function whenToShrink() {
+  if (!pageTop.querySelector(".report")) return 40;
+  const big = pageTop.offsetHeight;
+  pageTop.classList.add("small", "measuring");
+  const small = pageTop.offsetHeight;
+  pageTop.classList.remove("small", "measuring");
+  const longest = document.documentElement.scrollHeight - window.innerHeight;
+  return Math.max(40, Math.min(big - small, longest - 20));
+}
+
+let shrinkAt = 40;
+
 function sizeTop() {
-  if (window.scrollY > 40) pageTop.classList.add("small");
-  if (window.scrollY < 10) pageTop.classList.remove("small");
+  if (pageTop.classList.contains("small")) {
+    if (window.scrollY < shrinkAt - 30) pageTop.classList.remove("small");
+  } else if (window.scrollY > 40) {
+    shrinkAt = whenToShrink();
+    if (window.scrollY > shrinkAt) pageTop.classList.add("small");
+  }
 }
 
 window.addEventListener("scroll", sizeTop, { passive: true });

@@ -133,11 +133,55 @@ function dividendParts() {
       ["Next or last payment amount", "what one " + (isFund ? "unit of the fund" : "share") + " gets in one payment."],
       ...(isFund ? [] : [["Dividend payout ratio", "how much of the profit is paid out. 40% means $40 of every $100 of profit."]]),
     ], dashNote + " The next payment date is often only on TradingView's own page, linked below." + (isFund ? "" : " No dividend yield and 0.00 per share together mean the company pays no dividend.")),
+    ...historyParts(company.stock),
     make("h3", "Look further"),
     tradingViewPage("How often it pays, the next dates and past payments, on TradingView", company.stock, isFund ? "analysis" : "financials-dividends"),
     newsLink("Latest news: " + who + (isFund ? " distributions" : " dividend"), '"' + who + '" ' + (isFund ? "(distribution OR distributions)" : "dividend")),
   );
   return parts;
+}
+
+// YES or NO, and under it a list of past payments that scrolls inside its own box.
+// The payments are in dividends.js.
+function historyParts(stock) {
+  const known = Object.hasOwn(dividendHistory, stock) ? dividendHistory[stock] : null;
+  const title = make("h3", "Dividends: ");
+  const answer = make("span", !known ? "not confirmed yet" : known.pays ? "YES" : "NO");
+  if (known) answer.className = known.pays ? "yes" : "no";
+  title.append(answer);
+  if (!known) {
+    return [title, make("p", "We haven't checked the past payments of this one yet. TradingView's page below shows them.")];
+  }
+
+  const day = function (date) {
+    return new Date(date + "T12:00").toLocaleDateString("en-CA", { year: "numeric", month: "short", day: "numeric" });
+  };
+  const box = make("div");
+  box.className = "box history";
+  if (known.pays) {
+    const table = make("table");
+    const head = make("tr");
+    head.append(make("th", "Date paid"), make("th", isFund ? "Per unit" : "Per share"));
+    table.append(head);
+    const today = new Date().toLocaleDateString("en-CA"); // such as 2026-12-31
+    for (const [date, amount] of known.payments) {
+      const row = make("tr");
+      row.append(make("td", day(date) + (date > today ? " (coming up)" : "")),
+        make("td", "$" + amount.toFixed(Math.max(2, String(amount).split(".")[1]?.length || 0)) + " " + known.money));
+      table.append(row);
+    }
+    box.append(table);
+    box.tabIndex = 0; // lets people who use a keyboard scroll it
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Past payments");
+  } else {
+    box.append(make("p", "No payments to show."));
+  }
+
+  const from = make("p", "From the announcements of ");
+  from.className = "hint";
+  from.append(outsideLink(known.source[0], known.source[1]).querySelector("a"), ". Checked " + day(known.checked) + ".");
+  return [title, ...(known.note ? [make("p", known.note)] : []), box, from];
 }
 
 // Some companies are private, so nobody outside gets to see these numbers.

@@ -1292,6 +1292,56 @@ form label {
   margin-bottom: 24px;
 }
 
+/* Past dividend payments. The list scrolls inside its box. */
+.yes {
+  color: var(--brand);
+}
+
+.no {
+  color: #ff5c70;
+}
+
+.box.history {
+  overflow-y: auto;
+  max-width: 560px;
+  height: auto;
+  min-height: 0;
+  max-height: 232px;
+  padding: 0;
+}
+
+.history p {
+  margin: 0;
+  padding: 10px 16px;
+}
+
+.history table {
+  width: 100%;
+  min-width: 0;
+  border-collapse: collapse;
+}
+
+.history th {
+  position: sticky;
+  top: 0;
+  background-color: #14284a;
+}
+
+.history th,
+.history td {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.history :is(th, td):first-child {
+  white-space: normal;
+}
+
+.history :is(th, td):last-child {
+  text-align: right;
+}
+
 /* Lists of headlines on the details pages. A long list scrolls inside its box. */
 .box.news {
   overflow-y: auto;
@@ -1436,6 +1486,11 @@ details li {
   min-height: 34px;
   padding: 4px 12px;
   font-size: 14px;
+}
+
+/* While shared.js measures how tall the slim row will be */
+.measuring * {
+  transition: none !important;
 }
 
 /* Only while getting smaller. Growing back is instant, so the page below doesn't move. */
