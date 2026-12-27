@@ -505,6 +505,10 @@ window.addEventListener("load", function () {
 
 function showSky(newSky) {
   nextSky = { ...calmSky, ...newSky };
+  // A bright sky makes the text at the top hard to read, so style.css puts a shadow behind
+  // it. That goes by the weather and the time of day, so it doesn't flicker as clouds move by.
+  const bright = nextSky.day > 0.5 && nextSky.warm < 0.6 && nextSky.dark < 0.7;
+  topBox.parentElement.classList.toggle("bright", bright);
   if (!skyMoving || !pageReady) drawSky(0);
 }
 

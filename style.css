@@ -299,12 +299,34 @@ a {
   color: var(--brand);
 }
 
+/* A soft dark shadow behind the text, only under a bright sky. sky.js decides when. */
+.top {
+  --shade: none;
+}
+
+.top.bright {
+  --shade: 0 0 2px rgba(5, 16, 36, 0.75), 0 1px 4px rgba(5, 16, 36, 0.7), 0 0 12px rgba(5, 16, 36, 0.6), 0 0 26px rgba(5, 16, 36, 0.5);
+}
+
+.site-name span,
+.top nav a {
+  text-shadow: var(--shade);
+}
+
+.top.bright .site-name small {
+  color: var(--text);
+}
+
+.top.bright .site-name svg {
+  filter: drop-shadow(0 1px 3px rgba(5, 16, 36, 0.7)) drop-shadow(0 0 10px rgba(5, 16, 36, 0.5));
+}
+
 .site-name small {
   display: block;
   margin-top: 7px;
   font-size: 12px;
   font-stretch: 112%;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--quiet);
