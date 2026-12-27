@@ -100,6 +100,7 @@ findBox.addEventListener("click", function () {
   if (findResults.hidden && (findBox.value || pageKind === "gic")) showResults();
 });
 findBox.addEventListener("input", showResults);
+typeCalmly(findBox, findResults); // in shared.js
 
 // Enter opens the first result.
 find("find-form").addEventListener("submit", async function (event) {
@@ -115,7 +116,7 @@ find("find-form").addEventListener("submit", async function (event) {
 find("find-form").addEventListener("keydown", function (event) {
   if (event.key === "Escape") {
     closeResults();
-    findBox.focus();
+    findBox.focus({ preventScroll: true });
   }
   const row = document.activeElement.closest(".result");
   if (row && (event.key === "ArrowRight" || event.key === "ArrowLeft")) {
@@ -130,5 +131,7 @@ find("find-form").addEventListener("keydown", function (event) {
 });
 
 document.addEventListener("click", function (event) {
-  if (!event.composedPath().includes(find("find-form"))) closeResults();
+  if (event.composedPath().includes(find("find-form"))) return;
+  closeResults();
+  find("find-message").textContent = "";
 });

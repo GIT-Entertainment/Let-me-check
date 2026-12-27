@@ -5,6 +5,8 @@
 // getRows: gets the typed text and gives back the matches. Each one has a name,
 //          a note, and a pick function that runs when someone chooses it.
 //          A bank also has a rate, which goes at the right end of the line.
+//          rows.note is a line above the matches, such as "Nothing found". It is in the
+//          list, so it doesn't push the page down while someone types.
 //          In the Edit part each one also has a plus, made by makePlus in my-lists.js.
 function suggest(input, getRows) {
   const area = input.closest(".suggest");
@@ -12,6 +14,7 @@ function suggest(input, getRows) {
   list.className = "suggestions";
   list.hidden = true;
   area.append(list);
+  typeCalmly(input, list); // in shared.js
   let turn = 0; // goes up each time, so a slow answer can't replace a newer one
 
   function close() {
@@ -31,7 +34,7 @@ function suggest(input, getRows) {
       if (row.rate) addRate(button, row.rate);
       button.addEventListener("click", function () {
         row.pick();
-        input.focus();
+        input.focus({ preventScroll: true });
         close();
       });
       const line = make("div");
@@ -40,8 +43,9 @@ function suggest(input, getRows) {
       if (row.plus) line.append(row.plus); // pressing it keeps the matches open, so you can add more
       return line;
     }));
+    if (rows.note) list.prepend(make("p", rows.note));
     list.scrollTop = 0;
-    list.hidden = rows.length === 0;
+    list.hidden = rows.length === 0 && !rows.note;
   }
 
   input.addEventListener("input", show);
@@ -52,14 +56,14 @@ function suggest(input, getRows) {
 
   area.addEventListener("keydown", async function (event) {
     if (event.key === "Escape") {
-      input.focus();
+      input.focus({ preventScroll: true });
       close();
     }
     // Enter chooses the first match.
     if (event.key === "Enter" && event.target === input && input.value.trim()) {
       event.preventDefault();
       await show();
-      if (!list.hidden) list.querySelector(".match").click();
+      list.querySelector(".match")?.click();
     }
     // Right goes to the plus of a match, and left goes back.
     const line = document.activeElement.closest(".result");

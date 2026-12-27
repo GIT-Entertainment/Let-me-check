@@ -34,6 +34,9 @@
 
 /* When the page jumps to something, it stops below the fixed top. */
 html {
+  /* Without this, an iPhone held sideways makes some of the text bigger by itself. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scroll-padding-top: calc(80px + var(--report-height));
   overflow-y: scroll; /* every page keeps room for a scroll bar, so the top never shifts sideways */
 }
@@ -657,8 +660,19 @@ button.plus:hover,
   color: var(--quiet);
 }
 
+/* Under the box, on top of the page, so the page doesn't move when it shows */
 #find-message {
-  margin: 0;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 6px 0 0;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: #0e1c32;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
 #find-message:empty {
@@ -1527,6 +1541,22 @@ form button {
 }
 
 /* Tablets: search and symbol side by side, with the list below them */
+/* Nothing in the Edit part is wider than a very narrow phone. */
+.editor {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.editor label {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.editor input,
+.editor select {
+  max-width: 100%;
+}
+
 @media (min-width: 801px) {
   .editor {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -2378,5 +2408,31 @@ footer {
 
   .site-name small {
     font-size: 8px;
+  }
+}
+
+/* A phone held sideways: the search gets half of the width, so its matches are easy to read. */
+@media (min-width: 600px) and (max-width: 1000px) and (max-height: 500px) {
+  .editor {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #new-symbol {
+    width: 120px;
+  }
+
+  #new-exchange {
+    width: 170px;
+  }
+}
+
+/* An iPhone zooms in when you tap a box whose text is smaller than 16px, and it does not
+   zoom back out. So on phones and tablets the text in every box is 16px. */
+@media (pointer: coarse) {
+  input,
+  select,
+  #weather input,
+  .suggest input {
+    font-size: 16px;
   }
 }

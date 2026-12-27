@@ -210,8 +210,8 @@ function startGicEditor(currency) {
 
   suggest(box, function (text) {
     const found = matchingGics(text, currency);
-    message.textContent = found.length > 0 ? "" : "No bank found for \u201c" + text.trim() + "\u201d in this list.";
-    return found.map(function (gic) {
+    message.textContent = "";
+    const rows = found.map(function (gic) {
       return {
         name: gic.bank,
         note: gic.note,
@@ -223,6 +223,8 @@ function startGicEditor(currency) {
         },
       };
     });
+    if (found.length === 0) rows.note = "No bank found for \u201c" + text.trim() + "\u201d in this list.";
+    return rows;
   });
 
   // Empties this list. Undo puts everything back.

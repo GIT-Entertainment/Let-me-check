@@ -343,6 +343,7 @@ const pageTop = document.querySelector(".top");
 const report = pageTop.querySelector(".report"); // only on the details pages
 const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let shrinkBy = 85; // how many pixels shorter the small top is
+let smallTop = 57; // how tall the small top is
 let measuredFor = "";
 
 function moveTop() {
@@ -364,12 +365,14 @@ function measureTop() {
   }
   const big = pageTop.offsetHeight;
   pageTop.style.setProperty("--p", 1);
-  shrinkBy = Math.max(1, big - pageTop.offsetHeight);
+  smallTop = pageTop.offsetHeight;
+  shrinkBy = Math.max(1, big - smallTop);
   moveTop();
 }
 
 // Measures again only if the window or the words changed, and not while the top moves.
 function measureIfNew() {
+  if (window.visualViewport?.scale > 1.01) return; // zoomed in with two fingers: nothing really changed
   const now = window.innerWidth + (report ? report.textContent : "");
   if (now === measuredFor) return;
   measuredFor = now;
@@ -394,6 +397,45 @@ if (corner) {
   new ResizeObserver(function () {
     pageTop.style.setProperty("--corner-width", corner.offsetWidth + "px");
   }).observe(corner);
+}
+
+
+// ---------- TYPING ON A PHONE ----------
+// A phone's keyboard covers half of the screen, and the phone then moves the page by itself,
+// again and again. This keeps the page still: one tap on a search box brings it right under
+// the top, so there is room for the matches, and after that only a finger moves the page.
+// input: the box people type in. list: the matches that show under it.
+function typeCalmly(input, list) {
+  if (!matchMedia("(pointer: coarse)").matches) return; // a computer has no keyboard on the screen
+  let startX = 0;
+  let startY = 0;
+
+  input.addEventListener("touchstart", function (event) {
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+  }, { passive: true });
+
+  input.addEventListener("touchend", function (event) {
+    const end = event.changedTouches[0];
+    const slid = Math.abs(end.clientX - startX) + Math.abs(end.clientY - startY) > 10;
+    if (slid || document.activeElement === input) return;
+    event.preventDefault(); // or the phone moves the page its own way
+    input.focus({ preventScroll: true });
+    const space = input.closest("label") ? 34 : 18; // a box with a word above it needs more
+    const goal = window.scrollY + input.getBoundingClientRect().top - smallTop - space;
+    window.scrollTo({ top: Math.max(0, goal), behavior: lessMotion.matches ? "auto" : "smooth" });
+  });
+
+  // The matches end above the keyboard. If there are more, the list scrolls inside.
+  const seen = window.visualViewport;
+  function fitList() {
+    if (list.hidden || !seen) return;
+    const room = seen.offsetTop + seen.height - list.getBoundingClientRect().top - 8;
+    list.style.maxHeight = Math.min(420, Math.max(120, room)) + "px";
+  }
+  seen?.addEventListener("resize", fitList);
+  window.addEventListener("scroll", fitList, { passive: true });
+  new MutationObserver(fitList).observe(list, { attributes: true, attributeFilter: ["hidden"] });
 }
 
 

@@ -562,7 +562,9 @@ window.addEventListener("load", function () {
 // Phones change the window's height a little while you scroll, so small changes
 // are ignored.
 window.addEventListener("resize", function () {
-  if (window.innerWidth === skyWidth && Math.abs(window.innerHeight - skyHeight) < 150) return;
+  if (window.visualViewport?.scale > 1.01) return; // zoomed in: the sky keeps its size
+  const typing = document.activeElement.matches("input, select"); // then it is only the keyboard
+  if (window.innerWidth === skyWidth && (typing || Math.abs(window.innerHeight - skyHeight) < 150)) return;
   fitSky();
   if (!skyMoving || !pageReady) drawSky(0);
 });

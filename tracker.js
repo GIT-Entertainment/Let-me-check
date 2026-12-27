@@ -61,6 +61,7 @@ function chooseCategory(name) {
   stocks = loadList();
   find("message").textContent = "";
   showEverything();
+  showStarterLine();
 }
 
 // Marks the button of the open category. On a phone the buttons slide sideways,
@@ -116,11 +117,15 @@ function hasAfterHours(version) {
   return chosen.money === "" && isClosed("us") && marketOf(version) === "us";
 }
 
+// Until you change a list, it holds our picks and not yours. This line says so.
+function showStarterLine() {
+  find("starter-line").hidden = JSON.stringify(stocks) !== JSON.stringify(startingLists[category]);
+}
+
 // One card for each stock. Click a card to open that stock's own page.
 function showCards() {
   find("list-name").textContent = ": " + category;
-  // Until you change a list, it holds our picks and not yours. This line says so.
-  find("starter-line").hidden = JSON.stringify(stocks) !== JSON.stringify(startingLists[category]);
+  if (find("editor").hidden) showStarterLine(); // not while you edit, or the page would jump
   const cards = [];
   const missing = [];
   const versions = [];
@@ -373,14 +378,13 @@ async function findMatches(text) {
   listed.guessed = guessed;
   const { own, others } = splitMatches(listed, pageKind, text);
   found = [...own.slice(0, 8), ...others.slice(0, 4)];
-  if (found.length === 0) {
-    find("message").textContent = "Nothing found for " + text.trim() + ". Check the spelling, or add it by its symbol.";
-  } else if (guessed) {
-    find("message").textContent = "Nothing found for " + text.trim() + ". These are spelled almost the same.";
-  }
-
   // One line for each country it trades in.
   const rows = [];
+  if (found.length === 0) {
+    rows.note = "Nothing found for " + text.trim() + ". Check the spelling, or add it by its symbol.";
+  } else if (guessed) {
+    rows.note = "Nothing found for " + text.trim() + ". These are spelled almost the same.";
+  }
   for (const item of found) {
     for (const stock of [item.us, item.toronto]) {
       if (!stock) continue;
@@ -409,6 +413,7 @@ find("reset").addEventListener("click", function () {
 find("edit-button").addEventListener("click", function () {
   const editor = find("editor");
   editor.hidden = !editor.hidden;
+  if (editor.hidden) showStarterLine();
   find("edit-button").setAttribute("aria-expanded", !editor.hidden);
   find("edit-button").textContent = editor.hidden ? "Edit" : "Done";
   find("edit-button").setAttribute("aria-label", find("edit-button").textContent + ": My Watch List");
