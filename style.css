@@ -948,6 +948,11 @@ nav a {
   height: 220px;
 }
 
+/* These boxes need a little more room, so their line stays above TradingView's logo. */
+.card.logo-left .price {
+  height: 246px;
+}
+
 .card > a {
   font-weight: 600;
   color: var(--text);

@@ -87,6 +87,10 @@ const seen = new IntersectionObserver(function (changes) {
   }
 }, { rootMargin: "300px" });
 
+// TradingView's logo sits at the bottom left, on top of the dates. Large, invisible
+// dates leave an empty strip there, so the logo covers nothing.
+const roomForLogo = { fontSize: "20", fontColor: "rgba(0, 0, 0, 0)" };
+
 function showPriceLine(box, name, version) {
   if (hasAfterHours(version)) {
     // This kind of box also draws trading outside market hours, usually as a gray line.
@@ -96,8 +100,8 @@ function showPriceLine(box, name, version) {
       chartType: "area",
       hideDateRanges: true,
       hideSymbolLogo: true,
-      scalePosition: "right",
-      fontSize: "10",
+      scalePosition: "no",
+      ...roomForLogo,
       headerFontSize: "small",
     }, "Loading prices…");
   } else if (needsConverting(currencyOf(version))) {
@@ -108,7 +112,7 @@ function showPriceLine(box, name, version) {
       dateRanges: ["1m|1D"], // one month, one point a day
       hideDateRanges: true,
       scalePosition: "no",
-      fontSize: "10",
+      ...roomForLogo,
       headerFontSize: "small",
     }, "Loading prices…");
   } else {
