@@ -767,12 +767,44 @@ nav a {
 }
 
 .box.numbers.expanded {
-  flex-basis: 942px; /* the table below, and the lines around it */
+  flex-basis: 941px; /* the table below, and the line on top */
+}
+
+/* The button is the bottom edge of the box: same color, same border, with a thin line above. */
+.box.numbers:has(+ button) {
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
 }
 
 .box.numbers + button {
-  align-self: center;
-  margin-top: 12px;
+  width: 100%;
+  min-height: 44px; /* easy to press with a finger */
+  padding: 0 16px;
+  border-color: var(--line);
+  border-radius: 0 0 8px 8px;
+  color: var(--quiet);
+  background-color: var(--card);
+  font-size: 14px;
+}
+
+.box.numbers + button:hover {
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.box.numbers + button::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 10px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-3px) rotate(45deg);
+}
+
+.box.numbers.expanded + button::after {
+  transform: rotate(225deg); /* points up */
 }
 
 .box.numbers > div {
