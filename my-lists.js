@@ -232,7 +232,7 @@ function matchingGics(text, currency = "") {
 
 
 // ---------- 5. THE PLUS BUTTON ----------
-// The search box and the details pages both use it.
+// The search box, Edit List and the details pages all use it.
 // The check from the website's logo, in the same shape as in the pages.
 function logoCheck() {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -245,13 +245,15 @@ function logoCheck() {
 }
 
 // The plus button. It turns into the logo's check once the item is in your list.
-// stock is the version to add, such as "TSX:SHOP".
-function makePlus(item, stock) {
+// stock is the version to add, such as "TSX:SHOP". Edit List has a line for each version,
+// so there onlyThis is true, and the check shows only if that version is in your list.
+function makePlus(item, stock, onlyThis = false) {
+  const toFind = onlyThis ? { type: item.type, us: stock } : item;
   const button = make("button");
   button.type = "button";
   button.className = "plus";
   function show() {
-    const isIn = item.type === "gic" ? isOnGicList(item.name) : versionInList(item) !== "";
+    const isIn = item.type === "gic" ? isOnGicList(item.name) : versionInList(toFind) !== "";
     button.classList.toggle("done", isIn);
     button.replaceChildren(isIn ? logoCheck() : "+");
     button.title = isIn ? "In your list" : "Add to my list";
@@ -261,7 +263,7 @@ function makePlus(item, stock) {
     if (item.type === "gic") {
       addGic(item.name);
     } else {
-      addItem(item, versionInList(item) || stock);
+      addItem(item, versionInList(toFind) || stock);
     }
     show();
   });

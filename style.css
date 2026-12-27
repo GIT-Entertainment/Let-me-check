@@ -549,8 +549,7 @@ nav a {
   background: none;
 }
 
-.suggestions .result + .result,
-.suggestions button + button {
+.suggestions .result + .result {
   border-top: 1px solid var(--line);
 }
 
@@ -584,13 +583,13 @@ nav a {
   border-top: 1px solid var(--line);
 }
 
-/* A match in the search box at the top: the name, and a plus to add it */
+/* A match in the search box at the top or in Edit List: the name, and a plus to add it */
 .result {
   display: flex;
   align-items: center;
 }
 
-.result a {
+.result > :first-child {
   flex: 1;
   min-width: 0;
 }

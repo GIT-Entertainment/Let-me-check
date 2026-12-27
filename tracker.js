@@ -381,7 +381,8 @@ async function findMatches(text) {
       if (!stock) continue;
       rows.push({
         name: item.name,
-        note: niceName(stock) + (item.type !== pageKind ? " · goes to your " + listNames[item.type] : isOnList(stock) ? " · already on this list" : ""),
+        note: niceName(stock) + (item.type !== pageKind ? " · goes to your " + listNames[item.type] : ""),
+        plus: makePlus(item, stock, true),
         pick: function () {
           find("search-name").value = "";
           addItem(item, stock);

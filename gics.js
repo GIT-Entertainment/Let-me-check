@@ -214,8 +214,9 @@ function startGicEditor(currency) {
     return found.map(function (gic) {
       return {
         name: gic.bank,
-        note: isOnGicList(gic.bank) ? gic.note.replace(/\.$/, "") + " · already on this list" : gic.note,
+        note: gic.note,
         rate: rateText(gic),
+        plus: makePlus({ type: "gic", name: gic.bank }, ""),
         pick: function () {
           box.value = "";
           addGic(gic.bank);

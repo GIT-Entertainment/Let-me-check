@@ -5,6 +5,7 @@
 // getRows: gets the typed text and gives back the matches. Each one has a name,
 //          a note, and a pick function that runs when someone chooses it.
 //          A bank also has a rate, which goes at the right end of the line.
+//          In Edit List each one also has a plus, made by makePlus in my-lists.js.
 function suggest(input, getRows) {
   const area = input.closest(".suggest");
   const list = make("div");
@@ -25,6 +26,7 @@ function suggest(input, getRows) {
     list.replaceChildren(...rows.map(function (row) {
       const button = make("button");
       button.type = "button";
+      button.className = "match";
       button.append(make("strong", row.name), make("span", row.note));
       if (row.rate) addRate(button, row.rate);
       button.addEventListener("click", function () {
@@ -32,7 +34,11 @@ function suggest(input, getRows) {
         input.focus();
         close();
       });
-      return button;
+      const line = make("div");
+      line.className = "result";
+      line.append(button);
+      if (row.plus) line.append(row.plus); // pressing it keeps the matches open, so you can add more
+      return line;
     }));
     list.scrollTop = 0;
     list.hidden = rows.length === 0;
@@ -53,14 +59,20 @@ function suggest(input, getRows) {
     if (event.key === "Enter" && event.target === input && input.value.trim()) {
       event.preventDefault();
       await show();
-      if (!list.hidden) list.querySelector("button").click();
+      if (!list.hidden) list.querySelector(".match").click();
     }
-    // The arrow keys move through the matches.
+    // Right goes to the plus of a match, and left goes back.
+    const line = document.activeElement.closest(".result");
+    if (line && (event.key === "ArrowRight" || event.key === "ArrowLeft")) {
+      event.preventDefault();
+      (event.key === "ArrowRight" && line.querySelector(".plus") || line.querySelector(".match")).focus();
+    }
+    // Up and down move through the matches.
     if ((event.key === "ArrowDown" || event.key === "ArrowUp") && !list.hidden) {
       event.preventDefault();
-      const stops = [input, ...list.querySelectorAll("button")];
+      const stops = [input, ...list.querySelectorAll(".match")];
       const step = event.key === "ArrowDown" ? 1 : -1;
-      stops[(stops.indexOf(document.activeElement) + step + stops.length) % stops.length].focus();
+      stops[(stops.indexOf(line ? line.querySelector(".match") : input) + step + stops.length) % stops.length].focus();
     }
   });
 
