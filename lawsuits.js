@@ -77,6 +77,63 @@ const officialLawsuits = {
         "Investors said Palantir misled them about its business. A court dismissed the case in April 2025. An appeals court heard both sides in March 2026, and the report gives no decision yet."],
     ],
   },
+  "NASDAQ:CRWD": {
+    filed: "2026-11-23", through: "2026-10-31",
+    report: "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000038/crwd-20261031.htm",
+    cases: [
+      ["Delta Air Lines and the July 2024 computer crash", "Open",
+        "Delta sued in October 2024 over the faulty CrowdStrike update that crashed many Windows computers. In May 2025 the court threw out some of Delta's claims and let others go on."],
+      ["Airline passengers and the July 2024 crash", "Dismissed, and the passengers asked the US Supreme Court to step in",
+        "Passengers sued over delayed and cancelled flights. Two courts sided with CrowdStrike, in June 2025 and May 2026."],
+      ["Shareholders against CrowdStrike's leaders", "Dismissed",
+        "Shareholders sued directors and managers on the company's behalf after the crash. Courts dismissed these lawsuits in March and April 2026."],
+      ["Government questions", "One closed, one ongoing",
+        "The US Justice Department asked for information about the crash, and CrowdStrike says it is cooperating. Earlier investigations by the Justice Department and the SEC, into how some sales were reported, closed with no action."],
+    ],
+  },
+  "NASDAQ:PANW": {
+    filed: "2026-11-19", through: "2026-10-31",
+    report: "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000033/panw-20261031.htm",
+    cases: [
+      ["Centripetal Networks and patents", "Palo Alto Networks lost, and appeals are going on",
+        "In 2024 a jury decided that Palo Alto Networks used Centripetal's patented inventions. A judge lowered the damages to $114 million. With interest, the company has set aside $153 million."],
+      ["Finjan and patents", "Palo Alto Networks won, and the case is on appeal",
+        "Finjan sued in 2014 over its patents. In March 2025 a judge ruled that Palo Alto Networks did not use the patented inventions still in the case."],
+    ],
+  },
+  "NASDAQ:FTNT": {
+    filed: "2026-10-30", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm",
+    cases: [
+      ["Investors, from 2025", "Open",
+        "Investors said Fortinet misled them about its business, including how many customers would replace their old firewalls in 2026. Fortinet says the case has no merit, and asked the court in June 2026 to dismiss it."],
+      ["Shareholders against Fortinet's leaders", "On hold",
+        "Shareholders sued on the company's behalf over similar events. These lawsuits wait for the investors' case to finish."],
+      ["Alorica, a customer", "Fortinet won, and Alorica is appealing",
+        "Alorica sued in 2019 and said Fortinet broke its warranty. A jury sided fully with Fortinet in October 2024."],
+    ],
+  },
+  "NASDAQ:ZS": {
+    filed: "2026-12-02", through: "2026-10-31",
+    report: "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000257/zs-20261031.htm",
+    opening: "Zscaler's report names no single big case. It says the company is part of various legal matters from time to time, and that it does not expect any of them to do serious harm.",
+    cases: [],
+  },
+  "NYSE:NET": {
+    filed: "2026-11-05", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000061/cloud-20260930.htm",
+    opening: "Cloudflare's report names no single big lawsuit. It says it does not expect any of its legal cases to do serious harm.",
+    cases: [
+      ["US trade rules", "Closed by the US Treasury, with no penalty",
+        "Cloudflare told the US government that it may have broken rules on exports and sanctions. The Treasury office for sanctions closed its review in April 2026. The report does not say if the Commerce Department has finished."],
+    ],
+  },
+  "NASDAQ:OKTA": {
+    filed: "2026-12-02", through: "2026-10-31",
+    report: "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000087/okta-20261031.htm",
+    opening: "Okta reported no major legal cases as of October 31, 2026.",
+    cases: [],
+  },
 };
 
 // After this many days a newer report is probably out.
