@@ -242,4 +242,107 @@ const dividendHistory = {
       ["2026-04-06", 0.2475],
     ],
   },
+  "TSX:CNQ": {
+    pays: true, money: "CAD", checked: "2026-12-26",
+    source: ["Canadian Natural Resources", "https://www.cnrl.com/investors/dividends/"],
+    payments: [
+      ["2027-01-05", 0.625],
+      ["2026-10-02", 0.625],
+      ["2026-07-07", 0.625],
+      ["2026-04-07", 0.625],
+      ["2026-01-06", 0.5875],
+      ["2025-10-03", 0.5875],
+      ["2025-07-03", 0.5875],
+      ["2025-04-04", 0.5875],
+      ["2025-01-03", 0.5625],
+    ],
+  },
+  "TSX:CNR": {
+    pays: true, money: "CAD", checked: "2026-12-26",
+    source: ["CN", "https://www.cn.ca/en/news/2026/04/cn-declares-second-quarter-2026-dividend/"],
+    payments: [
+      ["2026-12-30", 0.915],
+      ["2026-09-29", 0.915],
+      ["2026-06-30", 0.915],
+    ],
+  },
+  "TSX:XEQT": {
+    pays: true, money: "CAD", checked: "2026-12-26",
+    source: ["iShares by BlackRock", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    payments: [
+      ["2026-09-29", 0.102],
+      ["2026-06-30", 0.322],
+      ["2026-03-31", 0.091],
+      ["2026-01-05", 0.20536],
+    ],
+  },
+  "TSX:XIC": {
+    pays: true, money: "CAD", checked: "2026-12-26",
+    source: ["iShares by BlackRock", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    payments: [
+      ["2026-09-29", 0.285],
+      ["2026-06-30", 0.291],
+      ["2026-03-31", 0.272],
+      ["2026-01-05", 0.281],
+    ],
+  },
+  "TSX:XMD": {
+    pays: true, money: "CAD", checked: "2026-12-26",
+    source: ["iShares by BlackRock", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    payments: [
+      ["2026-09-29", 0.182],
+      ["2026-06-30", 0.217],
+      ["2026-03-31", 0.149],
+      ["2026-01-05", 0.04283],
+    ],
+  },
+  "TSX:XUU": {
+    pays: true, money: "CAD", checked: "2026-12-26",
+    source: ["iShares by BlackRock", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    payments: [
+      ["2026-09-29", 0.171],
+      ["2026-06-30", 0.16],
+      ["2026-03-31", 0.127],
+      ["2026-01-05", 0.35203],
+    ],
+  },
+  "TSX:XEF": {
+    pays: true, money: "CAD", checked: "2026-12-26",
+    source: ["iShares by BlackRock", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    payments: [
+      ["2026-06-30", 0.79],
+      ["2026-01-05", 0.41452],
+    ],
+  },
+  "TSX:XQQ": {
+    pays: true, money: "CAD", checked: "2026-12-26",
+    source: ["iShares by BlackRock", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    payments: [
+      ["2026-06-30", 0.072],
+      ["2026-01-05", 0.08347],
+    ],
+  },
+  "TSX:XGD": {
+    pays: true, money: "CAD", checked: "2026-12-26",
+    source: ["iShares by BlackRock", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    payments: [
+      ["2026-06-30", 0.244],
+      ["2026-01-05", 0.17455],
+    ],
+  },
+  "TSX:SHOP": {
+    pays: false, checked: "2026-12-26",
+    source: ["Shopify", "https://www.shopify.com/investors/investor-faqs"],
+    payments: [],
+  },
+  "NASDAQ:AMD": {
+    pays: false, checked: "2026-12-26",
+    source: ["AMD", "https://ir.amd.com/contacts-faq/faq"],
+    payments: [],
+  },
+  "NYSE:BRK.B": {
+    pays: false, checked: "2026-12-26",
+    source: ["Berkshire Hathaway", "https://www.berkshirehathaway.com/2025ar/2025ar.pdf"],
+    payments: [],
+  },
 };
