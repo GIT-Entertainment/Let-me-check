@@ -24,7 +24,7 @@ const stockLists = {
 };
 
 const etfLists = {
-  "Popular": ["TSX:XEQT", "TSX:VFV", "TSX:XIC", "AMEX:SPY", "AMEX:VTI", "NASDAQ:QQQ"],
+  "Most active": ["TSX:XEQT", "TSX:VFV", "TSX:XIC", "AMEX:SPY", "AMEX:VTI", "NASDAQ:QQQ"],
   "Canadian market": ["TSX:XIC", "TSX:XIU", "TSX:VCN", "TSX:ZCN", "TSX:XMD", "AMEX:EWC"],
   "US market": ["TSX:VFV", "TSX:ZSP", "TSX:XUU", "AMEX:VOO", "AMEX:VTI", "AMEX:DIA"],
   "World": ["TSX:XEQT", "TSX:VEQT", "TSX:XEF", "AMEX:VT", "NASDAQ:VXUS", "AMEX:VWO"],
@@ -37,7 +37,7 @@ const etfLists = {
 
 // One line in plain words about each ETF category, shown under its name.
 const etfCategoryNotes = {
-  "Popular": "Well-known funds that many people start by reading about.",
+  "Most active": "Well-known funds that many people start by reading about.",
   "Canadian market": "Funds that hold many Canadian companies at once.",
   "US market": "Funds that hold many American companies at once.",
   "World": "Funds that spread your money over many countries.",
