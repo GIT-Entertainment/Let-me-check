@@ -1125,4 +1125,199 @@ const dividendHistory = {
     source: ["Moderna", "https://investors.modernatx.com/investor-faqs"],
     payments: [],
   },
+  "NASDAQ:PANW": {
+    pays: false, checked: "2026-12-27",
+    source: ["Palo Alto Networks", "https://investors.paloaltonetworks.com/investor-resources/investor-faqs"],
+    payments: [],
+  },
+  "NASDAQ:RKLB": {
+    pays: false, checked: "2026-12-27",
+    source: ["Rocket Lab", "https://www.sec.gov/Archives/edgar/data/0001819994/000181999426000044/rocketlabcorporation-424b5.htm"],
+    payments: [],
+  },
+  "NASDAQ:SNDK": {
+    pays: false, checked: "2026-12-27",
+    source: ["Sandisk", "https://investor.sandisk.com/ir-resources/investor-faqs"],
+    payments: [],
+  },
+  "TSX:CGL": {
+    pays: false, checked: "2026-12-27",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/literature/prospectus/cgl-prospectus-en-ca.pdf"],
+    payments: [],
+  },
+  "TSX:HXT": {
+    pays: false, checked: "2026-12-27",
+    source: ["Global X", "https://www.globalx.ca/product/hxt"],
+    payments: [],
+  },
+  "TSX:ZEB": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["BMO ETFs", "https://newsroom.bmo.com/2026-11-19-BMO-Announces-Cash-Distributions-for-Certain-BMO-ETFs-and-ETF-Series-of-BMO-Mutual-Funds-for-November-2026"],
+    payments: [
+      ["2027-01-05", 0.18],
+      ["2026-12-02", 0.15],
+      ["2026-11-03", 0.15],
+      ["2026-10-02", 0.15],
+      ["2026-09-02", 0.148],
+      ["2026-08-05", 0.148],
+      ["2026-07-03", 0.148],
+    ],
+  },
+  "TSX:ZAG": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["BMO ETFs", "https://newsroom.bmo.com/2026-11-19-BMO-Announces-Cash-Distributions-for-Certain-BMO-ETFs-and-ETF-Series-of-BMO-Mutual-Funds-for-November-2026"],
+    payments: [
+      ["2027-01-05", 0.048],
+      ["2026-12-02", 0.038],
+      ["2026-11-03", 0.038],
+      ["2026-10-02", 0.038],
+      ["2026-09-02", 0.039],
+      ["2026-08-05", 0.039],
+      ["2026-07-03", 0.039],
+    ],
+  },
+  "TSX:ZRE": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["BMO ETFs", "https://newsroom.bmo.com/2026-11-19-BMO-Announces-Cash-Distributions-for-Certain-BMO-ETFs-and-ETF-Series-of-BMO-Mutual-Funds-for-November-2026"],
+    payments: [
+      ["2027-01-05", 0.221],
+      ["2026-12-02", 0.09],
+      ["2026-11-03", 0.09],
+      ["2026-10-02", 0.09],
+      ["2026-09-02", 0.089],
+      ["2026-08-05", 0.089],
+      ["2026-07-03", 0.089],
+    ],
+  },
+  "TSX:ZCN": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["BMO ETFs", "https://www.newswire.ca/news-releases/bmo-announces-cash-distributions-for-certain-bmo-etfs-and-etf-series-of-bmo-mutual-funds-824483943.html"],
+    payments: [
+      ["2027-01-05", 0.244],
+      ["2026-10-02", 0.244],
+      ["2026-07-03", 0.243],
+      ["2026-04-02", 0.237],
+    ],
+  },
+  "TSX:ZXLR": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["BMO ETFs", "https://www.newswire.ca/news-releases/bmo-announces-cash-distributions-for-certain-bmo-etfs-and-etf-series-of-bmo-mutual-funds-824483943.html"],
+    payments: [
+      ["2027-01-05", 0.363],
+    ],
+  },
+  "TSX:VFV": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["Vanguard Canada", "https://www.vanguard.ca/content/dam/intl/americas/canada/en/documents/TSX-VIC_Press-Release_September-21-2026-Distributions-English.pdf"],
+    payments: [
+      ["2026-10-06", 0.40776],
+      ["2026-07-06", 0.39537],
+      ["2026-04-06", 0.42389],
+    ],
+  },
+  "TSX:VDY": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["Vanguard Canada", "https://www.vanguard.ca/content/dam/intl/americas/canada/en/documents/TSX-VIC_Press-Release_November-13-2026-Distributions-English.pdf"],
+    payments: [
+      ["2026-11-27", 0.2102],
+      ["2026-10-23", 0.15963],
+      ["2026-09-25", 0.18622],
+      ["2026-08-28", 0.21121],
+      ["2026-07-24", 0.17681],
+    ],
+  },
+  "TSX:VAB": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["Vanguard Canada", "https://www.vanguard.ca/content/dam/intl/americas/canada/en/documents/CBOE-TSX-VIC_Press-Release_November-24-2026-Distributions-English.pdf"],
+    payments: [
+      ["2026-12-08", 0.06737],
+      ["2026-11-09", 0.06661],
+      ["2026-10-08", 0.06189],
+      ["2026-09-09", 0.06653],
+    ],
+  },
+  "TSX:XIU": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["BlackRock Canada", "https://finviz.com/news/424429/blackrock-canada-announces-november-cash-distributions-for-the-ishares-etfs"],
+    payments: [
+      ["2026-11-30", 0.3],
+      ["2026-08-31", 0.287],
+      ["2026-05-29", 0.272],
+      ["2026-02-27", 0.277],
+    ],
+  },
+  "TSX:XDIV": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["BlackRock Canada", "https://finviz.com/news/424429/blackrock-canada-announces-november-cash-distributions-for-the-ishares-etfs"],
+    payments: [
+      ["2026-11-30", 0.119],
+      ["2026-10-30", 0.119],
+      ["2026-09-29", 0.12],
+      ["2026-08-31", 0.12],
+    ],
+  },
+  "TSX:XEI": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["BlackRock Canada", "https://finviz.com/news/424429/blackrock-canada-announces-november-cash-distributions-for-the-ishares-etfs"],
+    payments: [
+      ["2026-11-30", 0.11],
+      ["2026-10-30", 0.11],
+      ["2026-09-29", 0.114],
+      ["2026-08-31", 0.114],
+    ],
+  },
+  "TSX:XBB": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["BlackRock Canada", "https://finviz.com/news/424429/blackrock-canada-announces-november-cash-distributions-for-the-ishares-etfs"],
+    payments: [
+      ["2026-11-30", 0.082],
+      ["2026-10-30", 0.082],
+      ["2026-09-29", 0.081],
+      ["2026-08-31", 0.081],
+    ],
+  },
+  "TSX:XRE": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["BlackRock Canada", "https://finviz.com/news/424429/blackrock-canada-announces-november-cash-distributions-for-the-ishares-etfs"],
+    payments: [
+      ["2026-11-30", 0.058],
+      ["2026-10-30", 0.058],
+      ["2026-09-29", 0.057],
+      ["2026-08-31", 0.057],
+    ],
+  },
+  "TSX:XSP": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    payments: [
+      ["2026-06-30", 0.302],
+      ["2026-01-05", 0.55599],
+    ],
+  },
+  "TSX:XCHP": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    payments: [
+      ["2026-06-30", 0.069],
+      ["2026-01-05", 0.14199],
+    ],
+  },
+  "TSX:CHPS": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["Global X", "https://www.globalx.ca/news/press-releases/global-x-announces-december-2025-distributions-for-its-suite-of-etfs"],
+    payments: [
+      ["2026-01-08", 0.00497],
+    ],
+  },
+  "AMEX:GDX": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["VanEck", "https://www.vaneck.com/etf/equity/gdx/performance-distributions"],
+    payments: [
+      ["2026-12-23", 0.8077],
+      ["2025-12-26", 0.6331],
+      ["2024-12-24", 0.4025],
+      ["2023-12-22", 0.5001],
+      ["2022-12-23", 0.4762],
+    ],
+  },
 };
