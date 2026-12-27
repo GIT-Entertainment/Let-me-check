@@ -97,14 +97,17 @@ function earningsParts() {
 
   parts.push(
     quickNumbers(company.stock),
-    sideBySide("Look under Income Statement. Scroll inside the box to see the rest.", numbersTable(company.stock, "Earnings"), [
+    sideBySide("The box starts at Income Statement. Scroll up or down inside it to see the rest.", numbersTable(company.stock, "Earnings"), [
       ["Upcoming earnings", "the day the next report is expected. The company can change it."],
       ["Total revenue", "all the money that came in, before paying any costs. For a bank, TradingView also counts interest before the bank pays its savers, so it is higher than the number the bank reports."],
       ["Net income", "the profit: what was left after paying every cost. A minus sign means a loss."],
       ["EPS", "short for earnings per share: the profit divided by the number of shares."],
+      ["Net margin", "how much of every $100 of sales is left as profit. 20% means $20."],
+      ["Market capitalization", "what the whole company is worth: the price of one share times the number of shares."],
+      ["P/E ratio", "the share price compared with a year of profit per share. A high number means people pay a lot for each dollar of profit."],
       ["TTM", "the last 12 months."],
       ["FQ", "the last 3 months that were reported."],
-      ["B and M", "billion and million."],
+      ["M, B and T", "million, billion and trillion."],
     ], dashNote),
     make("h3", "Look further"),
     tradingViewPage("Past results, one report at a time, on TradingView", company.stock, "financials-earnings"),
