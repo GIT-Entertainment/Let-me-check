@@ -219,6 +219,14 @@ function officialReports(stock, who) {
 // ---------- 4. THE TWO SECTIONS ----------
 const dashNote = "A dash (\u2014) means TradingView has no number for it.";
 
+// If you chose CAD or USD on a list page, this says that these numbers don't follow it.
+// It gives back a list with one line, or an empty list when nothing needs saying.
+function currencyLine(stock, hasPrice) {
+  const currency = currencyOf(stock);
+  if (!needsConverting(currency)) return [];
+  return [make("p", "You chose " + chosen.money + ", but the numbers here are not converted." + (hasPrice ? " The price is in " + currency + "." : ""))];
+}
+
 function earningsParts() {
   const company = companyBehind();
   const who = company.name;
@@ -228,6 +236,7 @@ function earningsParts() {
   if (!company.stock) return [...parts, ...noStock(who, "earnings")];
 
   parts.push(
+    ...currencyLine(company.stock, true),
     quickNumbers(company.stock),
     sideBySide(earningsTable(company.stock), [
       ["Upcoming earnings", "the day the next report is expected. The company can change it."],
@@ -262,6 +271,7 @@ function dividendParts() {
   if (!company.stock) return [...parts, ...noStock(who, "dividend")];
 
   parts.push(
+    ...currencyLine(company.stock, false),
     sideBySide(dividendTable(company.stock), [
       ["Dividend yield", "what a year of payments adds up to, compared with the price. 2% means about $2 a year for every $100 of " + (isFund ? "the fund" : "stock") + "."],
       ...(isFund ? [] : [["Dividends per share (FY)", "what was paid for one share over the company's last full financial year. 0.00 means it paid no dividend that year."]]),

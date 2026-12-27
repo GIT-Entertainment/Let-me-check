@@ -435,7 +435,7 @@ function showPrice() {
     notes.push("This is the Toronto version, usually called a CDR. It stands for a small part of one share, so its price is lower.");
   }
   if (needsConverting(currency)) {
-    notes.push("It is converted from " + currency + ", because you chose " + chosen.money + " on the list page." + (isFund ? "" : " The numbers under Earnings and Dividends are not converted."));
+    notes.push("It is converted from " + currency + ", because you chose " + chosen.money + " on the list page.");
   }
   find("company").textContent = niceName(version) + (shortNotes[id] ? " · " + shortNotes[id] : "");
   find("currency-note").textContent = notes.join(" ");
