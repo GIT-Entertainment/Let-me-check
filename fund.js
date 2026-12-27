@@ -2,7 +2,7 @@
 // It is closed until you click it, like the company numbers on the page of a stock.
 // The numbers are in fund-numbers.js.
 
-const daysTrusted = 60; // numbers we last checked longer ago than this are not shown
+const daysTrusted = 30; // numbers we last checked longer ago than this are not shown
 
 function shortDay(date) {
   return niceDate(new Date(date + "T12:00"));
