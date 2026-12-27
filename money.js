@@ -46,21 +46,31 @@ function numbersTable(stock, name) {
   }
   requestAnimationFrame(showPart); // it can only scroll once it is on the page
 
-  // "All numbers" shows the whole table. "Fewer numbers" goes back to the size it started with.
-  const button = make("button", "All numbers");
+  return [view, sizeButton(view, "numbers", showPart)];
+}
+
+// The strip at the bottom of a table. "All numbers" shows the whole table, and
+// "Fewer numbers" goes back to the size it started with. It hides when everything fits.
+function sizeButton(view, what, whenSmaller) {
+  const button = make("button", "All " + what);
   button.type = "button";
+  button.hidden = true;
   button.setAttribute("aria-expanded", "false");
   button.addEventListener("click", function () {
     const place = button.getBoundingClientRect().top;
     const expanded = view.classList.toggle("expanded");
-    button.textContent = expanded ? "Fewer numbers" : "All numbers";
+    button.textContent = (expanded ? "Fewer " : "All ") + what;
     button.setAttribute("aria-expanded", expanded);
     if (expanded) return;
-    showPart();
+    whenSmaller();
     // The page got shorter, so move it to keep the button where you pressed it.
     scrollBy({ top: button.getBoundingClientRect().top - place, behavior: "instant" });
   });
-  return [view, button];
+  // Looks again each time the size changes, such as when a phone is turned.
+  new ResizeObserver(function () {
+    if (!view.classList.contains("expanded")) button.hidden = view.scrollHeight <= view.clientHeight + 1;
+  }).observe(view);
+  return button;
 }
 
 // The table on the left and the meaning of its words on the right. On a phone the
@@ -201,7 +211,8 @@ function historyParts(stock) {
   const from = make("p", "From the announcements of ");
   from.className = "hint";
   from.append(outsideLink(known.source[0], known.source[1]).querySelector("a"), ". Checked " + day(known.checked) + ".");
-  return [title, box, from, ...(known.note ? [make("p", known.note)] : [])];
+  const button = sizeButton(box, "payments", function () { box.scrollTop = 0; });
+  return [title, box, button, from, ...(known.note ? [make("p", known.note)] : [])];
 }
 
 // Some companies are private, so nobody outside gets to see these numbers.

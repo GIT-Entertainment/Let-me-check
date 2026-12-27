@@ -771,12 +771,12 @@ nav a {
 }
 
 /* The button is the bottom edge of the box: same color, same border, with a thin line above. */
-.box.numbers:has(+ button) {
+:is(.numbers, .history):has(+ button:not([hidden])) {
   border-bottom: 0;
   border-radius: 8px 8px 0 0;
 }
 
-.box.numbers + button {
+:is(.numbers, .history) + button {
   width: 100%;
   min-height: 44px; /* easy to press with a finger */
   padding: 0 16px;
@@ -787,12 +787,12 @@ nav a {
   font-size: 14px;
 }
 
-.box.numbers + button:hover {
+:is(.numbers, .history) + button:hover {
   border-color: var(--line);
   color: var(--text);
 }
 
-.box.numbers + button::after {
+:is(.numbers, .history) + button::after {
   content: "";
   display: inline-block;
   width: 7px;
@@ -803,7 +803,7 @@ nav a {
   transform: translateY(-3px) rotate(45deg);
 }
 
-.box.numbers.expanded + button::after {
+.expanded + button::after {
   transform: rotate(225deg); /* points up */
 }
 
@@ -1446,8 +1446,20 @@ form label {
   overflow-y: auto;
   height: auto;
   min-height: 0;
-  max-height: 232px;
+  max-height: 247px; /* room for 5 payments */
   padding: 0;
+}
+
+.box.history:has(+ button:not([hidden])) {
+  max-height: 246px; /* the button's own line replaces the one under the 5th payment */
+}
+
+.box.history.expanded:has(+ button) {
+  max-height: none;
+}
+
+.history tr:last-child td {
+  border-bottom: 0;
 }
 
 .history p {
