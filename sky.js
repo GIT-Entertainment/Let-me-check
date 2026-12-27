@@ -439,27 +439,39 @@ function drawSky(seconds) {
     chip.uniform1f(dials.flash, flash);
     chip.uniform1f(dials.flashPlace, flashPlace);
     chip.drawArrays(chip.TRIANGLES, 0, 3);
-    if (seconds === 0 || skyDrawn % 40 === 0) matchPageColor();
+    // Only while the weather is changing. After that the two colors stay the same.
+    const changing = Object.keys(nextSky).some((name) => Math.abs(nextSky[name] - sky[name]) > 0.01);
+    if (seconds === 0 || (changing && skyDrawn % 10 === 0) || (skyWasChanging && !changing)) matchPageColor();
+    skyWasChanging = changing;
     skyDrawn++;
   }
   drawTop();
 }
 
-// An iPhone doesn't draw the sky behind its clock or behind Safari's toolbar. It shows plain
-// colors there: the color of .top behind the clock, and the color of the page at the bottom.
-// So this gives them the colors of the top and the bottom of the sky.
+// An iPhone doesn't draw the sky behind its clock or behind Safari's toolbar. It shows one
+// plain color there: the color of .top behind the clock, and the color of the page at the
+// bottom. So this gives them the average color of the top and the bottom of the sky. The sky
+// itself is not the same color from left to right, so style.css also blends its top and
+// bottom into those two colors. That way there is no edge where they meet.
 let skyDrawn = 0;
-const pixel = new Uint8Array(4);
+let skyWasChanging = false;
 
 function skyColor(height) {
-  chip.readPixels(Math.floor(skyPicture.width / 2), height, 1, 1, chip.RGBA, chip.UNSIGNED_BYTE, pixel);
-  return pixel[0] + ", " + pixel[1] + ", " + pixel[2];
+  const row = new Uint8Array(skyPicture.width * 4);
+  chip.readPixels(0, height, skyPicture.width, 1, chip.RGBA, chip.UNSIGNED_BYTE, row);
+  const total = [0, 0, 0];
+  for (let i = 0; i < row.length; i++) if (i % 4 < 3) total[i % 4] += row[i];
+  return total.map((sum) => Math.round(sum / skyPicture.width)).join(", ");
 }
 
 function matchPageColor() {
-  document.body.style.backgroundColor = "rgb(" + skyColor(0) + ")";
+  const top = skyColor(skyPicture.height - 1);
+  const bottom = skyColor(0);
+  document.body.style.backgroundColor = "rgb(" + bottom + ")";
   // 99%, because Chrome leaves the bottom of the sky black behind a fully solid top.
-  topBox.parentElement.style.backgroundColor = "rgba(" + skyColor(skyPicture.height - 1) + ", 0.99)";
+  topBox.parentElement.style.backgroundColor = "rgba(" + top + ", 0.99)";
+  document.body.style.setProperty("--sky-top", top);
+  document.body.style.setProperty("--sky-bottom", bottom);
 }
 
 // Copies the strip of sky behind the top.

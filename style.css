@@ -57,6 +57,19 @@ body {
   height: 100vh;
 }
 
+/* Blends the top and bottom of the sky into the plain colors an iPhone shows behind its
+   clock and toolbar. sky.js sets the colors. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 -200px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgb(var(--sky-top)), rgba(var(--sky-top), 0.65) 35px, rgba(var(--sky-top), 0.25) 75px, rgba(var(--sky-top), 0) 120px),
+    linear-gradient(to top, rgb(var(--sky-bottom)) 200px, rgba(var(--sky-bottom), 0.65) 235px, rgba(var(--sky-bottom), 0.25) 275px, rgba(var(--sky-bottom), 0) 320px);
+}
+
 /* See-through panels that blur the sky behind them, like frosted glass */
 .glass {
   border: 1px solid var(--line);
@@ -89,6 +102,16 @@ body {
 
 .top-sky canvas {
   display: block;
+}
+
+/* The same blend at the top, for this copy of the sky */
+.top-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: auto;
+  height: 120px;
+  background: linear-gradient(rgb(var(--sky-top)), rgba(var(--sky-top), 0.65) 35px, rgba(var(--sky-top), 0.25) 75px, rgba(var(--sky-top), 0) 120px);
 }
 
 .top-row {
