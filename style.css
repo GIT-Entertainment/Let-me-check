@@ -795,7 +795,7 @@ nav a {
 }
 
 /* The credit and the bar stay in view while you slide. */
-:is(.slides, .box.numbers:not(.dividend-lines)) .tradingview-widget-copyright {
+:is(.slides, .box.numbers:not(.dividend-lines), .numbers.expanded) .tradingview-widget-copyright {
   position: sticky;
   left: 0;
   width: 100cqw;
@@ -901,27 +901,27 @@ nav a {
   height: 100%;
 }
 
-/* Under Dividends: only the dividend lines. The table is twice as wide as the box,
+/* Under Dividends: only the dividend lines, until you press All numbers. The table is twice as wide as the box,
    so its right half fills it, and the credit sits right under the lines. */
-.box.numbers.dividend-lines {
+.box.dividend-lines:not(.expanded) {
   --extra: 0px; /* room under the lines, so this box ends level with the payments (endLevel in money.js) */
   flex: none;
   height: calc(206px + var(--extra));
   overflow-x: hidden;
 }
 
-.box.dividend-lines > div {
+.box.dividend-lines:not(.expanded) > div {
   width: 200%;
   height: calc(902px + var(--extra));
   margin-left: -100%;
   overflow: hidden;
 }
 
-.dividend-lines iframe {
+.dividend-lines:not(.expanded) iframe {
   height: 908px !important; /* all of the table, or TradingView adds a scroll bar of its own */
 }
 
-.dividend-lines .tradingview-widget-copyright {
+.dividend-lines:not(.expanded) .tradingview-widget-copyright {
   position: relative; /* on top of the empty bottom of the table */
   top: var(--extra);
   width: 50%;
@@ -940,7 +940,7 @@ nav a {
     overflow-y: hidden;
   }
 
-  .box.numbers.dividend-lines {
+  .box.numbers.dividend-lines:not(.expanded) {
     overflow: hidden;
   }
 
@@ -1617,9 +1617,14 @@ form label {
   max-height: none;
 }
 
-/* Beside the numbers box: never shorter than that box */
+/* Beside the numbers box: never shorter than that box and its button */
 @media (min-width: 1000px) {
   .box.history {
+    min-height: 250px;
+    max-height: 250px;
+  }
+
+  .box.history:has(+ button:not([hidden])) {
     min-height: 206px;
   }
 }

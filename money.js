@@ -137,15 +137,18 @@ function earningsTable(stock) {
   return [view, sizeButton(view, "numbers", showPart)];
 }
 
-// Under Dividends the window shows only the dividend lines, which are at the bottom
-// right of the table. The rest is already under Earnings.
+// Under Dividends the window starts with only the dividend lines, which are at the bottom
+// right of the table. All numbers shows the whole table, like under Earnings.
 function dividendTable(stock) {
   const view = tableWindow(stock, "Dividend");
   view.classList.add("dividend-lines");
-  requestAnimationFrame(function () {
+  addSlideBar(view);
+  function showPart() {
+    view.scrollLeft = 0;
     view.scrollTop = view.scrollHeight;
-  });
-  return [view];
+  }
+  requestAnimationFrame(showPart);
+  return [view, sizeButton(view, "numbers", showPart)];
 }
 
 // Side by side on a computer, the two boxes under Dividends end at the same height.
@@ -157,8 +160,9 @@ function endLevel(numbers, payments) {
     const button = payments.nextElementSibling;
     const tall = payments.offsetHeight + (button?.matches("button") ? button.offsetHeight : 0); // 0 if hidden
     const sideBySide = matchMedia("(min-width: 1000px)").matches;
-    numbers.style.setProperty("--extra", (sideBySide ? Math.max(0, tall - 206) : 0) + "px");
-    numbers.scrollTop = numbers.scrollHeight;
+    // 250 is the numbers box with its button, see .dividend-lines in style.css
+    numbers.style.setProperty("--extra", (sideBySide ? Math.max(0, tall - 250) : 0) + "px");
+    if (!numbers.classList.contains("expanded")) numbers.scrollTop = numbers.scrollHeight;
   });
   watcher.observe(payments);
   if (payments.nextElementSibling?.matches("button")) watcher.observe(payments.nextElementSibling);
