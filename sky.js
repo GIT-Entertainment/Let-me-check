@@ -464,12 +464,19 @@ function skyColor(height) {
   return total.map((sum) => Math.round(sum / skyPicture.width)).join(", ");
 }
 
+// By day the top is dimmed, so the color behind the clock is dimmed just as much.
+let topDim = 0;
+function dimmed(color) {
+  const dark = [5, 16, 36]; // the same dark blue as in style.css
+  return color.split(", ").map((part, place) => Math.round(part * (1 - topDim) + dark[place] * topDim)).join(", ");
+}
+
 function matchPageColor() {
   const top = skyColor(skyPicture.height - 1);
   const bottom = skyColor(0);
   document.body.style.backgroundColor = "rgb(" + bottom + ")";
   // 99%, because Chrome leaves the bottom of the sky black behind a fully solid top.
-  topBox.parentElement.style.backgroundColor = "rgba(" + top + ", 0.99)";
+  topBox.parentElement.style.backgroundColor = "rgba(" + dimmed(top) + ", 0.99)";
   document.body.style.setProperty("--sky-top", top);
   document.body.style.setProperty("--sky-bottom", bottom);
 }
@@ -525,9 +532,12 @@ window.addEventListener("load", function () {
 function showSky(newSky) {
   nextSky = { ...calmSky, ...newSky };
   // A bright sky makes the text at the top hard to read, so style.css puts a shadow behind
-  // it. That goes by the weather and the time of day, so it doesn't flicker as clouds move by.
+  // it and dims the sky there a little. That goes by the weather and the time of day, so it doesn't flicker as clouds move by.
   const bright = nextSky.day > 0.5 && nextSky.warm < 0.6 && nextSky.dark < 0.7;
   topBox.parentElement.classList.toggle("bright", bright);
+  // Clouds, fog and snow are nearly white, so there the top dims more than under a blue sky.
+  topDim = !bright ? 0 : nextSky.clouds > 0.6 ? 0.48 : 0.34;
+  topBox.parentElement.style.setProperty("--dim", topDim);
   if (!skyMoving || !pageReady) drawSky(0);
 }
 

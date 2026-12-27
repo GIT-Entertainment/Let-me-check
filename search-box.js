@@ -30,8 +30,11 @@ async function showResults() {
   }
   let own;
   let others;
+  let guessed;
   try {
-    ({ own, others } = splitMatches(await searchEverything(text), pageKind, text));
+    const found = await searchEverything(text);
+    guessed = found.guessed;
+    ({ own, others } = splitMatches(found, pageKind, text));
   } catch (error) {
     message.textContent = "The search could not load. Check your internet connection and try again.";
     return;
@@ -42,8 +45,9 @@ async function showResults() {
   own = own.slice(0, 7);
 
   const rows = own.map(makeResult);
+  if (guessed && own.length > 0) rows.unshift(make("p", nothingHere(text.trim()) + " Did you mean:"));
   if (others.length > 0) {
-    const note = make("p", (own.length === 0 ? nothingHere(text.trim()) + " " : "") + "Found in another section:");
+    const note = make("p", (own.length === 0 ? nothingHere(text.trim()) + " " : "") + (!guessed ? "Found in another section:" : own.length === 0 ? "Did you mean, in another section:" : "In another section:"));
     rows.push(note, ...others.map(makeResult));
   }
   showRows(rows);

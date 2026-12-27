@@ -358,6 +358,14 @@ if (intro) {
 }
 
 
+// ---------- NOTHING JUMPS WHILE THE PAGE LOADS ----------
+// This moment comes when every file has run and the page has all its parts. Until then
+// style.css keeps the page out of sight.
+document.addEventListener("DOMContentLoaded", function () {
+  document.body.classList.add("ready");
+});
+
+
 // ---------- ALWAYS THE NEWEST PAGE ----------
 // Browsers keep a page for up to 10 minutes, so right after an update one page could
 // be new and another one old. This asks the website for the page again. If the code

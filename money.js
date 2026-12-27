@@ -251,7 +251,7 @@ function earningsParts() {
   const who = company.name;
   const parts = [make("p", "An earnings report is where a company says how much money came in and how much was left as profit. Most companies publish one every 3 months.")];
   if (isFund) parts.push(make("p", "A fund is a basket of investments, so it has no earnings report of its own." + (company.stock ? " These numbers are for " + who + ", the company that runs this fund." : "")));
-  if (gic && company.stock) parts.push(make("p", company.owns ? company.owns + " These numbers are for " + who + "." : "These numbers are for " + who + ", the company behind this GIC."));
+  if (gic && company.stock) parts.push(make("p", company.owns ? company.owns + " These numbers are for " + endDot(who) : "These numbers are for " + who + ", the company behind this GIC."));
   if (!company.stock) return [...parts, ...noStock(who, "earnings")];
 
   parts.push(
@@ -285,7 +285,7 @@ function dividendParts() {
     "A dividend is money a company pays you for each share you own. Not every company pays one, and it can be raised, cut or stopped at any time.")];
   if (gic) {
     parts.push(make("p", "A GIC pays interest, not dividends. " + (company.stock ?
-      (company.owns ? company.owns + " " : "") + "These numbers are for people who own shares of " + who + "." : "")));
+      (company.owns ? company.owns + " " : "") + "These numbers are for people who own shares of " + endDot(who) : "")));
   }
   if (!company.stock) return [...parts, ...noStock(who, "dividend")];
 

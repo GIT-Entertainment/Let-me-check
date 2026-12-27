@@ -12,19 +12,34 @@
   <meta name="color-scheme" content="dark">
   <meta name="darkreader-lock">
   <title>GICs | Let Me Check</title>
+  <!-- The line search engines show under the page's name -->
+  <meta name="description" content="Compare 1-year GIC rates from Canadian banks and CD rates from US banks, and see what your money would grow to.">
+  <!-- The main address of this page, for search engines -->
+  <link rel="canonical" href="https://letmecheck.ca/gics.html">
+  <!-- The name, line and picture that show when someone shares a link to this page -->
+  <meta property="og:title" content="GICs | Let Me Check">
+  <meta property="og:description" content="Compare 1-year GIC rates from Canadian banks and CD rates from US banks, and see what your money would grow to.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Let Me Check">
+  <meta property="og:image" content="https://letmecheck.ca/share-picture.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="logo.svg">
+  <!-- The picture on an iPhone's home screen, when someone saves the website there -->
+  <link rel="apple-touch-icon" href="phone-icon.png">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=38362695">
-  <script src="lists.js?v=38362695" defer></script>
-  <script src="shared.js?v=38362695" defer></script>
-  <script src="search.js?v=38362695" defer></script>
-  <script src="my-lists.js?v=38362695" defer></script>
-  <script src="search-box.js?v=38362695" defer></script>
-  <script src="suggest.js?v=38362695" defer></script>
-  <script src="sky.js?v=38362695" defer></script>
-  <script src="weather.js?v=38362695" defer></script>
-  <script src="market-hours.js?v=38362695" defer></script>
-  <script src="gics.js?v=38362695" defer></script>
+  <link rel="stylesheet" href="style.css?v=b9b97d71">
+  <script src="lists.js?v=b9b97d71" defer></script>
+  <script src="shared.js?v=b9b97d71" defer></script>
+  <script src="search.js?v=b9b97d71" defer></script>
+  <script src="my-lists.js?v=b9b97d71" defer></script>
+  <script src="search-box.js?v=b9b97d71" defer></script>
+  <script src="suggest.js?v=b9b97d71" defer></script>
+  <script src="sky.js?v=b9b97d71" defer></script>
+  <script src="weather.js?v=b9b97d71" defer></script>
+  <script src="market-hours.js?v=b9b97d71" defer></script>
+  <script src="gics.js?v=b9b97d71" defer></script>
 </head>
 
 <body class="gics">
@@ -179,11 +194,11 @@
     <section>
       <h2>See what a GIC would pay</h2>
       <p class="hint">Type in a GIC you have, or one you are thinking about. Then click it to see how it grows.</p>
-      <div class="table-scroll">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Your GICs">
         <table>
           <thead>
             <tr>
-              <th>Bank</th><th>Buy in</th><th>Amount</th><th>Rate</th><th>Ends on</th><th>Days left</th><th>Worth at the end</th><th></th>
+              <th>Bank</th><th>Buy in</th><th>Amount</th><th>Rate</th><th>Ends on</th><th>Days left</th><th>Worth at the end</th><th><span class="for-readers">Buttons</span></th>
             </tr>
           </thead>
           <tbody id="gic-rows"></tbody>

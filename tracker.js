@@ -365,13 +365,16 @@ async function findMatches(text) {
     return [];
   }
   if (find("search-name").value !== text) return []; // more was typed while we waited
+  const guessed = found.guessed;
   // Banks can't go in these lists. ETFs and stocks can, and each goes to its own section.
-  const { own, others } = splitMatches(found.filter(function (item) {
-    return item.type !== "gic";
-  }), pageKind, text);
+  const listed = found.filter(function (item) { return item.type !== "gic"; });
+  listed.guessed = guessed;
+  const { own, others } = splitMatches(listed, pageKind, text);
   found = [...own.slice(0, 8), ...others.slice(0, 4)];
   if (found.length === 0) {
     find("message").textContent = "Nothing found for " + text.trim() + ". Check the spelling, or add it by its symbol.";
+  } else if (guessed) {
+    find("message").textContent = "Nothing found for " + text.trim() + ". These are spelled almost the same.";
   }
 
   // One line for each country it trades in.

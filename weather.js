@@ -90,8 +90,17 @@ async function loadWeather() {
       return;
     }
     shownWeather = null;
+    guessSky();
     showWords(place.name, "", "No weather", "The weather could not load. This sky is only a picture for now.");
   }
+}
+
+// Without the weather, guess day or night in the chosen place. The sun moves 15 degrees
+// around the Earth every hour, so the longitude tells what time it is there by the sun.
+function guessSky() {
+  const now = new Date();
+  const hour = (now.getUTCHours() + now.getUTCMinutes() / 60 + place.longitude / 15 + 24) % 24;
+  showSky({ day: hour >= 7 && hour < 17.5 ? 1 : 0 });
 }
 
 let shownWeather = null;
@@ -263,9 +272,8 @@ function useMyLocation() {
 // ---------- 4. START ----------
 buildChooser();
 
-// Until the real weather arrives, guess day or night from this device's clock.
-const hour = new Date().getHours();
-showSky({ day: hour >= 7 && hour < 18 ? 1 : 0 });
+// Something to look at until the real weather arrives
+guessSky();
 moveSky(moving);
 loadWeather();
 

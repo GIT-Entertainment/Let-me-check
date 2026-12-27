@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Notes like this one are for you. Visitors never see them on the page. -->
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <!-- A safety rule: the browser only runs code from this site, and
+       only talks to the services listed here. Using a new service? Add it here first. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- This website is already dark. These two lines ask phones and dark mode tools to leave its colors alone. -->
+  <meta name="color-scheme" content="dark">
+  <meta name="darkreader-lock">
+  <title>Page not found | Let Me Check</title>
+  <!-- GitHub shows this page when an address doesn't exist. That can be any address, so
+       the names of the files here start with a slash: it means "from the start of the website". -->
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="/style.css?v=b9b97d71">
+  <script src="/lists.js?v=b9b97d71" defer></script>
+  <script src="/shared.js?v=b9b97d71" defer></script>
+  <script src="/sky.js?v=b9b97d71" defer></script>
+  <script src="/weather.js?v=b9b97d71" defer></script>
+</head>
+
+<body>
+
+  <!-- The top of every page. sky.js draws the sky behind it. -->
+  <div class="top">
+    <div class="top-row">
+
+      <!-- The name of your website. Clicking it opens the first page. -->
+      <a class="site-name" href="/index.html">
+        <!-- The logo: a check mark that turns into a rising arrow -->
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 26l12 13L40 9M26 8h15v15"/></svg>
+        <span>
+          Let Me <b>Check</b>
+          <small>Pre-investment reports</small>
+        </span>
+      </a>
+
+      <!-- The weather. weather.js fills it in. -->
+      <div class="corner">
+        <section id="weather" aria-label="Weather"></section>
+      </div>
+    </div>
+
+    <!-- The menu. Each link opens another page of your website. -->
+    <nav>
+      <a href="/index.html">Stocks</a>
+      <a href="/etfs.html">ETFs</a>
+      <a href="/gics.html">GICs</a>
+    </nav>
+  </div>
+
+  <!-- Everything below sits on a dark glass panel, so it is easy to read. -->
+  <div class="page glass">
+
+  <main>
+    <h1>Page not found</h1>
+    <p>There is nothing at this address. The link may be old, or have a typing mistake.</p>
+    <p><a href="/index.html">Go to Stocks</a></p>
+  </main>
+
+  <footer>
+    <p>This site is for information only. It is not financial advice.</p>
+    <p>The background follows the weather in the place you choose. That place is saved only in your browser and sent to
+      <a href="https://open-meteo.com/">Open-Meteo</a>, which provides the weather. City names come from <a href="https://www.geonames.org/">GeoNames</a>.</p>
+  </footer>
+
+  </div>
+
+</body>
+</html>

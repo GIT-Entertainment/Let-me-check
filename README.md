@@ -6,6 +6,8 @@ Visit it at https://letmecheck.ca
 
 - `index.html`, `etfs.html`, `gics.html`: the three main pages
 - `info.html`: the page for one stock, ETF or GIC
+- `404.html`: the page people see when an address does not exist
+- `share-picture.png`, `phone-icon.png`: the picture that shows when someone shares a link, and the icon on an iPhone
 - `lists.js`: the starting lists. This is the easiest file to edit.
 - `companies.json` and `funds.json`: what the search box can find. Names people use come from Wikidata, and every symbol was checked against TradingView on December 26, 2026.
 - `search.js` and `search-box.js`: the searching, and the search box on the three main pages

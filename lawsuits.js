@@ -18,7 +18,7 @@ const officialLawsuits = {
     report: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
     cases: [
       ["Investors and crypto mining, from 2018", "Settlement agreed, waiting for the court's approval",
-        "Investors said Nvidia misled them about how many of its chips were bought for crypto mining. Nvidia set aside $107 million, on top of what it expects insurance to pay."],
+        "Investors said Nvidia misled them about how many of its chips were bought for crypto mining. The settlement is $290 million in total. Nvidia set aside $107 million, on top of what it expects insurance to pay."],
       ["Investors and Megaspeed, from November 2026", "Open",
         "Two lawsuits claim Nvidia misled investors about Megaspeed and about relationships of its CEO, Jensen Huang. A third claims the documents for a June 2026 bond sale left out important facts."],
       ["Shareholders against Nvidia's leaders", "Five are new, and the older ones are on hold",
