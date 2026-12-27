@@ -9,7 +9,7 @@ Visit it at https://letmecheck.ca
 - `lists.js`: the starting lists. This is the easiest file to edit.
 - `companies.json` and `funds.json`: what the search box can find. Names people use come from Wikidata, and every symbol was checked against TradingView on December 26, 2026.
 - `search.js` and `search-box.js`: the searching, and the search box on the three main pages
-- `my-lists.js`: a visitor's own lists of stocks, ETFs and GICs: reading, saving and adding
+- `my-lists.js`: a visitor's own lists of stocks, ETFs and GICs: reading, saving and adding, and the plus button
 - `suggest.js`: the list of matches under a box while someone types, in Edit List and for bank names
 - `market-hours.js`: the line that says if the stock markets are open, with their holidays. The cards also use it for their night look and after-hours prices. Add Toronto's new holidays every December.
 - `money.js`: the Earnings and Dividends buttons on the details pages

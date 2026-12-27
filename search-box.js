@@ -83,43 +83,8 @@ function makeResult(item) {
   if (item.type === "gic") addRate(link, rateText(gicOf(item.name)));
   const row = make("div");
   row.className = "result";
-  row.append(link, makePlus(item));
+  row.append(link, makePlus(item, item.type === "gic" ? "" : resultStock(item)));
   return row;
-}
-
-// The check from the website's logo, in the same shape as in the pages.
-function logoCheck() {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 48 48");
-  svg.setAttribute("aria-hidden", "true");
-  const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  line.setAttribute("d", "M5 26l12 13L40 9M26 8h15v15");
-  svg.append(line);
-  return svg;
-}
-
-// The plus button. It turns into the logo's check once the item is in your list.
-function makePlus(item) {
-  const button = make("button");
-  button.type = "button";
-  button.className = "plus";
-  function show() {
-    const isIn = item.type === "gic" ? isOnGicList(item.name) : versionInList(item) !== "";
-    button.classList.toggle("done", isIn);
-    button.replaceChildren(isIn ? logoCheck() : "+");
-    button.title = isIn ? "In your list" : "Add to my list";
-    button.setAttribute("aria-label", item.name + (isIn ? " is in your list" : ": add to my list"));
-  }
-  button.addEventListener("click", function () {
-    if (item.type === "gic") {
-      addGic(item.name);
-    } else {
-      addItem(item, versionInList(item) || resultStock(item));
-    }
-    show();
-  });
-  show();
-  return button;
 }
 
 // Get the lists as soon as someone clicks the box, so the first answer is quick.

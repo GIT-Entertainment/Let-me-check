@@ -433,6 +433,14 @@ document.addEventListener("market-change", function () {
   find("cards").scrollTop = place;
 });
 
+// A list that changed on another page. See my-lists.js.
+whenListsChange(function () {
+  const newest = loadList();
+  if (JSON.stringify(newest) === JSON.stringify(stocks)) return;
+  stocks = newest;
+  showEverything();
+});
+
 tidyLists().catch(function () {
   // The search lists could not load. It tries again next time.
 });

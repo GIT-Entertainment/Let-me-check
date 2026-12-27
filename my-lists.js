@@ -1,12 +1,14 @@
 // Your own lists of stocks, ETFs and GICs: reading them, saving them and adding to them.
 // The Stocks, ETFs and GICs pages all use this, so the search box can add to a list
-// from any of them.
+// from any of them. The details page uses it for its plus button.
 
 
 // ---------- 1. WHICH PAGE IS THIS? ----------
 // index.html says <body class="stocks">, etfs.html says <body class="etfs">.
+// info.html, the details page, says <body class="details">. No list is open there.
 const pageKind = document.body.classList.contains("stocks") ? "stock" :
-  document.body.classList.contains("etfs") ? "etf" : "gic";
+  document.body.classList.contains("etfs") ? "etf" :
+  document.body.classList.contains("gics") ? "gic" : "details";
 const startingListsOf = { stock: stockLists, etf: etfLists };
 
 // Each page remembers its own category.
@@ -134,7 +136,7 @@ function addItem(item, stock) {
     finishChange(""); // tracker.js saves the open list and draws the page again
     showNewest();
   } else if (result.answer === "added") {
-    const saved = saveList(storageName(item.type, result.category), result.list) && saveList("names", names);
+    const saved = saveList("names", names) && saveList(storageName(item.type, result.category), result.list);
     if (!saved) {
       title = "Not added";
       text = "Your browser does not allow this website to save your list.";
@@ -229,7 +231,61 @@ function matchingGics(text, currency = "") {
 }
 
 
-// ---------- 5. THE SMALL MESSAGE ----------
+// ---------- 5. THE PLUS BUTTON ----------
+// The search box and the details pages both use it.
+// The check from the website's logo, in the same shape as in the pages.
+function logoCheck() {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 48 48");
+  svg.setAttribute("aria-hidden", "true");
+  const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  line.setAttribute("d", "M5 26l12 13L40 9M26 8h15v15");
+  svg.append(line);
+  return svg;
+}
+
+// The plus button. It turns into the logo's check once the item is in your list.
+// stock is the version to add, such as "TSX:SHOP".
+function makePlus(item, stock) {
+  const button = make("button");
+  button.type = "button";
+  button.className = "plus";
+  function show() {
+    const isIn = item.type === "gic" ? isOnGicList(item.name) : versionInList(item) !== "";
+    button.classList.toggle("done", isIn);
+    button.replaceChildren(isIn ? logoCheck() : "+");
+    button.title = isIn ? "In your list" : "Add to my list";
+    button.setAttribute("aria-label", item.name + (isIn ? " is in your list" : ": add to my list"));
+  }
+  button.addEventListener("click", function () {
+    if (item.type === "gic") {
+      addGic(item.name);
+    } else {
+      addItem(item, versionInList(item) || stock);
+    }
+    show();
+  });
+  show();
+  return button;
+}
+
+// Your lists can also change on another page: in a second tab, or on a details page before
+// you press Back. This runs "then" when that happens, so an old list is never shown or saved.
+function whenListsChange(then) {
+  function update() {
+    Object.assign(names, loadNames());
+    then();
+  }
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) update(); // Back or Forward to a page the browser had kept
+  });
+  window.addEventListener("storage", function (event) {
+    if (event.key === null || /^(gic-)?list-/.test(event.key)) update();
+  });
+}
+
+
+// ---------- 6. THE SMALL MESSAGE ----------
 // A small message at the bottom of the window. It goes away by itself.
 // other is for a list on the other page. Then there is a link to open it.
 // undo is a function that takes back what you just did. Then there is an Undo button,

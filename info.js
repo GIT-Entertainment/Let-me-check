@@ -622,10 +622,59 @@ async function showGic() {
 }
 
 
-// ---------- 5. START ----------
+// ---------- 5. ADDING THIS ONE TO YOUR LIST ----------
+// The plus at the right end of the top. It is the same one as in the search box (my-lists.js).
+async function showPlus() {
+  if (gic && !isBank) {
+    // One of your own GICs, so it is always in your list.
+    const check = make("span");
+    check.className = "plus done";
+    check.title = "In your list";
+    check.append(logoCheck());
+    find("add-button").replaceChildren(check);
+    return;
+  }
+  if (isBank) {
+    if (!gicOf(id)) return; // no GIC of this bank to add
+    find("add-button").replaceChildren(makePlus({ type: "gic", name: id }));
+    return;
+  }
+  await listedPromise;
+  const other = otherVersion(id);
+  const versions = [id, other].filter(Boolean);
+  const item = {
+    type: type,
+    name: knownName() || symbol,
+    us: versions.find(function (one) { return !one.startsWith("TSX"); }) || "",
+    toronto: versions.find(function (one) { return one.startsWith("TSX"); }) || "",
+    category: await categoryFor(),
+  };
+  find("add-button").replaceChildren(makePlus(item, id));
+}
+
+// The list this one fits best. ETFs outside the starting lists have no category,
+// so those go to the ETF list you looked at last.
+async function categoryFor() {
+  const lists = startingListsOf[type];
+  const starting = Object.keys(lists).find(function (name) { return lists[name].includes(id); });
+  if (starting) return starting;
+  try {
+    const found = listed || await findListed(id, type);
+    if (found && found.category) return found.category;
+    return sessionStorage.getItem(categoryStorageName(type)) || "";
+  } catch (error) {
+    return ""; // then it goes to the first list
+  }
+}
+
+whenListsChange(showPlus);
+
+
+// ---------- 6. START ----------
 if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
   find("menu-" + type).setAttribute("aria-current", "page");
   showTopicButtons();
+  showPlus();
   if (gic) {
     find("name").textContent = gic.bank + (isBank ? " GICs" : " GIC");
     // On a bank's page, the text about the bank sits beside its rate.
