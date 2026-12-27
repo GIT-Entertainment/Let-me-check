@@ -12,6 +12,7 @@
   --accent: #a5d4ff;
   --on-accent: #10233c;
   --brand: #3ddc97; /* the green in your logo */
+  --strawberry: #d3213f; /* the Edit List button */
   --top-height: 142px; /* how tall the top is before you scroll */
   --report-height: 0px; /* on the details pages: the row with the name. info.js measures it. */
 }
@@ -1068,8 +1069,15 @@ form button {
   min-height: 38px;
   margin-left: auto;
   padding: 5px 16px;
+  border-color: var(--strawberry);
   font-size: 14px;
   font-weight: 600;
+  color: white;
+  background-color: var(--strawberry);
+}
+
+.edit-button:hover {
+  border-color: white;
 }
 
 .editor {
