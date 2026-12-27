@@ -475,7 +475,7 @@ function showPriceLine(version, range) {
     hideDateRanges: true,
     chartType: "area",
     scalePosition: "right",
-  });
+  }, "Loading prices…");
 }
 
 // News and company facts need the real exchange, such as "NYSE:B" and not "US:B".
