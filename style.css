@@ -751,30 +751,51 @@ nav a {
   }
 }
 
-/* On a phone this box and the numbers table are wider than the screen, and you slide
-   them sideways. Everything in the box moves together, and no number is cut off. */
-.box.quick {
-  display: flex;
-  flex-direction: column;
+/* On a phone the price box has two parts (stillAndSliding in money.js). The logo and names
+   stay still. The numbers under them, and the numbers table, are wider than the screen
+   and slide sideways, so no number is cut off. */
+.box.quick.split {
+  height: auto;
+}
+
+.quick .still {
+  height: 104px; /* money.js sets the real height once it is known */
+  overflow: hidden;
+}
+
+.quick .still > div {
+  height: 520px;
+}
+
+.quick .slides {
+  height: auto;
   overflow: auto hidden;
 }
 
-.box.quick > div {
-  min-width: 560px;
+.slides > div {
+  width: 560px;
+  height: 172px; /* 140px of numbers, and the credit */
+  overflow: hidden;
+  overflow: clip;
 }
 
-.box.quick > div > div {
-  height: 100%;
+.slides > .with-extra-price {
+  width: 760px;
 }
 
-.box.quick,
+.slides > div > div {
+  position: relative;
+  height: 520px;
+}
+
+.quick .slides,
 .box.numbers {
   container-type: inline-size; /* so that 100cqw below means the width of the box */
   overscroll-behavior-x: contain; /* sliding to the end doesn't go back a page */
 }
 
 /* The credit and the bar stay in view while you slide. */
-:is(.box.quick, .box.numbers:not(.dividend-lines)) .tradingview-widget-copyright {
+:is(.slides, .box.numbers:not(.dividend-lines)) .tradingview-widget-copyright {
   position: sticky;
   left: 0;
   width: 100cqw;
@@ -807,14 +828,12 @@ nav a {
 }
 
 /* Here the bar has its own place under the credit. */
-.box.quick > div {
-  flex: 1;
-  min-height: 0;
+:is(.slides, .expanded) > .slide-bar {
+  margin-top: 0;
 }
 
-.box.quick > .slide-bar {
-  flex: none;
-  margin-top: 0;
+.box.expanded:has(> .slide-bar:not([hidden])) {
+  flex-basis: 957px;
 }
 
 /* A small window on a long table. money.js scrolls it to the right part. */
@@ -905,6 +924,36 @@ nav a {
   position: relative; /* on top of the empty bottom of the table */
   width: 50%;
   margin: -38px 0 0 50%;
+}
+
+/* Phones and tablets. On an iPhone, TradingView's frames catch your finger and nothing
+   moves. So there the finger goes to our own boxes: left and right slides the box,
+   up and down moves the page. */
+@media (pointer: coarse) {
+  :is(.quick, .numbers) iframe {
+    pointer-events: none;
+  }
+
+  .box.numbers {
+    overflow-y: hidden;
+  }
+
+  .box.numbers.dividend-lines {
+    overflow: hidden;
+  }
+
+  /* Starts at Income Statement by moving the table up, because nothing scrolls here. */
+  .box.numbers:not(.expanded, .dividend-lines) > div {
+    height: 100%;
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .box.numbers:not(.expanded, .dividend-lines) > div > div {
+    position: relative;
+    top: -400px;
+    height: 940px !important; /* TradingView writes a height of its own */
+  }
 }
 
 .side-by-side {

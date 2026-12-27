@@ -19,17 +19,76 @@ function companyBehind() {
 
 // ---------- 2. THE NUMBERS ----------
 // The next earnings day, the profit per share and the price.
+// On a wide screen it all fits. On a phone it is split in two: the logo and names at the
+// top stay still, and only the numbers under them slide sideways.
 function quickNumbers(stock) {
   const box = make("div");
   box.className = "box quick";
-  box.tabIndex = 0; // lets people who use a keyboard slide it
-  box.setAttribute("role", "region");
-  box.setAttribute("aria-label", "Price and main numbers from TradingView");
-  const numbers = make("div");
-  box.append(numbers);
-  showWidget(numbers, "symbol-info", { symbol: stock });
-  addSlideBar(box);
+  let split = null;
+  // This also runs when a phone is turned.
+  new ResizeObserver(function () {
+    if (box.clientWidth === 0 || split === box.clientWidth < 560) return;
+    split = box.clientWidth < 560;
+    box.classList.toggle("split", split);
+    if (split) box.replaceChildren(...stillAndSliding(stock));
+    else showWidget(box, "symbol-info", { symbol: stock });
+  }).observe(box);
   return box;
+}
+
+// Two copies of the same TradingView box: we show only the top of the first one and only
+// the bottom of the second one. TradingView makes its frame as tall as what is inside, and
+// the part from the price down is always equally tall. So the rest is the top part, also
+// when a long name needs more lines.
+function stillAndSliding(stock) {
+  const priceDown = 154; // the height from the price down, when the box is narrow
+  const priceDownWide = 140; // the same in the wide box that slides
+
+  const still = make("div");
+  still.className = "still";
+  const top = make("div");
+  still.append(top);
+  showWidget(top, "symbol-info", { symbol: stock });
+  whenSized(top, function (height) {
+    still.style.height = height - priceDown + "px";
+  });
+
+  const slides = make("div");
+  slides.className = "slides";
+  slides.tabIndex = 0; // lets people who use a keyboard slide it
+  slides.setAttribute("role", "region");
+  slides.setAttribute("aria-label", "Price and main numbers from TradingView");
+  const numbers = make("div");
+  if (hasExtraPrice(stock)) numbers.className = "with-extra-price";
+  slides.append(numbers);
+  showWidget(numbers, "symbol-info", { symbol: stock });
+  whenSized(numbers, function (height) {
+    numbers.firstElementChild.style.top = priceDownWide - height + "px";
+  });
+  addSlideBar(slides);
+  return [still, slides];
+}
+
+// Calls "use" with the height of the TradingView frame in a box, each time it changes.
+function whenSized(box, use) {
+  box.addEventListener("load", function (event) {
+    const frame = event.target;
+    if (frame.tagName !== "IFRAME") return;
+    new ResizeObserver(function () {
+      if (frame.offsetHeight > 0) use(frame.offsetHeight);
+    }).observe(frame);
+  }, true);
+}
+
+// Before and after US trading hours, TradingView adds a second price to the row, so the
+// row needs more room. That is 4:00 to 9:30 AM and 4:00 to 8:00 PM in New York,
+// and from 1:00 PM on days when the market closes early.
+function hasExtraPrice(stock) {
+  if (stock.startsWith("TSX")) return false;
+  const now = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+  const minute = now.getHours() * 60 + now.getMinutes();
+  const weekend = now.getDay() === 0 || now.getDay() === 6;
+  return !weekend && (minute >= 240 && minute < 570 || minute >= 780 && minute < 1215);
 }
 
 // Phones hide their scroll bars. So a box that is wider than the screen gets a small bar
@@ -65,8 +124,9 @@ function tableWindow(stock, name) {
   return view;
 }
 
-// Under Earnings the window starts at Income Statement. You can scroll inside it,
-// or press All numbers, to see the rest.
+// Under Earnings the window starts at Income Statement. All numbers shows the rest. On a
+// computer you can also scroll inside it. On a phone style.css turns that off, so that
+// moving your finger up or down always moves the page.
 function earningsTable(stock) {
   const view = tableWindow(stock, "Earnings");
   addSlideBar(view);
@@ -74,7 +134,7 @@ function earningsTable(stock) {
     view.scrollTop = 400;
   }
   requestAnimationFrame(showPart); // it can only scroll once it is on the page
-  const tip = make("p", "The box starts at Income Statement. Scroll inside it, or press All numbers, to see the rest.");
+  const tip = make("p", "The box starts at Income Statement. Press All numbers to see the rest.");
   tip.className = "hint"; // under the table, so that the tops of both sides are level
   return [view, sizeButton(view, "numbers", showPart), tip];
 }
@@ -109,7 +169,9 @@ function sizeButton(view, what, whenSmaller) {
   });
   // Looks again each time the size changes, such as when a phone is turned.
   new ResizeObserver(function () {
-    if (!view.classList.contains("expanded")) button.hidden = view.scrollHeight <= view.clientHeight + 1;
+    if (view.classList.contains("expanded")) return;
+    const inside = view.querySelector(".tradingview-widget-container, table");
+    button.hidden = inside.offsetHeight <= view.clientHeight + 1;
   }).observe(view);
   return button;
 }
