@@ -314,9 +314,10 @@ suggest(find("bank"), function (text) {
 startGicEditor("CAD");
 startGicEditor("USD");
 // The first row chooses which GICs you see. The second only changes the currency of the
-// dollar amounts. The words in front of the buttons say so, also on a phone.
+// dollar amounts, so its buttons have a dollar sign. style.css hides the words in front of
+// the buttons here; they are for people who use a screen reader.
 addChoice("Show GICs", "gicCurrency", gicChoices, showAllGics);
-addChoice("Amounts in", "money", { ...moneyChoices, "": "Original" }, showAllGics);
+addChoice("Show all amounts in", "money", moneyChoices, showAllGics);
 showRates();
 showAllGics();
 

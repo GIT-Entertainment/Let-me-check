@@ -721,6 +721,11 @@ button.plus:hover,
   color: var(--quiet);
 }
 
+/* On the GICs page the buttons are clear without the words in front. */
+.gics .choice span {
+  display: none;
+}
+
 .choice button {
   min-height: 36px;
   padding: 5px 10px;
@@ -728,7 +733,7 @@ button.plus:hover,
 }
 
 /* A laptop: a little less space, so this and the Edit Watch List button stay in one row. */
-@media (min-width: 801px) and (max-width: 1500px) {
+@media (min-width: 801px) and (max-width: 1599px) {
   .tools,
   .controls {
     column-gap: 16px;
@@ -745,7 +750,7 @@ button.plus:hover,
 
 /* Tablets and small windows: Edit Watch List goes beside the search box, like on a phone,
    and the filter and the switch get a row of their own. */
-@media (min-width: 801px) and (max-width: 1350px) {
+@media (min-width: 801px) and (max-width: 1400px) {
   body:has(#edit-button) .controls {
     order: 1;
     flex-basis: 100%;
@@ -753,7 +758,7 @@ button.plus:hover,
 }
 
 @media (min-width: 801px) and (max-width: 900px) {
-  body:has(#edit-button) .choice span {
+  .choice span {
     display: none;
   }
 }
@@ -2203,11 +2208,6 @@ footer {
   .choice[aria-label="Sold in"] span,
   .choice[aria-label^="Show all"] span {
     display: none;
-  }
-
-  /* On the GICs page the words stay, and the buttons of both rows start at the same place. */
-  .choice span {
-    min-width: 68px;
   }
 
   .tools {
