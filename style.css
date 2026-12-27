@@ -752,10 +752,52 @@ nav a {
 }
 
 /* A small window on a long table. money.js scrolls it to the right part. */
+/* The numbers box is as tall as the words beside it, and never under 260px.
+   Dragging the line under it changes flex-basis, in bottomLine in money.js. */
+.side-by-side > div:first-child {
+  display: flex;
+  flex-direction: column;
+}
+
 .box.numbers {
-  height: 260px;
+  height: auto;
+  min-height: 0;
+  flex: 1 0 260px;
   overflow: auto;
 }
+
+/* The part you can grab: the bottom line of the box and a little space around it */
+.bottom-line {
+  position: relative;
+  flex: none;
+  height: 24px;
+  margin: -12px 0 0;
+  cursor: ns-resize;
+  touch-action: none; /* a finger here changes the size instead of moving the page */
+}
+
+/* While you drag, TradingView's box must not catch the mouse */
+.box.numbers:has(+ .dragging) iframe {
+  pointer-events: none;
+}
+
+.bottom-line::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 56px;
+  height: 5px;
+  border-radius: 3px;
+  background: #8fb0d6;
+  transform: translateX(-50%);
+}
+
+.bottom-line:hover::after,
+.bottom-line.dragging::after {
+  background: var(--brand);
+}
+
 
 .box.numbers > div {
   min-width: 560px; /* a phone slides it sideways, so no word is cut off */

@@ -27,7 +27,7 @@ function quickNumbers(stock) {
 }
 
 // TradingView's table is long, so it sits in a small window that starts at the right
-// part. You can scroll inside it to see the rest.
+// part. You can scroll inside it, or drag its bottom line down, to see the rest.
 // Each part's place: how far down, and on which side when the window is narrow.
 const tableParts = { Earnings: { down: 400, right: false }, Dividends: { down: 704, right: true } };
 
@@ -45,7 +45,78 @@ function numbersTable(stock, name) {
     view.scrollTop = tableParts[name].down;
     view.scrollLeft = tableParts[name].right ? view.scrollWidth : 0;
   });
-  return view;
+  return [view, bottomLine(view)];
+}
+
+// The line under the window. Drag it down to make the window taller, until all the
+// numbers show, and up again until the window is back at the size it started with.
+function bottomLine(view) {
+  const line = make("div");
+  line.className = "bottom-line";
+  line.tabIndex = 0;
+  line.setAttribute("role", "separator");
+  line.setAttribute("aria-orientation", "horizontal");
+  line.setAttribute("aria-label", "Size of the numbers box. Drag, or press the up and down arrow keys.");
+
+  let smallest = 0; // the size it starts with, which style.css decides
+  let tallest = 0;  // the size that shows all the numbers
+  function measure() {
+    const now = view.style.flexBasis;
+    const place = scrollY; // the page must not jump while we look
+    view.style.flexBasis = "";
+    smallest = view.offsetHeight;
+    view.style.flexBasis = now;
+    view.offsetHeight; // makes the browser put the page back to its full length first
+    scrollTo({ top: place, behavior: "instant" });
+    tallest = Math.max(smallest, view.firstChild.offsetHeight + view.offsetHeight - view.clientHeight);
+  }
+  function resize(height) {
+    const size = Math.round(Math.min(tallest, Math.max(smallest, height)));
+    view.style.flexBasis = size === smallest ? "" : size + "px";
+    line.setAttribute("aria-valuemin", smallest);
+    line.setAttribute("aria-valuemax", tallest);
+    line.setAttribute("aria-valuenow", size);
+  }
+
+  line.addEventListener("pointerdown", function (event) {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    line.setPointerCapture(event.pointerId); // keeps the drag going over TradingView's box
+    line.classList.add("dragging");
+    measure();
+    const startHeight = view.offsetHeight;
+    const startPlace = event.clientY + scrollY;
+    let finger = event.clientY;
+    let dragging = true;
+
+    function move(event) { finger = event.clientY; }
+    function follow() { resize(startHeight + finger + scrollY - startPlace); }
+    function stop() {
+      dragging = false;
+      follow(); // a quick drag can end before the last picture was drawn
+      line.classList.remove("dragging");
+      line.removeEventListener("pointermove", move);
+    }
+    line.addEventListener("pointermove", move);
+    line.addEventListener("lostpointercapture", stop, { once: true });
+
+    // Near the bottom of the screen the page moves along, so you can keep dragging.
+    requestAnimationFrame(function draw() {
+      if (!dragging) return;
+      if (finger > innerHeight - 40 && view.offsetHeight < tallest) scrollBy({ top: 8, behavior: "instant" });
+      follow();
+      requestAnimationFrame(draw);
+    });
+  });
+
+  line.addEventListener("keydown", function (event) {
+    const step = { ArrowDown: 40, ArrowUp: -40, End: 9999, Home: -9999 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    measure();
+    resize(view.offsetHeight + step);
+  });
+  return line;
 }
 
 // The table on the left and the meaning of its words on the right. On a phone the
@@ -58,7 +129,7 @@ function sideBySide(tip, table, words, note) {
     list.append(item);
   }
   const left = make("div");
-  left.append(make("h3", "The latest numbers"), make("p", tip), table);
+  left.append(make("h3", "The latest numbers"), make("p", tip), ...table);
   const right = make("div");
   right.append(make("h3", "What the words mean"), list, make("p", note));
   const both = make("div");
@@ -97,7 +168,7 @@ function earningsParts() {
 
   parts.push(
     quickNumbers(company.stock),
-    sideBySide("The box starts at Income Statement. Scroll up or down inside it to see the rest.", numbersTable(company.stock, "Earnings"), [
+    sideBySide("The box starts at Income Statement. Scroll inside it, or drag its bottom line down, to see the rest.", numbersTable(company.stock, "Earnings"), [
       ["Upcoming earnings", "the day the next report is expected. The company can change it."],
       ["Total revenue", "all the money that came in, before paying any costs. For a bank, TradingView also counts interest before the bank pays its savers, so it is higher than the number the bank reports."],
       ["Net income", "the profit: what was left after paying every cost. A minus sign means a loss."],
@@ -130,7 +201,7 @@ function dividendParts() {
   if (!company.stock) return [...parts, ...noStock(who, "dividend")];
 
   parts.push(
-    sideBySide("Look under Dividends. Scroll inside the box to see the rest.", numbersTable(company.stock, "Dividends"), [
+    sideBySide("Look under Dividends. Scroll inside the box, or drag its bottom line down, to see the rest.", numbersTable(company.stock, "Dividends"), [
       ["Dividend yield", "what a year of payments adds up to, compared with the price. 2% means about $2 a year for every $100 of " + (isFund ? "the fund" : "stock") + "."],
       ...(isFund ? [] : [["Dividends per share (FY)", "what was paid for one share over the company's last full financial year. 0.00 means it paid no dividend that year."]]),
       ["Next or last payment amount", "what one " + (isFund ? "unit of the fund" : "share") + " gets in one payment."],
