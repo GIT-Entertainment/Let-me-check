@@ -88,7 +88,19 @@ const seen = new IntersectionObserver(function (changes) {
 }, { rootMargin: "300px" });
 
 function showPriceLine(box, name, version) {
-  if (needsConverting(currencyOf(version))) {
+  if (hasAfterHours(version)) {
+    // This kind of box also draws trading outside market hours, usually as a gray line.
+    // The big price in it stays the official closing price.
+    showWidget(box, "symbol-overview", {
+      symbols: [[name, tradingViewSymbol(version) + "|1D"]],
+      chartType: "area",
+      hideDateRanges: true,
+      hideSymbolLogo: true,
+      scalePosition: "right",
+      fontSize: "10",
+      headerFontSize: "small",
+    }, "Loading prices…");
+  } else if (needsConverting(currencyOf(version))) {
     // Only this kind of TradingView box can convert a price.
     showWidget(box, "symbol-overview", {
       symbols: [[name, convertedSymbol(version) + "|1M"]],
@@ -105,6 +117,12 @@ function showPriceLine(box, name, version) {
       dateRange: "1M", // the small line shows one month. Try "12M".
     }, "Loading prices…");
   }
+}
+
+// True for a US stock while the US market is closed. Toronto has no price changes after
+// closing, and TradingView can't show them for a converted price.
+function hasAfterHours(version) {
+  return isClosed("us") && marketOf(version) === "us" && !needsConverting(currencyOf(version));
 }
 
 // One card for each stock. Click a card to open that stock's own page.
@@ -141,12 +159,19 @@ function showCards() {
 
     const price = make("div");
     price.className = "price";
-    if (needsConverting(currencyOf(version))) card.classList.add("converted");
+    const afterHours = hasAfterHours(version);
+    if (afterHours || needsConverting(currencyOf(version))) card.classList.add("logo-left");
+    card.classList.toggle("night", isClosed(marketOf(version)));
     waiting.set(price, function () {
       showPriceLine(price, name, version);
     });
 
     card.append(link, make("p", shortNotes[stock] || ""), label, price);
+    if (afterHours) {
+      const note = make("p", "Line includes after-hours trading");
+      note.className = "after-hours";
+      card.append(note);
+    }
     cards.push(card);
   }
 
@@ -415,6 +440,14 @@ if (!isStocksPage) {
 addChoice("Sold in", "market", marketChoices, showCards);
 addChoice("Show all prices in", "money", moneyChoices, showCards);
 showEverything();
+
+// Draws the cards again when a market opens or closes while the page is open.
+document.addEventListener("market-change", function () {
+  const place = find("cards").scrollTop;
+  showCards();
+  find("cards").scrollTop = place;
+});
+
 tidyLists().catch(function () {
   // The search lists could not load. It tries again next time.
 });

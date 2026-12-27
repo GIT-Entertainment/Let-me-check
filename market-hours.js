@@ -1,5 +1,5 @@
-// The small line above the cards on the Stocks and ETFs pages. It says if the stock
-// markets are open, and which day the prices are from.
+// Knows if the stock markets are open. It writes the small line above the cards on the
+// Stocks and ETFs pages, and the cards on all three pages use it for their night look.
 
 // ---------- 1. THE CALENDARS ----------
 // These come from the exchanges' own calendars, checked on December 27, 2026:
@@ -96,6 +96,18 @@ function marketState(key, now = new Date()) {
   return { state: "closed", pricesFrom: day };
 }
 
+// Which market a stock trades in.
+function marketOf(stock) {
+  return stock.startsWith("TSX") ? "toronto" : "us";
+}
+
+// True when trading has ended for the day, and on weekends and holidays.
+// The cards then get their night look (.night in style.css).
+function isClosed(key, now) {
+  const found = marketState(key, now);
+  return found !== null && found.state.endsWith("closed");
+}
+
 // The words for one market, such as "closed. Prices are from Thursday, December 24."
 function marketNews(key, now) {
   const found = marketState(key, now);
@@ -131,12 +143,21 @@ function drawMarketLine() {
 
 // tracker.js calls this with the stocks on the cards.
 function showMarketLine(stocksShown) {
-  marketsShown = stocksShown.map(function (stock) {
-    return stock.startsWith("TSX") ? "toronto" : "us";
-  });
+  marketsShown = stocksShown.map(marketOf);
   drawMarketLine();
 }
 
-// Keeps the line right if the page stays open, or was asleep in another tab.
-setInterval(drawMarketLine, 20 * 1000);
-document.addEventListener("visibilitychange", drawMarketLine);
+// Keeps everything right if the page stays open, or was asleep in another tab.
+// "market-change" tells the other files that a market has just opened or closed.
+let closedBefore = "";
+
+function checkMarkets() {
+  if (find("market-line")) drawMarketLine();
+  const closedNow = isClosed("toronto") + " " + isClosed("us");
+  if (closedBefore && closedNow !== closedBefore) document.dispatchEvent(new Event("market-change"));
+  closedBefore = closedNow;
+}
+
+checkMarkets();
+setInterval(checkMarkets, 20 * 1000);
+document.addEventListener("visibilitychange", checkMarkets);
