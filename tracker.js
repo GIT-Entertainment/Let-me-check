@@ -96,7 +96,10 @@ function showPriceLine(box, name, version) {
       dateRanges: ["1m|1D"], // one month, one point a day
       hideDateRanges: true,
       scalePosition: "no",
-      fontSize: "10",
+      // TradingView's logo sits at the bottom left, on top of the dates. Large, invisible
+      // dates leave an empty strip there, so the logo covers nothing.
+      fontSize: "20",
+      fontColor: "rgba(0, 0, 0, 0)",
       headerFontSize: "small",
     }, "Loading prices…");
   } else {

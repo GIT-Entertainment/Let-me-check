@@ -948,6 +948,11 @@ nav a {
   height: 220px;
 }
 
+/* A converted price needs a little more room, so its line stays above TradingView's logo. */
+.card.converted .price {
+  height: 246px;
+}
+
 .card > a {
   font-weight: 600;
   color: var(--text);

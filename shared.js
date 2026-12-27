@@ -120,7 +120,13 @@ function otherVersion(stock) {
 
 // The version that matches the market you chose, or "" if there is none.
 function versionFor(stock) {
-  if (chosen.market === "") return stock;
+  if (chosen.market === "") {
+    // A Canadian company that is also sold in New York has a real price in USD there,
+    // for the same share, so nothing needs converting.
+    const other = Object.hasOwn(otherVersions, stock) ? otherVersions[stock] : "";
+    const inNewYork = stock.startsWith("TSX") && other && !other.startsWith("TSX");
+    return chosen.money === "USD" && inNewYork ? other : stock;
+  }
   return [stock, otherVersion(stock)].find(function (version) {
     return version && version.startsWith("TSX") === (chosen.market === "toronto");
   }) || "";
