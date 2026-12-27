@@ -201,6 +201,30 @@ const banks = {
 };
 
 
+// WHERE THE COMPANIES BEHIND THE BANKS AND FUNDS TRADE
+// The Earnings and Dividends buttons use this. The first word is the Wikipedia title
+// used above. A company that is not here, such as Vanguard, has no stock you can buy.
+const companyStocks = {
+  "Bank of Montreal": { name: "Bank of Montreal", stock: "TSX:BMO" },
+  "Canadian Imperial Bank of Commerce": { name: "CIBC", stock: "TSX:CM" },
+  "Equitable Bank": { name: "EQB Inc.", stock: "TSX:EQB", owns: "EQ Bank belongs to EQB Inc." },
+  "National Bank of Canada": { name: "National Bank of Canada", stock: "TSX:NA" },
+  "Royal Bank of Canada": { name: "Royal Bank of Canada", stock: "TSX:RY" },
+  "Scotiabank": { name: "Scotiabank", stock: "TSX:BNS" },
+  "Tangerine Bank": { name: "Scotiabank", stock: "TSX:BNS", owns: "Tangerine belongs to Scotiabank." },
+  "Toronto-Dominion Bank": { name: "Toronto-Dominion Bank", stock: "TSX:TD" },
+  "Ally Financial": { name: "Ally Financial", stock: "NYSE:ALLY" },
+  "Capital One": { name: "Capital One", stock: "NYSE:COF" },
+  "Goldman Sachs": { name: "Goldman Sachs", stock: "NYSE:GS", owns: "Marcus belongs to Goldman Sachs." },
+  "BlackRock": { name: "BlackRock", stock: "NYSE:BLK" },
+  "Charles Schwab Corporation": { name: "Charles Schwab", stock: "NYSE:SCHW" },
+  "Invesco": { name: "Invesco", stock: "NYSE:IVZ" },
+  "JPMorgan Chase": { name: "JPMorgan Chase", stock: "NYSE:JPM" },
+  "State Street Corporation": { name: "State Street", stock: "NYSE:STT" },
+  "WisdomTree": { name: "WisdomTree", stock: "NYSE:WT" },
+};
+
+
 // ONE SHORT LINE ABOUT EACH ONE
 // Shown on the cards. Use plain words that a beginner would understand.
 const shortNotes = {

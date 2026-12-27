@@ -65,7 +65,7 @@ async function findTitle() {
 
 const fundCompanies = {
   iShares: "BlackRock", Vanguard: "The Vanguard Group", BMO: "Bank of Montreal", TD: "Toronto-Dominion Bank",
-  RBC: "Royal Bank of Canada", Invesco: "Invesco", SPDR: "State Street Corporation", Schwab: "Charles Schwab Corporation",
+  RBC: "Royal Bank of Canada", Invesco: "Invesco", SPDR: "State Street Corporation", State: "State Street Corporation", Schwab: "Charles Schwab Corporation",
   Fidelity: "Fidelity Investments", VanEck: "VanEck", JPMorgan: "JPMorgan Chase", Dimensional: "Dimensional Fund Advisors",
   WisdomTree: "WisdomTree", ProShares: "ProShares", ARK: "Ark Invest", CIBC: "Canadian Imperial Bank of Commerce",
 };
@@ -80,7 +80,7 @@ function isSameCompany(page) {
   return symbols.some(function (one) { return words.includes(one); });
 }
 
-// Gets the whole Wikipedia page, so the four buttons can pick parts from it.
+// Gets the whole Wikipedia page, so the buttons can pick parts from it.
 async function getCompany() {
   const title = await findTitle();
   if (!title) return null;
@@ -194,7 +194,8 @@ function mentions(page, words) {
 }
 
 
-// ---------- 3. THE FOUR BUTTONS ----------
+// ---------- 3. THE SIX BUTTONS ----------
+// Earnings and Dividends are in money.js. The other four read the Wikipedia page:
 // "words" finds the right parts of the Wikipedia page by their headings.
 // "mentions" finds sentences anywhere on the page.
 // "news" is what gets added to the news search.
@@ -227,6 +228,8 @@ const topics = {
     factTitle: "Key people",
     news: "CEO OR board",
   },
+  Earnings: { title: "Earnings reports", parts: earningsParts },
+  Dividends: { title: isFund ? "Dividends and distributions" : "Dividends", parts: dividendParts },
 };
 
 // Companies and funds that are not in lists.js are looked up in our search lists,
@@ -284,6 +287,12 @@ async function showTopic(name) {
 
   const topic = topics[name];
   box.replaceChildren(make("h2", topic.title), make("p", "Loading…"));
+  if (topic.parts) {
+    await listedPromise; // for the company's name
+    if (openTopic !== name) return;
+    box.replaceChildren(make("h2", topic.title), ...topic.parts(), closeButton());
+    return;
+  }
   const company = await companyPromise;
   if (openTopic !== name) return; // you clicked another button while waiting
 
@@ -344,13 +353,17 @@ async function showTopic(name) {
     }
   }
 
+  box.replaceChildren(...parts, closeButton());
+}
+
+function closeButton() {
   const close = make("button", "Close");
   close.type = "button";
   close.addEventListener("click", function () {
     showTopic("");
+    window.scrollTo(0, 0);
   });
-  parts.push(close);
-  box.replaceChildren(...parts);
+  return close;
 }
 
 function showTopicButtons() {

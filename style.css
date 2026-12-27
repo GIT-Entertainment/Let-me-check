@@ -645,6 +645,45 @@ nav a {
   text-align: center;
 }
 
+/* The boxes that Earnings and Dividends open. The company's name can be long, so
+   narrower windows get a taller box. */
+.box.quick {
+  height: 210px;
+}
+
+@media (max-width: 1200px) {
+  .box.quick {
+    height: 316px;
+  }
+}
+
+/* A small window on a long table. money.js scrolls it to the right part. */
+.box.numbers {
+  height: 260px;
+  overflow: auto;
+}
+
+.box.numbers > div {
+  min-width: 560px; /* a phone slides it sideways, so no word is cut off */
+  height: 940px;
+}
+
+.box.numbers > div > div {
+  height: 100%;
+}
+
+.side-by-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 32px;
+}
+
+@media (min-width: 1000px) {
+  .side-by-side {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
 .box .problem {
   margin: 0;
   padding: 16px;
@@ -1179,7 +1218,7 @@ details li {
   max-width: 75ch;
 }
 
-/* The row with the name and the four buttons. It looks like the top edge of the
+/* The row with the name and the six buttons. It looks like the top edge of the
    big panel, but it belongs to the fixed top, so it stays while you scroll. */
 .report {
   display: grid;
@@ -1238,16 +1277,31 @@ details li {
 }
 
 /* Narrower windows: the buttons go to the right end, so the name has room. */
-@media (max-width: 1200px) {
+@media (max-width: 1400px) {
   .report {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 }
 
-/* Phones: the buttons go under the name. */
-@media (max-width: 800px) {
+/* Tablets and phones: the buttons go under the name. */
+@media (max-width: 1050px) {
   .report {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  #topic-buttons {
+    justify-content: start;
+  }
+
+  /* Only the name and the buttons stay, so there is room to read. */
+  .small .report p {
+    display: none;
+  }
+}
+
+/* Phones: two rows of three buttons. */
+@media (max-width: 800px) {
+  .report {
     margin-top: 10px;
     padding: 12px 16px;
     width: calc(100% - 16px);
@@ -1263,9 +1317,9 @@ details li {
     font-size: 19px;
   }
 
-  /* Only the name and the buttons stay, so there is room to read. */
-  .small .report p {
-    display: none;
+  #topic-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -1374,13 +1428,13 @@ footer {
     font-size: 15px;
   }
 
-  /* All four buttons on the details pages fit in one row. */
   #topic-buttons {
     gap: 6px;
   }
 
   #topic-buttons button {
-    padding: 8px 7px;
+    min-height: 40px;
+    padding: 6px 4px;
   }
 
   /* "All, Toronto, New York" is clear without the words in front. */
@@ -1576,15 +1630,6 @@ footer {
 
 /* The narrowest phones: a slightly smaller name, so it stays on one line. */
 @media (max-width: 370px) {
-  #topic-buttons {
-    gap: 4px;
-  }
-
-  #topic-buttons button {
-    padding: 8px 5px;
-    font-size: 13px;
-  }
-
   .corner .intro summary {
     width: 38px;
   }
