@@ -436,8 +436,9 @@ const dividendHistory = {
   },
   "NYSE:LLY": {
     pays: true, money: "USD", checked: "2026-12-27",
-    source: ["Eli Lilly", "https://investor.lilly.com/node/55166"],
+    source: ["Eli Lilly", "https://www.sec.gov/Archives/edgar/data/59478/000005947826000127/lly-20261207.htm"],
     payments: [
+      ["2027-03-10", 1.99],
       ["2026-12-10", 1.73],
       ["2026-09-10", 1.73],
       ["2026-06-10", 1.73],
@@ -1002,8 +1003,9 @@ const dividendHistory = {
   },
   "TSX:ENB": {
     pays: true, money: "CAD", checked: "2026-12-27",
-    source: ["Enbridge", "https://www.enbridge.com/investment-center/stock-and-dividend-information/dividends-and-common-shares"],
+    source: ["Enbridge", "https://www.newswire.ca/news-releases/enbridge-inc-announces-3-quarterly-dividend-increase-for-2027-894536785.html"],
     payments: [
+      ["2027-03-01", 1.0],
       ["2026-12-01", 0.97],
       ["2026-09-01", 0.97],
       ["2026-06-01", 0.97],
@@ -1022,8 +1024,9 @@ const dividendHistory = {
   },
   "NYSE:ABBV": {
     pays: true, money: "USD", checked: "2026-12-27",
-    source: ["AbbVie", "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend"],
+    source: ["AbbVie", "https://news.abbvie.com/2026-10-30-AbbVie-Reports-Third-Quarter-2026-Financial-Results"],
     payments: [
+      ["2027-02-16", 1.82],
       ["2026-11-16", 1.73],
       ["2026-08-14", 1.73],
       ["2026-05-15", 1.73],
