@@ -214,7 +214,8 @@ function buildChooser() {
   message.setAttribute("role", "status");
   const extras = make("div");
   extras.className = "buttons";
-  addButton(extras, "Use my current location", useMyLocation);
+  // The browser then asks for the location. The longer words are for screen readers.
+  addButton(extras, "Look out the window", useMyLocation).setAttribute("aria-label", "Look out the window: use my current location");
   const pause = addButton(extras, "", function () {
     moving = !moving;
     saveSetting("moving", moving ? "yes" : "no");
