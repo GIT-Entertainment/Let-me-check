@@ -160,6 +160,13 @@ function highestFirst(list) {
   });
 }
 
+// The banks with the highest rates right now. They change by themselves when the rates do.
+// If fewer than 3 rates are confirmed, the other places show "rate not checked".
+function startingGicList(currency) {
+  return highestFirst(bankGics.filter(function (gic) { return gic.currency === currency; }))
+    .slice(0, startingGicCount).map(function (gic) { return gic.bank; });
+}
+
 function loadGicList(currency) {
   try {
     const saved = JSON.parse(localStorage.getItem("gic-list-" + currency));
@@ -171,7 +178,7 @@ function loadGicList(currency) {
   } catch (error) {
     // Nothing usable was saved, so carry on with the starting list.
   }
-  return [...startingGics[currency]];
+  return startingGicList(currency);
 }
 
 function isOnGicList(bank) {
