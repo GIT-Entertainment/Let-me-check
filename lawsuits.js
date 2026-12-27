@@ -557,6 +557,126 @@ const officialLawsuits = {
         "In March 2026 the US tax office proposed a large increase in the company's taxable income for 2017 to 2020. UnitedHealth disagrees."],
     ],
   },
+  "NYSE:XOM": {
+    filed: "2026-11-02", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/xom-20260930.htm",
+    cases: [
+      ["Climate change", "Open",
+        "State and local governments across the US are suing several oil companies, including Exxon Mobil, over harm they link to climate change. Exxon Mobil says the cases have no merit."],
+    ],
+  },
+  "NYSE:CVX": {
+    filed: "2026-11-05", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/93410/000009341026000200/cvx-20260930.htm",
+    cases: [
+      ["Coastal damage in Louisiana", "Lost one trial, being challenged",
+        "Louisiana and seven of its coastal parishes say oil companies damaged the coast. In April 2025 a jury told Chevron to pay one parish $744.6 million. After a US Supreme Court ruling in April 2026, that result could be cancelled. Chevron is part of 34 of these cases."],
+      ["Climate change", "Open",
+        "Chevron has been named in 35 cases by US cities, states and others over harm they link to climate change. Chevron says the cases have no merit."],
+    ],
+  },
+  "TSX:SU": {
+    filed: "2026-02-26", through: "2025-12-31", yearly: true,
+    report: "https://www.sec.gov/Archives/edgar/data/311337/000110465926020411/su-20251231xex99d1.htm",
+    opening: "Suncor's yearly report says it had no legal case with a claim above 10% of its current assets. Smaller cases do not have to be listed.",
+    cases: [
+      ["Climate change case in Colorado", "At the US Supreme Court",
+        "Suncor's report does not mention this case, but Chevron's November 2026 report does. Boulder County, Colorado, is suing Suncor's US business over climate change. On October 5, 2026, the US Supreme Court heard arguments on whether US law blocks claims like this."],
+    ],
+  },
+  "TSX:CNQ": {
+    filed: "2026-03-26", through: "2025-12-31", yearly: true,
+    report: "https://www.sec.gov/Archives/edgar/data/1017413/000101741326000018/cnq-20251231.htm",
+    opening: "Canadian Natural's yearly report names no single big case. It says the company is part of a number of legal actions that are normal for its business, and that it does not expect them to do serious harm.",
+    cases: [],
+  },
+  "TSX:CCO": {
+    filed: "2026-10-30", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1009001/000119312526439858/d106072dex992.htm",
+    cases: [
+      ["Tax dispute with the Canada Revenue Agency", "Won for some years, open for others",
+        "The tax agency says Cameco should have paid more tax in Canada on uranium sold through a company it owns in Europe. Cameco won in court for 2003, 2005 and 2006. Later years are still in dispute, and the agency holds $559 million in cash and bank guarantees."],
+    ],
+  },
+  "NYSE:FCX": {
+    filed: "2026-02-13", through: "2025-12-31", yearly: true,
+    report: "https://www.sec.gov/Archives/edgar/data/831259/000083125926000012/fcx-20251231.htm",
+    cases: [
+      ["Talc and asbestos", "Settlement agreed, waiting for court approval",
+        "People say talc and asbestos linked to companies that Freeport owns made them ill. Its talc businesses agreed to pay $195 million into a fund for them."],
+      ["Shareholders over the mine accident in Indonesia", "Open",
+        "Shareholders sued after a flow of mud at the Grasberg mine in September 2025."],
+      ["Smelter in Indonesia", "Ongoing",
+        "US authorities asked for information about what the company told the public about building its smelter."],
+      ["Taxes in Peru and Indonesia", "Open",
+        "The company disputes tax bills in both countries. The bills in Peru add up to about $480 million, including penalties and interest."],
+    ],
+  },
+  "NASDAQ:SPCX": {
+    filed: "2026-10-22", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
+    opening: "SpaceX also owns the social network X (formerly Twitter) and the AI assistant Grok. Most of these cases are about them.",
+    cases: [
+      ["Images made with Grok", "Open",
+        "Several cases from 2026 say Grok's picture tools let people make sexual images of women and children without their consent. The city of Baltimore is also suing."],
+      ["European Union fine for X", "Being appealed",
+        "In December 2025 the European Commission fined X and others 120 million euros. It said that X's blue checkmark misleads people and that X shares too little information about its ads."],
+      ["Video patents", "Lost in part, being appealed",
+        "A company called Vidstream says Twitter used its video inventions. A jury awarded it $105 million in April 2025, and the judge added $67 million in interest."],
+      ["Power for a data centre", "Open",
+        "The civil rights group NAACP says gas turbines that power an AI data centre in Mississippi do not have the permits they need."],
+      ["Building work in Memphis", "Open, early stage",
+        "SpaceX's AI business is suing a building contractor for more than $500 million. The contractor says it is owed about $569 million."],
+      ["Privacy in the Netherlands", "Open",
+        "Two Dutch groups say Twitter broke privacy rules. In February 2026 a court refused to let one of them continue as a group case."],
+    ],
+  },
+  "NASDAQ:RKLB": {
+    filed: "2026-11-09", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000074/rklb-20260930.htm",
+    opening: "Rocket Lab's report names no lawsuit. It says it has no legal case that it expects to do serious harm.",
+    cases: [],
+  },
+  "NASDAQ:ASTS": {
+    filed: "2026-11-09", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453759/asts-20260930.htm",
+    cases: [
+      ["Shareholders", "Open, early stage",
+        "A group case from September 2026 says the company and its leaders misled people who bought its shares between March 2025 and July 2026."],
+      ["Shareholders against the leaders", "Open, early stage",
+        "Two cases from late 2026 say current and former leaders failed in their duties to the company."],
+    ],
+  },
+  "NYSE:PL": {
+    filed: "2026-12-10", through: "2026-10-31",
+    report: "https://www.sec.gov/Archives/edgar/data/1836833/000119312526493236/pl-20261031.htm",
+    cases: [
+      ["How Planet joined the stock market", "Settlement agreed, waiting for the court's approval",
+        "Planet joined the stock market by merging with a company called dMY IV. Shareholders of dMY IV sued its former leaders in 2024. The two sides agreed to settle in August 2026, and Planet has paid the money into a holding account."],
+    ],
+  },
+  "NYSE:LMT": {
+    filed: "2026-10-22", through: "2026-09-27",
+    report: "https://www.sec.gov/Archives/edgar/data/936468/000162828026066928/lmt-20260927.htm",
+    cases: [
+      ["Shareholders", "Open",
+        "Shareholders sued in July 2025. They say the company misled them about problems with secret military projects and the F-35 fighter jet before it announced big losses."],
+      ["New York transit security project", "Waiting for a decision",
+        "Lockheed Martin and New York's transit agency each say the other broke a contract. The agency wants about $190 million and Lockheed Martin wants about $95 million. The trial has ended, and the judge has been deciding since 2014."],
+      ["Pollution clean-up", "Ongoing",
+        "The company has set aside $644 million to clean up pollution at current and former sites."],
+    ],
+  },
+  "NYSE:NOC": {
+    filed: "2026-10-20", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000038/noc-20260930.htm",
+    cases: [
+      ["Pollution in Bethpage, New York", "Open, in settlement talks",
+        "People say pollution from a former Navy and Grumman site harmed their health and property. In September 2026 the court paused some decisions while the two sides talk."],
+      ["Pension costs charged to the government", "Criminal inquiry closed, civil inquiry open",
+        "The US Justice Department looked into how the company worked out pension costs. It closed the criminal part in May 2026."],
+    ],
+  },
 };
 
 // After this many days a newer report is probably out.
