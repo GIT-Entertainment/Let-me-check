@@ -762,4 +762,220 @@ const dividendHistory = {
       ["2026-06-15", 0.13],
     ],
   },
+  "NYSE:PLD": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Prologis", "https://www.morningstar.com/news/pr-newswire/20261202sf10943/prologis-declares-quarterly-dividend"],
+    payments: [
+      ["2026-12-31", 1.07],
+      ["2026-09-30", 1.07],
+      ["2026-06-30", 1.07],
+      ["2026-03-31", 1.07],
+      ["2025-12-31", 1.01],
+    ],
+  },
+  "NASDAQ:NVDA": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Nvidia", "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"],
+    payments: [
+      ["2026-12-23", 0.25],
+      ["2026-10-01", 0.25],
+      ["2026-06-26", 0.25],
+      ["2026-04-01", 0.01],
+    ],
+  },
+  "NASDAQ:GOOGL": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Alphabet", "https://s206.q4cdn.com/479360582/files/doc_news/2026/Oct/28/attachments/2026q3-alphabet-earnings-release.pdf"],
+    payments: [
+      ["2026-12-14", 0.22],
+      ["2026-09-14", 0.22],
+      ["2026-06-15", 0.22],
+      ["2026-03-16", 0.21],
+    ],
+  },
+  "NYSE:XOM": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["ExxonMobil", "https://investor.exxonmobil.com/company-information/press-releases/detail/1213/exxonmobil-announces-third-quarter-2026-results"],
+    payments: [
+      ["2026-12-10", 1.07],
+      ["2026-09-10", 1.03],
+      ["2026-06-10", 1.03],
+      ["2026-03-10", 1.03],
+    ],
+  },
+  "NYSE:CVX": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Chevron", "https://www.sec.gov/Archives/edgar/data/93410/000009341026000196/a09302026ex9918-k.htm"],
+    payments: [
+      ["2026-12-10", 1.78],
+      ["2026-09-10", 1.78],
+      ["2026-06-10", 1.78],
+      ["2026-03-10", 1.78],
+    ],
+  },
+  "TSX:QSR": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Restaurant Brands International", "https://www.rbi.com/English/news/news-details/2026/Restaurant-Brands-International-Inc--Reports-Third-Quarter-2026-Results/default.aspx"],
+    payments: [
+      ["2027-01-05", 0.65],
+      ["2026-10-02", 0.65],
+      ["2026-07-07", 0.65],
+      ["2026-04-02", 0.65],
+    ],
+  },
+  "TSX:FSV": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["FirstService", "https://www.globenewswire.com/news-release/2026/12/03/3414994/36351/en/firstservice-declares-quarterly-cash-dividend-on-common-shares.html"],
+    payments: [
+      ["2027-01-07", 0.305],
+      ["2026-10-07", 0.305],
+      ["2026-07-07", 0.305],
+      ["2026-04-07", 0.305],
+    ],
+  },
+  "NYSE:F": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Ford", "https://www.businesswire.com/news/home/20260728809116/en/Ford-Reports-Second-Quarter-2026-Financial-Results"],
+    payments: [
+      ["2026-12-01", 0.15],
+      ["2026-09-01", 0.15],
+      ["2026-06-01", 0.15],
+      ["2026-03-02", 0.15],
+    ],
+  },
+  "TSX:EMA": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["Emera", "https://investors.emera.com/news/news-details/2026/Emera-Declares-Quarterly-Dividends-aba5f8c8b/default.aspx"],
+    payments: [
+      ["2026-11-13", 0.74],
+      ["2026-08-17", 0.7325],
+      ["2026-05-15", 0.7325],
+    ],
+  },
+  "NYSE:C": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Citigroup", "https://www.citigroup.com/global/news/press-release/2026/citigroup-declares-common-stock-dividend-preferred-dividends-october-19"],
+    payments: [
+      ["2026-11-25", 0.67],
+      ["2026-08-28", 0.67],
+      ["2026-05-22", 0.6],
+      ["2026-02-27", 0.6],
+    ],
+  },
+  "NYSE:GS": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Goldman Sachs", "https://www.goldmansachs.com/pressroom/press-releases/current/pdfs/2026-q3-results.pdf"],
+    payments: [
+      ["2026-12-30", 5.0],
+      ["2026-09-29", 5.0],
+      ["2026-06-29", 4.5],
+      ["2026-03-30", 4.5],
+    ],
+  },
+  "NYSE:SPG": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Simon Property Group", "https://investors.simon.com/news-releases/news-release-details/simonr-reports-third-quarter-2026-results-increases-guidance"],
+    payments: [
+      ["2026-12-31", 2.3],
+      ["2026-09-30", 2.25],
+      ["2026-06-30", 2.25],
+    ],
+  },
+  "NYSE:WT": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["WisdomTree", "https://ir.wisdomtree.com/news-events/press-releases/detail/814/wisdomtree-announces-third-quarter-2026-results"],
+    payments: [
+      ["2026-11-25", 0.03],
+      ["2026-08-26", 0.03],
+      ["2026-05-27", 0.03],
+      ["2026-02-25", 0.03],
+    ],
+  },
+  "NYSE:SYF": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Synchrony", "https://investors.synchrony.com/news-events/financial-news/detail/591/synchrony-reports-third-quarter-2026-results"],
+    payments: [
+      ["2026-11-16", 0.34],
+      ["2026-08-17", 0.34],
+      ["2026-05-15", 0.3],
+      ["2026-02-17", 0.3],
+    ],
+  },
+  "NYSE:SCHW": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Charles Schwab", "https://pressroom.aboutschwab.com/news-details/2026/Schwab-Declares-Quarterly-Common-Stock-Dividend-and-Declares-Preferred-Stock-Dividends-17329222a/default.aspx"],
+    payments: [
+      ["2026-11-27", 0.32],
+      ["2026-08-28", 0.32],
+      ["2026-05-22", 0.32],
+    ],
+  },
+  "NYSE:STT": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["State Street", "https://www.businesswire.com/news/home/20261217103276/en/State-Street-Corporation-Declares-Common-Stock-Dividend"],
+    payments: [
+      ["2027-01-14", 0.92],
+      ["2026-10-13", 0.92],
+      ["2026-07-13", 0.84],
+      ["2026-04-13", 0.84],
+    ],
+  },
+  "NYSE:O": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Realty Income", "https://www.realtyincome.com/investors/press-releases"],
+    payments: [
+      ["2027-01-15", 0.2745],
+      ["2026-12-15", 0.274],
+      ["2026-11-13", 0.2715],
+      ["2026-10-15", 0.2715],
+      ["2026-09-15", 0.271],
+    ],
+  },
+  "AMEX:SCHD": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Schwab Asset Management", "https://www.schwabassetmanagement.com/products/schd"],
+    payments: [
+      ["2026-12-14", 0.2798],
+      ["2026-09-28", 0.2665],
+      ["2026-06-29", 0.2525],
+      ["2026-03-30", 0.2569],
+      ["2025-12-15", 0.2782],
+      ["2025-09-29", 0.2604],
+      ["2025-06-30", 0.2602],
+      ["2025-03-31", 0.2488],
+    ],
+  },
+  "NASDAQ:SMH": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["VanEck", "https://www.vaneck.com/us/en/vaneck-etfs-yearend-dividend-distributions-2026.pdf"],
+    note: "This fund pays once a year.",
+    payments: [
+      ["2026-12-23", 1.2419],
+    ],
+  },
+  "NASDAQ:FTNT": {
+    pays: false, checked: "2026-12-27",
+    source: ["Fortinet", "https://investor.fortinet.com/investor-faqs"],
+    payments: [],
+  },
+  "NASDAQ:ZS": {
+    pays: false, checked: "2026-12-27",
+    source: ["Zscaler", "https://ir.zscaler.com/shareholder-services/investor-faqs"],
+    payments: [],
+  },
+  "NASDAQ:TSLA": {
+    pays: false, checked: "2026-12-27",
+    source: ["Tesla", "https://ir.tesla.com/node/16"],
+    payments: [],
+  },
+  "NASDAQ:SPCX": {
+    pays: false, checked: "2026-12-27",
+    source: ["SpaceX", "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX%20-%20EU%20Prospectus%20Summary%20-%20June%205,%202026.pdf"],
+    payments: [],
+  },
+  "AMEX:GLD": {
+    pays: false, checked: "2026-12-27",
+    source: ["SPDR Gold Shares", "https://www.ssga.com/library-content/pdfs/etf/us/SPDR_GOLD_TRUST_PROSPECTUS.pdf"],
+    payments: [],
+  },
 };
