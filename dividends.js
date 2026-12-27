@@ -978,4 +978,151 @@ const dividendHistory = {
     source: ["SPDR Gold Shares", "https://www.ssga.com/library-content/pdfs/etf/us/SPDR_GOLD_TRUST_PROSPECTUS.pdf"],
     payments: [],
   },
+  "NYSE:LNG": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Cheniere Energy", "https://www.sec.gov/Archives/edgar/data/0000003570/000000357026000040/lng-20261029.htm"],
+    payments: [
+      ["2026-11-17", 0.625],
+      ["2026-08-18", 0.555],
+      ["2026-05-19", 0.555],
+      ["2026-02-27", 0.555],
+    ],
+  },
+  "TSX:MG": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Magna International", "https://www.magna.com/ja/会社/投資家-(en)/株主情報-(en)/dividends"],
+    payments: [
+      ["2026-11-27", 0.495],
+      ["2026-08-28", 0.495],
+      ["2026-05-29", 0.495],
+      ["2026-03-13", 0.495],
+      ["2025-11-28", 0.485],
+    ],
+  },
+  "TSX:ENB": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["Enbridge", "https://www.enbridge.com/investment-center/stock-and-dividend-information/dividends-and-common-shares"],
+    payments: [
+      ["2026-12-01", 0.97],
+      ["2026-09-01", 0.97],
+      ["2026-06-01", 0.97],
+      ["2026-03-01", 0.97],
+    ],
+  },
+  "NASDAQ:META": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Meta Platforms", "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Announces-Quarterly-Cash-Dividend-f5cb64357/default.aspx"],
+    payments: [
+      ["2026-12-22", 0.525],
+      ["2026-09-28", 0.525],
+      ["2026-06-25", 0.525],
+      ["2026-03-26", 0.525],
+    ],
+  },
+  "NYSE:ABBV": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["AbbVie", "https://news.abbvie.com/2026-09-10-AbbVie-Declares-Quarterly-Dividend"],
+    payments: [
+      ["2026-11-16", 1.73],
+      ["2026-08-14", 1.73],
+      ["2026-05-15", 1.73],
+      ["2026-02-17", 1.73],
+    ],
+  },
+  "NYSE:UNP": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Union Pacific", "https://www.up.com/press-releases/financial/4q26-dividend-declared-261123"],
+    payments: [
+      ["2026-12-30", 1.42],
+      ["2026-09-30", 1.42],
+      ["2026-06-30", 1.38],
+      ["2026-03-31", 1.38],
+    ],
+  },
+  "NYSE:WELL": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Welltower", "https://www.morningstar.com/news/pr-newswire/20261026cl81246/welltower-reports-third-quarter-2026-results"],
+    payments: [
+      ["2026-11-19", 0.85],
+      ["2026-08-20", 0.85],
+      ["2026-05-21", 0.74],
+      ["2026-03-10", 0.74],
+    ],
+  },
+  "NASDAQ:EQIX": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Equinix", "https://newsroom.equinix.com/2026-07-29-Equinix-Declares-Quarterly-Dividend-on-Its-Common-Stock"],
+    payments: [
+      ["2026-12-16", 5.16],
+      ["2026-09-16", 5.16],
+      ["2026-06-17", 5.16],
+    ],
+  },
+  "NYSE:AMT": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["American Tower", "https://www.sec.gov/Archives/edgar/data/0001053507/000105350726000145/amt-20260917.htm"],
+    payments: [
+      ["2026-10-20", 1.79],
+      ["2026-07-13", 1.79],
+      ["2026-04-28", 1.79],
+      ["2026-02-02", 1.7],
+    ],
+  },
+  "NASDAQ:CEG": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Constellation Energy", "https://www.constellationenergy.com/news/2026/10/constellation-energy-corporation-declares-dividend-q3-2026.html"],
+    payments: [
+      ["2026-12-04", 0.4265],
+      ["2026-09-04", 0.4265],
+      ["2026-06-05", 0.4265],
+      ["2026-03-20", 0.4265],
+    ],
+  },
+  "NASDAQ:XEL": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Xcel Energy", "https://www.morningstar.com/news/business-wire/20261216891019/xcel-energy-inc-board-declares-dividend-on-common-stock"],
+    payments: [
+      ["2027-01-20", 0.5925],
+      ["2026-10-20", 0.5925],
+      ["2026-07-20", 0.5925],
+      ["2026-04-20", 0.5925],
+      ["2026-01-20", 0.57],
+    ],
+  },
+  "NASDAQ:MU": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Micron", "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm"],
+    payments: [
+      ["2027-01-13", 0.15],
+      ["2026-10-29", 0.15],
+      ["2026-07-21", 0.15],
+      ["2026-04-15", 0.15],
+    ],
+  },
+  "TSX:ATD": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["Couche-Tard", "https://www.newswire.ca/news-releases/alimentation-couche-tard-announces-its-results-for-its-first-quarter-of-fiscal-year-2027-851557013.html"],
+    payments: [
+      ["2026-12-17", 0.235],
+      ["2026-09-25", 0.215],
+      ["2026-07-23", 0.215],
+    ],
+  },
+  "TSX:CAR.UN": {
+    pays: true, money: "CAD", checked: "2026-12-27",
+    source: ["CAPREIT", "https://www.morningstar.com/news/business-wire/20261015838874/capreit-announces-october-2026-distribution"],
+    payments: [
+      ["2027-01-15", 0.12917],
+      ["2026-12-15", 0.12916],
+      ["2026-11-16", 0.12917],
+      ["2026-10-15", 0.12917],
+      ["2026-09-15", 0.12916],
+      ["2026-08-17", 0.12917],
+    ],
+  },
+  "NASDAQ:MRNA": {
+    pays: false, checked: "2026-12-27",
+    source: ["Moderna", "https://investors.modernatx.com/investor-faqs"],
+    payments: [],
+  },
 };

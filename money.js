@@ -64,8 +64,8 @@ function numbersTable(stock, name) {
 }
 
 // The table on the left and the meaning of its words on the right. On a phone the
-// words go under the table.
-function sideBySide(tip, table, words, note) {
+// words go under the table. "above" is anything that goes on the right before the words.
+function sideBySide(tip, table, words, note, above = []) {
   const list = make("ul");
   for (const [word, meaning] of words) {
     const item = make("li");
@@ -75,7 +75,7 @@ function sideBySide(tip, table, words, note) {
   const left = make("div");
   left.append(make("h3", "The latest numbers"), make("p", tip), ...table);
   const right = make("div");
-  right.append(make("h3", "What the words mean"), list, make("p", note));
+  right.append(...above, make("h3", "What the words mean"), list, make("p", note));
   const both = make("div");
   both.className = "side-by-side";
   both.append(left, right);
@@ -150,8 +150,7 @@ function dividendParts() {
       ...(isFund ? [] : [["Dividends per share (FY)", "what was paid for one share over the company's last full financial year. 0.00 means it paid no dividend that year."]]),
       ["Next or last payment amount", "what one " + (isFund ? "unit of the fund" : "share") + " gets in one payment."],
       ...(isFund ? [] : [["Dividend payout ratio", "how much of the profit is paid out. 40% means $40 of every $100 of profit."]]),
-    ], dashNote + " The next payment date is often only on TradingView's own page, linked below." + (isFund ? "" : " No dividend yield and 0.00 per share together mean the company pays no dividend.")),
-    ...historyParts(company.stock),
+    ], dashNote + " The next payment date is often only on TradingView's own page, linked below." + (isFund ? "" : " No dividend yield and 0.00 per share together mean the company pays no dividend."), historyParts(company.stock)),
     make("h3", "Look further"),
     tradingViewPage("How often it pays, the next dates and past payments, on TradingView", company.stock, isFund ? "analysis" : "financials-dividends"),
     newsLink("Latest news: " + who + (isFund ? " distributions" : " dividend"), '"' + who + '" ' + (isFund ? "(distribution OR distributions)" : "dividend")),

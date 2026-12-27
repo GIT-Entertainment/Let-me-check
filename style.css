@@ -1444,7 +1444,6 @@ form label {
 
 .box.history {
   overflow-y: auto;
-  max-width: 560px;
   height: auto;
   min-height: 0;
   max-height: 232px;
