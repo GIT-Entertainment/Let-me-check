@@ -594,14 +594,14 @@ nav a {
   min-width: 0;
 }
 
-.suggestions .plus {
+.plus {
   position: relative;
+  display: grid;
   flex-shrink: 0;
   place-items: center;
   width: 32px;
   min-height: 0;
   height: 32px;
-  margin: 6px 14px 6px 8px;
   padding: 0;
   border: 1px solid var(--brand);
   border-radius: 8px;
@@ -611,13 +611,24 @@ nav a {
   color: var(--brand);
 }
 
+.suggestions .plus {
+  width: 32px;
+  margin: 6px 14px 6px 8px;
+  padding: 0;
+  border: 1px solid var(--brand);
+  border-radius: 8px;
+  font-size: 18px;
+  color: var(--brand);
+}
+
 /* You can also press a little outside the button. That helps on a phone. */
-.suggestions .plus::after {
+.plus::after {
   content: "";
   position: absolute;
   inset: -8px;
 }
 
+button.plus:hover,
 .suggestions .plus:hover,
 .suggestions .plus:focus {
   border-color: var(--brand);
@@ -625,13 +636,14 @@ nav a {
 }
 
 /* Already in your list: the check from the logo, in the logo's green */
+.plus.done,
 .suggestions .plus.done {
   border-color: transparent;
 }
 
 .plus svg {
-  width: 24px;
-  height: 24px;
+  width: 75%;
+  height: 75%;
   fill: none;
   stroke: var(--brand);
   stroke-width: 7;
@@ -1753,6 +1765,23 @@ details li {
   display: none;
 }
 
+/* The plus at the right end adds this one to your list. It is as tall as the buttons. */
+#add-button {
+  justify-self: end;
+}
+
+#add-button .plus {
+  width: 48px;
+  height: 48px;
+  font-size: 28px;
+}
+
+.small #add-button .plus {
+  width: 34px;
+  height: 34px;
+  font-size: 22px;
+}
+
 .top:has(.report) {
   border-bottom: 0;
 }
@@ -1828,17 +1857,23 @@ details li {
 /* Narrower windows: the buttons go to the right end, so the name has room. */
 @media (max-width: 1400px) {
   .report {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
   }
 }
 
-/* Tablets and phones: the buttons go under the name. */
+/* Tablets and phones: the buttons go under the name, and the plus stays beside it. */
 @media (max-width: 1050px) {
   .report {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  #add-button {
+    align-self: start;
   }
 
   #topic-buttons {
+    grid-column: 1 / -1;
+    order: 1;
     justify-content: start;
   }
 }

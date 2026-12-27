@@ -17,23 +17,24 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all the pages look. -->
-  <link rel="stylesheet" href="style.css?v=1d793e16">
-  <script src="lists.js?v=1d793e16" defer></script>
-  <script src="shared.js?v=1d793e16" defer></script>
-  <script src="search.js?v=1d793e16" defer></script>
-  <script src="sky.js?v=1d793e16" defer></script>
-  <script src="weather.js?v=1d793e16" defer></script>
-  <script src="news-rules.js?v=1d793e16" defer></script>
-  <script src="news.js?v=1d793e16" defer></script>
-  <script src="dividends.js?v=1d793e16" defer></script>
-  <script src="money.js?v=1d793e16" defer></script>
-  <script src="fund-numbers.js?v=1d793e16" defer></script>
-  <script src="fund.js?v=1d793e16" defer></script>
-  <script src="lawsuits.js?v=1d793e16" defer></script>
-  <script src="info.js?v=1d793e16" defer></script>
+  <link rel="stylesheet" href="style.css?v=64efafa2">
+  <script src="lists.js?v=64efafa2" defer></script>
+  <script src="shared.js?v=64efafa2" defer></script>
+  <script src="search.js?v=64efafa2" defer></script>
+  <script src="my-lists.js?v=64efafa2" defer></script>
+  <script src="sky.js?v=64efafa2" defer></script>
+  <script src="weather.js?v=64efafa2" defer></script>
+  <script src="news-rules.js?v=64efafa2" defer></script>
+  <script src="news.js?v=64efafa2" defer></script>
+  <script src="dividends.js?v=64efafa2" defer></script>
+  <script src="money.js?v=64efafa2" defer></script>
+  <script src="fund-numbers.js?v=64efafa2" defer></script>
+  <script src="fund.js?v=64efafa2" defer></script>
+  <script src="lawsuits.js?v=64efafa2" defer></script>
+  <script src="info.js?v=64efafa2" defer></script>
 </head>
 
-<body>
+<body class="details">
 
   <!-- The top of every page. sky.js draws the sky behind it. -->
   <div class="top">
@@ -66,6 +67,7 @@
               <li><strong>Dividends:</strong> what it pays to people who own it.</li>
             </ul>
             <p>Click a button to open it, and click it again to close it.</p>
+            <p>Press the plus to add this one to your own list. A green check means it is there.</p>
             <p>A small orange D beside a price means it is delayed, usually by about 15 minutes.</p>
           </div>
         </details>
@@ -82,8 +84,9 @@
       <a id="menu-gic" href="gics.html">GICs</a>
     </nav>
 
-    <!-- The name on the left and the six buttons in the middle. It is part of the
-         top, so it stays in view while the rest of the page scrolls. -->
+    <!-- The name on the left, the six buttons in the middle, and at the right end the
+         plus that adds this one to your list. It is part of the top, so it stays in
+         view while the rest of the page scrolls. -->
     <header class="report" id="report">
       <div class="report-name">
         <h1 id="name"></h1>
@@ -93,6 +96,7 @@
         <p id="currency-note"></p>
       </div>
       <div class="buttons center" id="topic-buttons"></div>
+      <div id="add-button"></div>
     </header>
   </div>
 
@@ -129,6 +133,9 @@
   </footer>
 
   </div>
+
+  <!-- Says where something was added. my-lists.js fills it in. -->
+  <div id="popup" role="status"></div>
 
 </body>
 </html>

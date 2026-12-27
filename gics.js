@@ -317,6 +317,9 @@ addChoice("Show all amounts in", "money", moneyChoices, showAllGics);
 showRates();
 showAllGics();
 
+// A list that changed on another page. See my-lists.js.
+whenListsChange(function () { showStarters(); });
+
 // The cards change their look when the Toronto market opens or closes.
 function showNight() {
   for (const card of document.querySelectorAll(".card")) card.classList.toggle("night", isClosed("toronto"));
