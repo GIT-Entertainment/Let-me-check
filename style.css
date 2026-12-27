@@ -816,6 +816,31 @@ nav a {
   height: 100%;
 }
 
+/* Under Dividends: only the dividend lines. The table is twice as wide as the box,
+   so its right half fills it, and the credit sits right under the lines. */
+.box.numbers.dividend-lines {
+  flex: none;
+  height: 206px;
+  overflow-x: hidden;
+}
+
+.box.dividend-lines > div {
+  width: 200%;
+  height: 902px;
+  margin-left: -100%;
+  overflow: hidden;
+}
+
+.dividend-lines iframe {
+  height: 908px !important; /* all of the table, or TradingView adds a scroll bar of its own */
+}
+
+.dividend-lines .tradingview-widget-copyright {
+  position: relative; /* on top of the empty bottom of the table */
+  width: 50%;
+  margin: -38px 0 0 50%;
+}
+
 .side-by-side {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -825,6 +850,16 @@ nav a {
 @media (min-width: 1000px) {
   .side-by-side {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  /* With a third part: it goes under the table on the left. */
+  .side-by-side:has(> :nth-child(3)) {
+    grid-template-rows: auto 1fr;
+  }
+
+  .side-by-side > :nth-child(2) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
 }
 

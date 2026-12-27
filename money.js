@@ -26,12 +26,8 @@ function quickNumbers(stock) {
   return box;
 }
 
-// TradingView's table is long, so it sits in a small window that starts at the right
-// part. You can scroll inside it, or press All numbers, to see the rest.
-// Each part's place: how far down, and on which side when the window is narrow.
-const tableParts = { Earnings: { down: 400, right: false }, Dividends: { down: 704, right: true } };
-
-function numbersTable(stock, name) {
+// TradingView's table is long, so it sits in a small window that shows one part of it.
+function tableWindow(stock, name) {
   const view = make("div");
   view.className = "box numbers";
   view.tabIndex = 0; // lets people who use a keyboard scroll it
@@ -40,13 +36,31 @@ function numbersTable(stock, name) {
   const table = make("div");
   view.append(table);
   showWidget(table, "financials", { symbol: stock, displayMode: "regular" });
+  return view;
+}
+
+// Under Earnings the window starts at Income Statement. You can scroll inside it,
+// or press All numbers, to see the rest.
+function earningsTable(stock) {
+  const view = tableWindow(stock, "Earnings");
   function showPart() {
-    view.scrollTop = tableParts[name].down;
-    view.scrollLeft = tableParts[name].right ? view.scrollWidth : 0;
+    view.scrollTop = 400;
   }
   requestAnimationFrame(showPart); // it can only scroll once it is on the page
+  const tip = make("p", "The box starts at Income Statement. Scroll inside it, or press All numbers, to see the rest.");
+  tip.className = "hint"; // under the table, so that the tops of both sides are level
+  return [view, sizeButton(view, "numbers", showPart), tip];
+}
 
-  return [view, sizeButton(view, "numbers", showPart)];
+// Under Dividends the window shows only the dividend lines, which are at the bottom
+// right of the table. The rest is already under Earnings.
+function dividendTable(stock) {
+  const view = tableWindow(stock, "Dividend");
+  view.classList.add("dividend-lines");
+  requestAnimationFrame(function () {
+    view.scrollTop = view.scrollHeight;
+  });
+  return [view];
 }
 
 // The strip at the bottom of a table. "All numbers" shows the whole table, and
@@ -74,24 +88,27 @@ function sizeButton(view, what, whenSmaller) {
 }
 
 // The table on the left and the meaning of its words on the right. On a phone the
-// words go under the table. "above" is anything that goes on the right before the words.
-function sideBySide(tip, table, words, note, above = []) {
+// words go under the table. "above" goes on the right before the words, and "below" goes
+// under the table on the left, or at the very end on a phone.
+function sideBySide(table, words, note, above = [], below = []) {
   const list = make("ul");
   for (const [word, meaning] of words) {
     const item = make("li");
     item.append(make("strong", word + ": "), meaning);
     list.append(item);
   }
-  // The tip goes under the table, so that the tops of both sides are level.
-  const under = make("p", tip);
-  under.className = "hint";
   const left = make("div");
-  left.append(make("h3", "The latest numbers"), ...table, under);
+  left.append(make("h3", "The latest numbers"), ...table);
   const right = make("div");
   right.append(...above, make("h3", "What the words mean"), list, make("p", note));
   const both = make("div");
   both.className = "side-by-side";
   both.append(left, right);
+  if (below.length > 0) {
+    const end = make("div");
+    end.append(...below);
+    both.append(end);
+  }
   return both;
 }
 
@@ -125,7 +142,7 @@ function earningsParts() {
 
   parts.push(
     quickNumbers(company.stock),
-    sideBySide("The box starts at Income Statement. Scroll inside it, or press All numbers, to see the rest.", numbersTable(company.stock, "Earnings"), [
+    sideBySide(earningsTable(company.stock), [
       ["Upcoming earnings", "the day the next report is expected. The company can change it."],
       ["Total revenue", "all the money that came in, before paying any costs. For a bank, TradingView also counts interest before the bank pays its savers, so it is higher than the number the bank reports."],
       ["Net income", "the profit: what was left after paying every cost. A minus sign means a loss."],
@@ -158,15 +175,16 @@ function dividendParts() {
   if (!company.stock) return [...parts, ...noStock(who, "dividend")];
 
   parts.push(
-    sideBySide("Look under Dividends. Scroll inside the box, or press All numbers, to see the rest.", numbersTable(company.stock, "Dividends"), [
+    sideBySide(dividendTable(company.stock), [
       ["Dividend yield", "what a year of payments adds up to, compared with the price. 2% means about $2 a year for every $100 of " + (isFund ? "the fund" : "stock") + "."],
       ...(isFund ? [] : [["Dividends per share (FY)", "what was paid for one share over the company's last full financial year. 0.00 means it paid no dividend that year."]]),
       ["Next or last payment amount", "what one " + (isFund ? "unit of the fund" : "share") + " gets in one payment."],
       ...(isFund ? [] : [["Dividend payout ratio", "how much of the profit is paid out. 40% means $40 of every $100 of profit."]]),
-    ], dashNote + " The next payment date is often only on TradingView's own page, linked below." + (isFund ? "" : " No dividend yield and 0.00 per share together mean the company pays no dividend."), historyParts(company.stock)),
-    make("h3", "Look further"),
-    tradingViewPage("How often it pays, the next dates and past payments, on TradingView", company.stock, isFund ? "analysis" : "financials-dividends"),
-    newsLink("Latest news: " + who + (isFund ? " distributions" : " dividend"), '"' + who + '" ' + (isFund ? "(distribution OR distributions)" : "dividend")),
+    ], dashNote + " The next payment date is often only on TradingView's own page, linked under Look further." + (isFund ? "" : " No dividend yield and 0.00 per share together mean the company pays no dividend."), historyParts(company.stock), [
+      make("h3", "Look further"),
+      tradingViewPage("How often it pays, the next dates and past payments, on TradingView", company.stock, isFund ? "analysis" : "financials-dividends"),
+      newsLink("Latest news: " + who + (isFund ? " distributions" : " dividend"), '"' + who + '" ' + (isFund ? "(distribution OR distributions)" : "dividend")),
+    ]),
   );
   return parts;
 }
@@ -180,7 +198,7 @@ function historyParts(stock) {
   if (known) answer.className = known.pays ? "yes" : "no";
   title.append(answer);
   if (!known) {
-    return [title, make("p", "We haven't checked the past payments of this one yet. TradingView's page below shows them.")];
+    return [title, make("p", "We haven't checked the past payments of this one yet. TradingView's page under Look further shows them.")];
   }
 
   const day = function (date) {
