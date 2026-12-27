@@ -404,11 +404,37 @@ if (corner) {
 // A phone's keyboard covers half of the screen, and the phone then moves the page by itself,
 // again and again. This keeps the page still: one tap on a search box brings it right under
 // the top, so there is room for the matches, and after that only a finger moves the page.
+//
+// Sideways, only a strip about as tall as one button is left above the keyboard. So there
+// the box goes into that strip while someone types, with the matches beside it, and the top
+// of the page waits until they are done. The page itself doesn't move at all.
+// style.css has the look, under "typing-sideways".
+function isSideways() {
+  const sideways = screen.orientation ? screen.orientation.type.startsWith("landscape") : matchMedia("(orientation: landscape)").matches;
+  return sideways && Math.min(screen.width, screen.height) < 500; // a phone, not a tablet
+}
+
+// Every other box, such as Amount: sideways the top would cover it, so the top waits too.
+document.addEventListener("focusin", function (event) {
+  const box = event.target.closest("main input:not([type=date]), main select");
+  document.body.classList.toggle("no-top", Boolean(box) && matchMedia("(pointer: coarse)").matches && isSideways());
+});
+document.addEventListener("focusout", function (event) {
+  if (!event.relatedTarget) document.body.classList.remove("no-top");
+});
+
 // input: the box people type in. list: the matches that show under it.
 function typeCalmly(input, list) {
   if (!matchMedia("(pointer: coarse)").matches) return; // a computer has no keyboard on the screen
+  const area = list.parentElement; // the box and its matches together
   let startX = 0;
   let startY = 0;
+
+  function useStrip(yes) {
+    area.classList.toggle("strip", yes);
+    document.body.classList.toggle("typing-sideways", yes);
+    fitList();
+  }
 
   input.addEventListener("touchstart", function (event) {
     startX = event.touches[0].clientX;
@@ -420,17 +446,37 @@ function typeCalmly(input, list) {
     const slid = Math.abs(end.clientX - startX) + Math.abs(end.clientY - startY) > 10;
     if (slid || document.activeElement === input) return;
     event.preventDefault(); // or the phone moves the page its own way
+    if (isSideways()) {
+      useStrip(true);
+      input.focus({ preventScroll: true });
+      return;
+    }
     input.focus({ preventScroll: true });
     const space = input.closest("label") ? 34 : 18; // a box with a word above it needs more
     const goal = window.scrollY + input.getBoundingClientRect().top - smallTop - space;
     window.scrollTo({ top: Math.max(0, goal), behavior: lessMotion.matches ? "auto" : "smooth" });
   });
 
-  // The matches end above the keyboard. If there are more, the list scrolls inside.
+  // Pressing a match or its plus keeps the keyboard and the strip, so you can add more.
+  list.addEventListener("mousedown", function (event) {
+    if (area.classList.contains("strip")) event.preventDefault();
+  });
+  input.addEventListener("blur", function () {
+    setTimeout(function () {
+      if (document.activeElement !== input) useStrip(false);
+    }, 200); // first let the tap that closed the keyboard do its work
+  });
+  screen.orientation?.addEventListener("change", function () {
+    if (document.activeElement === input) useStrip(isSideways());
+  });
+
+  // The matches end above the keyboard and the small bar on top of it. If there are more,
+  // the list scrolls inside.
   const seen = window.visualViewport;
   function fitList() {
-    if (list.hidden || !seen) return;
-    const room = seen.offsetTop + seen.height - list.getBoundingClientRect().top - 8;
+    if (area.classList.contains("strip")) list.style.maxHeight = "";
+    if (list.hidden || !seen || area.classList.contains("strip")) return;
+    const room = seen.offsetTop + seen.height - list.getBoundingClientRect().top - 60;
     list.style.maxHeight = Math.min(420, Math.max(120, room)) + "px";
   }
   seen?.addEventListener("resize", fitList);

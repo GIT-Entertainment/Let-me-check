@@ -2436,3 +2436,132 @@ footer {
     font-size: 16px;
   }
 }
+
+/* A phone held sideways, while someone types. The keyboard leaves only a strip of about
+   47px free, so the box is in that strip, with the matches in one row beside it. They slide
+   sideways. shared.js adds and removes "strip" and "typing-sideways". */
+.typing-sideways .top,
+.no-top .top {
+  visibility: hidden;
+}
+
+html:has(.no-top) {
+  scroll-padding-top: 30px;
+}
+
+/* Blurred glass would keep the strip inside its own box. */
+.typing-sideways :is(.tools, main, section):has(.strip) {
+  position: relative;
+  z-index: 6;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.typing-sideways #find-form.strip,
+.typing-sideways .suggest.strip {
+  position: fixed;
+  z-index: 7;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: none;
+  height: 47px;
+  margin: 0;
+  padding: 0 8px;
+  background-color: #14253f;
+}
+
+.strip > label:not(.for-readers) {
+  display: block;
+  flex: 0 0 34%;
+  font-size: 0; /* the word above the box has no room here */
+}
+
+.strip #find-box,
+.strip input {
+  flex: 0 0 34%;
+  width: 100%;
+  min-height: 39px;
+  height: 39px;
+  padding: 0 12px;
+}
+
+.strip #find-box {
+  width: 34%;
+}
+
+.strip .suggestions,
+.strip #find-results,
+.strip #find-message {
+  position: static;
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  height: 39px;
+  margin: 0;
+  box-shadow: none;
+}
+
+.strip .suggestions:not([hidden]) {
+  display: flex;
+  max-height: none;
+  overflow: auto hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.strip .suggestions .result {
+  flex: none;
+  max-width: 260px;
+  border-top: 0;
+}
+
+.strip .suggestions .result + .result {
+  border-top: 0;
+  border-left: 1px solid var(--line);
+}
+
+.strip .suggestions :is(a, button.match) {
+  align-content: center;
+  height: 37px;
+  min-height: 0;
+  padding: 0 2px 0 12px;
+  font-size: 14px;
+  line-height: 17px;
+}
+
+.strip .suggestions :is(a, button.match) > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.strip .suggestions :is(a, button.match) > span {
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.strip .suggestions .plus {
+  width: 30px;
+  height: 30px;
+  margin: 0 8px 0 6px;
+}
+
+.strip :is(.suggestions p, #find-message) {
+  flex: none;
+  align-self: center;
+  padding: 0 12px;
+  border: 0;
+  font-size: 13px;
+  line-height: 37px;
+  white-space: nowrap;
+}
+
+.strip #find-message {
+  flex: 1;
+  overflow: auto hidden;
+}
+
