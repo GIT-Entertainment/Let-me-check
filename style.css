@@ -778,6 +778,24 @@ nav a {
   }
 }
 
+/* "Loading prices…" in the middle of a price box until the price arrives */
+.box:has(> .loading),
+.card .price:has(> .loading) {
+  position: relative;
+}
+
+.box > .loading,
+.card .price > .loading {
+  position: absolute;
+  inset: 0 0 32px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: 14px;
+  color: var(--quiet);
+  pointer-events: none;
+}
+
 .box .problem {
   margin: 0;
   padding: 16px;
@@ -1688,8 +1706,10 @@ footer {
     padding: 6px 4px;
   }
 
-  /* "All, Toronto, New York" is clear without the words in front. */
-  .choice[aria-label="Sold in"] span {
+  /* "All, Toronto, New York" and "Original currency, CAD, USD" are clear without
+     the words in front, and each then fits on one line. */
+  .choice[aria-label="Sold in"] span,
+  .choice[aria-label^="Show all"] span {
     display: none;
   }
 

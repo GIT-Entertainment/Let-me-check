@@ -67,7 +67,7 @@ const chosen = {
 
 const marketChoices = { "": "All", toronto: "Toronto (TSX)", us: "New York (NYSE, Nasdaq)" };
 const gicChoices = { "": "All", CAD: "CAD", USD: "USD" };
-const moneyChoices = { "": "Off", CAD: "CAD", USD: "USD" };
+const moneyChoices = { "": "Original currency", CAD: "CAD", USD: "USD" };
 
 // Adds one row of buttons, such as All / Toronto / New York.
 function addChoice(label, setting, choices, whenChanged) {
@@ -198,12 +198,15 @@ function scrollIfLong(box, howMany, label) {
 }
 
 // Puts one TradingView widget (a ready-made chart, price or news list) in a box.
-function showWidget(box, widgetName, settings) {
+// loadingText is optional: a short note that fills the box until TradingView's part arrives.
+function showWidget(box, widgetName, settings, loadingText) {
   const container = make("div");
   container.className = "tradingview-widget-container";
 
   const inner = make("div");
   inner.className = "tradingview-widget-container__widget";
+
+  const note = loadingText && make("p", loadingText);
 
   const script = make("script");
   script.src = "https://s3.tradingview.com/external-embedding/embed-widget-" + widgetName + ".js";
@@ -217,6 +220,7 @@ function showWidget(box, widgetName, settings) {
     ...settings,
   });
   script.onerror = function () {
+    note?.remove();
     const problem = make("p", "This part could not load. Check your internet connection or ad blocker, then refresh.");
     problem.className = "problem";
     container.replaceChildren(problem);
@@ -233,6 +237,15 @@ function showWidget(box, widgetName, settings) {
 
   container.append(inner, credit, script);
   box.replaceChildren(container);
+
+  if (note) {
+    note.className = "loading";
+    box.append(note);
+    // The price is drawn a moment after TradingView's frame has loaded.
+    container.addEventListener("load", function (event) {
+      if (event.target.tagName === "IFRAME") setTimeout(() => note.remove(), 400);
+    }, true);
+  }
 }
 
 

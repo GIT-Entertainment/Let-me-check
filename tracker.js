@@ -98,12 +98,12 @@ function showPriceLine(box, name, version) {
       scalePosition: "no",
       fontSize: "10",
       headerFontSize: "small",
-    });
+    }, "Loading prices…");
   } else {
     showWidget(box, "mini-symbol-overview", {
       symbol: tradingViewSymbol(version),
       dateRange: "1M", // the small line shows one month. Try "12M".
-    });
+    }, "Loading prices…");
   }
 }
 
