@@ -245,7 +245,7 @@ async function searchPlaces(event) {
 // browser can't find it. The city search is right below these words.
 function showDream() {
   find("place-message").textContent = "";
-  find("dream").replaceChildren(make("h2", "Choose your dream destination"), make("p", "See out the window"));
+  find("dream").replaceChildren(make("h2", "Choose your dream destination"), make("p", "Look out the window"));
   find("place-name").focus();
 }
 
