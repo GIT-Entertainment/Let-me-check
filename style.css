@@ -1892,6 +1892,10 @@ footer {
 }
 
 /* The tables under "Fund numbers". Long names go to a second line. */
+.side-by-side:has(.fund-table) {
+  row-gap: 20px;
+}
+
 .fund-table td {
   white-space: normal;
 }
