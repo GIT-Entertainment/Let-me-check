@@ -8,6 +8,8 @@
 // What visitors see before they choose. Change it to any city you like.
 const startingPlace = { name: "Toronto", latitude: 43.7, longitude: -79.4 };
 
+const hereName = "Your location"; // the name of the place when someone shares their location
+
 let place = readSaved("place") || startingPlace;
 
 function readSaved(name) {
@@ -111,7 +113,7 @@ function showWeather(weather) {
   showSky({ ...scene.sky, ...daylight(weather), wind: weather.wind });
   // Canada uses Celsius and the United States uses Fahrenheit, so show both.
   const fahrenheit = Math.round(weather.temperature * 9 / 5 + 32) + "°F";
-  showWords(place.name, degrees(weather.temperature), scene.words, place.name + " · " + scene.words + " · " + fahrenheit + " · High " + degrees(weather.high) + " · Low " + degrees(weather.low));
+  showWords(place.name, degrees(weather.temperature), scene.words, place.name + " · " + scene.words + " · " + fahrenheit + " · High\u00a0" + degrees(weather.high) + " · Low\u00a0" + degrees(weather.low));
 }
 
 function degrees(celsius) {
@@ -130,9 +132,22 @@ function choosePlace(newPlace) {
   saveSetting("place", JSON.stringify(place));
   find("place-results").replaceChildren();
   find("place-message").textContent = "";
-  find("dream").replaceChildren();
-  find("place-chooser").open = false;
+  saveSetting("location-refused", "no");
+  showPlaceHeading();
+  // With their own location the menu stays open, so they see the new heading.
+  find("place-chooser").open = place.name === hereName;
   loadWeather();
+}
+
+// The heading in the menu. Someone who shares their location sees the weather around them,
+// like looking out the window. Someone who said no is asked for a city. Otherwise no heading.
+function showPlaceHeading() {
+  const refused = readSetting("location-refused") === "yes";
+  let words = "";
+  if (refused) words = "Choose your favourite city";
+  else if (place.name === hereName) words = "Look out the window";
+  find("place-heading").replaceChildren(...(words ? [make("h2", words)] : []));
+  find("place-label").classList.toggle("for-readers", refused); // the heading says it already
 }
 
 
@@ -167,18 +182,20 @@ function buildChooser() {
   const chooser = make("details");
   chooser.id = "place-chooser";
 
-  const dream = make("div"); // stays empty unless showDream fills it in
-  dream.id = "dream";
-  dream.setAttribute("role", "status");
+  const heading = make("div"); // showPlaceHeading fills it in
+  heading.id = "place-heading";
+  heading.setAttribute("role", "status");
 
   const form = make("form");
-  const label = make("label", "See another city");
+  const label = make("label");
+  const labelWords = make("span", "See another city");
+  labelWords.id = "place-label";
   const input = make("input");
   input.id = "place-name";
   input.placeholder = "e.g. Vancouver";
   input.maxLength = 60;
   input.required = true;
-  label.append(input);
+  label.append(labelWords, input);
   const search = make("button", "Search");
   search.type = "submit";
   form.append(label, search);
@@ -201,9 +218,10 @@ function buildChooser() {
   });
   pause.textContent = moving ? "Stop the movement" : "Start the movement";
 
-  menu.append(more, dream, form, results, message, extras);
+  menu.append(more, heading, form, results, message, extras);
   chooser.append(words, menu);
   find("weather").append(chooser);
+  showPlaceHeading();
 
   // Clicking somewhere else, or pressing Escape, closes the menu.
   document.addEventListener("click", function (event) {
@@ -243,9 +261,10 @@ async function searchPlaces(event) {
 
 // What visitors see if they say no to sharing their location, or if the
 // browser can't find it. The city search is right below these words.
-function showDream() {
+function askForCity() {
   find("place-message").textContent = "";
-  find("dream").replaceChildren(make("h2", "Choose your dream destination"), make("p", "Look out the window"));
+  saveSetting("location-refused", "yes");
+  showPlaceHeading();
   find("place-name").focus();
 }
 
@@ -253,19 +272,18 @@ function showDream() {
 function useMyLocation() {
   const message = find("place-message");
   if (!navigator.geolocation) {
-    showDream();
+    askForCity();
     return;
   }
-  find("dream").replaceChildren();
   message.textContent = "Waiting for your browser…";
   navigator.geolocation.getCurrentPosition(function (position) {
     // One decimal is within about 10 km. That is enough for weather, and more private.
     choosePlace({
-      name: "Your location",
+      name: hereName,
       latitude: Number(position.coords.latitude.toFixed(1)),
       longitude: Number(position.coords.longitude.toFixed(1)),
     });
-  }, showDream, { timeout: 15000 });
+  }, askForCity, { timeout: 15000 });
 }
 
 
