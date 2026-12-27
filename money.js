@@ -134,9 +134,7 @@ function earningsTable(stock) {
     view.scrollTop = 400;
   }
   requestAnimationFrame(showPart); // it can only scroll once it is on the page
-  const tip = make("p", "The box starts at Income Statement. Press All numbers to see the rest.");
-  tip.className = "hint"; // under the table, so that the tops of both sides are level
-  return [view, sizeButton(view, "numbers", showPart), tip];
+  return [view, sizeButton(view, "numbers", showPart)];
 }
 
 // Under Dividends the window shows only the dividend lines, which are at the bottom
