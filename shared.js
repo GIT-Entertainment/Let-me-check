@@ -86,6 +86,11 @@ function addChoice(label, setting, choices, whenChanged) {
       flag.alt = ""; // the word next to it already says which currency
       button.prepend(flag);
     }
+    // On the GICs page, Canadian and American take as much room as Toronto and New York do
+    // on Stocks and ETFs, so no button moves when you switch pages. See style.css.
+    if (setting === "gicCurrency" && value !== "") {
+      button.dataset.room = value === "CAD" ? marketChoices.toronto : marketChoices.us;
+    }
     button.type = "button";
     button.setAttribute("aria-pressed", chosen[setting] === value);
     button.addEventListener("click", function () {

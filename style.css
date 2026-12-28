@@ -846,6 +846,15 @@ button.plus:hover,
 }
 
 /* The flags on the main CAD / USD switch */
+/* Hidden words that only make a button as wide as they are. See addChoice in shared.js. */
+.choice button[data-room]::after {
+  content: attr(data-room);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
 .choice img {
   width: 24px;
   height: 14px;
