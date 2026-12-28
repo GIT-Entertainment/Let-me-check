@@ -3,52 +3,71 @@
 // you on every stock and ETF page. That choice is saved in your own browser.
 //
 // The numbers come straight from TradingView's own table, so they can't get old here. Each
-// box is a small window on that table, in the right place. The words are ours. They only
+// list is made of small windows on that table, in the right place. The words are ours. They only
 // explain the numbers, and never say if you should buy.
 
-// Each part: its title, the table's column, which lines, and the words.
-// [271, 3] means three lines, and the first one is 271px down in the table.
-const ratioParts = [
+// Each list: its title, its lines, and what the words mean. ["left", 271, 3] means three lines
+// from the left column of TradingView's table, and the first one is 271px down.
+const priceLines = ["right", 575, 4];
+const priceWords = [
+  ["Average volume (10 day)", "how many are bought and sold on a normal day. With a low number, it can be harder to sell quickly at a fair price."],
+  ["1-Year beta", "how the price moved compared with the whole market in the past year. 1 is about the same, 2 is about twice as much, and near 0 means it hardly followed the market. Other websites may count more years, so their beta can differ."],
+  ["52 Week high and low", "the highest and lowest price of the past year. The further apart they are, the more the price moved."],
+];
+
+const ratioLists = [
   {
-    title: "What you pay for", column: "left", lines: [[199, 1], [271, 3]], words: [
+    title: "Key numbers",
+    lines: [["left", 199, 1], ["left", 606, 1], priceLines, ["right", 742, 1]],
+    words: [
       ["Market capitalization", "the price of all its shares together, so what the whole company is worth on the market."],
+      ["Total shares outstanding", "how many shares there are."],
+      ...priceWords,
+      ["Dividend yield indicated", "what a year of dividends adds up to, compared with the price. A dash means there is no number, often because the company pays none."],
+    ],
+  },
+  {
+    title: "Ratios and profit",
+    lines: [["left", 271, 3], ["left", 558, 1], ["right", 265, 1], ["right", 337, 1], ["right", 432, 1]],
+    words: [
       ["P/E ratio", "the price compared with a year of profit per share. 20 means people pay $20 for every $1 of profit."],
       ["P/S ratio", "the same, but with a year of sales."],
       ["P/B ratio", "the same, but with what the company owns minus what it owes."],
+      ["EPS diluted", "the profit for each share."],
+      ["Gross margin", "what is left of every $100 of sales after making the products. 40% means $40."],
+      ["Net margin", "what is left of every $100 of sales after all costs and taxes."],
+      ["Return on equity", "a year of profit compared with the owners' part of the company. 15% means $15 for every $100."],
     ],
-    note: "A ratio says the most beside those of similar companies. What is normal differs from one kind of business to the next.",
   },
   {
-    title: "Debt and safety", column: "left", lines: [[773, 4]], words: [
-      ["Total debt", "the money it has borrowed."],
+    title: "Sales, cash and debt",
+    lines: [["left", 438, 1], ["right", 170, 1], ["left", 701, 1], ["left", 773, 4]],
+    words: [
+      ["Total revenue", "all its sales."],
+      ["Free cash flow", "the cash left after running the business and paying for things like buildings and machines."],
+      ["Total assets", "everything the company owns."],
+      ["Total debt", "the money it has borrowed. Banks always have a lot, because lending is their business."],
       ["Book value per share", "what the company owns minus what it owes, for each share."],
       ["Current ratio", "what it can use within a year compared with what it must pay within a year. Under 1 means it must pay more than it has ready."],
       ["Debt to equity ratio", "debt compared with the owners' part. 0.5 means 50 cents of debt for every $1."],
     ],
-    note: "Banks always have a lot of debt, because lending is their business. So compare a bank only with other banks.",
   },
 ];
 
-const riskPart = {
-  title: "How much the price moves", column: "right", lines: [[575, 4]], words: [
-    ["Average volume", "how many are bought and sold on a normal day. With a low number, it can be harder to sell quickly at a fair price."],
-    ["1-Year beta", "how it moved compared with the whole market. 1 is about the same, 2 is about twice as much, and under 1 is less."],
-    ["52 week high and low", "the highest and lowest price of the past year. The further apart they are, the more the price moved."],
-  ],
-  note: "These numbers describe the past. They can't tell you what happens next.",
-};
+// A fund has no profit or debt of its own. Its fee, size and payouts are in fund.js.
+const fundLists = [{ title: "How much the price moves", lines: [priceLines], words: priceWords }];
 
-// A small window on four lines of TradingView's table. style.css moves the table behind it.
-// Lines that are not next to each other need the table twice.
-function ratioWindow(stock, part) {
+// One list. Each group of lines is a small window on TradingView's table, and style.css moves
+// the table behind it. Lines that are not next to each other need the table again.
+function ratioList(stock, part) {
   const box = make("div");
-  box.className = "box four-lines " + part.column;
+  box.className = "box fact-lines";
   box.setAttribute("role", "region");
   box.setAttribute("aria-label", part.title + ", numbers from TradingView");
   let above = 0; // how many lines are already in the box
-  for (const [from, count] of part.lines) {
+  for (const [column, from, count] of part.lines) {
     const piece = make("div");
-    piece.className = "lines";
+    piece.className = "lines " + column;
     piece.style.setProperty("--from", from + "px");
     piece.style.setProperty("--above", above * 24 + "px");
     piece.style.setProperty("--tall", count * 24 + "px");
@@ -56,44 +75,56 @@ function ratioWindow(stock, part) {
     box.append(piece);
     above += count;
   }
+  box.style.height = above * 24 + 48 + "px";
   // The credit would be cut off with the rest of the table, so it stands under the lines.
   box.append(box.querySelector(".tradingview-widget-copyright").cloneNode(true));
-  return box;
-}
-
-function ratioPart(stock, part) {
-  const list = make("ul");
-  for (const [word, meaning] of part.words) {
-    const item = make("li");
-    item.append(make("strong", word + ": "), meaning);
-    list.append(item);
-  }
   const block = make("div");
-  block.append(make("h4", part.title), ratioWindow(stock, part), list, make("p", part.note));
+  block.append(make("h4", part.title), box);
   return block;
 }
 
-// "version" is the one the graph shows, so the highest and lowest price fit the graph.
+// The words are closed until you ask for them, so the numbers stay easy to look over.
+function ratioWords(lists) {
+  const words = make("details");
+  words.append(make("summary", "What the words mean"));
+  const columns = make("div");
+  columns.className = "ratio-parts";
+  for (const part of lists) {
+    const list = make("ul");
+    for (const [word, meaning] of part.words) {
+      const item = make("li");
+      item.append(make("strong", word + ": "), meaning);
+      list.append(item);
+    }
+    const block = make("div");
+    block.append(make("h4", part.title), list);
+    columns.append(block);
+  }
+  const short = make("p", "TTM is the last 12 months. FQ is the latest three-month report. K is thousand, M is million, B is billion and T is trillion. " + dashNote);
+  words.append(columns, short);
+  return words;
+}
+
+// "version" is the one the graph shows, so the prices fit the graph. But the Toronto version of
+// a US stock can stand for a small part of one share (a CDR), and then TradingView's P/E and
+// share count are wrong. So a US company always shows the numbers of its US stock.
 function ratioContents(version) {
-  const inGraph = version === id ? exactSymbol() : tradingViewSymbol(version);
+  const own = version === id || (!isFund && !id.startsWith("TSX"));
+  const stock = own ? exactSymbol() : tradingViewSymbol(version);
+  const lists = isFund ? fundLists : ratioLists;
   const row = make("div");
   row.className = "ratio-parts";
-  if (!isFund) row.append(...ratioParts.map(function (part) { return ratioPart(exactSymbol(), part); }));
-  row.append(ratioPart(inGraph, riskPart));
+  row.append(...lists.map(function (part) { return ratioList(stock, part); }));
 
-  const last = make("p", dashNote + " " + (isFund ? "" : "(FQ) means it comes from the latest three-month report. "));
+  const last = make("p", "Prices and amounts here are in " + currencyOf(own ? id : version) + ". These are facts about the past, not advice to buy or sell.");
   last.className = "hint";
-  if (isFund) {
-    last.append("A fund has no debt or profit of its own, so there are no ratios here.");
-  } else {
-    last.append("Prices and amounts are in " + currencyOf(version) + ". ");
-    if (currencyOf(version) !== currencyOf(id)) last.append("Total debt and book value are in " + currencyOf(id) + ". ");
-    last.append("Every company describes its own risks in its yearly report: ");
+  if (!isFund) {
+    last.append(" The next earnings date is under Earnings, and past payments are under Dividends, at the top. Every company describes its own risks in its yearly report: ");
     const report = officialReports(exactSymbol(), knownName() || symbol).querySelector("a");
     report.textContent = id.startsWith("TSX") ? "look it up on SEDAR+" : "look it up at the SEC";
     last.append(report, ".");
   }
-  return [row, last];
+  return [row, ratioWords(lists), last];
 }
 
 function showRatios(version) {
