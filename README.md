@@ -16,7 +16,7 @@ Visit it at https://letmecheck.ca
 - `counter/`: the small program on Cloudflare that counts which stocks and ETFs are added, without knowing who added them
 - `suggest.js`: the list of matches under a box while someone types, in the Edit part and for bank names
 - `market-hours.js`: the line that says if the stock markets are open, with their holidays. The cards also use it for their night look and after-hours prices. Add Toronto's new holidays every December.
-- `money.js`: the Earnings and Dividends buttons on the details pages
+- `money.js`: the Earnings, Dividends and Interest buttons on the details pages
 - `dividends.js`: past dividend payments, from official announcements
 - `fund.js` and `fund-numbers.js`: the fee, size, payouts and biggest holdings on the ETF pages, from the fund companies' own pages
 - `lawsuits.js`: lawsuits and investigations, from the companies' official reports

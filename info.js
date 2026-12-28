@@ -196,7 +196,7 @@ function mentions(page, words) {
 
 
 // ---------- 3. THE SIX BUTTONS ----------
-// Earnings and Dividends are in money.js. The other four read the Wikipedia page:
+// Earnings, Dividends and Interest are in money.js. The other four read the Wikipedia page:
 // "words" finds the right parts of the Wikipedia page by their headings.
 // "mentions" finds sentences anywhere on the page.
 // "news" is what gets added to the news search.
@@ -230,7 +230,9 @@ const topics = {
     news: "CEO OR board",
   },
   Earnings: { title: "Earnings reports", parts: earningsParts },
-  Dividends: { title: isFund ? "Dividends and distributions" : "Dividends", parts: dividendParts },
+  // A GIC pays interest, not dividends.
+  ...(gic ? { Interest: { title: "Interest", parts: interestParts } } :
+    { Dividends: { title: isFund ? "Dividends and distributions" : "Dividends", parts: dividendParts } }),
 };
 
 // Companies and funds that are not in lists.js are looked up in our search lists,
@@ -705,6 +707,7 @@ if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
   showTopicButtons();
   showPlus();
   if (gic) {
+    find("dividends-help").replaceChildren(make("strong", "Interest:"), " what a GIC pays you, and typical rates of past years.");
     showName(gic.bank + (isBank ? " GICs" : " GIC"));
     // On a bank's page, the text about the bank sits beside its rate.
     if (isBank) find("boxes").append(find("background"));

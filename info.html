@@ -30,22 +30,22 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all the pages look. -->
-  <link rel="stylesheet" href="style.css?v=807d9c23">
-  <script src="lists.js?v=807d9c23" defer></script>
-  <script src="shared.js?v=807d9c23" defer></script>
-  <script src="search.js?v=807d9c23" defer></script>
-  <script src="my-lists.js?v=807d9c23" defer></script>
-  <script src="sky.js?v=807d9c23" defer></script>
-  <script src="cities.js?v=807d9c23" defer></script>
-  <script src="weather.js?v=807d9c23" defer></script>
-  <script src="news-rules.js?v=807d9c23" defer></script>
-  <script src="news.js?v=807d9c23" defer></script>
-  <script src="dividends.js?v=807d9c23" defer></script>
-  <script src="money.js?v=807d9c23" defer></script>
-  <script src="fund-numbers.js?v=807d9c23" defer></script>
-  <script src="fund.js?v=807d9c23" defer></script>
-  <script src="lawsuits.js?v=807d9c23" defer></script>
-  <script src="info.js?v=807d9c23" defer></script>
+  <link rel="stylesheet" href="style.css?v=358d0912">
+  <script src="lists.js?v=358d0912" defer></script>
+  <script src="shared.js?v=358d0912" defer></script>
+  <script src="search.js?v=358d0912" defer></script>
+  <script src="my-lists.js?v=358d0912" defer></script>
+  <script src="sky.js?v=358d0912" defer></script>
+  <script src="cities.js?v=358d0912" defer></script>
+  <script src="weather.js?v=358d0912" defer></script>
+  <script src="news-rules.js?v=358d0912" defer></script>
+  <script src="news.js?v=358d0912" defer></script>
+  <script src="dividends.js?v=358d0912" defer></script>
+  <script src="money.js?v=358d0912" defer></script>
+  <script src="fund-numbers.js?v=358d0912" defer></script>
+  <script src="fund.js?v=358d0912" defer></script>
+  <script src="lawsuits.js?v=358d0912" defer></script>
+  <script src="info.js?v=358d0912" defer></script>
 </head>
 
 <body class="details">
@@ -78,7 +78,7 @@
               <li><strong>Investors:</strong> who owns part of the company.</li>
               <li><strong>CEO:</strong> who makes the decisions, with news about them.</li>
               <li><strong>Earnings:</strong> how much money it makes, and when it reports next.</li>
-              <li><strong>Dividends:</strong> what it pays to people who own it.</li>
+              <li id="dividends-help"><strong>Dividends:</strong> what it pays to people who own it.</li>
             </ul>
             <p>Click a button to open it, and click it again to close it.</p>
             <p>Press the plus to add this one to your own list. A green check means it is there.</p>
@@ -104,9 +104,7 @@
     <header class="report" id="report">
       <div class="report-start">
       <!-- Goes back to the page you came from. info.js says where that is. -->
-      <a class="back" id="back" href="index.html" aria-label="Back">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span>
-      </a>
+      <a class="plus back" id="back" href="index.html" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></a>
       <div class="report-name">
         <div class="name-lines">
           <h1 id="name"></h1>

@@ -1,4 +1,4 @@
-// The Earnings and Dividends buttons on the page of one stock, ETF or GIC.
+// The Earnings, Dividends and Interest buttons on the page of one stock, ETF or GIC.
 // The numbers come straight from TradingView's own boxes, so they are never typed in
 // here and can't get old. Words around them explain what each number means.
 
@@ -213,7 +213,7 @@ function officialReports(stock, who) {
 }
 
 
-// ---------- 4. THE TWO SECTIONS ----------
+// ---------- 4. EARNINGS AND DIVIDENDS ----------
 const dashNote = "A dash (\u2014) means TradingView has no number for it.";
 
 // If you chose CAD or USD on a list page, this says that these numbers don't follow it.
@@ -263,10 +263,6 @@ function dividendParts() {
   const parts = [make("p", isFund ?
     "A fund collects dividends and interest from what it holds, and pays them out to you. The payments are often called distributions." :
     "A dividend is money a company pays you for each share you own. Not every company pays one, and it can be raised, cut or stopped at any time.")];
-  if (gic) {
-    parts.push(make("p", "A GIC pays interest, not dividends. " + (company.stock ?
-      (company.owns ? company.owns + " " : "") + "These numbers are for people who own shares of " + endDot(who) : "")));
-  }
   if (!company.stock) return [...parts, ...noStock(who, "dividend")];
 
   const numbers = dividendTable(company.stock);
@@ -342,4 +338,112 @@ function noStock(who, word) {
       ", so there are no " + word + " numbers to show. Private companies and credit unions don't have to publish them the same way."),
     newsLink("Search the news" + (who ? " for " + who + " " + word : ""), '"' + (who || knownName() || gic.bank) + '" ' + word),
   ];
+}
+
+
+// ---------- 5. INTEREST ----------
+// Only for GICs, in place of Dividends. No official source has the past rates of each bank,
+// so the table shows typical rates, and says so.
+
+// American: what the FDIC, which protects bank savings, says a 1-year CD paid on average in
+// the whole country. The last number it published in each year, and the newest one of all.
+// The Canadian ones load by themselves, from the Bank of Canada.
+const usInterest = {
+  newest: "2026-12-01",
+  rates: { 2026: 1.84, 2025: 1.63, 2024: 1.83, 2023: 1.86, 2022: 1.07, 2021: 0.13, 2020: 0.16, 2019: 0.48, 2018: 0.61, 2017: 0.29, 2016: 0.22 },
+};
+
+// The last rate of each year, from the Bank of Canada: { newest: "2026-12-23", rates: {...} }
+async function canadianInterest() {
+  const code = "V80691339"; // its name for the 1-year GIC rate
+  const from = new Date().getFullYear() - 10 + "-12-01";
+  const answer = await fetch("https://www.bankofcanada.ca/valet/observations/" + code + "/json?start_date=" + from);
+  if (!answer.ok) throw new Error("The Bank of Canada did not answer.");
+  const found = { newest: "", rates: {} };
+  for (const week of (await answer.json()).observations) { // oldest first
+    if (!week[code]?.v) continue;
+    found.newest = week.d;
+    found.rates[week.d.slice(0, 4)] = Number(week[code].v);
+  }
+  if (!found.newest) throw new Error("The Bank of Canada sent no rates.");
+  return found;
+}
+
+function interestParts() {
+  const checked = bankGics.find(function (one) { return one.bank === gic.bank; });
+  const american = checked ? checked.currency === "USD" : gic.currency === "USD" && !usDollarBanks.includes(gic.bank);
+  const product = american ? "CD" : "GIC";
+  const rate = isBank ? (checked && isFresh(checked) ? checked.rate : null) : gic.rate;
+  const example = rate === null ? "A rate of 3% means $30 a year for every $1,000." :
+    "At " + rate.toFixed(2) + "%, every $1,000 earns $" + (rate * 10).toFixed(2) + " in a year.";
+  return [
+    make("p", "Interest is what the bank pays you for leaving your money with it. " + example),
+    rateHistory(american, product),
+  ];
+}
+
+// The table on the left and the meaning of the words on the right. On a phone the table comes first.
+function rateHistory(american, product) {
+  const box = make("div");
+  box.className = "box history";
+  box.append(make("p", "Loading the rates…"));
+  const from = make("p");
+  from.className = "hint";
+  const history = [
+    make("h3", "Typical 1-year " + product + " rates"),
+    make("p", (american ? "The average of banks in the United States" : "What the big Canadian banks typically post") +
+      ", not " + gic.bank + "'s own past rates. We know of no official list of those."),
+    box, from,
+  ];
+
+  (american ? Promise.resolve(usInterest) : canadianInterest()).then(function (found) {
+    const table = make("table");
+    const head = make("tr");
+    head.append(make("th", "Year end"), make("th", "Rate for 1 year"));
+    table.append(head);
+    const day = new Date(found.newest + "T12:00");
+    const thisYear = String(new Date().getFullYear());
+    const years = Object.keys(found.rates).sort().reverse().slice(0, 11); // this year and 10 full ones
+    for (const year of years) {
+      const row = make("tr");
+      row.append(make("td", year + (year === thisYear ? " (so far)" : "")), make("td", found.rates[year].toFixed(2) + "%"));
+      table.append(row);
+    }
+    box.replaceChildren(table);
+    box.tabIndex = 0; // lets people who use a keyboard scroll it
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", "Typical rates of past years");
+    box.after(sizeButton(box, "years", function () { box.scrollTop = 0; }));
+    from.append("From the ", american ? "FDIC, through " : "",
+      (american ? outsideLink("the Federal Reserve Bank of St. Louis", "https://fred.stlouisfed.org/series/NDR12MCD") :
+        outsideLink("Bank of Canada", "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/posted-interest-rates-offered-by-chartered-banks/")).querySelector("a"),
+      ". Newest rate: " + (american ? day.toLocaleDateString("en-CA", { year: "numeric", month: "long" }) : niceDate(day)) + "." +
+      (american ? " The FDIC changed how it works out the average in April 2021, so compare older years with care." : ""));
+  }).catch(function () {
+    box.replaceChildren(make("p", "The rates could not load. Check your internet connection, then refresh."));
+  });
+
+  const words = make("ul");
+  for (const [word, meaning] of [
+    ["Fixed rate", "the rate you get on the first day stays the same until the end, even if rates change."],
+    ["When you are paid", "with most 1-year " + product + "s, you get all the interest at the end. Longer ones may pay it every year. Ask the bank before you start."],
+    ["Compound interest", "the interest is added to your money, so the next year you earn interest on that too."],
+    ...(american ? [["APY", "what you earn in a full year, with compound interest already counted."]] :
+      [["Posted rate", "the rate a bank shows to everyone. It may offer you a better one if you ask."]]),
+    ["Why rates move", "banks mostly follow the key interest rate of the " + (american ? "Federal Reserve, the American central bank." : "Bank of Canada.")],
+    ["Tax", "interest usually counts as income" + (american ? "." : ", unless your GIC is inside a TFSA, RRSP or another registered account.")],
+  ]) {
+    const item = make("li");
+    item.append(make("strong", word + ": "), meaning);
+    words.append(item);
+  }
+  const left = make("div");
+  left.append(...history);
+  const right = make("div");
+  right.append(make("h3", "What the words mean"), words,
+    newsLink("Latest news: " + product + " rates", american ? '"CD rates"' : '"GIC rates" Canada'));
+  const both = make("div");
+  both.className = "side-by-side";
+  both.append(left, right);
+  return both;
 }
