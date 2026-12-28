@@ -1205,18 +1205,18 @@ button.plus:hover,
 .group-head {
   display: flex;
   align-items: center;
+  justify-content: space-between; /* Edit is at the right end */
   gap: 8px 14px;
-  width: fit-content;
   padding: 4px 4px 4px 14px;
   border: 2px solid var(--strawberry);
   border-radius: 14px;
 }
 
-/* The top of a list: its name with Edit, then the line about the market. On a phone the
-   line goes under them. */
+/* The top of a list: its name with Edit on the left half, and the lines about the market
+   on the right half. On a phone the lines go under them. */
 .list-head {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 4px 16px;
   margin-bottom: 8px;
@@ -2181,6 +2181,8 @@ footer {
   }
 
   .list-head {
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px 14px;
   }
 
@@ -2188,8 +2190,6 @@ footer {
   .list-title,
   .group-head {
     flex-basis: calc(100% + 12px);
-    justify-content: space-between;
-    width: auto;
     margin: 0 -6px;
     padding: 6px 6px 6px 10px;
   }
