@@ -378,7 +378,9 @@ function interestParts() {
     "At " + rate.toFixed(2) + "%, every $1,000 earns $" + (rate * 10).toFixed(2) + " in a year.";
   return [
     make("p", "Interest is what the bank pays you for leaving your money with it. " + example),
-    rateHistory(american, product),
+    make("p", "The table shows " + (american ? "the average of banks in the United States" : "what the big Canadian banks typically post") +
+      ", not " + gic.bank + "'s own past rates. We know of no official list of those."),
+    ...rateHistory(american, product),
   ];
 }
 
@@ -389,12 +391,6 @@ function rateHistory(american, product) {
   box.append(make("p", "Loading the rates…"));
   const from = make("p");
   from.className = "hint";
-  const history = [
-    make("h3", "Typical 1-year " + product + " rates"),
-    make("p", (american ? "The average of banks in the United States" : "What the big Canadian banks typically post") +
-      ", not " + gic.bank + "'s own past rates. We know of no official list of those."),
-    box, from,
-  ];
 
   (american ? Promise.resolve(usInterest) : canadianInterest()).then(function (found) {
     const table = make("table");
@@ -414,6 +410,7 @@ function rateHistory(american, product) {
     box.setAttribute("role", "region");
     box.setAttribute("aria-label", "Typical rates of past years");
     box.after(sizeButton(box, "years", function () { box.scrollTop = 0; }));
+    endWithWords(box, right);
     from.append("From the ", american ? "FDIC, through " : "",
       (american ? outsideLink("the Federal Reserve Bank of St. Louis", "https://fred.stlouisfed.org/series/NDR12MCD") :
         outsideLink("Bank of Canada", "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/posted-interest-rates-offered-by-chartered-banks/")).querySelector("a"),
@@ -438,12 +435,32 @@ function rateHistory(american, product) {
     words.append(item);
   }
   const left = make("div");
-  left.append(...history);
+  left.append(make("h3", "Typical 1-year " + product + " rates"), box);
   const right = make("div");
   right.append(make("h3", "What the words mean"), words,
     newsLink("Latest news: " + product + " rates", american ? '"CD rates"' : '"GIC rates" Canada'));
   const both = make("div");
   both.className = "side-by-side";
   both.append(left, right);
-  return both;
+  return [both, from];
+}
+
+// Side by side on a computer, the table ends level with the last line on the right. It shows
+// as many whole years as fit there, and the rows share the room that is left.
+function endWithWords(box, right) {
+  const rows = box.querySelectorAll("tr").length;
+  const strip = 44; // the All years button
+  const smallest = 42; // the least height for a row
+  new ResizeObserver(function () {
+    if (box.classList.contains("expanded")) return;
+    const sideBySide = matchMedia("(min-width: 1000px)").matches;
+    box.classList.toggle("level", sideBySide);
+    if (!sideBySide) return;
+    const room = right.lastElementChild.getBoundingClientRect().bottom - box.getBoundingClientRect().top;
+    const allFit = rows * smallest + 2 <= room; // 2 for the lines around the table
+    const tall = allFit ? room : room - strip;
+    const seen = allFit ? rows : Math.floor((tall - 1) / smallest);
+    box.style.setProperty("--tall", tall + "px");
+    box.style.setProperty("--row", (tall - (allFit ? 2 : 1)) / seen + "px");
+  }).observe(right);
 }
