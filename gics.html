@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <!-- A safety rule: the browser only runs code from this site and TradingView, and
        only talks to the services listed here. Using a new service? Add it here first. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://www.bankofcanada.ca https://api.open-meteo.com https://geocoding-api.open-meteo.com; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://www.bankofcanada.ca https://api.open-meteo.com https://geocoding-api.open-meteo.com https://letmecheck-counter.letmecheck.workers.dev; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- This website is already dark. These two lines ask phones and dark mode tools to leave its colors alone. -->
   <meta name="color-scheme" content="dark">
@@ -29,18 +29,18 @@
   <!-- The picture on an iPhone's home screen, when someone saves the website there -->
   <link rel="apple-touch-icon" href="phone-icon.png">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=1225970f">
-  <script src="lists.js?v=1225970f" defer></script>
-  <script src="shared.js?v=1225970f" defer></script>
-  <script src="search.js?v=1225970f" defer></script>
-  <script src="my-lists.js?v=1225970f" defer></script>
-  <script src="search-box.js?v=1225970f" defer></script>
-  <script src="suggest.js?v=1225970f" defer></script>
-  <script src="sky.js?v=1225970f" defer></script>
-  <script src="cities.js?v=1225970f" defer></script>
-  <script src="weather.js?v=1225970f" defer></script>
-  <script src="market-hours.js?v=1225970f" defer></script>
-  <script src="gics.js?v=1225970f" defer></script>
+  <link rel="stylesheet" href="style.css?v=f5ab94f5">
+  <script src="lists.js?v=f5ab94f5" defer></script>
+  <script src="shared.js?v=f5ab94f5" defer></script>
+  <script src="search.js?v=f5ab94f5" defer></script>
+  <script src="my-lists.js?v=f5ab94f5" defer></script>
+  <script src="search-box.js?v=f5ab94f5" defer></script>
+  <script src="suggest.js?v=f5ab94f5" defer></script>
+  <script src="sky.js?v=f5ab94f5" defer></script>
+  <script src="cities.js?v=f5ab94f5" defer></script>
+  <script src="weather.js?v=f5ab94f5" defer></script>
+  <script src="market-hours.js?v=f5ab94f5" defer></script>
+  <script src="gics.js?v=f5ab94f5" defer></script>
 </head>
 
 <body class="gics">
@@ -236,6 +236,7 @@
     <p><strong>How the first lists are chosen:</strong> the first time you visit, you see the 3 highest 1-year rates in each country, among the banks we check. We read the rates on the banks' own pages every day. A rate we could not confirm today or yesterday is never counted. Banks with the same rate are in alphabetical order. Other banks may pay more. These lists are not a recommendation to buy. Once you edit a list, you see your own version.</p>
     <p>This site is for information only. It is not financial advice.</p>
     <p>Your lists and the GICs you add are saved only in your own browser. Other visitors can't see them, and they don't follow you to another device.</p>
+    <p>We count which stocks and ETFs are added, without knowing who added them.</p>
     <p>"Worth at the end" assumes interest is added once a year and stays in the GIC. Your bank's terms may differ.</p>
     <p>The typical big bank rates come from the <a href="https://www.bankofcanada.ca/rates/interest-rates/posted-interest-rates-offered-by-chartered-banks/">Bank of Canada</a>.</p>
     <p>The background follows the weather in the place you choose. That place is saved only in your browser and sent to
