@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <!-- A safety rule: the browser only runs code from this site and TradingView, and
        only talks to the services listed here. Using a new service? Add it here first. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://s3.tradingview.com/external-embedding/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://en.wikipedia.org https://www.bankofcanada.ca https://api.open-meteo.com https://geocoding-api.open-meteo.com https://raw.githubusercontent.com https://letmecheck-counter.letmecheck.workers.dev; frame-src https://www.tradingview-widget.com https://s.tradingview.com https://www.tradingview.com; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js https://s3.tradingview.com/external-embedding/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://en.wikipedia.org https://www.bankofcanada.ca https://api.open-meteo.com https://geocoding-api.open-meteo.com https://raw.githubusercontent.com https://letmecheck-counter.letmecheck.workers.dev https://cloudflareinsights.com; frame-src https://www.tradingview-widget.com https://s.tradingview.com https://www.tradingview.com; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- This website is already dark. These two lines ask phones and dark mode tools to leave its colors alone. -->
   <meta name="color-scheme" content="dark">
@@ -30,22 +30,22 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all the pages look. -->
-  <link rel="stylesheet" href="style.css?v=129e3e1d">
-  <script src="lists.js?v=129e3e1d" defer></script>
-  <script src="shared.js?v=129e3e1d" defer></script>
-  <script src="search.js?v=129e3e1d" defer></script>
-  <script src="my-lists.js?v=129e3e1d" defer></script>
-  <script src="sky.js?v=129e3e1d" defer></script>
-  <script src="cities.js?v=129e3e1d" defer></script>
-  <script src="weather.js?v=129e3e1d" defer></script>
-  <script src="news-rules.js?v=129e3e1d" defer></script>
-  <script src="news.js?v=129e3e1d" defer></script>
-  <script src="dividends.js?v=129e3e1d" defer></script>
-  <script src="money.js?v=129e3e1d" defer></script>
-  <script src="fund-numbers.js?v=129e3e1d" defer></script>
-  <script src="fund.js?v=129e3e1d" defer></script>
-  <script src="lawsuits.js?v=129e3e1d" defer></script>
-  <script src="info.js?v=129e3e1d" defer></script>
+  <link rel="stylesheet" href="style.css?v=bcab2252">
+  <script src="lists.js?v=bcab2252" defer></script>
+  <script src="shared.js?v=bcab2252" defer></script>
+  <script src="search.js?v=bcab2252" defer></script>
+  <script src="my-lists.js?v=bcab2252" defer></script>
+  <script src="sky.js?v=bcab2252" defer></script>
+  <script src="cities.js?v=bcab2252" defer></script>
+  <script src="weather.js?v=bcab2252" defer></script>
+  <script src="news-rules.js?v=bcab2252" defer></script>
+  <script src="news.js?v=bcab2252" defer></script>
+  <script src="dividends.js?v=bcab2252" defer></script>
+  <script src="money.js?v=bcab2252" defer></script>
+  <script src="fund-numbers.js?v=bcab2252" defer></script>
+  <script src="fund.js?v=bcab2252" defer></script>
+  <script src="lawsuits.js?v=bcab2252" defer></script>
+  <script src="info.js?v=bcab2252" defer></script>
 </head>
 
 <body class="details">
@@ -138,6 +138,7 @@
     <p>This site is for information only. It is not financial advice.</p>
     <p>This page loads information from TradingView, Wikipedia and GitHub, which can see which companies are viewed.</p>
     <p>We count which stocks and ETFs are added, without knowing who added them.</p>
+    <p>We count visits with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare</a>, without cookies: which pages are opened, from which country and on what kind of device. We can't see who you are.</p>
     <p>Prices can be delayed. Prices, charts and some stories come from
       <a href="https://www.tradingview.com/">TradingView</a>. Headlines are found by
       <a href="https://www.gdeltproject.org/">the GDELT Project</a> and belong to the news site named under each one.

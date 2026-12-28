@@ -534,3 +534,19 @@ async function checkForNewPage() {
 checkForNewPage().catch(function () {
   // No connection, or the browser doesn't allow it. The page works as it is.
 });
+
+
+// ---------- COUNTING VISITS ----------
+// Cloudflare counts how often each page is opened, from which country and on what kind of
+// device. It uses no cookies and doesn't say who you are. The owner sees the numbers in
+// Cloudflare, under Web Analytics. The code below is not a secret: every visitor's browser gets it.
+// It starts after everything else has loaded, so the page never waits for it.
+window.addEventListener("load", function () {
+  // Not while testing: only on the real website, and not for a browser run by a program.
+  if (location.hostname !== "letmecheck.ca" || navigator.webdriver) return;
+  const counter = make("script");
+  counter.type = "module";
+  counter.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  counter.dataset.cfBeacon = JSON.stringify({ token: "3e538faaa3994b5ca09cd8c321352c25" });
+  document.body.append(counter);
+});
