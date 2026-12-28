@@ -909,6 +909,73 @@ button.plus:hover,
   text-align: center;
 }
 
+/* The price chart, with its own small buttons on the top edge */
+.box.chart-box {
+  display: flex;
+  flex-direction: column;
+  height: 526px;
+}
+
+.chart-box > .chart-buttons {
+  display: flex;
+  gap: 6px 14px;
+  height: auto;
+  padding: 10px 16px 0;
+}
+
+.chart-buttons .choice {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.chart-buttons button {
+  min-width: 36px;
+  min-height: 34px;
+  padding: 4px 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.chart-box > .chart {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.chart > .tradingview-widget-container {
+  height: 100%;
+}
+
+/* On a phone they fill the row, so they are easy to tap. */
+@media (max-width: 599px) {
+  .chart-box > .chart-buttons {
+    gap: 6px;
+    padding: 10px 10px 0;
+  }
+
+  .chart-buttons .choice,
+  .chart-buttons button {
+    flex: 1 1 auto;
+  }
+
+  .chart-buttons button {
+    min-width: 0;
+    padding: 4px min(6px, 1.2vw);
+    font-size: min(13px, 3.3vw);
+  }
+}
+
+@media (max-width: 350px) {
+  .chart-box > .chart-buttons,
+  .chart-buttons .choice {
+    gap: 3px;
+  }
+
+  .chart-buttons button {
+    letter-spacing: -0.02em;
+  }
+}
+
 /* The boxes that Earnings and Dividends open. The company's name can be long, so
    narrower windows get a taller box. */
 .box.quick {
@@ -1186,6 +1253,7 @@ button.plus:hover,
 }
 
 .box > .loading,
+.chart > .loading,
 .card .price > .loading {
   position: absolute;
   inset: 0 0 32px;

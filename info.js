@@ -482,9 +482,9 @@ function showPrice() {
 const periods = {
   "1 day": "1d|1",
   "1 week": "1w|15",
-  "1 month": "1m|30",
-  "3 months": "3m|60",
-  "6 months": "6m|120",
+  "1 month": "1m|60",
+  "3 months": "3m|1D",
+  "6 months": "6m|1D",
   "This year": "ytd|1D",
   "1 year": "12m|1D",
   "5 years": "60m|1W",
@@ -519,14 +519,86 @@ function showPeriods(version) {
 }
 
 function showPriceLine(version, range) {
-  showWidget(priceBox, "symbol-overview", {
-    symbols: [[symbol, convertedSymbol(version) + "|" + range.split("|")[0].toUpperCase()]],
-    dateRanges: [range],
-    hideDateRanges: true,
-    chartType: "area",
-    ...lineColors,
-    scalePosition: "right",
-  }, "Loading prices…");
+  const converted = needsConverting(currencyOf(version));
+  const draw = function () {
+    const settings = {
+      symbols: [[symbol, convertedSymbol(version) + "|" + range.split("|")[0].toUpperCase()]],
+      dateRanges: [range],
+      hideDateRanges: true,
+      chartType: "area",
+      ...lineColors,
+      scalePosition: "right",
+      scaleMode: chartChoice("scale") === "percent" ? "Percentage" : "Normal",
+    };
+    if (!converted && chartChoice("shape") === "candles") {
+      Object.assign(settings, { chartType: "candlesticks" }, candleColors);
+      // One candle for every minute would be too thin to read. The other periods keep the steps
+      // of the line, because other steps give a slightly different change under the name.
+      if (range === "1d|1") settings.dateRanges = ["1d|5"];
+    }
+    if (!converted && chartChoice("shares") === "yes") settings.showVolume = true;
+    showWidget(chart, "symbol-overview", settings, "Loading prices…");
+  };
+  const chart = make("div");
+  chart.className = "chart";
+  priceBox.classList.add("chart-box");
+  priceBox.replaceChildren(chartButtons(converted, draw), chart);
+  draw();
+}
+
+// ---------- THE BUTTONS INSIDE THE CHART ----------
+// What you pick stays picked on the next page, and the next time you visit.
+const candleColors = {
+  upColor: "#3ddc97", borderUpColor: "#3ddc97", wickUpColor: "#3ddc97",
+  downColor: "#ff6b7d", borderDownColor: "#ff6b7d", wickDownColor: "#ff6b7d",
+};
+
+// Each group: its name in the browser's storage, what it is for, and its buttons. A button has
+// the value that is saved, the text on it, and what it does. The first one is where it starts.
+const chartGroups = [
+  ["shape", "How the price is drawn", [["line", "Line", "The closing price as a line"], ["candles", "Candles", "Each candle shows the first, last, highest and lowest price"]]],
+  ["scale", "The numbers on the right", [["price", "$", "Show the price"], ["percent", "%", "Show the change in percent since the start"]]],
+  ["shares", "Shares traded", [["yes", "Shares traded", "Bars at the bottom: how many shares were bought and sold"]]],
+];
+
+function chartChoice(name) {
+  return readSetting("chart-" + name);
+}
+
+function chartButtons(converted, draw) {
+  const row = make("div");
+  row.className = "chart-buttons";
+  for (const [name, label, buttons] of chartGroups) {
+    // A converted price has no exact highs, lows and share counts, so it is always a line.
+    if (converted && name !== "scale") continue;
+    const single = buttons.length === 1; // a button to switch on and off
+    const group = make("div");
+    group.className = "choice";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", label);
+    const show = function () {
+      const now = chartChoice(name) || (single ? "" : buttons[0][0]);
+      [...group.children].forEach(function (button, place) {
+        button.setAttribute("aria-pressed", buttons[place][0] === now);
+      });
+    };
+    for (const [value, text, meaning] of buttons) {
+      const button = make("button", text);
+      button.type = "button";
+      button.title = meaning;
+      if (text.length === 1) button.setAttribute("aria-label", meaning);
+      button.addEventListener("click", function () {
+        if (!single && button.getAttribute("aria-pressed") === "true") return; // already so
+        saveSetting("chart-" + name, single && chartChoice(name) === value ? "" : value);
+        show();
+        draw();
+      });
+      group.append(button);
+    }
+    show();
+    row.append(group);
+  }
+  return row;
 }
 
 // News and company facts need the real exchange, such as "NYSE:B" and not "US:B".
@@ -743,6 +815,7 @@ if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
   showTopicButtons();
   showPlus();
   if (gic) {
+    find("chart-help").remove(); // there is no chart here
     find("dividends-help").replaceChildren(make("strong", "Interest:"), " what a GIC pays you, and typical rates of past years.");
     showName(gic.bank + (isBank ? " GICs" : " GIC"));
     showLogo();
