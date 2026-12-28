@@ -22,6 +22,34 @@ function showName(name) {
 }
 
 
+// Puts the logo in front of the name. logos.js says which logos there are. A fund shows the
+// logo of the company that runs it, and a GIC shows the logo of its bank.
+function showLogo(name) {
+  let tries = [id, otherVersion(id)];
+  if (gic) {
+    const bank = Object.keys(banks).find(function (short) { return gic.bank === short || gic.bank === banks[short]; });
+    tries = ["bank " + bank];
+  }
+  if (isFund) tries = Object.keys(logos).filter(function (one) { return ("fund " + name).startsWith(one + " "); });
+  const key = tries.find(function (one) { return Object.hasOwn(logos, one); });
+  if (!key) return;
+
+  const wide = Math.abs(logos[key]); // how many times wider than tall
+  const picture = make("img");
+  picture.alt = ""; // the name is right beside it
+  const show = function (yes) {
+    find("logo").hidden = !yes;
+    find("report").classList.toggle("has-logo", yes);
+  };
+  picture.addEventListener("error", function () { show(false); });
+  picture.src = "logos/" + key.replace(/[^A-Za-z0-9]+/g, "-") + ".webp";
+  find("report").style.setProperty("--wide", wide);
+  find("logo").classList.toggle("dark", logos[key] < 0); // a white logo needs a dark tile
+  find("logo").replaceChildren(picture);
+  show(true);
+}
+
+
 // ---------- 2. FINDING THE COMPANY ON WIKIPEDIA ----------
 // Asks a website for information and waits for the answer.
 async function ask(start, settings) {
@@ -378,6 +406,7 @@ async function showTopic(name) {
 
 function closeButton() {
   const close = make("button", "Close");
+  close.className = "close";
   close.type = "button";
   close.addEventListener("click", function () {
     showTopic("");
@@ -416,6 +445,7 @@ let priceBox;
 
 function showStockOrFund() {
   showName(knownName() || symbol);
+  showLogo(knownName());
   priceBox = addBox("Price over time");
 
   showNews(); // see news.js
@@ -709,6 +739,7 @@ if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
   if (gic) {
     find("dividends-help").replaceChildren(make("strong", "Interest:"), " what a GIC pays you, and typical rates of past years.");
     showName(gic.bank + (isBank ? " GICs" : " GIC"));
+    showLogo();
     // On a bank's page, the text about the bank sits beside its rate.
     if (isBank) find("boxes").append(find("background"));
     if (isBank) showBank();

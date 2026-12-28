@@ -20,6 +20,7 @@ Visit it at https://letmecheck.ca
 - `dividends.js`: past dividend payments, from official announcements
 - `fund.js` and `fund-numbers.js`: the fee, size, payouts and biggest holdings on the ETF pages, from the fund companies' own pages
 - `lawsuits.js`: lawsuits and investigations, from the companies' official reports
+- `logos.js` and `logos/`: the logos in front of the names on the details pages. The drawings come from Wikimedia Commons (public domain) and Simple Icons (CC0). The logos are trademarks of their companies.
 - `style.css`: the colors and layout
 - `news.js` and `news-rules.js`: the news on the details pages, and which news sites we use
 - `collect-headlines.js`: collects new headlines. GitHub runs it every hour, and it saves them on the branch `headlines`
