@@ -412,7 +412,7 @@ function drawLightning(seconds) {
 
 // ---------- 3. ONE MOMENT AFTER ANOTHER ----------
 let skyClock = 0;
-let lastFrame = 0;
+let lastFrame = 0; // 0 means that this page has not drawn a moving picture yet
 let frameWaiting = 0;
 let slowFrames = 0;
 let countedFrames = 0;
@@ -471,9 +471,10 @@ function dimmed(color) {
   return color.split(", ").map((part, place) => Math.round(part * (1 - topDim) + dark[place] * topDim)).join(", ");
 }
 
-function matchPageColor() {
-  const top = skyColor(skyPicture.height - 1);
-  const bottom = skyColor(0);
+let pageColors = null; // the last two colors, for the next page
+function matchPageColor(colors) {
+  pageColors = colors || [skyColor(skyPicture.height - 1), skyColor(0)];
+  const [top, bottom] = pageColors;
   document.body.style.backgroundColor = "rgb(" + bottom + ")";
   // 99%, because Chrome leaves the bottom of the sky black behind a fully solid top.
   topBox.parentElement.style.backgroundColor = "rgba(" + dimmed(top) + ", 0.99)";
@@ -497,10 +498,13 @@ function nextMoment(now) {
   // Clouds and stars move so slowly that 12 is enough, which keeps devices cool and pages quick.
   const busy = Math.max(sky.rain, sky.snow, sky.storm) > 0.02;
   if (passed < (busy ? 24 : 80)) return;
+  const first = lastFrame === 0;
   lastFrame = now;
-  drawSky(Math.min(passed / 1000, 0.1));
+  drawSky(first ? 0.016 : Math.min(passed / 1000, 0.1));
 
-  // If this device is too slow, draw the clouds with less detail.
+  // If this device is too slow, draw the clouds with less detail. While a page loads,
+  // every device is slow for a moment, so that doesn't count.
+  if (first || !pageLoaded) return;
   countedFrames++;
   if (passed > (busy ? 55 : 115) && passed < 1000) slowFrames++;
   if (countedFrames === 60) {
@@ -520,10 +524,15 @@ function moveSky(yes) {
   if (yes && pageReady) frameWaiting = requestAnimationFrame(nextMoment);
 }
 
-// The sky starts to move after the prices have had time to load, so it doesn't slow them down.
+// On the first page someone opens, the sky starts to move after the prices have had time to
+// load, so it doesn't slow them down. On the next pages it is moving already, so there it
+// goes on right away (see part 4).
 let pageReady = false;
+let pageLoaded = false;
 window.addEventListener("load", function () {
   setTimeout(function () {
+    pageLoaded = true;
+    if (pageReady) return;
     pageReady = true;
     if (skyMoving) moveSky(true);
   }, 1500);
@@ -541,8 +550,66 @@ function showSky(newSky) {
   if (!skyMoving || !pageReady) drawSky(0);
 }
 
+
+// ---------- 4. THE SAME SKY ON THE NEXT PAGE ----------
+// Every page of the website is a new page for the browser, so its sky would start over. To
+// stop that, a page that closes writes down where every raindrop, snowflake, star and cloud
+// is. The next page reads that and goes on from there. It stays in this tab only.
+function saveSky() {
+  if (!pageReady) return; // it never moved here
+  const now = {
+    sky, nextSky, skyClock, cloudTime, detail, stars, rain, flakes, splashes, bolt, flashPlace, nextBolt, pageColors,
+    width: skyWidth, height: skyHeight,
+  };
+  const short = function (key, value) {
+    return typeof value === "number" ? Math.round(value * 10000) / 10000 : value;
+  };
+  try {
+    sessionStorage.setItem("sky", JSON.stringify(now, short));
+  } catch (error) {
+    // The browser doesn't allow saving. Then the next page starts with a new sky.
+  }
+}
+
+function continueSky() {
+  let before;
+  try {
+    before = JSON.parse(sessionStorage.getItem("sky"));
+  } catch (error) {
+    return false;
+  }
+  if (!before) return false;
+  detail = before.detail;
+  fitSky();
+  ({ sky, skyClock, cloudTime, flashPlace, nextBolt } = before);
+  // In a window with another size, for example a turned phone, the drops get new places.
+  if (before.width === skyWidth && Math.abs(before.height - skyHeight) < 150) {
+    ({ stars, rain, flakes, splashes, bolt } = before);
+  }
+  firstSky = false;
+  pageReady = true;
+  lastFrame = 0;
+  // The first picture gets drawn together with the page. Drawing one here too, and measuring
+  // its colors, would only make the change to this page take longer.
+  if (before.pageColors) matchPageColor(before.pageColors);
+  const moves = skyMoving;
+  skyMoving = true;
+  showSky(before.nextSky);
+  skyMoving = moves;
+  return true;
+}
+
 startChip();
 fitSky();
+const skyContinues = continueSky(); // weather.js needs to know this too
+
+window.addEventListener("pagehide", saveSky);
+
+// The Back button can bring back a page exactly as it was. Its sky then goes on from the
+// page you came from as well.
+window.addEventListener("pageshow", function (event) {
+  if (event.persisted && continueSky()) moveSky(skyMoving);
+});
 
 // The top got taller, for example because a company has a long name.
 new ResizeObserver(function () {

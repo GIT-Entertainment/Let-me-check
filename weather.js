@@ -367,8 +367,8 @@ function useMyLocation() {
 // ---------- 4. START ----------
 buildChooser();
 
-// Something to look at until the real weather arrives
-guessSky();
+// Something to look at until the real weather arrives. The sky of the page before is better.
+if (!skyContinues) guessSky();
 moveSky(moving);
 loadWeather();
 
