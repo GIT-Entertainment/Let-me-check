@@ -724,7 +724,12 @@ if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
       showBackground(company);
     }
     // No Wikipedia page? TradingView has a short description too.
-    else if (!gic) showWidget(addBox(isFund ? "About this fund" : "About the company"), "symbol-profile", { symbol: exactSymbol() });
+    else if (!gic) {
+      const about = addBox(isFund ? "About this fund" : "About the company");
+      // Always the third box, under the chart, even if the news was quicker to load.
+      if (boxes.classList.contains("waiting")) boxes.children[1].after(about.parentElement);
+      showWidget(about, "symbol-profile", { symbol: exactSymbol() });
+    }
     showBoxes();
   });
 } else {
