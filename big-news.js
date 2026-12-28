@@ -182,7 +182,7 @@ function bigNews(stories) {
     const newest = group[group.length - 1].time;
     const ranked = group.map(function (story) {
       const place = firstChoice.indexOf(story.site);
-      const like = group.reduce(function (sum, other) { return sum + alike(story, other); }, 0) / group.length;
+      const like = isMarket ? 0 : group.reduce(function (sum, other) { return sum + alike(story, other); }, 0) / group.length;
       return { story: story, points: like + (place === -1 ? 0 : 0.25 - place * 0.008) - (newest - story.time) / 3600000 * 0.02 - (notHere.test(story.title) ? 1 : 0) };
     }).sort(function (a, b) { return b.points - a.points; });
     const lead = ranked[0].story;
