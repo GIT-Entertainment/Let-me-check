@@ -662,9 +662,10 @@ const dividendHistory = {
     ],
   },
   "TSX:REI.UN": {
-    pays: true, money: "CAD", checked: "2026-12-27",
-    source: ["RioCan", "https://www.riocan.com/English/investors/units-and-distributions/distributions/default.aspx"],
+    pays: true, money: "CAD", checked: "2026-12-28",
+    source: ["RioCan", "https://www.businesswire.com/news/home/20261215992171/en/RioCan-Real-Estate-Investment-Trust-Announces-December-2026-Distribution"],
     payments: [
+      ["2027-01-08", 0.0965],
       ["2026-12-07", 0.0965],
       ["2026-11-06", 0.0965],
       ["2026-10-07", 0.0965],
