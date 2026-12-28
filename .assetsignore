@@ -1,0 +1,11 @@
+# Files that are not part of the website, so Cloudflare leaves them out.
+.git
+.github
+.gitignore
+.nojekyll
+.wrangler
+CNAME
+README.md
+counter
+node_modules
+wrangler.jsonc
