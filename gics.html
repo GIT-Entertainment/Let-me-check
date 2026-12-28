@@ -29,18 +29,18 @@
   <!-- The picture on an iPhone's home screen, when someone saves the website there -->
   <link rel="apple-touch-icon" href="phone-icon.png">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=0ae57cac">
-  <script src="lists.js?v=0ae57cac" defer></script>
-  <script src="shared.js?v=0ae57cac" defer></script>
-  <script src="search.js?v=0ae57cac" defer></script>
-  <script src="my-lists.js?v=0ae57cac" defer></script>
-  <script src="search-box.js?v=0ae57cac" defer></script>
-  <script src="suggest.js?v=0ae57cac" defer></script>
-  <script src="sky.js?v=0ae57cac" defer></script>
-  <script src="cities.js?v=0ae57cac" defer></script>
-  <script src="weather.js?v=0ae57cac" defer></script>
-  <script src="market-hours.js?v=0ae57cac" defer></script>
-  <script src="gics.js?v=0ae57cac" defer></script>
+  <link rel="stylesheet" href="style.css?v=1225970f">
+  <script src="lists.js?v=1225970f" defer></script>
+  <script src="shared.js?v=1225970f" defer></script>
+  <script src="search.js?v=1225970f" defer></script>
+  <script src="my-lists.js?v=1225970f" defer></script>
+  <script src="search-box.js?v=1225970f" defer></script>
+  <script src="suggest.js?v=1225970f" defer></script>
+  <script src="sky.js?v=1225970f" defer></script>
+  <script src="cities.js?v=1225970f" defer></script>
+  <script src="weather.js?v=1225970f" defer></script>
+  <script src="market-hours.js?v=1225970f" defer></script>
+  <script src="gics.js?v=1225970f" defer></script>
 </head>
 
 <body class="gics">
@@ -109,6 +109,7 @@
 
     <!-- Two lists, side by side on a wide window. Each has its own Edit button.
          The banks are in lists.js, and gics.js makes the cards. -->
+    <div class="gic-lists">
     <div class="card-groups">
       <section id="starters-cad">
         <div class="group-head">
@@ -179,6 +180,7 @@
       </section>
     </div>
     <p class="hint">We check the rates every day. A bank can change its rate at any time, so look at the bank's page before you decide.</p>
+    </div>
 
     <!-- Average rates. gics.js gets them from the Bank of Canada. -->
     <section>

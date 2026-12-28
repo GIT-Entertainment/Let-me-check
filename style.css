@@ -1287,7 +1287,8 @@ button.plus:hover,
   font-size: 14px;
 }
 
-#scroll-note:empty {
+#scroll-note:empty,
+#hidden-note:empty {
   display: none;
 }
 
@@ -1570,7 +1571,6 @@ form button {
    such as Lawsuits, look the same. */
 #category-buttons {
   gap: 6px;
-  margin: 14px 0;
 }
 
 #category-buttons button {
@@ -2233,6 +2233,62 @@ footer {
   font-size: 14px;
 }
 
+/* Stocks, ETFs and GICs are made of separate boxes: the search with its filters, the
+   categories, and the watch list. The big panel around them is not drawn. */
+.page:has(> .tools) {
+  padding: 0;
+  border: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.tools,
+.categories,
+.categories + section,
+.gics main > *,
+.tools ~ footer {
+  margin: 0 0 14px;
+  padding: 14px 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background-color: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+}
+
+/* Above the other boxes, so the matches of the search can cover them */
+.tools {
+  position: relative;
+  z-index: 3;
+}
+
+/* The matches in Edit, and those of the bank box, can cover the box below. */
+.categories + section,
+.gics main > * {
+  position: relative;
+  z-index: 1;
+}
+
+.gics main > .gic-lists {
+  z-index: 2;
+}
+
+/* The box already leaves room around its words. */
+.gics main > section > h2 {
+  margin-top: 0;
+}
+
+.categories + section > :last-child,
+.gics main > * > :last-child,
+.tools ~ footer > :last-child {
+  margin-bottom: 0;
+}
+
+.card-groups {
+  margin-top: 0;
+}
+
 footer p {
   margin: 0 0 12px;
   break-inside: avoid;
@@ -2280,38 +2336,15 @@ footer a {
     margin-right: 5px;
   }
 
-  /* The list pages are separate boxes on a phone: the search with its filters,
-     the categories, and your watch list. */
-  .page:has(> .tools) {
-    padding: 0;
-    border: 0;
-    background: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-
+  /* The boxes of the list pages: smaller spaces on a phone */
   .tools,
   .categories,
   .categories + section,
-  .tools ~ main:not(:has(.categories)),
+  .gics main > *,
   .tools ~ footer {
-    margin: 0 0 10px;
+    margin-bottom: 10px;
     padding: 14px;
-    border: 1px solid var(--line);
     border-radius: 16px;
-    background-color: var(--glass);
-    -webkit-backdrop-filter: blur(24px) saturate(1.4);
-    backdrop-filter: blur(24px) saturate(1.4);
-  }
-
-  /* Above the other boxes, so the matches of the search can cover them */
-  .tools {
-    position: relative;
-    z-index: 3;
-  }
-
-  .card-groups {
-    margin-top: 0;
   }
 
   .list-head {
@@ -2632,7 +2665,7 @@ html:has(.no-top) {
 }
 
 /* Blurred glass would keep the strip inside its own box. */
-.typing-sideways :is(.tools, main, section):has(.strip) {
+.typing-sideways :is(.tools, main, section, .gic-lists):has(.strip) {
   position: relative;
   z-index: 6;
   -webkit-backdrop-filter: none;
