@@ -776,33 +776,31 @@ button.plus:hover,
   }
 }
 
-/* Tablets and small windows: the filter and the switch get a row of their own. On the
-   GICs page they are shorter, so they fit beside the search box. */
+/* The search box has the same size and the same place on Stocks, ETFs and GICs, so it stays
+   still when you go from one to the other. For that, the page's name and the filters beside
+   it always take the same room, however long they are. On a phone the box has its own row. */
+@media (min-width: 801px) {
+  .tools h1 {
+    flex: 0 0 108px; /* "Stocks" is the longest */
+  }
+
+  .controls {
+    flex: 0 0 840px; /* room for the filters of Stocks, the longest */
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1600px) {
+  .controls {
+    flex-basis: 880px;
+  }
+}
+
+/* Tablets and small windows: the filters get a row of their own. */
 @media (min-width: 801px) and (max-width: 1270px) {
-  body:not(.gics) .controls {
+  .controls {
     order: 1;
     flex-basis: 100%;
-    justify-content: space-between;
-  }
-}
-
-@media (min-width: 801px) and (max-width: 1279px) and (min-height: 501px) {
-  .gics .controls {
-    flex: 1 1 auto;
-    justify-content: space-between;
-  }
-}
-
-/* On the GICs page the search box is above the Canadian half, and the filters are above
-   the American half. */
-@media (min-width: 1280px) {
-  .gics .tools {
-    column-gap: 16px;
-  }
-
-  .gics .controls {
-    flex: 0 0 calc(50% - 8px);
-    justify-content: space-between;
   }
 }
 
