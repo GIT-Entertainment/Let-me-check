@@ -3058,6 +3058,19 @@ footer a {
   }
 }
 
+/* On most phones the small top has no room for the four words and the question mark. So the
+   question mark slides away while the menu moves up, and comes back at the top of the page. */
+@media (max-width: 439px) {
+  .top nav {
+    right: calc((var(--corner-width, 120px) - 32px) * var(--q));
+  }
+
+  .corner .intro:not([open]) {
+    opacity: calc(1 - 3 * var(--p));
+    transform: translateY(calc(-60px * var(--p)));
+  }
+}
+
 /* The narrowest phones: a slightly smaller name, so it stays on one line. */
 @media (max-width: 370px) {
   .corner .intro summary {
@@ -3076,6 +3089,10 @@ footer a {
     padding-right: 2px;
     padding-left: 2px;
     font-size: calc(16px - 2px * var(--p));
+  }
+
+  nav a {
+    font-stretch: 104%;
   }
 
   .site-name {
@@ -3100,6 +3117,189 @@ footer a {
   #new-exchange {
     width: 170px;
   }
+}
+
+/* ---------- THE NEWS PAGE ---------- */
+/* The page is exactly as tall as the window, and only the news inside it scrolls.
+   dvh is the height that is really in sight on a phone, without the browser's own bars. */
+.news-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  padding-bottom: 0;
+}
+
+.news-page .page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.news-page main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.news-box {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  margin-bottom: 14px;
+  padding: 14px 0 0 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background-color: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+}
+
+#news-rule {
+  margin: 0;
+}
+
+.news-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 14px;
+  margin-right: 24px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.news-head h2,
+.news-head p {
+  margin: 0;
+}
+
+.news-scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding-right: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain; /* at the end of the news, the page still doesn't move */
+}
+
+.news-scroll:focus-visible {
+  outline-offset: -3px;
+}
+
+.news-scroll h3 {
+  margin: 18px 0 0;
+  font-size: 18px;
+}
+
+.news-scroll .headlines a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.news-scroll .headlines a:hover {
+  text-decoration: underline;
+}
+
+.news-scroll .headlines .story {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.news-scroll .headlines small a {
+  font-weight: 400;
+  color: var(--accent);
+}
+
+/* On a computer, who else reports it is on the right half. */
+@media (min-width: 1001px) {
+  .news-scroll .headlines li {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+
+  .news-scroll .headlines li > :only-child {
+    grid-column: 1 / -1;
+  }
+
+  .news-scroll .headlines .also {
+    align-self: center;
+    margin: 0;
+  }
+}
+
+.news-scroll footer {
+  margin-top: 18px;
+  padding-bottom: 14px;
+}
+
+/* Shows when there is something new and you are reading further down */
+#show-newer {
+  position: sticky;
+  z-index: 1;
+  top: 10px;
+  display: block;
+  margin: 10px auto -54px;
+  border-color: var(--accent);
+  color: var(--on-accent);
+  background-color: var(--accent);
+}
+
+#show-newer[hidden] {
+  display: none;
+}
+
+@media (max-width: 800px), (max-width: 1000px) and (max-height: 500px) {
+  .news-box {
+    margin-bottom: 10px;
+    padding: 12px 0 0 14px;
+    border-radius: 16px;
+  }
+
+  .news-head {
+    margin-right: 14px;
+  }
+
+  .news-scroll {
+    padding-right: 14px;
+  }
+
+  .news-scroll .headlines .story {
+    font-size: 17px;
+  }
+
+  .news-page .page {
+    padding: 0;
+  }
+
+  .news-page #find-form {
+    flex-basis: 100%;
+  }
+}
+
+/* A low window, such as a phone held sideways: the small top, and more room for the news */
+@media (max-height: 560px) {
+  .news-page {
+    padding-top: 57px;
+  }
+
+  .news-page .tools {
+    flex-wrap: nowrap;
+    padding: 8px 14px;
+  }
+
+  #news-rule {
+    display: none;
+  }
+}
+
+.news-page.no-top {
+  padding-top: 0;
 }
 
 /* An iPhone zooms in when you tap a box whose text is smaller than 16px, and it does not

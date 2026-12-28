@@ -1,6 +1,6 @@
 // This file shows the latest news on the page of one stock, ETF or GIC.
 // Headlines come from three places:
-//   1. The headlines we collect every hour from the news sites in news-rules.js.
+//   1. The headlines we collect several times an hour from the news sites in news-rules.js.
 //      They are found by GDELT, a free project that reads news sites all over the world.
 //   2. TradingView's own stories.
 //   3. The Bank of Canada's announcements, for GICs.

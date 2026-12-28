@@ -347,12 +347,15 @@ function worthAfter(gic, years) {
 const pageTop = document.querySelector(".top");
 const report = pageTop.querySelector(".report"); // only on the details pages
 const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+// The News page doesn't scroll, so in a low window, such as a phone held sideways, its top is always small.
+const lowNewsPage = matchMedia("(max-height: 560px)");
 let shrinkBy = 85; // how many pixels shorter the small top is
 let smallTop = 57; // how tall the small top is
 let measuredFor = "";
 
 function moveTop() {
   let part = Math.min(1, Math.max(0, window.scrollY / shrinkBy));
+  if (lowNewsPage.matches && document.body.classList.contains("news-page")) part = 1;
   if (lessMotion.matches) part = Math.floor(part); // for people who asked for no movement
   pageTop.style.setProperty("--p", part.toFixed(3));
 }
@@ -386,6 +389,7 @@ function measureIfNew() {
 
 window.addEventListener("scroll", moveTop, { passive: true });
 window.addEventListener("resize", measureIfNew);
+lowNewsPage.addEventListener?.("change", measureTop);
 if (report) {
   const watch = new ResizeObserver(measureIfNew);
   watch.observe(report);
@@ -421,7 +425,7 @@ function isSideways() {
 
 // Every other box, such as Amount: sideways the top would cover it, so the top waits too.
 document.addEventListener("focusin", function (event) {
-  const box = event.target.closest("main input:not([type=date]), main select");
+  const box = event.target.closest("main input:not([type=date]), main select, .news-page .tools input");
   document.body.classList.toggle("no-top", Boolean(box) && matchMedia("(pointer: coarse)").matches && isSideways());
 });
 document.addEventListener("focusout", function (event) {

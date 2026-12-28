@@ -1,16 +1,20 @@
-// The headline collector. GitHub runs it every hour (see .github/workflows/news.yml).
+// The headline collector. GitHub runs it several times an hour (see .github/workflows/news.yml).
 // It is not part of any page. It reads GDELT's new files, keeps the headlines that
 // match our stocks, ETFs and GICs, and saves them for the details pages.
+// For the News page it saves two more files: the important stories, and all headlines for the search.
 // To run it by hand: node collect-headlines.js a-folder
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const zlib = require("zlib");
+const { worldSites, countsAsNews, tidyTitle, bigNews } = require("./big-news.js");
 
 const folder = process.argv[2];
 const mostDays = Number(process.argv[3]) || 30; // how far back the first run looks
 const keepDays = 45;      // older headlines are thrown away
 const mostStories = 15;   // for each company or topic
+const notTopics = ["big-news.json", "news-search.json"]; // the files of the News page
+const newsPageDays = 3;   // how far back the News page goes
 const source = "https://storage.googleapis.com/data.gdeltproject.org/gdeltv2/";
 const quarter = 15 * 60 * 1000; // GDELT makes one file every 15 minutes
 
@@ -82,7 +86,7 @@ async function readFile(time) {
         // Most lines are from other sites. Looking at their first part only saves time.
         const parts = data.toString("utf8", start, Math.min(end, start + 1500)).split("\t", 5);
         const from = site.siteOf(parts[3] || "");
-        if (!Object.hasOwn(site.newsSites, from) || !/^https?:\/\//.test(parts[4])) continue;
+        if (!(Object.hasOwn(site.newsSites, from) || Object.hasOwn(worldSites, from)) || !/^https?:\/\//.test(parts[4])) continue;
         const line = data.toString("utf8", start, end);
         const title = line.match(/<PAGE_TITLE>(.*?)<\/PAGE_TITLE>/);
         if (!title) continue;
@@ -106,13 +110,56 @@ function load(file) {
   }
 }
 
+// ---------- THE NEWS PAGE ----------
+// All headlines of the last days, made small: [title, link, number of the site, minutes since 1970].
+function loadPool() {
+  const saved = load("news-search");
+  if (!saved) return null;
+  return saved.stories.map(function ([title, link, number, minutes]) {
+    return { title: title, link: link, site: saved.sites[number][0], date: new Date(minutes * 60000).toISOString() };
+  });
+}
+
+function saveNewsPage(stories, time, newest) {
+  const nameOf = function (address) { return worldSites[address] || site.newsSites[address]; };
+  const oldest = new Date(new Date(newest).getTime() - newsPageDays * 86400000).toISOString();
+  const seen = new Set();
+  const pool = stories.filter(function (story) {
+    const name = nameOf(story.site);
+    const key = name + " " + tidyTitle(story.title).toLowerCase();
+    if (!name || !countsAsNews(name) || site.asianSites.includes(story.site)) return false;
+    if (story.date < oldest || seen.has(story.link) || seen.has(key)) return false;
+    seen.add(story.link);
+    seen.add(key);
+    return true;
+  }).sort(function (a, b) { return b.date.localeCompare(a.date); });
+
+  const events = bigNews(pool.map(function (story) { return { ...story, name: nameOf(story.site) }; }));
+  // Too few headlines means that something went wrong. Then the last good files stay.
+  if (pool.length < 200 || events.length < 3) {
+    console.log("News page kept as it was: only " + pool.length + " headlines and " + events.length + " important stories");
+    return;
+  }
+  const sites = [...new Set(pool.map(function (story) { return story.site; }))];
+  const save = function (file, what) { fs.writeFileSync(path.join(folder, file + ".json"), JSON.stringify(what)); };
+  save("news-search", {
+    sites: sites.map(function (address) { return [address, nameOf(address)]; }),
+    stories: pool.map(function (story) { return [tidyTitle(story.title), story.link, sites.indexOf(story.site), Math.round(new Date(story.date) / 60000)]; }),
+  });
+  save("big-news", { time: time, newest: newest, sites: new Set(sites.map(nameOf)).size, stories: events });
+  console.log("News page: " + events.length + " important stories from " + pool.length + " headlines");
+}
+
 async function run() {
   fs.mkdirSync(folder, { recursive: true });
   const now = Date.now();
   const newest = Math.floor(now / quarter) * quarter;
   const last = load("updated");
   // Look back one extra hour each time, because some files arrive late.
-  const first = Math.max(newest - mostDays * 86400000, last ? new Date(last.newest).getTime() - 3600000 : 0);
+  const pool = loadPool();
+  const first = Math.min(
+    Math.max(newest - mostDays * 86400000, last ? new Date(last.newest).getTime() - 3600000 : 0),
+    pool ? newest : newest - newsPageDays * 86400000); // the first time, the News page needs all its days
   const times = [];
   for (let time = first; time <= newest; time += quarter) times.push(time);
 
@@ -138,6 +185,7 @@ async function run() {
     for (const word of search.firstWords) byWord.set(word, [...(byWord.get(word) || []), search]);
   }
   for (const story of stories) {
+    if (!Object.hasOwn(site.newsSites, story.site)) continue; // only for the News page
     const asian = site.asianSites.includes(story.site);
     const possible = new Set(wordsOf(story.title).flatMap(function (word) { return byWord.get(word) || []; }));
     for (const search of possible) {
@@ -147,13 +195,14 @@ async function run() {
   }
 
   const oldest = new Date(now - keepDays * 86400000).toISOString();
-  const names = new Set([...Object.keys(matches), ...fs.readdirSync(folder).filter(function (file) { return /^[a-z]+-.*\.json$/.test(file); }).map(function (file) { return file.slice(0, -5); })]);
+  const names = new Set([...Object.keys(matches), ...fs.readdirSync(folder).filter(function (file) { return /^[a-z]+-.*\.json$/.test(file) && !notTopics.includes(file); }).map(function (file) { return file.slice(0, -5); })]);
   for (const name of names) {
     const all = [...(load(name) || []), ...(matches[name] || [])].filter(function (story) { return story.date > oldest; });
     const place = path.join(folder, name + ".json");
     if (all.length > 0) fs.writeFileSync(place, JSON.stringify(site.bestStories(all, mostStories)));
     else fs.rmSync(place, { force: true });
   }
+  saveNewsPage([...stories, ...(pool || [])], new Date(now).toISOString(), new Date(newestRead).toISOString());
   fs.writeFileSync(path.join(folder, "updated.json"), JSON.stringify({ time: new Date(now).toISOString(), newest: new Date(newestRead).toISOString() }));
   console.log(read + " files read, " + stories.length + " headlines, " + names.size + " companies and topics saved");
 }

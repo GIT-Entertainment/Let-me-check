@@ -4,8 +4,9 @@ Pre-investment reports: plain-language background on stocks, ETFs and GICs, for 
 
 Visit it at https://letmecheck.ca
 
-- `index.html`, `etfs.html`, `gics.html`: the three main pages
+- `index.html`, `etfs.html`, `gics.html`: the three pages with lists
 - `info.html`: the page for one stock, ETF or GIC
+- `news.html` and `latest-news.js`: the News page, with its search
 - `404.html`: the page people see when an address does not exist
 - `share-picture.png`, `phone-icon.png`: the picture that shows when someone shares a link, and the icon on an iPhone
 - `lists.js`: the starting lists. This is the easiest file to edit.
@@ -24,7 +25,8 @@ Visit it at https://letmecheck.ca
 - `logos.js` and `logos/`: the logos in front of the names on the details pages. The drawings come from Wikimedia Commons (public domain) and Simple Icons (CC0). The logos are trademarks of their companies.
 - `style.css`: the colors and layout
 - `news.js` and `news-rules.js`: the news on the details pages, and which news sites we use
-- `collect-headlines.js`: collects new headlines. GitHub runs it every hour, and it saves them on the branch `headlines`
+- `collect-headlines.js`: collects new headlines. GitHub runs it several times an hour, and it saves them on the branch `headlines`
+- `big-news.js`: decides which stories are important enough for the News page, by counting how many news companies report them
 - `weather.js` and `sky.js`: the weather and the moving sky
 - `cities.js` and `world-cities.json`: the cities people can choose in the weather menu
 
