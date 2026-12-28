@@ -30,25 +30,29 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all the pages look. -->
-  <link rel="stylesheet" href="style.css?v=8696ed8f">
-  <script src="lists.js?v=8696ed8f" defer></script>
-  <script src="shared.js?v=8696ed8f" defer></script>
-  <script src="search.js?v=8696ed8f" defer></script>
-  <script src="my-lists.js?v=8696ed8f" defer></script>
-  <script src="sky.js?v=8696ed8f" defer></script>
-  <script src="cities.js?v=8696ed8f" defer></script>
-  <script src="weather.js?v=8696ed8f" defer></script>
-  <script src="news-rules.js?v=8696ed8f" defer></script>
-  <script src="news.js?v=8696ed8f" defer></script>
-  <script src="dividends.js?v=8696ed8f" defer></script>
-  <script src="money.js?v=8696ed8f" defer></script>
-  <script src="fund-numbers.js?v=8696ed8f" defer></script>
-  <script src="fund.js?v=8696ed8f" defer></script>
-  <script src="lawsuits.js?v=8696ed8f" defer></script>
-  <script src="ratios.js?v=8696ed8f" defer></script>
-  <script src="logos.js?v=8696ed8f" defer></script>
+  <link rel="stylesheet" href="style.css?v=09711a18">
+  <script src="lists.js?v=09711a18" defer></script>
+  <script src="shared.js?v=09711a18" defer></script>
+  <script src="search.js?v=09711a18" defer></script>
+  <script src="my-lists.js?v=09711a18" defer></script>
+  <script src="sky.js?v=09711a18" defer></script>
+  <script src="cities.js?v=09711a18" defer></script>
+  <script src="weather.js?v=09711a18" defer></script>
+  <script src="news-rules.js?v=09711a18" defer></script>
+  <script src="news.js?v=09711a18" defer></script>
+  <script src="money.js?v=09711a18" defer></script>
+  <script src="fund-numbers.js?v=09711a18" defer></script>
+  <script src="fund.js?v=09711a18" defer></script>
+  <script src="ratios.js?v=09711a18" defer></script>
+  <script src="logos.js?v=09711a18" defer></script>
+  <!-- The two longest lists only load when someone opens Dividends or Lawsuits. A template does
+       nothing by itself: loadLater in info.js takes the address from it. -->
+  <template id="later">
+    <script src="dividends.js?v=09711a18"></script>
+    <script src="lawsuits.js?v=09711a18"></script>
+  </template>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="info.js?v=8696ed8f" defer blocking="render"></script>
+  <script src="info.js?v=09711a18" defer blocking="render"></script>
 </head>
 
 <body class="details">
