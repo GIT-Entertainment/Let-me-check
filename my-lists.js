@@ -132,6 +132,7 @@ function addItem(item, stock) {
     title = listName + " is full";
     text = result.category + " has " + maximum + " already. Remove one there first, then add " + item.name.replace(/\.$/, "") + ".";
   }
+  if (result.answer === "added") countAdded(result.stock);
   if (result.answer === "added" && item.type === pageKind) {
     finishChange(""); // tracker.js saves the open list and draws the page again
     showNewest();
@@ -144,6 +145,33 @@ function addItem(item, stock) {
   }
   showPopup(title, text, item.type === pageKind ? null : { type: item.type, category: result.category });
 }
+
+// Counting what is added: this tells the website's owner which stocks and ETFs are added
+// most, so those get dividends and lawsuit summaries first. Only the symbols are sent, never
+// who you are. The program that counts them is in the folder "counter".
+// Nothing is sent until you leave the page, and the page never waits for an answer.
+const counterAddress = "https://letmecheck-counter.letmecheck.workers.dev/";
+const toCount = new Set();
+
+function countAdded(stock) {
+  // Not while testing: only on the real website, and not for a browser run by a program.
+  if (location.hostname === "letmecheck.ca" && !navigator.webdriver) toCount.add(stock);
+}
+
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState !== "hidden" || toCount.size === 0) return;
+  try {
+    // This browser remembers what it sent, so adding the same one again doesn't count twice.
+    const counted = JSON.parse(localStorage.getItem("counted")) || [];
+    const fresh = [...toCount].filter(function (stock) { return !counted.includes(stock); }).slice(0, 20);
+    toCount.clear();
+    if (fresh.length > 0 && navigator.sendBeacon(counterAddress, JSON.stringify(fresh))) {
+      localStorage.setItem("counted", JSON.stringify([...counted, ...fresh]));
+    }
+  } catch (error) {
+    // Then it isn't counted. Your list works the same.
+  }
+});
 
 
 // ---------- 4. YOUR LISTS OF GICS ----------
