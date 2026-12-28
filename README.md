@@ -12,7 +12,7 @@ Visit it at https://letmecheck.ca
 - `companies.json` and `funds.json`: what the search box can find. Names people use come from Wikidata, and every symbol was checked against TradingView on December 26, 2026.
 - `search.js` and `search-box.js`: the searching, and the search box on the three main pages
 - `my-lists.js`: a visitor's own lists of stocks, ETFs and GICs: reading, saving and adding, and the plus button
-- `wrangler.jsonc`, `_headers`, `_redirects` and `.assetsignore`: settings for running the website on Cloudflare. GitHub Pages doesn't use them.
+- `wrangler.jsonc`, `_headers`, `_redirects` and `.assetsignore`: settings for running the website on Cloudflare. GitHub Pages doesn't use them. Cloudflare keeps a test copy at https://letmecheck-website.letmecheck.workers.dev, and updates it after every change here.
 - `counter/`: the small program on Cloudflare that counts which stocks and ETFs are added, without knowing who added them
 - `suggest.js`: the list of matches under a box while someone types, in the Edit part and for bank names
 - `market-hours.js`: the line that says if the stock markets are open, with their holidays. The cards also use it for their night look and after-hours prices. Add Toronto's new holidays every December.
