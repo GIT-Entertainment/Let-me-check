@@ -1,0 +1,12 @@
+// Settings for running the website on Cloudflare. GitHub Pages doesn't use this file.
+{
+  "name": "letmecheck-website",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./", // every file here is part of the website, except those in .assetsignore
+    "html_handling": "none", // keeps addresses as they are, such as /etfs.html
+    "not_found_handling": "404-page"
+  }
+}

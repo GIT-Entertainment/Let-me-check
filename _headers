@@ -1,0 +1,20 @@
+# Extra instructions Cloudflare sends with the files. GitHub Pages doesn't use this file.
+
+# No other website may show this one inside its own page, and browsers never guess file types.
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cache-Control: public, max-age=600
+
+# These have a code at the end that changes with the file, so browsers may keep them for a week.
+/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+/style.css
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+# The test copy must not show up in search engines next to the real website.
+https://letmecheck-website.letmecheck.workers.dev/*
+  X-Robots-Tag: noindex
