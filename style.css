@@ -791,13 +791,22 @@ button.plus:hover,
 
   .controls {
     flex: 0 0 calc(50% - 8px);
-    justify-content: space-between;
+    column-gap: 14px;
   }
+}
+
+/* On every screen the buttons grow until they fill their row, so the gaps stay small. */
+.controls .choice,
+.controls .choice button {
+  flex: 1 1 auto;
 }
 
 /* A small laptop: smaller buttons, so they fit in their half. */
 @media (min-width: 1340px) and (max-width: 1459px) {
-  .controls,
+  .controls {
+    column-gap: 10px;
+  }
+
   .controls .choice {
     column-gap: 5px;
   }
@@ -2247,11 +2256,6 @@ footer a {
     gap: 6px;
   }
 
-  /* The filters fill their rows, so both rows end level with the search box. */
-  .controls .choice,
-  .controls .choice button {
-    flex: 1 1 auto;
-  }
 
   .periods button {
     padding: 5px 0;
