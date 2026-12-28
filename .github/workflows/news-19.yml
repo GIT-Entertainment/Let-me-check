@@ -1,0 +1,13 @@
+# Runs news.yml once more every hour, 19 minutes past the hour, so the news stays fresh.
+name: Collect headlines at 19
+
+on:
+  schedule:
+    - cron: "19 * * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    uses: ./.github/workflows/news.yml

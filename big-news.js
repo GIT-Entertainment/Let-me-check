@@ -51,7 +51,7 @@ function countsAsNews(name) {
 // ---------- 2. WHAT MATTERS TO SOMEONE WHO SAVES OR INVESTS ----------
 const aboutMoney = /\b(?:stocks?|stock markets?|markets?|shares|equities|nasdaq|dow|s&p|tsx|wall street|bay street|futures|bonds?|yields?|treasury|treasuries|fed|federal reserve|central banks?|bank of (?:canada|england|japan)|ecb|interest rates?|rate (?:cuts?|hikes?)|mortgages?|inflation|recession|econom(?:y|ic|ies)|gdp|jobless|unemployment|jobs report|tariffs?|trade (?:war|deal|talks|pact|agreement)|sanctions?|oil|crude|opec|pipelines?|natural gas|gas prices|gold|silver|copper|uranium|bitcoin|crypto(?:currency)?|u\.?s\.? dollar|loonie|yen|yuan|euro|currency|debt|deficit|budget|tax(?:es)?|shutdown|merger|takeover|acquires?|acquisition|ipo|bankruptcy|layoffs?|chips?|semiconductors?|chipmakers?|export (?:controls?|curbs?|bill)|nvidia|openai|anthropic|tesla|spacex|apple|google|microsoft|amazon|antitrust|earnings|billion|trillion|retail sales|housing market|home prices)\b/i;
 const aboutWorld = /\b(?:war|attacks?|airstrikes?|strikes?|missiles?|drones?|invasion|invades?|troops|military|ceasefire|truce|peace (?:deal|talks|plan)|nuclear|coup|president|prime minister|elections?|vot(?:e|es|ing)|parliament|congress|senate|lawmakers|white house|trump|putin|xi jinping|zelensky|zelenskyy|carney|netanyahu|nato|united nations|g7|g20|supreme court|martial law|state of emergency|evacuat\w+|pandemic|outbreak|epidemic|ebola|earthquake|tsunami|hurricane|cyberattacks?|cyber attacks?|power outage|blackout|airspace|strait|canal|embargo|blockade|ban|bans|minister|hezbollah|hamas|iran|israel|ukraine|russia|china|taiwan)\b/i;
-const notHere = /\b(?:box office|films?|movies?|actor|actress|singer|rapper|concert|celebrit\w+|album|oscars?|grammys?|netflix series|nfl|nba|nhl|mlb|premier league|world juniors|playoffs?|quarterback|touchdown|coach|goalie|football|soccer|cricket|tennis|golf|recipes?|horoscope|quiz|crossword|podcast|obituar\w+|in pictures|photos|year in review|best of|gift guide|travel guide|weather forecast|snowfall|stabbing|stabbed|murder(?:ed)?|homicide|sexual\w*|kidnapp\w+|crash(?:es)? (?:leaves|kills)|collision|new year's eve|christmas|dementia|travel|recap|predictions|readers|tips|loved ones|what to watch)\b/i;
+const notHere = /\b(?:box office|films?|movies?|actor|actress|singer|rapper|concert|celebrit\w+|album|oscars?|grammys?|netflix series|nfl|nba|nhl|mlb|premier league|world juniors|playoffs?|quarterback|touchdown|coach|goalie|football|soccer|cricket|tennis|golf|recipes?|horoscope|quiz|crossword|podcast|obituar\w+|in pictures|photos|year in review|best of|gift guide|travel guide|weather forecast|snowfall|stabbing|stabbed|murder(?:ed)?|homicide|sexual\w*|kidnapp\w+|crash(?:es)? (?:leaves|kills)|collision|new year's eve|christmas|dementia|travel|recap|predictions|readers|tips|ways to|how to|things to|breakout|buy points?|analysts like|top dogs|stocks to|loved ones|what to watch)\b/i;
 
 
 // ---------- 3. PUTTING HEADLINES ABOUT ONE EVENT TOGETHER ----------
@@ -132,6 +132,29 @@ function joinSameStory(groups, alike) {
   }
 }
 
+// What the whole stock market did today is always important here, but every site words it
+// differently ("Stock futures sink", "Dow falls", "Stocks slide"). So these headlines have their
+// own rule: the same direction within 12 hours is one story. News about one company or one kind
+// of company, such as "Chip stocks fall", doesn't fit this pattern.
+const theMarket = "^(?:[^:]{0,40}: )?(?:(?:us|u\\.s\\.|canadian|canada's|american|north american|global|world) )?" +
+  "(?:stocks?(?: futures| markets?| indexes)?|shares|futures|equities|wall street|bay street|markets|dow(?: jones)?(?: futures)?|s&p 500(?: futures)?|nasdaq(?: futures)?|tsx|s&p/tsx(?: composite)?) (?:[\\w']+ )?";
+const marketDown = new RegExp(theMarket + "(?:falls?|fell|slips?|slipped|sinks?|sank|slides?|slid|drops?|dropped|declines?|tumbles?|tumbled|plunges?|plunged|lower|down|retreats?|loses?|lost)\\b", "i");
+const marketUp = new RegExp(theMarket + "(?:rises?|rose|gains?|gained|climbs?|climbed|jumps?|jumped|rall(?:y|ies|ied)|surges?|surged|higher|up|advances?|rebounds?|soars?|soared|records?)\\b", "i");
+
+function marketGroups(stories) {
+  const groups = [];
+  for (const pattern of [marketDown, marketUp]) {
+    let group = [];
+    for (const story of stories) {
+      if (!pattern.test(story.title)) continue;
+      if (group.length > 0 && story.time - group[0].time > 12 * 3600000) group = [];
+      if (group.length === 0) groups.push(group);
+      group.push(story);
+    }
+  }
+  return groups;
+}
+
 // Gives back the important events, the newest first.
 // "stories" are { title, link, site, name, date }, from the last three days. News about money
 // needs three companies, other serious news four, and anything else eight.
@@ -147,10 +170,12 @@ function bigNews(stories) {
     return true;
   }).sort(function (a, b) { return a.time - b.time; });
 
-  const { groups, alike } = groupEvents(usable);
+  const aboutMarket = marketGroups(usable);
+  const { groups, alike } = groupEvents(usable.filter(function (story) { return !aboutMarket.flat().includes(story); }));
   joinSameStory(groups, alike);
   const events = [];
-  for (const group of groups) {
+  for (const group of [...aboutMarket, ...groups]) {
+    const isMarket = aboutMarket.includes(group);
     const ownersOf = function (list) { return new Set(list.map(function (story) { return story.owner; })).size; };
     if (ownersOf(group) < 2) continue;
     // The headline we show: one that is much like the others, from a site high on our list, and not old.
@@ -158,15 +183,15 @@ function bigNews(stories) {
     const ranked = group.map(function (story) {
       const place = firstChoice.indexOf(story.site);
       const like = group.reduce(function (sum, other) { return sum + alike(story, other); }, 0) / group.length;
-      return { story: story, points: like + (place === -1 ? 0 : 0.25 - place * 0.008) - (newest - story.time) / 3600000 * 0.02 };
+      return { story: story, points: like + (place === -1 ? 0 : 0.25 - place * 0.008) - (newest - story.time) / 3600000 * 0.02 - (notHere.test(story.title) ? 1 : 0) };
     }).sort(function (a, b) { return b.points - a.points; });
     const lead = ranked[0].story;
     // Only sites whose headline is clearly about the same thing are counted.
-    const same = ranked.map(function (one) { return one.story; }).filter(function (story) { return story === lead || alike(story, lead) >= 0.25; });
+    const same = ranked.map(function (one) { return one.story; }).filter(function (story) { return story === lead || isMarket || alike(story, lead) >= 0.25; });
     const sites = ownersOf(same);
     const about = function (pattern) { return same.filter(function (story) { return pattern.test(story.title); }).length >= same.length / 2; };
-    if (about(notHere) || notHere.test(lead.title)) continue;
-    const needed = about(aboutMoney) && aboutMoney.test(lead.title) ? 3 : about(aboutWorld) ? 4 : 8;
+    if (!isMarket && (about(notHere) || notHere.test(lead.title))) continue;
+    const needed = isMarket || about(aboutMoney) && aboutMoney.test(lead.title) ? 3 : about(aboutWorld) ? 4 : 8;
     if (sites < needed) continue;
     const others = [];
     for (const story of same) {

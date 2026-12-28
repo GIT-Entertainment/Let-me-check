@@ -1,13 +1,16 @@
-# Asks GitHub to collect fresh headlines every 15 minutes. GitHub is often late, so it can be less often.
+# Tells GitHub to collect fresh headlines. GitHub starts one schedule only about once an hour, also when
+# it asks for more. So there are four, each once an hour: this one, and news-19.yml, news-34.yml and
+# news-49.yml, which run this same file at another minute.
 # It saves them on a separate branch called "headlines", never on the website's own files.
 name: Collect headlines
 
 on:
   schedule:
-    - cron: "4,19,34,49 * * * *" # a few minutes after each new file of GDELT
+    - cron: "4 * * * *" # 4 minutes past every hour, just after a new file of GDELT
   push: # also right away when the rules or the collector change
     branches: [main]
     paths: [news-rules.js, big-news.js, collect-headlines.js, .github/workflows/news.yml]
+  workflow_call: # lets the three other files use this one
   workflow_dispatch: # adds a "Run workflow" button on the Actions page
 
 permissions:
