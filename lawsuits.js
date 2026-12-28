@@ -1901,6 +1901,85 @@ const officialLawsuits = {
         "The FDIC wants more fees for 2022. Capital One disagrees and has sued. This could cost about $150 million."],
     ],
   },
+  "NYSE:SYK": {
+    filed: "2026-10-30", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/310764/000031076426000061/syk-20260930.htm",
+    opening: "The legal note in Stryker's report names no single case. It says it is part of legal actions and claims from its normal business, for example about products, patents and employment, and that costs for product cases could be different from what it expects today.",
+    cases: [],
+  },
+  "NASDAQ:NBIS": {
+    filed: "2026-04-30", through: "2025-12-31",
+    yearly: true,
+    report: "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm",
+    opening: "The legal note in Nebius Group's yearly report names no single case. It says some proceedings are about contracts, and that it does not expect them to seriously harm its finances. It has set aside $3.3 million for them.",
+    cases: [],
+  },
+  "NYSE:NU": {
+    filed: "2026-04-08", through: "2025-12-31",
+    yearly: true,
+    report: "https://www.sec.gov/Archives/edgar/data/1691493/000129281426002166/nuform20f_2025.htm",
+    opening: "The legal note in Nu's yearly report names no single case. It says the claims against it are mostly about its credit cards in normal business. It had set aside about $31 million for them, for tax matters and for employment claims.",
+    cases: [],
+  },
+  "NYSE:BMY": {
+    filed: "2026-10-29", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/14272/000001427226000024/bmy-20260930.htm",
+    opening: "These are the main cases in Bristol Myers Squibb's report. It says it does not expect any of them to seriously harm its finances as a whole.",
+    cases: [
+      ["Celgene purchase: payment to former shareholders, from 2021", "Open, trial set for January 2028",
+        "The case says Bristol Myers Squibb was too slow in getting the cancer treatment Breyanzi approved, and so avoided paying up to $6.4 billion. A court dismissed it in 2024, but an appeal court brought it back in August 2026. The company disputes this."],
+      ["Copies of its drugs", "Open, many cases",
+        "Other drug makers want to sell versions of Eliquis, Camzyos and Opdivo before the patents end. In Europe, Eliquis cases ran in about 22 countries, with different results."],
+      ["Revlimid and Thalomid prices, from 2014", "Partly settled, still open",
+        "Buyers say Celgene kept cheaper versions of these cancer drugs off the market. In September 2026 a judge let an important part go ahead."],
+      ["Plavix in Texas, from November 2025", "Open",
+        "Texas says the company and Sanofi did not sell and describe this heart drug fairly. The company has also sued Texas over the case."],
+      ["Discounts for hospitals (340B)", "One lost, one open",
+        "The company sued the US government over how these discounts are paid, and lost on appeal in July 2026. Arkansas sued the company about them in the same month."],
+    ],
+  },
+  "NASDAQ:DASH": {
+    filed: "2026-10-30", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000070/dash-20260930.htm",
+    opening: "The legal note in DoorDash's report names one dispute. It says government offices also check other topics, for example workers' pay, privacy and sales taxes, and that it does not expect these matters to seriously harm the company.",
+    cases: [
+      ["Payroll taxes in California, from 2023", "Open",
+        "California says DoorDash owes payroll taxes, because it sees the delivery workers as employees. DoorDash says they are independent contractors and will appeal. The report does not give the amount."],
+    ],
+  },
+  "NYSE:TSM": {
+    filed: "2026-04-16", through: "2025-12-31",
+    yearly: true,
+    report: "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+    opening: "The legal note in TSMC's yearly report names one case.",
+    cases: [
+      ["Marlin patents, from February 2025", "Open",
+        "Longitude Licensing and Marlin Semiconductor say TSMC and its customers use five of their US patents. The US trade commission is looking into it, and a case in Texas waits for the result. TSMC says it can't estimate a cost."],
+    ],
+  },
+  "NYSE:BABA": {
+    filed: "2026-05-20", through: "2026-03-31",
+    yearly: true,
+    report: "https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/baba-20260331.htm",
+    opening: "The legal note in Alibaba's yearly report names one open case. It says no other legal proceeding is likely to have an important effect on the company.",
+    cases: [
+      ["AliExpress and EU rules, from March 2024", "Open",
+        "The European Commission said in June 2025, as a first finding, that AliExpress does not do enough against illegal products on its site. Alibaba says it can't estimate the cost or when it will end."],
+    ],
+  },
+  "NYSE:RBLX": {
+    filed: "2026-10-29", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1315098/000162828026068253/rblx-20260930.htm",
+    opening: "Roblox says it will defend itself, and that it can't estimate the total cost.",
+    cases: [
+      ["US states on child safety, from 2025", "Open, some settled",
+        "Ten states, and two counties in California, have sued. Most say Roblox does not protect children well enough, or misled people about safety. Courts have let parts of several cases go ahead. Roblox settled with six other states, and set aside $140 million in the first nine months of 2026."],
+      ["US consumer regulator, October 2026", "Ongoing",
+        "The FTC, Pennsylvania and Utah told Roblox that they may bring claims under laws on consumers and children's privacy."],
+      ["Gambling with Robux, from 2023", "Open",
+        "Parents say children used Robux to gamble on websites run by others. The court dismissed part of the claims, and the rest goes on. Roblox denies responsibility."],
+    ],
+  },
 };
 
 // After this many days a newer report is probably out.
