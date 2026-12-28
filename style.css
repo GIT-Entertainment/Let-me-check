@@ -749,8 +749,9 @@ button.plus:hover,
   color: var(--quiet);
 }
 
-/* On the GICs page the buttons are clear without the words in front. */
-.gics .choice span {
+/* The buttons are clear without the words in front, and this way they fit in half the page.
+   Screen readers still read those words. */
+.controls .choice span {
   display: none;
 }
 
@@ -776,37 +777,42 @@ button.plus:hover,
   }
 }
 
-/* The search box has the same size and the same place on Stocks, ETFs and GICs, so it stays
-   still when you go from one to the other. For that, the page's name and the filters beside
-   it always take the same room, however long they are. On a phone the box has its own row. */
+/* The search box ends at the middle of the page, like My Watch List under it, and the filters
+   fill the right half. The page's name always takes the same room, so the search box has the
+   same size and place on Stocks, ETFs and GICs. On a phone the box has its own row. */
 @media (min-width: 801px) {
+  .tools {
+    column-gap: 16px;
+  }
+
   .tools h1 {
     flex: 0 0 108px; /* "Stocks" is the longest */
   }
 
   .controls {
-    flex: 0 0 840px; /* room for the filters of Stocks, the longest */
+    flex: 0 0 calc(50% - 8px);
     justify-content: space-between;
   }
 }
 
-@media (min-width: 1600px) {
-  .controls {
-    flex-basis: 880px;
+/* A small laptop: smaller buttons, so they fit in their half. */
+@media (min-width: 1340px) and (max-width: 1459px) {
+  .controls,
+  .controls .choice {
+    column-gap: 5px;
+  }
+
+  .controls .choice button {
+    padding: 5px 6px;
+    font-size: 12px;
   }
 }
 
 /* Tablets and small windows: the filters get a row of their own. */
-@media (min-width: 801px) and (max-width: 1270px) {
+@media (min-width: 801px) and (max-width: 1339px) {
   .controls {
     order: 1;
     flex-basis: 100%;
-  }
-}
-
-@media (min-width: 801px) and (max-width: 900px) and (min-height: 501px) {
-  .choice span {
-    display: none;
   }
 }
 
@@ -2346,13 +2352,6 @@ footer a {
 
   #topic-buttons {
     gap: 6px;
-  }
-
-  /* "All, Toronto, New York" and "Original currency, CAD, USD" are clear without
-     the words in front, and each then fits on one line. */
-  .choice[aria-label="Sold in"] span,
-  .choice[aria-label^="Show all"] span {
-    display: none;
   }
 
   .tools {
