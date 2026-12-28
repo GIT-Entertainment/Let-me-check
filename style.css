@@ -1417,16 +1417,15 @@ button.plus:hover,
   }
 }
 
-@media (min-width: 1001px) {
+@media (min-width: 700px) {
   .card-groups .card > p {
     min-height: 42px;
   }
 }
 
-/* The note about American GICs needs two lines here, so both notes keep that room. */
-@media (min-width: 1001px) and (max-width: 1279px) {
-  .card-groups section > .hint {
-    min-height: 42px;
+@media (min-width: 700px) and (max-width: 799px) {
+  .card-groups .card > p {
+    min-height: 63px; /* three lines */
   }
 }
 
@@ -1460,8 +1459,9 @@ button.plus:hover,
   color: var(--accent);
 }
 
-/* On a computer the Canadian and American lists sit side by side. Each half has 3 cards in
-   a row, or 2 in a smaller window. */
+/* On a computer the Canadian and American lists sit side by side. In a
+   smaller window they go under each other. Both ways each list has 3 cards in a row, so
+   the first 3 fill the row. */
 .card-groups {
   display: grid;
   margin-top: 14px;
@@ -1476,24 +1476,20 @@ button.plus:hover,
   margin: 8px 0 10px;
 }
 
-@media (min-width: 1001px) {
-  .card-groups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .card-groups .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1400px) {
+@media (min-width: 700px) {
   .card-groups .cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
+@media (min-width: 1430px) {
+  .card-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* In narrow cards the button and the link need less room. */
-@media (min-width: 1001px) and (max-width: 1599px) {
+@media (min-width: 700px) and (max-width: 819px), (min-width: 1430px) and (max-width: 1599px) {
   .card-groups .card {
     padding-right: 12px;
     padding-left: 12px;
