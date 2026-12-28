@@ -4,7 +4,9 @@
 //
 // What it saves: the day, the symbol and a total, such as "2026-12-28, NYSE:KO, 12".
 // It never saves who added something, where they are, or which symbols came together.
-// It also counts visits: only the day and a total, such as "2026-12-28, 12".
+// It also counts visits, and how many came from phones, tablets and computers. The first time
+// a browser visits, it is also counted as a new device. Only totals for each day are saved,
+// such as "2026-12-28, 12 visits, 7 on phones, 2 new phones".
 //
 // This file is a copy for reading. Changing it here does not change the running program:
 // it has to be put on Cloudflare again. See README.md in this folder.
@@ -76,13 +78,22 @@ async function count(symbols, visitor, env) {
 }
 
 // One more visit today, in Toronto time. Search engines and other programs that say what
-// they are don't count.
-async function countVisit(visitor, browser, env) {
+// they are don't count. "message" is "visit", or with the kind of device, such as "visit phone",
+// or for the first visit of a device "visit phone new".
+const visitMessage = /^"visit(?: (phone|tablet|computer)( new)?)?"$/;
+
+async function countVisit(message, visitor, browser, env) {
   if (/bot|crawl|spider|headless|lighthouse|preview/i.test(browser)) return;
   if (!(await env.MESSAGES.limit({ key: visitor })).success) return;
   const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(new Date());
+  // All the numbers of one day are in one line, so one visit is one change in the database.
+  const [, kind, isNew] = message.match(visitMessage);
+  const columns = ["total"];
+  if (kind) columns.push(kind);
+  if (isNew) columns.push("new_" + kind);
   await env.DB.prepare(
-    "INSERT INTO visits (day, total) VALUES (?, 1) ON CONFLICT (day) DO UPDATE SET total = total + 1").bind(day).run();
+    "INSERT INTO visits (day, " + columns.join(", ") + ") VALUES (?" + ", 1".repeat(columns.length) + ") ON CONFLICT (day) DO UPDATE SET " +
+    columns.map(function (column) { return column + " = " + column + " + 1"; }).join(", ")).bind(day).run();
 }
 
 export default {
@@ -95,9 +106,9 @@ export default {
     // The counting goes on after the answer is sent. If it fails, one count is missed and
     // nobody notices.
     const visitor = request.headers.get("CF-Connecting-IP") || "";
-    if (text === '"visit"') {
+    if (visitMessage.test(text)) {
       const browser = request.headers.get("User-Agent") || "bot"; // every real browser says its name
-      context.waitUntil(countVisit(visitor, browser, env).catch(function () {}));
+      context.waitUntil(countVisit(text, visitor, browser, env).catch(function () {}));
       return done;
     }
     const symbols = readSymbols(text);
