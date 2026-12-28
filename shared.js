@@ -537,6 +537,33 @@ checkForNewPage().catch(function () {
 
 
 // ---------- COUNTING VISITS ----------
+// Coming here after being away for 30 minutes or more is one visit, also when the tab was still
+// open. Moving between pages or refreshing is not a new visit. Only the word "visit" is sent,
+// to the small program in the folder "counter". The time you were last here stays in your browser.
+const counterAddress = "https://letmecheck-counter.letmecheck.workers.dev/"; // my-lists.js uses it too
+const newVisitAfter = 30 * 60 * 1000;
+
+// A browser that keeps nothing only counts someone who comes from somewhere else.
+let lastHere = document.referrer.startsWith(location.origin) ? Date.now() : 0;
+
+function noteVisit() {
+  // Not while testing: only on the real website, and not for a browser run by a program.
+  if (location.hostname !== "letmecheck.ca" || navigator.webdriver) return;
+  try {
+    lastHere = Number(localStorage.getItem("last-here"));
+    localStorage.setItem("last-here", Date.now());
+  } catch (error) {
+    // Then lastHere above is used.
+  }
+  // A page that a browser loads early, before you open it, waits until you see it.
+  if (document.visibilityState === "visible" && Date.now() - lastHere >= newVisitAfter) {
+    navigator.sendBeacon(counterAddress, '"visit"');
+  }
+  lastHere = Date.now();
+}
+if (document.visibilityState === "visible") noteVisit();
+document.addEventListener("visibilitychange", noteVisit); // leaving saves the time, coming back checks it
+
 // Cloudflare counts how often each page is opened, from which country and on what kind of
 // device. It uses no cookies and doesn't say who you are. The owner sees the numbers in
 // Cloudflare, under Web Analytics. The code below is not a secret: every visitor's browser gets it.

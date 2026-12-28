@@ -4,6 +4,7 @@
 //
 // What it saves: the day, the symbol and a total, such as "2026-12-28, NYSE:KO, 12".
 // It never saves who added something, where they are, or which symbols came together.
+// It also counts visits: only the day and a total, such as "2026-12-28, 12".
 //
 // This file is a copy for reading. Changing it here does not change the running program:
 // it has to be put on Cloudflare again. See README.md in this folder.
@@ -74,17 +75,33 @@ async function count(symbols, visitor, env) {
   await env.DB.batch(good.map(function (symbol) { return add.bind(day, symbol); }));
 }
 
+// One more visit today, in Toronto time. Search engines and other programs that say what
+// they are don't count.
+async function countVisit(visitor, browser, env) {
+  if (/bot|crawl|spider|headless|lighthouse|preview/i.test(browser)) return;
+  if (!(await env.MESSAGES.limit({ key: visitor })).success) return;
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(new Date());
+  await env.DB.prepare(
+    "INSERT INTO visits (day, total) VALUES (?, 1) ON CONFLICT (day) DO UPDATE SET total = total + 1").bind(day).run();
+}
+
 export default {
   async fetch(request, env, context) {
     // Every answer is the same empty one, so it tells a stranger nothing.
     const done = new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
     if (request.method !== "POST" || request.headers.get("Origin") !== website) return done;
     if (Number(request.headers.get("Content-Length")) > 1000) return done; // far too long to be ours
-    const symbols = readSymbols(await request.text());
-    if (symbols.length === 0) return done;
+    const text = await request.text();
     // The counting goes on after the answer is sent. If it fails, one count is missed and
     // nobody notices.
     const visitor = request.headers.get("CF-Connecting-IP") || "";
+    if (text === '"visit"') {
+      const browser = request.headers.get("User-Agent") || "bot"; // every real browser says its name
+      context.waitUntil(countVisit(visitor, browser, env).catch(function () {}));
+      return done;
+    }
+    const symbols = readSymbols(text);
+    if (symbols.length === 0) return done;
     context.waitUntil(count(symbols, visitor, env).catch(function () {}));
     return done;
   },

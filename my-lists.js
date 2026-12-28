@@ -150,7 +150,6 @@ function addItem(item, stock) {
 // most, so those get dividends and lawsuit summaries first. Only the symbols are sent, never
 // who you are. The program that counts them is in the folder "counter".
 // Nothing is sent until you leave the page, and the page never waits for an answer.
-const counterAddress = "https://letmecheck-counter.letmecheck.workers.dev/";
 const toCount = new Set();
 
 function countAdded(stock) {
