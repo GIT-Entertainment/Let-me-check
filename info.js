@@ -528,6 +528,7 @@ function showPriceLine(version, range) {
       chartType: "area",
       ...lineColors,
       scalePosition: "right",
+      valuesTracking: "1", // a line down from the pointer, with the price and date beside it
       scaleMode: chartChoice("scale") === "percent" ? "Percentage" : "Normal",
     };
     if (!converted && chartChoice("shape") === "candles") {
