@@ -2098,6 +2098,102 @@ const officialLawsuits = {
         "China's market regulator is looking into sales by large makers of memory chips. SK hynix says it can't predict the result."],
     ],
   },
+  "NYSE:G": {
+    filed: "2026-11-06", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1398659/000139865926000019/g-20260930.htm",
+    opening: "The legal note in Genpact's report names no single case. It says it does not expect the claims against it to seriously harm the company. Tax authorities in India ask for about $92 million, including interest, for deals made in 2015, and Genpact is appealing.",
+    cases: [],
+  },
+  "NYSE:H": {
+    filed: "2026-10-29", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1468174/000146817426000034/h-20260930.htm",
+    opening: "The legal note in Hyatt's report names no single case. It says most claims are about lawsuits and taxes, and that it does not expect them to have an important effect on its finances.",
+    cases: [],
+  },
+  "NASDAQ:FAST": {
+    filed: "2026-10-19", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/815556/000081555626000049/fast-20260930.htm",
+    opening: "Fastenal says in its report that no lawsuit is likely to have an important effect on its finances.",
+    cases: [],
+  },
+  "NYSE:FDX": {
+    filed: "2026-10-28", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000131/fdx-20260930.htm",
+    cases: [
+      ["Refunds of US import taxes, 2026", "Open",
+        "The US Supreme Court cancelled some import taxes in February 2026. FedEx sued the US government to get its money back. Customers filed 14 class actions against FedEx to get refunds too, and 13 of them were joined into one case. FedEx says the effect could be important, but it can't estimate it."],
+      ["Drivers and working hours", "Open",
+        "Some lawsuits say FedEx should count as the employer of drivers who work for its service providers. Others are about unpaid hours and missed breaks. FedEx does not expect an important effect."],
+    ],
+  },
+  "NYSE:ABT": {
+    filed: "2026-11-04", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1800/000162828026070154/abt-20260930.htm",
+    cases: [
+      ["Formula for premature babies", "Partly settled",
+        "Families say Abbott's cow's milk products caused a serious bowel illness in premature babies, and that Abbott did not warn well enough. One jury ordered it to pay $495 million. In 2026 Abbott set aside about $670 million to settle that case and the claims for about 2,000 more babies, without admitting fault. It won other cases, and some are on appeal."],
+      ["How it made baby formula, US government", "Settled",
+        "The US government and several states joined a claim about Abbott's formula factory. Abbott agreed in September 2026 to pay about $385 million, without a finding of fault."],
+    ],
+  },
+  "NYSE:NEM": {
+    filed: "2026-10-22", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1164727/000116472726000043/nem-20260930.htm",
+    cases: [
+      ["People living near the Cadia mine, Australia, February 2026", "Open",
+        "Landowners say dust and fluids from the mine polluted their land, water and air. Newmont says it will defend itself."],
+      ["Holt mine royalty, Canada, from 2021", "Open",
+        "A company owned by Royal Gold says it is owed $350 million in royalties. A court refused in 2024 to end the case early."],
+      ["Investors in the US, from January 2025", "Decided for Newmont",
+        "Shareholders said Newmont misled them about its production and costs in 2024. The court dismissed the case, with a final judgment in September 2026. Related cases by shareholders against its leaders are still open."],
+      ["Australian tax", "On appeal",
+        "The tax office says Newmont owes about $85 million for a change it made in 2011. A court decided for Newmont in August 2026, and the tax office appealed."],
+      ["Sale of a mine in Mexico, from June 2022", "Open",
+        "The buyer's owner, Equinox, asks for about $114 million under a tax agreement from the 2017 sale of the Los Filos mine. Newmont disputes it."],
+    ],
+  },
+  "NYSE:MCK": {
+    filed: "2026-11-04", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/927653/000092765326000281/mck-20260930.htm",
+    cases: [
+      ["Opioids, US", "Mostly settled, some open",
+        "States, cities and others say McKesson did not do enough to stop too many opioid painkillers from being sold. It and two other companies settled with almost all states for up to $7.9 billion in payments until 2038, without admitting fault. Hundreds of cases by hospitals, insurers and individuals remain. McKesson had about $5.2 billion set aside in September 2026."],
+      ["Opioids, Canada", "Trial set for February 2028",
+        "Provinces, towns and an Indigenous group sued. A trial in British Columbia is planned for February 22, 2028."],
+      ["Stolen health information, from September 2026", "Open",
+        "People say McKesson did not protect their health information well enough before a cyber attack."],
+      ["Medical records software", "Dismissed by a court",
+        "A person said McKesson made false statements to the US government about its software from 2010 to 2012. The court dismissed the case on September 30, 2026."],
+    ],
+  },
+  "NASDAQ:VRTX": {
+    filed: "2026-11-03", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/875320/000087532026000291/vrtx-20260930.htm",
+    cases: [
+      ["Royalty Pharma, October 2025", "In private arbitration",
+        "Royalty Pharma says Vertex must pay it about 8% of the sales of its cystic fibrosis medicine Alyftrek. Vertex says the rate is 4%. Arbitration means a decision outside court."],
+    ],
+  },
+  "NASDAQ:AAL": {
+    filed: "2026-10-22", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/6201/000000620126000065/aal-20260930.htm",
+    cases: [
+      ["Partnership with JetBlue, from December 2022", "Open",
+        "Passengers say American and JetBlue broke competition law by working together in the northeast of the US. One remaining plaintiff asked in July 2026 to turn it into a class action for people who bought flights to or from Boston between April 2021 and July 2023. American says the case has no merit, but that the result could be important."],
+    ],
+  },
+  "TSX:NA": {
+    filed: "2026-12-04", through: "2026-10-31",
+    yearly: true,
+    report: "https://www.nbc.ca/content/dam/bnc/a-propos-de-nous/relations-investisseurs/assemblee-annuelle/2026/annual-report-2026.pdf",
+    opening: "National Bank says these claims could affect its results in one period, but would not seriously harm its finances.",
+    cases: [
+      ["Taxes on Canadian dividends, 2012 to 2020", "In court",
+        "The Canada Revenue Agency asks for about $1.2 billion in extra tax and interest. National Bank appealed to the Tax Court of Canada in October 2023, and says its tax position was right."],
+      ["Fees for refused payments, Quebec, from January 2019", "Open",
+        "This class action says that the fees several banks charge when an account does not have enough money are illegal under Quebec's consumer law. Customers want the fees back."],
+    ],
+  },
 };
 
 // After this many days a newer report is probably out.
