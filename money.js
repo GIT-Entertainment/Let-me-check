@@ -410,7 +410,7 @@ function rateHistory(american, product) {
     box.setAttribute("role", "region");
     box.setAttribute("aria-label", "Typical rates of past years");
     box.after(sizeButton(box, "years", function () { box.scrollTop = 0; }));
-    endWithWords(box, right);
+    endWithWords(box, right, from);
     from.append("From the ", american ? "FDIC, through " : "",
       (american ? outsideLink("the Federal Reserve Bank of St. Louis", "https://fred.stlouisfed.org/series/NDR12MCD") :
         outsideLink("Bank of Canada", "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/posted-interest-rates-offered-by-chartered-banks/")).querySelector("a"),
@@ -447,7 +447,7 @@ function rateHistory(american, product) {
 
 // Side by side on a computer, the table ends level with the last line on the right. It shows
 // as many whole years as fit there, and the rows share the room that is left.
-function endWithWords(box, right) {
+function endWithWords(box, right, from) {
   const rows = box.querySelectorAll("tr").length;
   const strip = 44; // the All years button
   const smallest = 42; // the least height for a row
@@ -455,6 +455,9 @@ function endWithWords(box, right) {
     if (box.classList.contains("expanded")) return;
     const sideBySide = matchMedia("(min-width: 1000px)").matches;
     box.classList.toggle("level", sideBySide);
+    // Where the rates come from: right under the table on a phone, under both parts on a computer.
+    if (sideBySide) right.parentElement.after(from);
+    else box.parentElement.append(from);
     if (!sideBySide) return;
     const room = right.lastElementChild.getBoundingClientRect().bottom - box.getBoundingClientRect().top;
     const allFit = rows * smallest + 2 <= room; // 2 for the lines around the table

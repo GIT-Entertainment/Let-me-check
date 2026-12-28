@@ -832,7 +832,7 @@ button.plus:hover,
 
 /* On a computer they share the line with the heading, so the chart stays level with the
    box beside it. The heading sets the height of the line. */
-@media (min-width: 1360px) {
+@media (min-width: 801px) and (min-height: 501px), (min-width: 1001px) {
   .with-periods {
     position: relative;
   }
@@ -842,6 +842,18 @@ button.plus:hover,
     top: -4px;
     right: 0;
     margin: 0;
+  }
+}
+
+/* Smaller buttons in a smaller window, so they still fit beside the heading */
+@media (min-width: 801px) and (max-width: 1359px) and (min-height: 501px), (min-width: 1001px) and (max-width: 1359px) {
+  .with-periods .periods {
+    gap: 3px;
+  }
+
+  .with-periods .periods button {
+    padding-inline: 6px;
+    font-size: 13px;
   }
 }
 
@@ -1282,6 +1294,8 @@ button.plus:hover,
 }
 
 .hint.market-notes p {
+  text-align: center;
+  text-wrap: balance; /* no single word alone on the last line */
   margin: 0;
 }
 
@@ -1526,6 +1540,14 @@ button.plus:hover,
   flex-grow: 1;
 }
 
+/* On a tablet or in a small window, two columns are too narrow for the chart and the news,
+   so everything goes under each other. */
+@media (max-width: 1199px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Buttons and form fields */
 button,
 input,
@@ -1611,6 +1633,69 @@ form button {
 @media (min-width: 1700px) {
   #category-buttons button {
     padding: 8px 4px;
+  }
+}
+
+/* The categories don't fit in one row of every window. An empty line (::before, and ::after
+   for a third row) then starts a new row early, so all rows have about as many buttons and
+   the last row is never one giant button. */
+@media (min-width: 1100px) and (max-width: 1699px) {
+  /* Stocks: 7 and 6 */
+  #category-buttons:has(> :nth-child(13)) {
+    row-gap: 3px; /* counts twice, above and under the empty line: 6px like between the buttons */
+  }
+
+  #category-buttons:has(> :nth-child(13))::before {
+    content: "";
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  #category-buttons:has(> :nth-child(13)) > :nth-child(n + 8) {
+    order: 2;
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1099px) and (min-height: 501px) {
+  /* Stocks: 5, 4 and 4 */
+  #category-buttons:has(> :nth-child(13)) {
+    row-gap: 3px;
+  }
+
+  #category-buttons:has(> :nth-child(13))::before,
+  #category-buttons:has(> :nth-child(13))::after {
+    content: "";
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  #category-buttons:has(> :nth-child(13))::after {
+    order: 3;
+  }
+
+  #category-buttons:has(> :nth-child(13)) > :nth-child(n + 6) {
+    order: 2;
+  }
+
+  #category-buttons:has(> :nth-child(13)) > :nth-child(n + 10) {
+    order: 4;
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1259px) and (min-height: 501px) {
+  /* ETFs: 5 and 4 */
+  #category-buttons:not(:has(> :nth-child(13))) {
+    row-gap: 3px;
+  }
+
+  #category-buttons:not(:has(> :nth-child(13)))::before {
+    content: "";
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  #category-buttons:not(:has(> :nth-child(13))) > :nth-child(n + 6) {
+    order: 2;
   }
 }
 
@@ -2011,8 +2096,8 @@ form label {
   font-size: 20px;
 }
 
-/* On a phone, a bank's rate comes before the text about the bank. */
-@media (max-width: 800px), (max-width: 1000px) and (max-height: 500px) {
+/* When everything is under each other, a bank's rate comes before the text about the bank. */
+@media (max-width: 1199px) {
   #boxes .background {
     order: 1;
   }
@@ -2498,6 +2583,10 @@ footer a {
     gap: 2px 16px;
   }
 
+  .hint.market-notes p {
+    text-align: left;
+  }
+
   /* Two rows of categories that slide sideways, and run to the edge of the
      box so you can see there are more. Nothing else on the page slides. */
   #category-buttons {
@@ -2675,9 +2764,6 @@ footer a {
     padding: 14px 16px;
   }
 
-  .columns {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* The tables under "Fund numbers". Long names go to a second line. */

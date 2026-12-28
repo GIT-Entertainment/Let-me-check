@@ -9,8 +9,8 @@
 // ---------- 1. WHAT THIS PAGE'S NEWS IS ABOUT ----------
 // What each TradingView feed is called on the page.
 const storyNames = {
-  "SP:SPX": "the US stock market", "NASDAQ:NDX": "the Nasdaq", "BITSTAMP:BTCUSD": "Bitcoin",
-  "TVC:SILVER": "silver", "TVC:GOLD": "gold", "TVC:USOIL": "oil",
+  "SP:SPX": "US stock market", "NASDAQ:NDX": "Nasdaq", "BITSTAMP:BTCUSD": "Bitcoin",
+  "TVC:SILVER": "Silver", "TVC:GOLD": "Gold", "TVC:USOIL": "Oil",
 };
 
 // TradingView has no stories, or only very old ones, for most companies.
@@ -190,7 +190,7 @@ async function showNews() {
   places.append(list);
 
   if (plan.story) {
-    const box = addBox("TradingView stories about " + (storyNames[plan.story] || knownName() || symbol));
+    const box = addBox((storyNames[plan.story] || knownName() || symbol) + " stories");
     showWidget(box, "timeline", { feedMode: "symbol", symbol: plan.story, displayMode: "regular" });
   }
 }

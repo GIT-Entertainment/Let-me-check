@@ -571,7 +571,8 @@ function tidyFact(lines, places) {
 function showBackground(company) {
   const box = find("background");
   const title = isFund ? "Who runs this fund" : gic ? "About the bank" : "What this company does";
-  const parts = [make("h2", title)];
+  const story = make("div");
+  const quickFacts = make("div");
 
   // Real paragraphs of the introduction, which ends at the first heading.
   const intro = [];
@@ -579,7 +580,7 @@ function showBackground(company) {
     if (!part.matches("p")) break;
     if (!part.closest("table") && tidy(part.textContent)) intro.push(withoutPronunciation(tidy(part.textContent)));
   }
-  for (const text of intro.slice(0, isFund || gic ? 1 : 2)) parts.push(make("p", text));
+  for (const text of intro.slice(0, isFund || gic ? 1 : 2)) story.append(make("p", text));
 
   const facts = [
     ["Started", /^founded$/i],
@@ -594,9 +595,14 @@ function showBackground(company) {
     item.append(make("strong", label + ": "), tidyFact(lines, label === "Head office"));
     list.append(item);
   }
-  if (list.hasChildNodes()) parts.push(list);
-  parts.push(outsideLink("Read more on Wikipedia", company.link));
-  box.replaceChildren(...parts);
+  if (list.hasChildNodes()) quickFacts.append(list);
+  quickFacts.append(outsideLink("Read more on Wikipedia", company.link));
+  // On a computer the facts sit beside the text, like the two parts of an opened section.
+  // A bank's text is already beside its rate, so there they stay under each other.
+  const both = make("div");
+  if (!isBank) both.className = "side-by-side";
+  both.append(story, quickFacts);
+  box.replaceChildren(make("h2", title), both);
   box.hidden = false;
 }
 
