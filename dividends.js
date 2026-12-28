@@ -2229,4 +2229,119 @@ const dividendHistory = {
     source: ["CoreWeave", "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm"],
     payments: [],
   },
+  "NYSE:BE": {
+    pays: false, checked: "2026-12-28",
+    source: ["Bloom Energy", "https://www.sec.gov/Archives/edgar/data/1664703/000162828026006516/be-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:NFLX": {
+    pays: false, checked: "2026-12-28",
+    source: ["Netflix", "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:APP": {
+    pays: false, checked: "2026-12-28",
+    source: ["AppLovin", "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000010/app-20251231.htm"],
+    payments: [],
+  },
+  "NYSE:ANET": {
+    pays: false, checked: "2026-12-28",
+    source: ["Arista", "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm"],
+    payments: [],
+  },
+  "NYSE:SNOW": {
+    pays: false, checked: "2026-12-28",
+    source: ["Snowflake", "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm"],
+    payments: [],
+  },
+  "NASDAQ:HOOD": {
+    pays: false, checked: "2026-12-28",
+    source: ["Robinhood", "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000023/hood-20251231.htm"],
+    payments: [],
+  },
+  "NYSE:NOW": {
+    pays: false, checked: "2026-12-28",
+    source: ["ServiceNow", "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:DDOG": {
+    pays: false, checked: "2026-12-28",
+    source: ["Datadog", "https://www.sec.gov/Archives/edgar/data/1561550/000162828026008819/ddog-20251231.htm"],
+    payments: [],
+  },
+  "NYSE:MOD": {
+    pays: false, checked: "2026-12-28",
+    source: ["Modine", "https://www.sec.gov/Archives/edgar/data/67347/000110465926066795/mod-20260331x10k.htm"],
+    note: "Modine paid no dividend in its last two fiscal years, and plans none for the next one.",
+    payments: [],
+  },
+  "NASDAQ:SMCI": {
+    pays: false, checked: "2026-12-28",
+    source: ["Super Micro", "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/smci-20260630.htm"],
+    note: "This is for the common share. Super Micro also has preferred shares, which do pay a dividend.",
+    payments: [],
+  },
+  "NASDAQ:COIN": {
+    pays: false, checked: "2026-12-28",
+    source: ["Coinbase", "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:ALAB": {
+    pays: false, checked: "2026-12-28",
+    source: ["Astera Labs", "https://www.sec.gov/Archives/edgar/data/1736297/000173629726000010/alab-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:ISRG": {
+    pays: false, checked: "2026-12-28",
+    source: ["Intuitive Surgical", "https://www.sec.gov/Archives/edgar/data/1035267/000103526726000010/isrg-20251231.htm"],
+    payments: [],
+  },
+  "NYSE:RBLX": {
+    pays: false, checked: "2026-12-28",
+    source: ["Roblox", "https://www.sec.gov/Archives/edgar/data/1315098/000131509826000024/rblx-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:MELI": {
+    pays: false, checked: "2026-12-28",
+    source: ["MercadoLibre", "https://www.sec.gov/Archives/edgar/data/1099590/000109959026000006/meli-20251231.htm"],
+    note: "MercadoLibre stopped its dividend at the start of 2018.",
+    payments: [],
+  },
+  "NYSE:CIEN": {
+    pays: false, checked: "2026-12-28",
+    source: ["Ciena", "https://www.sec.gov/Archives/edgar/data/936395/000162828026078523/cien-20261031.htm"],
+    payments: [],
+  },
+  "NYSE:NU": {
+    pays: false, checked: "2026-12-28",
+    source: ["Nu Holdings", "https://www.sec.gov/Archives/edgar/data/1691493/000129281426002166/nuform20f_2025.htm"],
+    payments: [],
+  },
+  "NASDAQ:DASH": {
+    pays: false, checked: "2026-12-28",
+    source: ["DoorDash", "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000013/dash-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:ARM": {
+    pays: false, checked: "2026-12-28",
+    source: ["Arm", "https://investors.arm.com/investor-info/faqs"],
+    payments: [],
+  },
+  "NASDAQ:INTC": {
+    pays: false, checked: "2026-12-28",
+    source: ["Intel", "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-26-000011/intc-20251227.htm"],
+    note: "Intel last paid a dividend in 2024.",
+    payments: [],
+  },
+  "NASDAQ:MSTR": {
+    pays: false, checked: "2026-12-28",
+    source: ["Strategy", "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000020/mstr-20251231.htm"],
+    note: "This is for the common share. Strategy also has preferred shares, which do pay a dividend.",
+    payments: [],
+  },
+  "NASDAQ:CBRS": {
+    pays: false, checked: "2026-12-28",
+    source: ["Cerebras", "https://www.sec.gov/Archives/edgar/data/2021728/000162828026035214/cerebras-424b4.htm"],
+    payments: [],
+  },
 };
