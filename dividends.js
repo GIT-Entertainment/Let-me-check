@@ -2157,4 +2157,19 @@ const dividendHistory = {
       ["2026-07-09", 1.014],
     ],
   },
+  "NASDAQ:SNPS": {
+    pays: false, checked: "2026-12-27",
+    source: ["Synopsys", "https://investor.synopsys.com/resources/investor-faqs/default.aspx"],
+    payments: [],
+  },
+  "NASDAQ:INSM": {
+    pays: false, checked: "2026-12-27",
+    source: ["Insmed", "https://investor.insmed.com/faq"],
+    payments: [],
+  },
+  "NASDAQ:LSCC": {
+    pays: false, checked: "2026-12-27",
+    source: ["Lattice Semiconductor", "https://ir.latticesemi.com/investor-overview/shareholder-services/investor-faqs"],
+    payments: [],
+  },
 };
