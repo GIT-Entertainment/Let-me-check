@@ -2172,4 +2172,61 @@ const dividendHistory = {
     source: ["Lattice Semiconductor", "https://ir.latticesemi.com/investor-overview/shareholder-services/investor-faqs"],
     payments: [],
   },
+  "NYSE:TSM": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["TSMC", "https://investor.tsmc.com/english/dividends/1q26"],
+    note: "These amounts are for one US share (ADR), before Taiwan's 21% tax.",
+    payments: [
+      ["2026-10-08", 1.096251],
+      ["2026-07-09", 0.939325],
+      ["2026-04-09", 0.938972],
+      ["2026-01-08", 0.79542],
+    ],
+  },
+  "NYSE:BABA": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Alibaba", "https://www.sec.gov/Archives/edgar/data/0001577552/000110465926060224/tm2614494d1_ex99-1.htm"],
+    note: "This is for one US share (ADS). Alibaba announced it as its regular dividend for the year.",
+    payments: [
+      ["2026-07-13", 1.05],
+    ],
+  },
+  "NASDAQ:ASML": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["ASML", "https://investor.asml.com/investor-resources/capital-return-and-financing"],
+    note: "ASML pays in euros. This payment was €1.88, changed into US dollars with the rate ASML gives.",
+    payments: [
+      ["2026-11-04", 2.0958],
+    ],
+  },
+  "NASDAQ:IREN": {
+    pays: false, checked: "2026-12-27",
+    source: ["IREN", "https://www.sec.gov/Archives/edgar/data/1878848/000114036126007918/ny20064909x1_424b5.htm"],
+    payments: [],
+  },
+  "NYSE:IONQ": {
+    pays: false, checked: "2026-12-27",
+    source: ["IonQ", "https://www.sec.gov/Archives/edgar/data/1824920/000119312526421074/d165327d424b5.htm"],
+    payments: [],
+  },
+  "NASDAQ:PLTR": {
+    pays: false, checked: "2026-12-27",
+    source: ["Palantir", "https://www.sec.gov/Archives/edgar/data/0001321655/000132165526000011/pltr-20251231.htm"],
+    payments: [],
+  },
+  "NYSE:COHR": {
+    pays: false, checked: "2026-12-27",
+    source: ["Coherent", "https://www.sec.gov/Archives/edgar/data/820318/000119312525321053/d793969ds3asr.htm"],
+    payments: [],
+  },
+  "NASDAQ:TTWO": {
+    pays: false, checked: "2026-12-27",
+    source: ["Take-Two", "https://ir.take2games.com/static-files/51966df7-4c0c-4dd8-9fb6-999050eb240c"],
+    payments: [],
+  },
+  "NASDAQ:CRWV": {
+    pays: false, checked: "2026-12-27",
+    source: ["CoreWeave", "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm"],
+    payments: [],
+  },
 };
