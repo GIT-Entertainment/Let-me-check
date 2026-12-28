@@ -684,7 +684,22 @@ async function categoryFor() {
 whenListsChange(showPlus);
 
 
+// The Back button. If you came from a page of this website, it goes back there, to the same
+// place on that page. If you opened this page from a link somewhere else, it opens the list
+// this one belongs to.
+function setBackButton() {
+  if (gic || type === "etf") find("back").href = find("menu-" + type).href;
+  find("back").addEventListener("click", function (event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return; // opens in a new tab
+    if (history.length < 2 || !document.referrer.startsWith(location.origin + "/")) return;
+    event.preventDefault();
+    history.back();
+  });
+}
+
+
 // ---------- 6. START ----------
+setBackButton();
 if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
   find("menu-" + type).setAttribute("aria-current", "page");
   showTopicButtons();

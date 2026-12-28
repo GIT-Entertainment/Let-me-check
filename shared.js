@@ -514,6 +514,37 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+// ---------- BACK TO THE SAME PLACE ----------
+// Stocks, ETFs and GICs remember how far you had scrolled, on the page and inside the lists.
+// When you come back with Back, you see the same place again. Many browsers do this by
+// themselves, but not always, and never for the lists.
+if (document.querySelector(".tools")) {
+  const placeName = "place " + (location.pathname === "/" ? "/index.html" : location.pathname);
+
+  window.addEventListener("pagehide", function () {
+    const lists = [...document.querySelectorAll(".cards")].map(function (list) { return list.scrollTop; });
+    try {
+      sessionStorage.setItem(placeName, JSON.stringify({ page: window.scrollY, lists: lists }));
+    } catch (error) {
+      // Then you start at the top.
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    if (performance.getEntriesByType("navigation")[0]?.type !== "back_forward") return;
+    try {
+      const place = JSON.parse(sessionStorage.getItem(placeName));
+      document.querySelectorAll(".cards").forEach(function (list, number) {
+        list.scrollTop = place.lists[number] || 0;
+      });
+      window.scrollTo(0, place.page);
+    } catch (error) {
+      // Nothing was remembered, so you start at the top.
+    }
+  });
+}
+
+
 // ---------- ALWAYS THE NEWEST PAGE ----------
 // Browsers keep a page for up to 10 minutes, so right after an update one page could
 // be new and another one old. This asks the website for the page again. If the code

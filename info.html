@@ -30,22 +30,22 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all the pages look. -->
-  <link rel="stylesheet" href="style.css?v=6ddb6507">
-  <script src="lists.js?v=6ddb6507" defer></script>
-  <script src="shared.js?v=6ddb6507" defer></script>
-  <script src="search.js?v=6ddb6507" defer></script>
-  <script src="my-lists.js?v=6ddb6507" defer></script>
-  <script src="sky.js?v=6ddb6507" defer></script>
-  <script src="cities.js?v=6ddb6507" defer></script>
-  <script src="weather.js?v=6ddb6507" defer></script>
-  <script src="news-rules.js?v=6ddb6507" defer></script>
-  <script src="news.js?v=6ddb6507" defer></script>
-  <script src="dividends.js?v=6ddb6507" defer></script>
-  <script src="money.js?v=6ddb6507" defer></script>
-  <script src="fund-numbers.js?v=6ddb6507" defer></script>
-  <script src="fund.js?v=6ddb6507" defer></script>
-  <script src="lawsuits.js?v=6ddb6507" defer></script>
-  <script src="info.js?v=6ddb6507" defer></script>
+  <link rel="stylesheet" href="style.css?v=807d9c23">
+  <script src="lists.js?v=807d9c23" defer></script>
+  <script src="shared.js?v=807d9c23" defer></script>
+  <script src="search.js?v=807d9c23" defer></script>
+  <script src="my-lists.js?v=807d9c23" defer></script>
+  <script src="sky.js?v=807d9c23" defer></script>
+  <script src="cities.js?v=807d9c23" defer></script>
+  <script src="weather.js?v=807d9c23" defer></script>
+  <script src="news-rules.js?v=807d9c23" defer></script>
+  <script src="news.js?v=807d9c23" defer></script>
+  <script src="dividends.js?v=807d9c23" defer></script>
+  <script src="money.js?v=807d9c23" defer></script>
+  <script src="fund-numbers.js?v=807d9c23" defer></script>
+  <script src="fund.js?v=807d9c23" defer></script>
+  <script src="lawsuits.js?v=807d9c23" defer></script>
+  <script src="info.js?v=807d9c23" defer></script>
 </head>
 
 <body class="details">
@@ -98,10 +98,15 @@
       <a id="menu-gic" href="gics.html">GICs</a>
     </nav>
 
-    <!-- The name on the left, the six buttons in the middle, and at the right end the
-         plus that adds this one to your list. It is part of the top, so it stays in
+    <!-- Back and the name on the left, the six buttons in the middle, and at the right end
+         the plus that adds this one to your list. It is part of the top, so it stays in
          view while the rest of the page scrolls. -->
     <header class="report" id="report">
+      <div class="report-start">
+      <!-- Goes back to the page you came from. info.js says where that is. -->
+      <a class="back" id="back" href="index.html" aria-label="Back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span>
+      </a>
       <div class="report-name">
         <div class="name-lines">
           <h1 id="name"></h1>
@@ -110,6 +115,7 @@
         </div>
         <!-- Shows after you scroll down, in place of the three lines above -->
         <p id="slim-line" aria-hidden="true"><span id="slim-name"></span><span id="short-line"></span></p>
+      </div>
       </div>
       <div class="buttons center" id="topic-buttons"></div>
       <div id="add-button"></div>

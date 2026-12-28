@@ -2059,7 +2059,50 @@ details li {
 /* While you scroll down, the name and its two lines move up with the page and fade away.
    One slim line takes their place: the name and a few words such as "NVDA · USD".
    shared.js measures --name-height, how tall the three lines are. */
+/* Back sits in front of the name. It is as tall as the other buttons, and gets smaller with them. */
+.report-start {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.back {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: calc(48px - 14px * var(--p));
+  padding: 0 calc(16px - 2px * var(--p)) 0 calc(11px - 2px * var(--p));
+  border: 1px solid rgba(165, 212, 255, 0.6);
+  border-radius: 8px;
+  font-family: "Archivo", sans-serif;
+  font-size: calc(16px - 2px * var(--p));
+  font-weight: 700;
+  text-decoration: none;
+  color: #ffffff;
+  background-color: #2a4668;
+}
+
+.back:hover {
+  background-color: #3b608b;
+}
+
+.back svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .report-name {
+  flex: 1;
+  min-width: 0;
   position: relative;
   overflow: hidden;
   height: calc(var(--name-height) + (34px - var(--name-height)) * var(--p));
@@ -2106,7 +2149,7 @@ details li {
 }
 
 /* Narrower windows: the buttons go to the right end, so the name has room. */
-@media (max-width: 1400px) {
+@media (max-width: 1600px) {
   .report {
     grid-template-columns: minmax(0, 1fr) auto auto;
   }
@@ -2136,6 +2179,21 @@ details li {
     margin-top: calc(10px * (1 - var(--p)));
     padding: calc(12px - 8px * var(--p)) 16px calc(12px - 4px * var(--p));
     width: calc(100% - 16px);
+  }
+
+  /* Only the arrow fits beside the name. */
+  .report-start {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .back {
+    width: calc(48px - 14px * var(--p));
+    padding: 0;
+  }
+
+  .back span {
+    display: none;
   }
 
   .report #topic-buttons button {
