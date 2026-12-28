@@ -475,6 +475,7 @@ function showPrice() {
   find("short-line").textContent = symbol + " · " + (chosen.money || currency);
 
   showPeriods(version);
+  showRatios(version); // see ratios.js
 }
 
 // How far back the price line can go. After the | is how often it has a point:
@@ -600,7 +601,26 @@ function chartButtons(converted, draw) {
     show();
     row.append(group);
   }
+  // Not on an iPhone: Safari has no full screen for a part of a page there.
+  if (document.fullscreenEnabled) row.append(fullScreenButton());
   return row;
+}
+
+// Fills the whole screen with the chart and its time buttons. Esc also closes it.
+function fullScreenButton() {
+  const button = make("button");
+  button.type = "button";
+  button.className = "full-screen";
+  const show = function () {
+    button.textContent = document.fullscreenElement ? "Close full screen" : "Full screen";
+  };
+  button.addEventListener("click", function () {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else priceBox.parentElement.requestFullscreen().catch(function () {}); // the browser said no
+  });
+  priceBox.parentElement.onfullscreenchange = show;
+  show();
+  return button;
 }
 
 // News and company facts need the real exchange, such as "NYSE:B" and not "US:B".
@@ -856,8 +876,8 @@ if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
     // No Wikipedia page? TradingView has a short description too.
     else if (!gic) {
       const about = addBox(isFund ? "About this fund" : "About the company");
-      // Always the third box, under the chart, even if the news was quicker to load.
-      if (boxes.classList.contains("waiting")) boxes.children[1].after(about.parentElement);
+      // Always after the chart, the ratios and the first news, even if the news was quicker to load.
+      if (boxes.classList.contains("waiting")) boxes.querySelector(".ratios").nextElementSibling.after(about.parentElement);
       showWidget(about, "symbol-profile", { symbol: exactSymbol() });
     }
     showBoxes();
