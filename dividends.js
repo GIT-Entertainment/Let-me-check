@@ -2096,4 +2096,65 @@ const dividendHistory = {
       ["2025-04-30", 0.71571],
     ],
   },
+  "NASDAQ:CMCSA": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Comcast", "https://www.cmcsa.com/stock-performance/dividends-and-stock-splits"],
+    payments: [
+      ["2027-01-27", 0.33],
+      ["2026-10-28", 0.33],
+      ["2026-07-22", 0.33],
+      ["2026-04-22", 0.33],
+      ["2026-02-04", 0.33],
+      ["2025-10-22", 0.33],
+      ["2025-07-23", 0.33],
+      ["2025-04-23", 0.33],
+    ],
+  },
+  "NASDAQ:KMB": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Kimberly-Clark", "https://www.investor.kimberly-clark.com/news-releases/news-release-details/kimberly-clark-declares-quarterly-dividend-72"],
+    payments: [
+      ["2027-01-05", 1.28],
+    ],
+  },
+  "NYSE:BMY": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Bristol Myers Squibb", "https://investors.bms.com/iframes/press-releases/press-release-details/2026/Bristol-Myers-Squibb-Announces-Dividend-Increase/default.aspx"],
+    payments: [
+      ["2027-02-01", 0.635],
+    ],
+  },
+  "NASDAQ:BKNG": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Booking Holdings", "https://www.bookingholdings.com/wp-content/uploads/2026/11/Q3-26-BKNG-Earnings-Release-Final.pdf"],
+    payments: [
+      ["2026-12-31", 0.42],
+    ],
+  },
+  "NYSE:VRT": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Vertiv", "https://www.sec.gov/Archives/edgar/data/0001674101/000162828026073564/exhibit991vrt-q42026divide.htm"],
+    payments: [
+      ["2026-12-17", 0.1],
+      ["2026-09-24", 0.0625],
+      ["2026-06-25", 0.0625],
+      ["2026-03-26", 0.0625],
+    ],
+  },
+  "NYSE:DE": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["Deere & Company", "https://www.sec.gov/Archives/edgar/data/0000315189/000110465926133683/de-ex99d1.htm"],
+    payments: [
+      ["2027-02-08", 1.7],
+    ],
+  },
+  "NASDAQ:NXPI": {
+    pays: true, money: "USD", checked: "2026-12-27",
+    source: ["NXP Semiconductors", "https://media.nxp.com/news-releases/news-release-details/nxp-semiconductors-announces-quarterly-dividend-24"],
+    payments: [
+      ["2027-01-07", 1.014],
+      ["2026-10-08", 1.014],
+      ["2026-07-09", 1.014],
+    ],
+  },
 };
