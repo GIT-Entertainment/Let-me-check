@@ -529,6 +529,7 @@ function showPriceLine(version, range) {
       ...lineColors,
       scalePosition: "right",
       valuesTracking: "1", // a line down from the pointer, with the price and date beside it
+      gridLineColor: "rgba(165, 212, 255, 0.28)", // dotted lines across, one at every price on the right
       scaleMode: chartChoice("scale") === "percent" ? "Percentage" : "Normal",
     };
     if (!converted && chartChoice("shape") === "candles") {
