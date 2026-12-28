@@ -58,15 +58,15 @@ function updateTimes() {
 // One line of the list. "also" and "sites" are only there for important stories.
 function storyLine(story) {
   const line = make("li");
-  const words = make("div");
+  const about = make("div"); // on a computer this is at the right end of the line
   const link = newsLink(story.title, story.link);
   link.className = "story";
   const time = make("time", timeWords(new Date(story.date)));
   time.dateTime = story.date;
   const from = make("small", story.from + " · ");
   from.append(time);
-  words.append(link, from);
-  line.append(words);
+  about.append(from);
+  line.append(link, about);
   if (story.also) {
     const also = make("small", "Also reported by ");
     also.className = "also";
@@ -76,7 +76,7 @@ function storyLine(story) {
       also.append(number === 0 ? "" : last ? " and " : ", ", newsLink(other.from, other.link));
     });
     if (more > 0) also.append(" and " + more + " more");
-    line.append(also);
+    about.append(also);
   }
   return line;
 }

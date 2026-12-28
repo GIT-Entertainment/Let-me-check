@@ -3206,7 +3206,8 @@ footer a {
 }
 
 .news-scroll .headlines .story {
-  font-size: 18px;
+  font-size: 19px;
+  font-weight: 700;
   line-height: 1.35;
 }
 
@@ -3215,20 +3216,16 @@ footer a {
   color: var(--accent);
 }
 
-/* On a computer, who else reports it is on the right half. */
+/* On a computer, everything about a headline is at the right end, so the headline has more room. */
 @media (min-width: 1001px) {
   .news-scroll .headlines li {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 16px;
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 27%, 440px);
+    align-items: center;
+    column-gap: 32px;
   }
 
-  .news-scroll .headlines li > :only-child {
-    grid-column: 1 / -1;
-  }
-
-  .news-scroll .headlines .also {
-    align-self: center;
+  .news-scroll .headlines small {
     margin: 0;
   }
 }
@@ -3270,7 +3267,7 @@ footer a {
   }
 
   .news-scroll .headlines .story {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   .news-page .page {
