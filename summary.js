@@ -1,6 +1,6 @@
 // The Summary button beside a headline: on the News page (latest-news.js) and on the pages of
 // stocks, ETFs and GICs (news.js). It shows the short description that the news company publishes
-// with its own story. A story without one gets a link instead: "Visit the source".
+// with its own story. A story without one gets a link instead: "Source".
 // The small box with the text is on top of the page, so nothing in the list moves.
 // On a computer it opens when the pointer is on the button. A tap or the Enter key works too.
 // Clicking with a mouse does nothing.
@@ -42,7 +42,7 @@ function summaryButton(title, from, getText) {
 
 // For a story without a reliable summary. This is a real link, so it does look like one.
 function sourceLink(title, address) {
-  const link = make("a", "Visit the source");
+  const link = make("a", "Source");
   link.className = "summary visit";
   link.setAttribute("aria-label", "Visit the source of: " + title);
   if (/^https?:\/\//.test(address)) link.href = address;

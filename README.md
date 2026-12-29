@@ -27,7 +27,7 @@ Visit it at https://letmecheck.ca
 - `style.css`: the colors and layout
 - `news.js` and `news-rules.js`: the news on the details pages, and which news sites we use
 - `collect-headlines.js`: collects new headlines. GitHub runs it several times an hour, and it saves them on the branch `headlines`
-- `summary.js`: the Summary button beside every headline, and "Visit the source" for stories without a summary
+- `summary.js`: the Summary button beside every headline, and "Source" for stories without a summary
 - `big-news.js`: decides which stories are important enough for the News page, by counting how many news companies report them
 - `weather.js` and `sky.js`: the weather and the moving sky
 - `cities.js` and `world-cities.json`: the cities people can choose in the weather menu

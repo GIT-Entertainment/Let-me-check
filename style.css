@@ -2436,16 +2436,18 @@ form label {
   position: absolute;
   right: 0;
   bottom: 12px;
+  box-sizing: border-box;
+  width: 86px; /* Summary and Source have the same size */
   min-height: 34px;
   margin: 0;
-  padding: 4px 12px;
+  padding: 4px 6px;
   font-size: 13px;
+  line-height: 1.5;
   cursor: default; /* it opens by itself under the pointer, so it must not look like something to click */
 }
 
-/* "Visit the source" is a link, so it has the hand and the colour of a link. */
+/* "Source" is a link, so it has the hand and the colour of a link. */
 .headlines li a.visit {
-  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2459,12 +2461,17 @@ form label {
   cursor: pointer;
 }
 
-.headlines li a.visit:hover {
-  border-color: var(--accent);
+/* The arrow says that it opens another website. It is a drawing, so it looks the same everywhere. */
+.headlines li a.visit::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  margin-left: 5px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23a5d4ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.headlines .with-summary:has(.visit) > :is(div, small) {
-  padding-right: 142px;
+.headlines li a.visit:hover {
+  border-color: var(--accent);
 }
 
 .headlines .with-summary > :is(div, small) {
@@ -3579,7 +3586,7 @@ footer a {
 /* On a computer, everything about a headline is at the right end, so the headline has more room. */
 @media (min-width: 1001px) {
   .news-scroll .headlines .with-summary {
-    grid-template-columns: minmax(0, 1fr) 132px clamp(300px, 27%, 440px);
+    grid-template-columns: minmax(0, 1fr) 86px clamp(300px, 27%, 440px);
   }
 
   .news-scroll .headlines .summary {

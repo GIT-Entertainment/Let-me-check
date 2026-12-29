@@ -132,7 +132,7 @@ function startOfDay(date, days) {
 // ---------- THE SUMMARIES ON THE NEWS PAGE ----------
 // News sites write a short description of each story themselves, for search engines and link previews.
 // GDELT collects these too, in another list with one file for each minute (many minutes have none).
-// We show that text as it is. A story without one gets no summary: we never write or guess one. The page then shows "Visit the source".
+// We show that text as it is. A story without one gets no summary: we never write or guess one. The page then shows "Source".
 function linkKey(link) {
   return link.replace(/^https?:\/\/(?:www\.)?/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
 }
