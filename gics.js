@@ -135,7 +135,6 @@ async function showGics() {
     const button = make("button");
     button.type = "button";
     button.className = "remove-circle";
-    button.title = "Remove";
     button.setAttribute("aria-label", "Remove " + gic.bank + " GIC");
     button.addEventListener("click", function () {
       gics = gics.filter(function (other) {
