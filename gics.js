@@ -235,10 +235,46 @@ async function showStarters(newest = "") {
     const box = group.querySelector(".cards");
     box.replaceChildren(...(list.length > 0 ? list.map(makeStarterCard) : [emptyLine("a GIC")]));
     scrollIfLong(box, list.length, gicListNames[currency]);
+    fitLongList(box);
     const place = list.findIndex(function (gic) { return gic.bank === newest; });
     if (place >= 0) box.scrollTop = box.children[place].offsetTop - box.children[0].offsetTop;
     showGicEditor(group, currency, list);
   }
+}
+
+// A list with more than 6 cards scrolls. It must look just like the short list beside it, so
+// it shows two whole rows, and its scroll bar is outside the cards and takes no room from them.
+function fitLongList(box) {
+  const more = box.parentElement.querySelector(".more-below");
+  const cards = [...box.children];
+  const long = box.classList.contains("scrolls");
+  const inRow = cards.filter(function (card) { return card.offsetTop === cards[0].offsetTop; }).length;
+  const last = cards[inRow * 2 - 1];
+  box.style.maxHeight = long && inRow > 1 && last ? last.offsetTop + last.offsetHeight - cards[0].offsetTop + "px" : "";
+  box.style.marginRight = long ? box.clientWidth - box.offsetWidth + "px" : ""; // 0 or less: the width of the bar
+
+  // The button under the list says how many cards are still below.
+  const bottom = box.getBoundingClientRect().bottom;
+  const below = cards.filter(function (card) { return card.getBoundingClientRect().bottom > bottom + 4; }).length;
+  more.hidden = !long;
+  more.textContent = below > 0 ? below + " more below" : "Back to the top";
+  more.classList.toggle("at-end", below === 0);
+}
+
+for (const box of document.querySelectorAll(".gic-lists .cards")) {
+  const more = make("button");
+  more.type = "button";
+  more.className = "more-below";
+  more.hidden = true;
+  more.addEventListener("click", function () {
+    const down = !more.classList.contains("at-end");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    box.scrollTo({ top: down ? box.scrollTop + box.clientHeight + 16 : 0, behavior: calm ? "auto" : "smooth" });
+  });
+  box.after(more);
+  const fit = function () { fitLongList(box); };
+  box.addEventListener("scroll", fit, { passive: true });
+  new ResizeObserver(fit).observe(box.parentElement); // another window size, or a turned phone
 }
 
 // The part that opens with the Edit button: each bank with a Remove button.
