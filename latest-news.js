@@ -1,5 +1,6 @@
 // The News page. The stories come from two files that collect-headlines.js saves on GitHub:
-// big-news.json has the important stories, and news-search.json all headlines for the search.
+// big-news.json has the important stories. All headlines for the search are in news-search.json (the
+// newest days) and news-search-older.json (the days before, up to seven days back).
 // big-news.js decides what is important.
 
 const savedNews = "https://raw.githubusercontent.com/GIT-Entertainment/Let-me-check/headlines/";
@@ -12,7 +13,8 @@ const searchBox = find("find-box");
 const showNewer = find("show-newer");
 let shown = null;   // the stories on the page now
 let waiting = null; // newer ones, until you want to see them
-let pool = null;    // all headlines, loaded when someone starts to search
+let pool = null;    // the headlines of the newest days, loaded when someone starts to search
+let olderPool = null; // those of the days before. They load after the newest, so that nobody waits for them.
 let lastLook = 0;
 
 async function getSaved(file) {
@@ -170,17 +172,33 @@ function searchWords(text) {
     .replace(/['’]s\b/g, "").match(/[\p{L}\p{N}]+/gu) || [];
 }
 
+function readPool(saved) {
+  return saved.stories.map(function ([title, link, number, minutes]) {
+    const from = saved.sites[number][1];
+    return { title: title, link: link, from: from, date: new Date(minutes * 60000).toISOString(), words: searchWords(title + " " + from) };
+  });
+}
+
 let poolLoading = null;
 async function loadPool() {
   if (pool) return pool;
   poolLoading ||= getSaved("news-search").then(function (saved) {
-    pool = saved.stories.map(function ([title, link, number, minutes]) {
-      const from = saved.sites[number][1];
-      return { title: title, link: link, from: from, date: new Date(minutes * 60000).toISOString(), words: searchWords(title + " " + from) };
-    });
+    pool = readPool(saved);
     return pool;
   }).finally(function () { poolLoading = null; });
   return poolLoading;
+}
+
+// The older days. When they arrive during a search, their matches are added at the end.
+let olderLoading = null;
+function loadOlder() {
+  if (olderPool || olderLoading) return;
+  olderLoading = getSaved("news-search-older").then(function (saved) {
+    olderPool = readPool(saved);
+  }).catch(function () {}).then(function () { // without them, the search says that it covers fewer days
+    olderLoading = null;
+    if (searchBox.value.trim()) search(true);
+  });
 }
 
 function googleLine(text) {
@@ -189,7 +207,8 @@ function googleLine(text) {
   return line;
 }
 
-async function search() {
+// "more" is true when only the older days were added. Then the list stays where you scrolled it.
+async function search(more) {
   const text = searchBox.value.trim();
   const words = searchWords(text);
   if (words.length === 0) {
@@ -210,17 +229,24 @@ async function search() {
   }
   if (searchBox.value.trim() !== text) return; // more was typed while we waited
 
+  if (more !== true) loadOlder();
+  // A story can be in both files for a short time after midnight.
+  const links = new Set(all.map(function (story) { return story.link; }));
+  all = all.concat((olderPool || []).filter(function (story) { return !links.has(story.link); }));
+  const days = olderPool ? "last 7 days" : olderLoading ? "looking at older days…" : "last 2 days";
+
   // Every word must be in the headline, or be the start of a word in it.
   const found = all.filter(function (story) {
     return words.every(function (word) { return story.words.some(function (one) { return one.startsWith(word); }); });
   });
   find("news-title").textContent = "News with “" + text + "”";
   find("news-updated").textContent = found.length === 0 ? "" : (found.length > mostMatches ? "The newest " + mostMatches + " of " + found.length + " headlines" :
-    found.length === 1 ? "1 headline" : found.length + " headlines") + ", last 3 days";
+    found.length === 1 ? "1 headline" : found.length + " headlines") + ", " + days;
   find("news-updated").classList.remove("behind");
   newsList.replaceChildren();
   if (found.length === 0) {
-    newsList.append(make("p", "No headline from the last 3 days has “" + text + "” in it. Check the spelling, or try fewer words."));
+    newsList.append(make("p", olderLoading ? "Looking at older days…" :
+      "No headline from the " + days + " has “" + text + "” in it. Check the spelling, or try fewer words."));
   } else {
     const list = make("ul");
     list.className = "headlines";
@@ -228,7 +254,7 @@ async function search() {
     newsList.append(list);
   }
   newsList.append(googleLine(text));
-  newsScroll.scrollTop = 0;
+  if (more !== true) newsScroll.scrollTop = 0;
 }
 
 let typing = 0;

@@ -76,6 +76,10 @@ function tidyTitle(title) {
   return title.replace(/\s+[|–—]\s+[^|–—]{2,40}$/, "").replace(/\s+- (?:[A-Z][\w.&']*\s?){1,4}$/, "").trim();
 }
 
+// With seven days of news, two rate decisions or two storms in one week must not become one story.
+// So one story covers at most two days. After that, news about it is a new story.
+const longestStory = 2 * 24 * 3600000;
+
 function groupEvents(stories) {
   const count = {};
   for (const story of stories) for (const word of story.words) count[word] = (count[word] || 0) + 1;
@@ -95,6 +99,7 @@ function groupEvents(stories) {
     let most = 0.27;
     for (const group of groups) {
       if (story.time - group[group.length - 1].time > 24 * 3600000) continue; // that event is over
+      if (story.time - group[0].time > longestStory) continue;
       let sum = 0;
       let top = 0;
       for (const other of group) {
@@ -119,6 +124,7 @@ function joinSameStory(groups, alike) {
     for (let second = first + 1; second < big.length; second++) {
       const [one, other] = [big[first], big[second]];
       if (other[0].time - one[one.length - 1].time > 24 * 3600000) continue;
+      if (Math.max(one[one.length - 1].time, other[other.length - 1].time) - one[0].time > longestStory) continue;
       let sum = 0;
       for (const a of one) for (const b of other) sum += alike(a, b);
       const value = sum / one.length / other.length;
@@ -156,7 +162,7 @@ function marketGroups(stories) {
 }
 
 // Gives back the important events, the newest first.
-// "stories" are { title, link, site, name, date }, from the last three days. News about money
+// "stories" are { title, link, site, name, date }, from the last seven days. News about money
 // needs three companies, other serious news four, and anything else eight.
 function bigNews(stories) {
   const seen = new Set();

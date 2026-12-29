@@ -1,7 +1,8 @@
 // The headline collector. GitHub runs it several times an hour (see .github/workflows/news.yml).
 // It is not part of any page. It reads GDELT's new files, keeps the headlines that
 // match our stocks, ETFs and GICs, and saves them for the details pages.
-// For the News page it saves two more files: the important stories, and all headlines for the search.
+// For the News page it saves three more files: the important stories, and all headlines for the search,
+// with the older days in a file of their own, so that the search starts quickly.
 // To run it by hand: node collect-headlines.js a-folder
 const fs = require("fs");
 const path = require("path");
@@ -13,8 +14,8 @@ const folder = process.argv[2];
 const mostDays = Number(process.argv[3]) || 30; // how far back the first run looks
 const keepDays = 45;      // older headlines are thrown away
 const mostStories = 15;   // for each company or topic
-const notTopics = ["big-news.json", "news-search.json"]; // the files of the News page
-const newsPageDays = 3;   // how far back the News page goes
+const notTopics = ["big-news.json", "news-search.json", "news-search-older.json"]; // the files of the News page
+const newsPageDays = 7;   // how far back the News page goes
 const source = "https://storage.googleapis.com/data.gdeltproject.org/gdeltv2/";
 const quarter = 15 * 60 * 1000; // GDELT makes one file every 15 minutes
 
@@ -113,16 +114,22 @@ function load(file) {
 // ---------- THE NEWS PAGE ----------
 // All headlines of the last days, made small: [title, link, number of the site, minutes since 1970].
 function loadPool() {
-  const saved = load("news-search");
-  if (!saved) return null;
-  return saved.stories.map(function ([title, link, number, minutes]) {
-    return { title: title, link: link, site: saved.sites[number][0], date: new Date(minutes * 60000).toISOString() };
+  if (!load("news-search")) return null;
+  return ["news-search", "news-search-older"].map(load).filter(Boolean).flatMap(function (saved) {
+    return saved.stories.map(function ([title, link, number, minutes]) {
+      return { title: title, link: link, site: saved.sites[number][0], date: new Date(minutes * 60000).toISOString() };
+    });
   });
+}
+
+// The start of a day in world time, "days" days before "date".
+function startOfDay(date, days) {
+  return new Date(new Date(date).setUTCHours(0, 0, 0, 0) - days * 86400000).toISOString();
 }
 
 function saveNewsPage(stories, time, newest) {
   const nameOf = function (address) { return worldSites[address] || site.newsSites[address]; };
-  const oldest = new Date(new Date(newest).getTime() - newsPageDays * 86400000).toISOString();
+  const oldest = startOfDay(newest, newsPageDays);
   const seen = new Set();
   const pool = stories.filter(function (story) {
     const name = nameOf(story.site);
@@ -140,13 +147,20 @@ function saveNewsPage(stories, time, newest) {
     console.log("News page kept as it was: only " + pool.length + " headlines and " + events.length + " important stories");
     return;
   }
-  const sites = [...new Set(pool.map(function (story) { return story.site; }))];
   const save = function (file, what) { fs.writeFileSync(path.join(folder, file + ".json"), JSON.stringify(what)); };
-  save("news-search", {
-    sites: sites.map(function (address) { return [address, nameOf(address)]; }),
-    stories: pool.map(function (story) { return [tidyTitle(story.title), story.link, sites.indexOf(story.site), Math.round(new Date(story.date) / 60000)]; }),
-  });
-  save("big-news", { time: time, newest: newest, sites: new Set(sites.map(nameOf)).size, stories: events });
+  const saveSearch = function (file, some) {
+    const sites = [...new Set(some.map(function (story) { return story.site; }))];
+    save(file, {
+      sites: sites.map(function (address) { return [address, nameOf(address)]; }),
+      stories: some.map(function (story) { return [tidyTitle(story.title), story.link, sites.indexOf(story.site), Math.round(new Date(story.date) / 60000)]; }),
+    });
+  };
+  // Today and the two days before it are in the first file. The older file hardly changes during a
+  // day, so a browser that has it doesn't need to download it again.
+  const recent = startOfDay(newest, 2);
+  saveSearch("news-search", pool.filter(function (story) { return story.date >= recent; }));
+  saveSearch("news-search-older", pool.filter(function (story) { return story.date < recent; }));
+  save("big-news", { time: time, newest: newest, sites: new Set(pool.map(function (story) { return nameOf(story.site); })).size, stories: events });
   console.log("News page: " + events.length + " important stories from " + pool.length + " headlines");
 }
 
@@ -162,6 +176,12 @@ async function run() {
     pool ? newest : newest - newsPageDays * 86400000); // the first time, the News page needs all its days
   const times = [];
   for (let time = first; time <= newest; time += quarter) times.push(time);
+  // When the News page gets more days than before, the missing older days are read once.
+  if (pool && last && (last.newsPageDays || 3) < newsPageDays) {
+    const from = new Date(startOfDay(newest, newsPageDays)).getTime();
+    const until = pool.reduce(function (least, story) { return Math.min(least, new Date(story.date).getTime()); }, first);
+    for (let time = from; time < until; time += quarter) times.push(time);
+  }
 
   const stories = [];
   let read = 0;
@@ -203,7 +223,7 @@ async function run() {
     else fs.rmSync(place, { force: true });
   }
   saveNewsPage([...stories, ...(pool || [])], new Date(now).toISOString(), new Date(newestRead).toISOString());
-  fs.writeFileSync(path.join(folder, "updated.json"), JSON.stringify({ time: new Date(now).toISOString(), newest: new Date(newestRead).toISOString() }));
+  fs.writeFileSync(path.join(folder, "updated.json"), JSON.stringify({ time: new Date(now).toISOString(), newest: new Date(newestRead).toISOString(), newsPageDays: newsPageDays }));
   console.log(read + " files read, " + stories.length + " headlines, " + names.size + " companies and topics saved");
 }
 
