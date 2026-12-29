@@ -63,10 +63,37 @@ function bankLogo(bank) {
   return tile;
 }
 
+// GICs of the same bank are together, where the first of them is in your list. In such a group
+// the biggest amount is on top. Amounts in CAD and USD can't be compared, so each currency
+// is together too. "place" is the GIC's place in the saved list, which its page needs.
+function gicsByBank() {
+  const groups = {};
+  gics.forEach(function (gic, place) {
+    const bank = shortBankName(gic.bank) || gic.bank.toLowerCase();
+    const currencies = groups["bank " + bank] ||= {};
+    (currencies[gicCurrency(gic)] ||= []).push({ gic: gic, place: place });
+  });
+  return Object.values(groups).flatMap(Object.values).flatMap(function (some) {
+    return some.sort(function (a, b) { return b.gic.amount - a.gic.amount; });
+  });
+}
+
+// The rate, and where it comes from: a green tag for the bank's rate that we filled in, with the
+// day we checked it, and a grey one for a rate that you typed.
+function rateCell(gic) {
+  const cell = make("td", gic.rate.toFixed(2) + "%");
+  const tag = make("span", { bank: "Bank's rate", typed: "Typed by you" }[gic.rateFrom] || "Source not saved");
+  tag.className = "rate-tag";
+  tag.classList.toggle("from-bank", gic.rateFrom === "bank");
+  cell.append(tag);
+  if (gic.rateFrom === "bank") cell.append(make("small", "Checked " + niceDate(new Date(gic.rateChecked + "T12:00"))));
+  return cell;
+}
+
 async function showGics() {
   if (chosen.money !== "") await loadRate();
   find("conversion-note").textContent = conversionNote();
-  const rows = gics.map(function (gic, place) {
+  const rows = gicsByBank().map(function ({ gic, place }) {
     // Leave out GICs in the currency you filtered away.
     if (chosen.gicCurrency !== "" && gicCurrency(gic) !== chosen.gicCurrency) return null;
     const end = endDate(gic);
@@ -91,15 +118,13 @@ async function showGics() {
     const texts = [
       gicBuyIn(gic),
       showMoney(gic.amount, currency),
-      gic.rate + "%",
+      rateCell(gic),
       niceDate(end),
       daysLeft(end) || "Finished",
       showMoney(worthAfter(gic, gic.years), currency),
     ];
     for (const text of texts) {
-      const cell = document.createElement("td");
-      cell.textContent = text;
-      row.append(cell);
+      row.append(text instanceof Node ? text : make("td", text));
     }
 
     const button = document.createElement("button");
@@ -160,6 +185,9 @@ find("gic-form").addEventListener("submit", function (event) {
     find("message").textContent = "Your list is full (" + maximum + "). Remove one first, then add this one.";
     return;
   }
+  // The rate is the bank's only if we filled it in and nothing it belongs to was changed.
+  const ours = filledIn && filledIn.bank === bank && filledIn.currency === find("currency").value &&
+    filledIn.years === Number(find("years").value) && filledIn.rate === Number(find("rate").value);
   gics.push({
     bank: bank,
     amount: Number(find("amount").value),
@@ -167,11 +195,16 @@ find("gic-form").addEventListener("submit", function (event) {
     rate: Number(find("rate").value),
     start: find("start").value,
     years: Number(find("years").value),
+    rateFrom: ours ? "bank" : "typed",
+    ...(ours ? { rateChecked: filledIn.checked } : {}), // stays with this rate, also when the bank's rate changes later
   });
+  filledIn = null;
   event.target.reset();
   finishChange("Added the " + bank + " GIC.");
 });
 
+
+let filledIn = null; // the bank's GIC whose rate we put in the form
 
 // Fills in what we know about a bank's GIC, so only a few boxes are left to type.
 // The button on each card uses it.
@@ -181,7 +214,8 @@ function fillForm(gic) {
   find("currency").value = gic.currency;
   find("years").value = gic.years;
   find("start").value = new Date().toLocaleDateString("en-CA"); // today, as 2026-12-31
-  if (isFresh(gic)) find("rate").value = gic.rate;
+  filledIn = isFresh(gic) ? gic : null;
+  if (filledIn) find("rate").value = gic.rate;
   find("message").textContent = "Type an amount " + (isFresh(gic) ? "" : "and the rate ") + "for " + gic.bank + ", then press Add GIC.";
   find("gic-form").scrollIntoView({ block: "center" });
   find("amount").focus({ preventScroll: true });

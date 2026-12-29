@@ -781,7 +781,9 @@ async function showGic() {
     ["What", "Yours"],
     ["This bank offers", gicBuyIn(gic)],
     ["Amount", showMoney(gic.amount, currency)],
-    ["Rate", gic.rate + "% a year"],
+    ["Rate", gic.rate.toFixed(2) + "% a year"],
+    ...(gic.rateFrom === "bank" ? [["Where the rate is from", "The bank, checked " + niceDate(new Date(gic.rateChecked + "T12:00"))]] :
+      gic.rateFrom === "typed" ? [["Where the rate is from", "Typed by you"]] : []),
     ["Length", gic.years + (gic.years === 1 ? " year" : " years")],
     ["Ends on", niceDate(end)],
     ["Days left", String(daysLeft(end) || "Finished")],

@@ -252,7 +252,7 @@ const banks = {
 function shortBankName(typed) {
   const text = typed.trim().toLowerCase();
   return Object.keys(banks).find(function (short) {
-    return text === short.toLowerCase() || text === banks[short].toLowerCase();
+    return text === short.toLowerCase() || text === short.toLowerCase() + " bank" || text === banks[short].toLowerCase();
   });
 }
 
