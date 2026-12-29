@@ -210,13 +210,14 @@ function showTraderChart(version, period, closeButton) {
 
   const frame = make("div");
   frame.className = "trader-frame";
+  frame.append(firstRow, secondRow);
   const currency = currencyOf(version);
   if (needsConverting(currency)) {
     const note = make("p", "You chose " + chosen.money + " as your currency, but this graph is not converted. The prices are in " + currency + ".");
     note.className = "trader-note";
     frame.append(note);
   }
-  frame.append(firstRow, secondRow, partNote, chart, words);
+  frame.append(partNote, chart, words);
   box.append(ranges, frame);
   draw();
   return box;
