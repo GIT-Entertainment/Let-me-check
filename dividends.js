@@ -2951,4 +2951,43 @@ const dividendHistory = {
       ["2026-11-04", 1.25],
     ],
   },
+  "TSX:META": {
+    pays: true, money: "CAD", checked: "2026-12-28",
+    source: ["CIBC", "https://cdr.cibc.com/documents/corporate-actions/2451/en/meta-dividend-final.pdf"],
+    note: "This is for one Toronto share (CDR), before tax. CIBC changes the company's US dollars into Canadian dollars, so the amount moves a little each time. Older payments are not listed yet.",
+    payments: [
+      ["2026-12-31", 0.027609],
+    ],
+  },
+  "TSX:FTNT": {
+    pays: false, checked: "2026-12-28",
+    source: ["Fortinet", "https://investor.fortinet.com/investor-faqs"],
+    note: "A Toronto share (CDR) passes on what the company pays, and Fortinet has never paid a dividend.",
+    payments: [],
+  },
+  "TSX:GOOG": {
+    pays: true, money: "CAD", checked: "2026-12-28",
+    source: ["CIBC", "https://cdr.cibc.com/documents/corporate-actions/2426/en/goog-dividend-final.pdf"],
+    note: "These amounts are for one Toronto share (CDR), before tax. CIBC changes the company's US dollars into Canadian dollars, so the amount moves a little each time. Older payments are not listed yet.",
+    payments: [
+      ["2026-12-21", 0.035021],
+      ["2026-09-21", 0.035046],
+    ],
+  },
+  "TSX:FCXS": {
+    pays: true, money: "CAD", checked: "2026-12-28",
+    source: ["CIBC", "https://cdr.cibc.com/documents/corporate-actions/2319/en/fcxs-dividend-final.pdf"],
+    note: "This is for one Toronto share (CDR), before tax. CIBC changes the company's US dollars into Canadian dollars, so the amount moves a little each time. Older payments are not listed yet.",
+    payments: [
+      ["2026-11-09", 0.049114],
+    ],
+  },
+  "TSX:GE": {
+    pays: true, money: "CAD", checked: "2026-12-28",
+    source: ["CIBC", "https://cdr.cibc.com/documents/corporate-actions/2299/en/ge-dividend-final.pdf"],
+    note: "This is for one Toronto share (CDR), before tax. CIBC changes the company's US dollars into Canadian dollars, so the amount moves a little each time. Older payments are not listed yet.",
+    payments: [
+      ["2026-11-02", 0.059587],
+    ],
+  },
 };
