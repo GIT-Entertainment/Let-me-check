@@ -978,6 +978,18 @@ button.plus:hover,
   margin-left: auto;
 }
 
+/* The logo's green, so it stands out. A chosen filter beside it is light blue. */
+.full-screen {
+  border-color: var(--brand);
+  font-weight: 600;
+  color: var(--on-accent);
+  background-color: var(--brand);
+}
+
+button.full-screen:hover:enabled {
+  border-color: white;
+}
+
 /* The chart on the whole screen, with the tools in trader.js */
 .columns > :fullscreen {
   display: flex;
