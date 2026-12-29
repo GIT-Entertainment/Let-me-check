@@ -375,7 +375,7 @@ function interestParts() {
   const product = american ? "CD" : "GIC";
   const rate = isBank ? (checked && isFresh(checked) ? checked.rate : null) : gic.rate;
   const example = rate === null ? "A rate of 3% means $30 a year for every $1,000." :
-    "At " + rate.toFixed(2) + "%, every $1,000 earns $" + (rate * 10).toFixed(2) + " in a year.";
+    "At " + rate.toFixed(2) + "%" + (isBank ? " (checked " + niceDate(new Date(checked.checked + "T12:00")) + ")" : "") + ", every $1,000 earns $" + (rate * 10).toFixed(2) + " in a year.";
   return [
     make("p", "Interest is what the bank pays you for leaving your money with it. " + example),
     make("p", "The table shows " + (american ? "the average of banks in the United States" : "what the big Canadian banks typically post") +

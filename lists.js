@@ -618,8 +618,8 @@ const otherVersions = {
 
 // GICS ON THE GICS PAGE
 // One 1-year GIC from each bank, that you can't take out early. The rates are read from
-// the banks' own pages every day. "checked" is the last day a rate was confirmed, and the
-// website hides a rate that is older than yesterday.
+// the banks' own pages every Monday and Thursday. "checked" is the last day a rate was confirmed, and the
+// website hides a rate that is older than 5 days (isFresh in shared.js).
 // null means we can't read that bank's rate. It shows "rate not checked", and is always
 // last in the lists, because we never guess a rate.
 // page: where the bank shows its rate. buy: its own page about the product, if that is another one.

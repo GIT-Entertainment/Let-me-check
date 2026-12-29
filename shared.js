@@ -297,10 +297,11 @@ function gicBuyIn(gic) {
   return gicCurrency(gic) + " (other not checked)";
 }
 
-// True when the rate was confirmed today or yesterday. Older rates are hidden.
+// True when the rate was confirmed in the last 5 days. Older rates are hidden. We check on Mondays
+// and Thursdays, so a rate is at most 4 days old, and there is one day for a check that is late.
 function isFresh(gic) {
   const daysOld = Math.floor((Date.now() - Date.parse(gic.checked)) / (1000 * 60 * 60 * 24));
-  return gic.rate !== null && daysOld <= 1;
+  return gic.rate !== null && daysOld <= 5;
 }
 
 // The browser keeps your GICs in its own storage, on this computer only.

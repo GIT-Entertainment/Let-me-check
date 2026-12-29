@@ -279,7 +279,7 @@ function startGicEditor(currency) {
 
   group.querySelector(".reset").addEventListener("click", function () {
     try {
-      localStorage.removeItem("gic-list-" + currency); // so the highest rates show again, every day
+      localStorage.removeItem("gic-list-" + currency); // so the highest rates show again
       group.querySelector(".edit-message").textContent = "The starting list is back.";
     } catch (error) {
       group.querySelector(".edit-message").textContent = "Your browser could not save this change.";
@@ -323,8 +323,8 @@ function makeStarterCard(gic) {
   if (isFresh(gic)) {
     price.append(
       make("strong", rateText(gic)),
-      make("p", showMoney(1000, gic.currency) + " becomes " + showMoney(worthAfter({ ...gic, amount: 1000 }, gic.years), gic.currency) + " after 1 year."),
-      make("p", "Checked " + niceDate(new Date(gic.checked + "T12:00")) + "."));
+      make("p", "Checked " + niceDate(new Date(gic.checked + "T12:00")) + "."),
+      make("p", showMoney(1000, gic.currency) + " becomes " + showMoney(worthAfter({ ...gic, amount: 1000 }, gic.years), gic.currency) + " after 1 year."));
   } else {
     price.append(make("p", "Rate not checked. Please see it on the bank's own page."));
   }
