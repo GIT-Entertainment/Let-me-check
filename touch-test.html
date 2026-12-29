@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Touch test</title>
+<style>
+  body { margin: 0; padding: 12px; background: #0d1b33; color: #fff; font: 18px/1.4 system-ui; }
+  #say { min-height: 78px; margin: 0 0 10px; font-weight: 700; }
+  button { padding: 12px 20px; font-size: 18px; }
+  pre { font-size: 13px; white-space: pre-wrap; }
+</style>
+<!-- A temporary page: which signs of a touch inside TradingView's graph does this browser give? -->
+<p id="say">Press Start, then follow the words here.</p>
+<button id="start">Start</button>
+<div class="tradingview-widget-container" style="height: 420px">
+  <div class="tradingview-widget-container__widget" style="height: 100%"></div>
+  <script src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
+  {"symbols":[["AAPL","NASDAQ:AAPL|12M"]],"dateRanges":["12m|1D"],"hideDateRanges":true,"chartType":"area","width":"100%","height":"420","colorTheme":"dark","valuesTracking":"3"}
+  </script>
+</div>
+<pre id="result"></pre>
+<script>
+  const say = document.getElementById("say");
+  const log = [];
+  let phase = "", began = 0, last = "";
+  const add = (text) => phase && log.push(phase + " " + ((performance.now() - began) / 1000).toFixed(1) + "s " + text);
+  const signs = function () {
+    const frame = document.querySelector("iframe");
+    const use = navigator.userActivation;
+    return [
+      "used=" + (use ? +use.isActive : "none"), "focus=" + +document.hasFocus(), "on=" + document.activeElement.tagName,
+      "hover=" + +!!frame?.matches(":hover"), "active=" + +!!frame?.matches(":active"),
+    ].join(" ");
+  };
+  setInterval(function () {
+    const now = signs();
+    if (now !== last) add(now);
+    last = now;
+  }, 50);
+  for (const name of ["blur", "focus", "touchstart", "touchend", "pointerdown", "pointerup", "mouseover", "scroll", "selectionchange"]) {
+    (name === "selectionchange" ? document : window).addEventListener(name, () => add(name), true);
+  }
+  const step = function (name, text, seconds) {
+    phase = name; began = performance.now(); last = ""; say.textContent = text;
+    return new Promise((done) => setTimeout(done, seconds * 1000));
+  };
+  document.getElementById("start").addEventListener("click", async function () {
+    this.remove();
+    await step("WAIT", "Don't touch the screen yet. Wait 7 seconds.", 7);
+    await step("DRAG", "Now hold your finger on the graph, slide it, and lift it. Do it once.", 9);
+    await step("REST", "Good. Don't touch the screen. Wait 7 seconds.", 7);
+    await step("TAP", "Now tap the graph once, quickly.", 7);
+    phase = "";
+    say.textContent = "Done. Take a screenshot of the words under here and send it. Thank you!";
+    document.querySelector(".tradingview-widget-container").remove();
+    document.getElementById("result").textContent = navigator.userAgent + "\n" + log.join("\n");
+  });
+</script>
+</html>
