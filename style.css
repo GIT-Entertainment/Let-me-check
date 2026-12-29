@@ -3454,6 +3454,10 @@ footer a {
     gap: 6px;
   }
 
+  /* A converted price has no "1 day": two rows of four, so no row has a hole */
+  .periods.eight {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 
   .periods button {
     padding: 5px 0;
