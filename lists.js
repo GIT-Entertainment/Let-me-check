@@ -642,7 +642,7 @@ const bankGics = [
   },
   {
     bank: "Marcus", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-28",
-    note: "The online bank of Goldman Sachs. From $500.",
+    note: "Goldman Sachs's online bank. From $500.",
     page: "https://www.marcus.com/us/en/savings/high-yield-cds/cd-rates",
     buy: "https://www.marcus.com/us/en/savings/high-yield-cds",
   },

@@ -301,7 +301,8 @@ function makeStarterCard(gic) {
   label.className = "label";
 
   // The small link at the bottom of the card goes to the bank's own website.
-  const source = make("a", "See today's rate at " + gic.bank);
+  const source = make("a", "See today's rate");
+  source.setAttribute("aria-label", "See today's rate at " + gic.bank);
   source.className = "source";
   source.href = gic.page;
   source.target = "_blank";

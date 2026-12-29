@@ -1703,9 +1703,26 @@ button.plus:hover,
 .gics .price {
   display: flex;
   flex-direction: column;
+  flex: 1 0 auto; /* fills the card, so the buttons and the link are level in every card */
   height: auto;
-  min-height: 220px;
+  min-height: 238px;
+  margin-top: 0;
   align-items: flex-start;
+}
+
+/* Every row is as tall as the tallest one, so all cards have the same size, also those
+   without a rate. */
+.card-groups .cards {
+  grid-auto-rows: 1fr;
+}
+
+/* Room for two lines about the bank in every card, on a phone too */
+.card-groups .card > p {
+  min-height: 3em;
+}
+
+.gics .card .source {
+  margin-top: 0; /* right under the buttons */
 }
 
 .card strong,
@@ -1730,7 +1747,8 @@ button.plus:hover,
   flex-wrap: wrap;
   gap: 8px;
   width: 100%;
-  margin: 12px 0;
+  margin: auto 0 0;
+  padding: 12px 0;
 }
 
 .card-buttons > * {
