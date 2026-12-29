@@ -851,6 +851,12 @@ button.plus:hover,
     right: 0;
     margin: 0;
   }
+
+  /* On the whole screen, the same place inside the space around the chart (.columns > :fullscreen) */
+  .with-periods:fullscreen .periods {
+    top: 28px;
+    right: 24px;
+  }
 }
 
 /* Smaller buttons in a smaller window, so they still fit beside the heading */
