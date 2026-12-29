@@ -550,6 +550,20 @@ nav a[aria-current="page"] {
   }
 }
 
+/* A tablet or a small window has no room for the website's name, the menu and the two buttons in
+   one small row. So, as on a phone, the name fades away and the menu moves in beside the logo.
+   shared.js measures --corner-width. */
+@media (min-width: 801px) and (max-width: 1000px) and (min-height: 501px), (min-width: 1001px) and (max-width: 1339px) {
+  .site-name span {
+    opacity: calc(1 - 3 * var(--p));
+  }
+
+  nav {
+    right: calc((var(--corner-width, 240px) + 60px) * min(1, 2 * var(--p)));
+    left: calc(96px * min(1, 2 * var(--p)));
+  }
+}
+
 /* The page's name, the search box, the filter and the CAD / USD switch, in one row if there is room */
 .tools {
   display: flex;
