@@ -104,8 +104,11 @@ function showTraderChart(version, period, closeButton) {
   const partNote = make("p", "Candles shorter than 1 day only count trades on Cboe’s exchanges. That is a small part of all US trading, so Shares traded and VWAP are not the full numbers.");
   partNote.className = "trader-note quiet";
 
+  const timeLabel = make("span"); // a line has points, not candles
+
   const draw = function () {
     for (const button of buttons) button.update();
+    timeLabel.textContent = shape() === "line" ? "Time per point:" : "Time per candle:";
     partNote.hidden = !inNewYork || !withinDay();
     const on = (tool) => traderChoice(tool) && (!tool.within || withinDay()) && (!tool.newYork || inNewYork);
     const chosenTools = Object.fromEntries(traderTools.map((tool) => [tool.name, on(tool)]));
@@ -170,8 +173,7 @@ function showTraderChart(version, period, closeButton) {
   });
   const compareGroup = buttonGroup("Compare with", others);
   compareGroup.prepend(make("span", "Compare:"));
-  const candleLabel = make("span", "One candle:");
-  candles.prepend(candleLabel);
+  candles.prepend(timeLabel);
 
   // What every tool means, for people who are new to them. A pointer also shows it on the button.
   const words = make("div");
@@ -180,7 +182,7 @@ function showTraderChart(version, period, closeButton) {
   words.tabIndex = 0;
   const list = make("dl");
   const explain = (name, text) => list.append(make("dt", name), make("dd", text));
-  explain("One candle", "The time each candle covers: m is minutes, h is hours, D a day, W a week and M a month. A candle shows the first, last, highest and lowest price of that time. O, H, L and C at the top left are those four prices.");
+  explain("Time per candle or point", "How much time each candle, or each point on the line, covers: m is minutes, h is hours, D a day, W a week and M a month. A candle shows the first, last, highest and lowest price of that time. O, H, L and C at the top left are those four prices.");
   for (const tool of traderTools) if (inNewYork || !tool.newYork) explain(tool.text, tool.meaning);
   for (const [other, text, meaning] of compareWith) if (other !== ownSymbol) explain(text, meaning);
   explain("Percentages", "They can differ a little from the graph on the page, because each graph starts counting at its own first moment.");
@@ -201,7 +203,7 @@ function showTraderChart(version, period, closeButton) {
 
   const firstRow = make("div");
   firstRow.className = "chart-buttons";
-  firstRow.append(candles, shapes, end);
+  firstRow.append(shapes, candles, end);
   const secondRow = make("div");
   secondRow.className = "chart-buttons";
   secondRow.append(buttonGroup("Tools", tools), compareGroup);
