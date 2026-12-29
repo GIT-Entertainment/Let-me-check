@@ -327,7 +327,19 @@ function makeStarterCard(gic) {
   } else {
     price.append(make("p", "Rate not checked. Please see it on the bank's own page."));
   }
-  price.append(button, source);
+
+  // The bank's own page about this GIC, where it says how to get one.
+  const buy = make("a", "Where to buy");
+  buy.className = "button-link";
+  buy.href = gic.buy || gic.page;
+  buy.target = "_blank";
+  buy.rel = "noopener";
+  buy.setAttribute("aria-label", "Where to buy: " + gic.bank + "'s own website");
+
+  const buttons = make("div");
+  buttons.className = "card-buttons";
+  buttons.append(button, buy);
+  price.append(buttons, source);
   return card;
 }
 

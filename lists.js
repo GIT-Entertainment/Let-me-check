@@ -622,11 +622,13 @@ const otherVersions = {
 // website hides a rate that is older than yesterday.
 // null means we can't read that bank's rate. It shows "rate not checked", and is always
 // last in the lists, because we never guess a rate.
+// page: where the bank shows its rate. buy: its own page about the product, if that is another one.
 const bankGics = [
   {
     bank: "RBC", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-28",
     note: "Canada's largest bank. From $1,000.",
     page: "https://www.rbcroyalbank.com/investments/gic-rates.html",
+    buy: "https://www.rbcroyalbank.com/investments/gics.html",
   },
   {
     bank: "TD", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-28",
@@ -642,6 +644,7 @@ const bankGics = [
     bank: "Marcus", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-28",
     note: "The online bank of Goldman Sachs. From $500.",
     page: "https://www.marcus.com/us/en/savings/high-yield-cds/cd-rates",
+    buy: "https://www.marcus.com/us/en/savings/high-yield-cds",
   },
   {
     bank: "Ally Bank", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-28",
@@ -657,6 +660,7 @@ const bankGics = [
     bank: "Scotiabank", currency: "CAD", rate: 2.45, years: 1, checked: "2026-12-28",
     note: "A large bank with many branches. From $500.",
     page: "https://www.scotiabank.com/ca/en/personal/rates-prices/gic-rates.html",
+    buy: "https://www.scotiabank.com/ca/en/personal/investing/guaranteed-investment-certificates/non-redeemable-gics.html",
   },
   {
     bank: "National Bank", currency: "CAD", rate: 3.35, years: 1, checked: "2026-12-28",
@@ -672,26 +676,31 @@ const bankGics = [
     bank: "Oaken", currency: "CAD", rate: 3.95, years: 1, checked: "2026-12-28",
     note: "The online savings brand of Home Trust. From $100.",
     page: "https://www.oaken.com/en/rates",
+    buy: "https://www.oaken.com/personal/",
   },
   {
     bank: "BMO", currency: "CAD", rate: null, years: 1, checked: "",
     note: "Canada's oldest bank.",
     page: "https://www.bmo.com/main/personal/investments/gic/gic-rates/",
+    buy: "https://www.bmo.com/en-ca/main/personal/investments/gic/",
   },
   {
     bank: "CIBC", currency: "CAD", rate: null, years: 1, checked: "",
     note: "A large bank with many branches.",
     page: "https://www.cibc.com/en/interest-rates/gic-rates.html",
+    buy: "https://www.cibc.com/en/personal-banking/investments/gics.html",
   },
   {
     bank: "Simplii", currency: "CAD", rate: null, years: 1, checked: "",
     note: "The online bank of CIBC.",
     page: "https://www.simplii.com/en/rates/gic-rates.html",
+    buy: "https://www.simplii.com/en/investments/gic.html",
   },
   {
     bank: "Citi", currency: "USD", rate: 4.50, years: 1, checked: "2026-12-28",
     note: "A large American bank. From $500.",
     page: "https://www.citi.com/banking/current-interest-rates/cd?type=fixed-rate-cd",
+    buy: "https://www.citi.com/banking/cd-account",
   },
   {
     bank: "Sallie Mae", currency: "USD", rate: 4.65, years: 1, checked: "2026-12-28",
