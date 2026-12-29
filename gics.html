@@ -29,20 +29,20 @@
   <!-- The picture on an iPhone's home screen, when someone saves the website there -->
   <link rel="apple-touch-icon" href="phone-icon.png">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=feadf66b">
-  <script src="lists.js?v=feadf66b" defer></script>
-  <script src="logos.js?v=feadf66b" defer></script>
-  <script src="shared.js?v=feadf66b" defer></script>
-  <script src="search.js?v=feadf66b" defer></script>
-  <script src="my-lists.js?v=feadf66b" defer></script>
-  <script src="search-box.js?v=feadf66b" defer></script>
-  <script src="suggest.js?v=feadf66b" defer></script>
-  <script src="sky.js?v=feadf66b" defer></script>
-  <script src="cities.js?v=feadf66b" defer></script>
-  <script src="weather.js?v=feadf66b" defer></script>
-  <script src="market-hours.js?v=feadf66b" defer></script>
+  <link rel="stylesheet" href="style.css?v=fa2d595e">
+  <script src="lists.js?v=fa2d595e" defer></script>
+  <script src="logos.js?v=fa2d595e" defer></script>
+  <script src="shared.js?v=fa2d595e" defer></script>
+  <script src="search.js?v=fa2d595e" defer></script>
+  <script src="my-lists.js?v=fa2d595e" defer></script>
+  <script src="search-box.js?v=fa2d595e" defer></script>
+  <script src="suggest.js?v=fa2d595e" defer></script>
+  <script src="sky.js?v=fa2d595e" defer></script>
+  <script src="cities.js?v=fa2d595e" defer></script>
+  <script src="weather.js?v=fa2d595e" defer></script>
+  <script src="market-hours.js?v=fa2d595e" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="gics.js?v=feadf66b" defer blocking="render"></script>
+  <script src="gics.js?v=fa2d595e" defer blocking="render"></script>
 </head>
 
 <body class="gics">
@@ -218,7 +218,7 @@
         <div class="suggest">
           <label>Bank <input id="bank" placeholder="e.g. RBC" maxlength="40" autocomplete="off" required></label>
         </div>
-        <label>Amount ($) <input id="amount" type="number" min="1" step="0.01" required></label>
+        <label>Amount ($) <input id="amount" type="number" inputmode="decimal" min="0" step="1000" required></label>
         <label>Currency
           <select id="currency">
             <option>CAD</option>

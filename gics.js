@@ -133,6 +133,22 @@ async function showGics() {
 
 
 // ---------- 4. ADDING A GIC ----------
+// The arrows of the amount go up and down by $1,000, and you can type any amount.
+// The browser counts its steps from "min". So min follows what you typed: with 2,500.50
+// it is 500.50, and the arrows go to 3,500.50 or 1,500.50, but never below zero.
+function checkAmount() {
+  const box = find("amount");
+  const dot = box.value.indexOf(".");
+  if (dot >= 0 && box.value.length > dot + 3) box.value = box.value.slice(0, dot + 3); // only cents
+  const amount = Number(box.value);
+  box.min = amount > 0 ? (amount % 1000).toFixed(2) : 0;
+  box.setCustomValidity(box.value !== "" && amount < 1 ? "Type an amount of $1 or more." : "");
+}
+find("amount").addEventListener("input", checkAmount);
+find("gic-form").addEventListener("reset", function () {
+  setTimeout(checkAmount); // after the browser has emptied the boxes
+});
+
 find("gic-form").addEventListener("submit", function (event) {
   event.preventDefault(); // stops the page from reloading
   const bank = find("bank").value.trim();
