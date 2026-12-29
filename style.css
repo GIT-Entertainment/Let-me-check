@@ -12,7 +12,7 @@
   --accent: #a5d4ff;
   --on-accent: #10233c;
   --brand: #3ddc97; /* the green in your logo */
-  --strawberry: #d3213f; /* the Edit button */
+  --strawberry: #d3213f; /* the Edit and Close full screen buttons */
   --notice: #ffd45e; /* notes that must not be missed */
   --top-height: 142px; /* how tall the top is before you scroll */
   --report-height: 0px; /* on the details pages: the row with the name. info.js measures it. */
@@ -1089,6 +1089,14 @@ button.plus:hover,
 
 .trader-words p {
   margin: 0;
+}
+
+/* The same red as the Edit button. Its hover color is shared with .edit-button:hover. */
+.trader .close-full {
+  border-color: var(--strawberry);
+  font-weight: 600;
+  color: white;
+  background-color: var(--strawberry);
 }
 
 /* A tablet held upright: smaller buttons, so the first row stays one row. */
@@ -2261,7 +2269,8 @@ form button {
   background-color: var(--strawberry);
 }
 
-.edit-button:hover {
+.edit-button:hover,
+.trader .close-full:hover {
   border-color: white;
 }
 
