@@ -2084,9 +2084,9 @@ const officialLawsuits = {
     ],
   },
   "NASDAQ:SKHY": {
-    filed: "2026-07-10", through: "2026-03-31",
-    report: "https://www.sec.gov/Archives/edgar/data/2120882/000119312526299963/d32785d424b4.htm",
-    opening: "From SK hynix's July 2026 share prospectus, Micron's December 2026 report on the memory price case, and a notice from the City of West Lafayette about the Indiana factory.",
+    filed: "2026-11-16", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/2120882/000119312526461909/d166755d6k.htm",
+    opening: "SK hynix's report names no single case. It says it is answering disputes about patents and other matters, has set no money aside for them, and does not expect a significant effect on its finances. The cases below come from its July 2026 share prospectus, Micron's December 2026 report on the memory price case, and a notice from the City of West Lafayette about the Indiana factory.",
     cases: [
       ["MonolithIC patents, from February 2026", "Open",
         "MonolithIC says some SK hynix memory chips use 12 of its patents. It asked the US trade commission to ban their import. The first of two investigations should end by August 30, 2027."],
