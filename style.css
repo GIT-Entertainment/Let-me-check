@@ -1236,6 +1236,13 @@ button.full-screen:hover:enabled {
   }
 }
 
+/* A phone held sideways: no extra tools there either. Tablets are taller, computers have a mouse. */
+@media (max-height: 500px) and (hover: none) {
+  .chart-buttons .full-screen {
+    display: none;
+  }
+}
+
 /* "Key ratios and risk", under the graph. Closed, it is one row: the title with an arrow, and
    the pin. On a computer it runs under both the graph and the news. */
 .ratios {
