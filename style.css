@@ -357,6 +357,13 @@ body:not(.ready) .page > * {
   margin: 0;
 }
 
+/* Why the sky stands still */
+#weather #motion-message {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--quiet);
+}
+
 #place-heading h2 {
   margin: 8px 0 0;
 }

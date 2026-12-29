@@ -210,7 +210,7 @@ skyPicture.addEventListener("webglcontextrestored", function () {
 const pen = weatherPicture.getContext("2d");
 let skyWidth = 0;
 let skyHeight = 0;
-let detail = 0.6; // how sharp the clouds are. It goes down by itself on slow devices.
+let detail = 0.6; // how sharp the clouds are. It goes down by itself on slower devices.
 let stars = [];
 let rain = [];
 let flakes = [];
@@ -414,10 +414,18 @@ function drawLightning(seconds) {
 let skyClock = 0;
 let lastFrame = 0; // 0 means that this page has not drawn a moving picture yet
 let frameWaiting = 0;
-let slowFrames = 0;
-let countedFrames = 0;
 
-function drawSky(seconds) {
+// Draws one still picture. When more things ask for it at the same moment, it is drawn once.
+let stillWaiting = 0;
+function drawStill() {
+  cancelAnimationFrame(stillWaiting);
+  stillWaiting = requestAnimationFrame(function () {
+    if (!skyMoving || !pageReady) drawSky(0);
+  });
+}
+
+// matchColors is false when the sky is the same as before. Measuring its colors takes time.
+function drawSky(seconds, matchColors = true) {
   skyClock += seconds;
   // Change slowly from the old weather to the new weather.
   const step = firstSky || !skyMoving || !pageReady ? 1 : 1 - Math.exp(-seconds * 1.6);
@@ -441,7 +449,7 @@ function drawSky(seconds) {
     chip.drawArrays(chip.TRIANGLES, 0, 3);
     // Only while the weather is changing. After that the two colors stay the same.
     const changing = Object.keys(nextSky).some((name) => Math.abs(nextSky[name] - sky[name]) > 0.01);
-    if (seconds === 0 || (changing && skyDrawn % 10 === 0) || (skyWasChanging && !changing)) matchPageColor();
+    if ((seconds === 0 && matchColors) || (changing && skyDrawn % 10 === 0) || (skyWasChanging && !changing)) matchPageColor();
     skyWasChanging = changing;
     skyDrawn++;
   }
@@ -493,6 +501,8 @@ function drawTop() {
 
 function nextMoment(now) {
   frameWaiting = requestAnimationFrame(nextMoment);
+  watchSpeed(now);
+  if (watch.holding || !skyMoving) return;
   const passed = now - lastFrame;
   // Rain, snow and lightning need about 30 to 40 pictures a second to look smooth.
   // Clouds and stars move so slowly that 12 is enough, which keeps devices cool and pages quick.
@@ -500,27 +510,99 @@ function nextMoment(now) {
   if (passed < (busy ? 24 : 80)) return;
   const first = lastFrame === 0;
   lastFrame = now;
+  const began = performance.now();
   drawSky(first ? 0.016 : Math.min(passed / 1000, 0.1));
+  watch.work += performance.now() - began;
+}
 
-  // If this device is too slow, draw the clouds with less detail. While a page loads,
-  // every device is slow for a moment, so that doesn't count.
-  if (first || !pageLoaded) return;
-  countedFrames++;
-  if (passed > (busy ? 55 : 115) && passed < 1000) slowFrames++;
-  if (countedFrames === 60) {
-    if (slowFrames > 25 && detail > 0.2) {
-      detail *= 0.7;
-      skyPicture.width = Math.round(skyWidth * detail);
-      skyPicture.height = Math.round(skyHeight * detail);
-    }
-    countedFrames = slowFrames = 0;
+// Moving weather must never make the website slow. So while it moves, this checks every
+// 3 seconds if the page still runs smoothly. One slow moment is fine: then the clouds only
+// get less detail. If the next 3 seconds are slow too, the sky stops for good, and
+// weather.js says so in the weather menu.
+const watch = { last: 0, time: 0, late: 0, work: 0, slowTimes: 0, holding: false, restUntil: 0 };
+
+function startWatch() {
+  watch.last = watch.time = watch.late = watch.work = 0;
+}
+
+function watchSpeed(now) {
+  const gap = now - watch.last;
+  const first = watch.last === 0;
+  watch.last = now;
+  // While a page loads, every device is slow for a moment, so that doesn't count.
+  if (first || !pageLoaded || now < watch.restUntil) {
+    watch.time = watch.late = watch.work = 0;
+    return;
   }
+  if (gap > 1000) { // the visitor was looking at something else
+    startWatch();
+    return;
+  }
+  watch.time += gap;
+  if (gap > 50) watch.late += gap; // fewer than 20 pictures a second: that looks and feels slow
+  if (watch.time < (watch.holding ? 1000 : 3000)) return;
+
+  const jerky = watch.late / watch.time > 0.4;
+  const heavy = watch.work / watch.time > 0.25; // the drawing keeps the page busy, so taps have to wait
+  startWatch();
+  if (watch.holding) {
+    // The sky stood still for a second. If the page is smooth now, the sky was the reason.
+    // If not, something else is slow, so the sky goes on and this looks again in a minute.
+    watch.holding = false;
+    watch.slowTimes = 0;
+    if (jerky) watch.restUntil = now + 60000;
+    else motionTooSlow(); // in weather.js
+  } else if (!jerky && !heavy) {
+    watch.slowTimes = 0;
+  } else if (++watch.slowTimes === 1) {
+    detail = Math.max(0.2, detail * 0.7);
+    skyPicture.width = Math.round(skyWidth * detail);
+    skyPicture.height = Math.round(skyHeight * detail);
+    drawSky(0);
+  } else if (heavy) {
+    watch.slowTimes = 0;
+    motionTooSlow();
+  } else {
+    watch.holding = true;
+  }
+}
+
+// When the visitor last did something. timeSky waits for a quiet moment, so it is never in the way.
+let lastTouched = 0;
+for (const name of ["pointerdown", "keydown", "scroll", "touchmove"]) {
+  window.addEventListener(name, function () { lastTouched = performance.now(); }, { passive: true, capture: true });
+}
+
+// Finds out how fast this device draws the sky, before the sky starts to move. It draws the
+// same still picture a few times, so nobody sees it, and answers with the best time in
+// thousandths of a second.
+async function timeSky() {
+  await pageSettled;
+  let best = Infinity;
+  for (let i = 0; i < 5 && !skyMoving; i++) {
+    while (performance.now() - lastTouched < 1500) await new Promise((done) => setTimeout(done, 500));
+    await new Promise(requestAnimationFrame);
+    const began = performance.now();
+    drawSky(0, false);
+    // Reading one dot makes the page wait until the graphics chip is really done.
+    if (skyWorks) chip.readPixels(0, 0, 1, 1, chip.RGBA, chip.UNSIGNED_BYTE, new Uint8Array(4));
+    best = Math.min(best, performance.now() - began);
+    if (i > 0 && best > 25) break; // clearly slow, so don't keep the page busy any longer
+    await new Promise((done) => setTimeout(done, 100));
+  }
+  return best;
 }
 
 function moveSky(yes) {
   skyMoving = yes;
   cancelAnimationFrame(frameWaiting);
-  if (!yes || !pageReady) drawSky(0); // one still picture
+  startWatch();
+  watch.holding = false;
+  if (!yes) { // lightning must not stay in a still picture
+    bolt = null;
+    splashes = [];
+  }
+  if (!yes || !pageReady) drawStill();
   if (yes && pageReady) frameWaiting = requestAnimationFrame(nextMoment);
 }
 
@@ -529,13 +611,13 @@ function moveSky(yes) {
 // goes on right away (see part 4).
 let pageReady = false;
 let pageLoaded = false;
-window.addEventListener("load", function () {
-  setTimeout(function () {
-    pageLoaded = true;
-    if (pageReady) return;
-    pageReady = true;
-    if (skyMoving) moveSky(true);
-  }, 1500);
+const pageSettled = new Promise(function (done) {
+  window.addEventListener("load", function () { setTimeout(done, 1500); });
+}).then(function () {
+  pageLoaded = true;
+  if (pageReady) return;
+  pageReady = true;
+  if (skyMoving) moveSky(true);
 });
 
 function showSky(newSky) {
@@ -547,7 +629,7 @@ function showSky(newSky) {
   // Clouds, fog and snow are nearly white, so there the top dims more than under a blue sky.
   topDim = !bright ? 0 : nextSky.clouds > 0.6 ? 0.48 : 0.34;
   topBox.parentElement.style.setProperty("--dim", topDim);
-  if (!skyMoving || !pageReady) drawSky(0);
+  if (!skyMoving || !pageReady) drawStill();
 }
 
 
@@ -559,7 +641,7 @@ function saveSky() {
   if (!pageReady) return; // it never moved here
   const now = {
     sky, nextSky, skyClock, cloudTime, detail, stars, rain, flakes, splashes, bolt, flashPlace, nextBolt, pageColors,
-    width: skyWidth, height: skyHeight,
+    slowTimes: watch.slowTimes, width: skyWidth, height: skyHeight,
   };
   const short = function (key, value) {
     return typeof value === "number" ? Math.round(value * 10000) / 10000 : value;
@@ -586,6 +668,7 @@ function continueSky() {
   if (before.width === skyWidth && Math.abs(before.height - skyHeight) < 150) {
     ({ stars, rain, flakes, splashes, bolt } = before);
   }
+  watch.slowTimes = before.slowTimes || 0;
   firstSky = false;
   pageReady = true;
   lastFrame = 0;
@@ -615,7 +698,7 @@ window.addEventListener("pageshow", function (event) {
 new ResizeObserver(function () {
   if (topBox.parentElement.offsetHeight <= topHeight) return;
   fitTop();
-  drawSky(0);
+  drawSky(0, !pageColors);
 }).observe(topBox.parentElement);
 
 // Safari can run this file before style.css is there. Then the sizes above are wrong, so
@@ -623,7 +706,7 @@ new ResizeObserver(function () {
 window.addEventListener("load", function () {
   if (topPicture.style.width === skyPicture.clientWidth + "px" && topBox.parentElement.offsetHeight <= topHeight + 1 && topHeight < window.innerHeight) return;
   fitTop();
-  drawSky(0);
+  drawSky(0, !pageColors);
 });
 
 // Phones change the window's height a little while you scroll, so small changes

@@ -162,9 +162,78 @@ function addButton(parent, text, whenClicked) {
   return button;
 }
 
-// People who ask their device for less movement get a sky that stands still.
+// Does the sky move? What the visitor chose comes first, unless the motion made the website
+// slow here in the last week. Without a choice it moves, except for people who ask their
+// device for less movement, and on slow phones and tablets.
 const calmPlease = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let moving = readSetting("moving") ? readSetting("moving") === "yes" : !calmPlease;
+const touchDevice = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+const slowSky = 12; // a phone that needs longer than this for one picture is slow (in thousandths of a second)
+let moving = false;
+let stillBecause = ""; // the small message under the button
+
+// Remembers something about this device for a week. After that it gets a new chance.
+function rememberForWeek(name, value) {
+  saveSetting(name, JSON.stringify({ value, time: Date.now() }));
+}
+function fromThisWeek(name) {
+  const saved = readSaved(name);
+  return saved && Date.now() - saved.time < 7 * 24 * 60 * 60 * 1000 ? saved.value : undefined;
+}
+
+// How fast a phone draws the sky was measured by checkPhone. Not measured yet: undefined.
+function phoneIsSlow() {
+  if (navigator.deviceMemory <= 4) return true; // only some browsers tell this
+  const speed = fromThisWeek("sky-speed");
+  return speed === undefined ? undefined : speed > slowSky;
+}
+
+function decideMotion() {
+  const choice = readSetting("moving");
+  stillBecause = "";
+  if (choice !== "no" && fromThisWeek("motion-too-slow")) {
+    moving = false;
+    stillBecause = "Motion turned off by itself, because it made the website slow on this device.";
+  } else if (choice) {
+    moving = choice === "yes";
+  } else if (calmPlease) {
+    moving = false;
+  } else if (touchDevice) {
+    moving = phoneIsSlow() === false;
+    if (phoneIsSlow()) stillBecause = "Motion is off to keep the website quick on this device.";
+  } else {
+    moving = true;
+  }
+}
+
+function showMotion() {
+  find("motion-button").textContent = moving ? "Turn off motion" : "Turn on motion";
+  find("motion-message").textContent = stillBecause;
+}
+
+function changeMotion() {
+  decideMotion();
+  showMotion();
+  if (moving !== skyMoving) moveSky(moving);
+}
+
+// sky.js calls this when the moving weather makes the website slow.
+function motionTooSlow() {
+  rememberForWeek("motion-too-slow", true);
+  moving = false; // also if this browser can't remember anything
+  stillBecause = "Motion turned off by itself, because it made the website slow on this device.";
+  showMotion();
+  moveSky(false);
+}
+
+// A phone starts with a still sky. This measures it once a week, and lets the sky
+// move if the phone is fast enough.
+async function checkPhone() {
+  if (!touchDevice || calmPlease || readSetting("moving") || phoneIsSlow() !== undefined) return;
+  const speed = await timeSky();
+  if (speed === Infinity) return; // motion was turned on in the meantime
+  rememberForWeek("sky-speed", Math.round(speed));
+  changeMotion();
+}
 
 function buildChooser() {
   // The small button in the corner always shows the place, temperature and weather.
@@ -216,17 +285,22 @@ function buildChooser() {
   extras.className = "buttons";
   // The browser then asks for the location. The longer words are for screen readers.
   addButton(extras, "Look out the window", useMyLocation).setAttribute("aria-label", "Look out the window: use my current location");
-  const pause = addButton(extras, "", function () {
+  addButton(extras, "", function () {
     moving = !moving;
+    stillBecause = "";
     saveSetting("moving", moving ? "yes" : "no");
-    pause.textContent = moving ? "Stop the movement" : "Start the movement";
+    saveSetting("motion-too-slow", "null"); // they want to try again
+    showMotion();
     moveSky(moving);
-  });
-  pause.textContent = moving ? "Stop the movement" : "Start the movement";
+  }).id = "motion-button";
+  const motionMessage = make("p");
+  motionMessage.id = "motion-message";
+  motionMessage.setAttribute("role", "status");
 
-  menu.append(more, heading, form, message, extras);
+  menu.append(more, heading, form, message, extras, motionMessage);
   chooser.append(words, menu);
   find("weather").append(chooser);
+  showMotion();
   showPlaceHeading();
 
   // Clicking somewhere else, or pressing Escape, closes the menu.
@@ -365,12 +439,19 @@ function useMyLocation() {
 
 
 // ---------- 4. START ----------
+decideMotion();
 buildChooser();
 
 // Something to look at until the real weather arrives. The sky of the page before is better.
 if (!skyContinues) guessSky();
 moveSky(moving);
+checkPhone();
 loadWeather();
+
+// A page that comes back with the Back button may have missed a change on another page.
+window.addEventListener("pageshow", function (event) {
+  if (event.persisted) changeMotion();
+});
 
 setInterval(loadWeather, 15 * 60 * 1000); // new weather every 15 minutes
 setInterval(function () {
