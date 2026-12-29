@@ -577,7 +577,7 @@ function showPriceLine(version, range) {
     showWidget(chart, "symbol-overview", settings, "Loading prices…");
     if (onTop && matchMedia("(hover: none)").matches) {
       const candles = settings.chartType === "candlesticks";
-      showTipAfterTouch(chart, !candles ? "" : settings.showVolume ? "candles volume" : "candles");
+      showTipAfterTouch(chart, !candles ? "" : settings.showVolume ? "candles volume" : "candles", draw);
     }
   };
   const chart = make("div");
@@ -587,42 +587,77 @@ function showPriceLine(version, range) {
   draw();
 }
 
-// A touch leaves an older price on top of the graph, until the next tap. This tells the visitor so,
-// but only after a touch. The browser doesn't pass on touches inside TradingView's graph. It does say
-// that the page was "just used", for up to 5 seconds. If nothing outside the graph was touched, it
-// was the graph. An iPhone says so too, when the finger lifts (tried on a real one). Scrolling the
-// page with a finger that starts on the graph doesn't count.
-function showTipAfterTouch(chart, kind) {
-  const use = navigator.userActivation;
-  if (!use) return; // an older browser
+// A touch leaves an older price on top of the graph. This tells the visitor so, and then one tap
+// draws the graph again with the latest price. TradingView's graph doesn't tell our page about
+// touches or prices, so two signs from the browser have to do:
+// - "pressed" (:active): an iPhone gives it as soon as a finger is on the graph. After a moment
+//   without scrolling, the price on top follows the finger. It can stay on after the finger is gone,
+//   until something outside the graph is touched. Then only the next sign is left.
+// - "just used" (userActivation): given when the finger lifts, for up to 5 seconds. Chrome only has
+//   this one. If nothing outside the graph was used, it was the graph.
+function showTipAfterTouch(chart, kind, drawAgain) {
   const graph = chart.firstElementChild; // a new one comes with every change of the buttons
   let ours = performance.now(); // when something outside the graph was last used
-  let before = use.isActive;
-  const note = function () { ours = performance.now(); };
-  const events = ["pointerdown", "pointerup", "touchend", "click", "keydown", "scroll"];
+  let scrolled = 0;
+  let pressedAt = 0; // 0: no finger on the graph that we know of
+  let wasPressed = false;
+  let wasUsed = Boolean(navigator.userActivation?.isActive);
+  const note = function (event) {
+    ours = performance.now();
+    if (event.type !== "scroll") return;
+    scrolled = ours;
+    pressedAt = 0; // the finger moves the page, not the dot
+  };
+  // An iPhone only gives "pressed" on a page that listens to touchstart.
+  const events = ["touchstart", "pointerdown", "pointerup", "touchend", "click", "keydown", "scroll"];
   const stop = function () {
     clearInterval(timer);
     for (const name of events) removeEventListener(name, note, true);
   };
   for (const name of events) addEventListener(name, note, { capture: true, passive: true });
-  const timer = setInterval(function () {
-    if (!graph.isConnected) return stop();
-    const since = performance.now() - ours;
-    const graphUsed = use.isActive && (since > 5500 || (!before && since > 500));
-    before = use.isActive;
-    if (!graphUsed || document.fullscreenElement) return;
-    // Another box of TradingView on the screen could be the one that was touched.
-    const seen = [...document.querySelectorAll("iframe")].filter(function (frame) {
-      const place = frame.getBoundingClientRect();
-      return place.height > 0 && place.bottom > 0 && place.top < innerHeight;
-    });
-    if (seen.length !== 1 || !chart.contains(seen[0])) return;
+
+  const show = function () {
+    stop();
     const tip = make("p", "Tap the graph once for the current price.");
     tip.className = "touch-tip " + kind; // candles have more numbers on top, so less room
     tip.setAttribute("role", "status");
-    chart.append(tip);
-    stop();
-  }, 200);
+    // Lies over the graph and catches the tap. The finger that is on the graph now isn't disturbed.
+    const cover = make("button");
+    cover.type = "button";
+    cover.className = "touch-cover";
+    cover.setAttribute("aria-label", "Show the current price");
+    cover.style.height = graph.firstElementChild.offsetHeight + "px";
+    cover.addEventListener("click", drawAgain);
+    chart.append(tip, cover);
+  };
+
+  const timer = setInterval(function () {
+    if (!graph.isConnected) return stop();
+    const now = performance.now();
+    const frame = graph.querySelector("iframe");
+    const pressed = Boolean(frame?.matches(":active"));
+    const used = Boolean(navigator.userActivation?.isActive);
+    if (pressed && !wasPressed && now - scrolled > 200) pressedAt = now;
+    const lifted = used && (now - ours > 5500 || (!wasUsed && now - ours > 500));
+    wasPressed = pressed;
+    wasUsed = used;
+    if (document.fullscreenElement) return;
+    if (pressedAt) {
+      if (lifted) { // a quick tap: the price on top didn't change
+        pressedAt = 0;
+        ours = now;
+      } else if (now - pressedAt > 300) show();
+      return;
+    }
+    if (lifted) {
+      // Another box of TradingView on the screen could be the one that was touched.
+      const seen = [...document.querySelectorAll("iframe")].filter(function (other) {
+        const place = other.getBoundingClientRect();
+        return place.height > 0 && place.bottom > 0 && place.top < innerHeight;
+      });
+      if (seen.length === 1 && seen[0] === frame) show();
+    }
+  }, 80);
 }
 
 // ---------- THE BUTTONS INSIDE THE CHART ----------

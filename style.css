@@ -977,6 +977,24 @@ button.plus:hover,
   pointer-events: none;
 }
 
+/* Catches the tap that brings the current price back */
+.touch-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.touch-cover:hover:enabled,
+.touch-cover:active {
+  background: none;
+}
+
 @media (max-width: 599px) {
   .touch-tip {
     top: 112px;
