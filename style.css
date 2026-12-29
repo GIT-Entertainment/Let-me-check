@@ -1043,6 +1043,11 @@ button.plus:hover,
   font-size: 14px;
 }
 
+.trader-note.quiet {
+  color: var(--quiet);
+  font-size: 13px;
+}
+
 .trader-frame > .chart {
   position: relative;
   flex: 1;

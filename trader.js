@@ -99,8 +99,14 @@ function showTraderChart(version, period, closeButton) {
     return button;
   };
 
+  // Checked December 29, 2026: added up, a day of 1h candles held about 6% of the shares that
+  // ExxonMobil's 1D candle showed. TradingView's free data within a day is from Cboe only.
+  const partNote = make("p", "Candles shorter than 1 day only count trades on Cboe’s exchanges. That is a small part of all US trading, so Shares traded and VWAP are not the full numbers.");
+  partNote.className = "trader-note quiet";
+
   const draw = function () {
     for (const button of buttons) button.update();
+    partNote.hidden = !inNewYork || !withinDay();
     const on = (tool) => traderChoice(tool) && (!tool.within || withinDay()) && (!tool.newYork || inNewYork);
     const chosenTools = Object.fromEntries(traderTools.map((tool) => [tool.name, on(tool)]));
     const compared = compareWith.filter(([other]) => other !== ownSymbol && readSetting("trader-compare") === other);
@@ -208,7 +214,7 @@ function showTraderChart(version, period, closeButton) {
     note.className = "trader-note";
     frame.append(note);
   }
-  frame.append(firstRow, secondRow, chart, words);
+  frame.append(firstRow, secondRow, partNote, chart, words);
   box.append(ranges, frame);
   draw();
   return box;
