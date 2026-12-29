@@ -67,12 +67,11 @@ function storyLine(story) {
   const from = make("small", story.from + " · ");
   from.append(time);
   about.append(from);
-  if (story.about) {
-    line.className = "with-summary";
-    line.append(link, summaryButton(story), about);
-  } else {
-    line.append(link, about);
-  }
+  // See summary.js
+  const hasSummary = story.about || story.shelf !== undefined;
+  line.className = "with-summary";
+  line.append(link, hasSummary ? summaryButton(story.title, story.from, function () { return story.about || searchSummary(story); }) :
+    sourceLink(story.title, story.link), about);
   if (story.also) {
     const also = make("small", "Also reported by ");
     also.className = "also";
@@ -86,84 +85,6 @@ function storyLine(story) {
   }
   return line;
 }
-
-// The Summary button. The small box with the text is on top of the page, so nothing in the list moves.
-// On a computer it opens when the pointer is on the button. A tap or the Enter key works too.
-// Clicking with a mouse does nothing.
-const summaryBox = make("div");
-summaryBox.id = "summary-box";
-summaryBox.setAttribute("role", "status"); // screen readers read the text when it opens
-summaryBox.hidden = true;
-document.body.append(summaryBox);
-let summaryOpen = null; // the button whose summary shows now
-let summaryStays = false; // true after a tap or the Enter key: then it stays when the pointer leaves
-let summaryTimer = 0;
-
-function summaryButton(story) {
-  const button = make("button", "Summary");
-  button.type = "button";
-  button.className = "summary";
-  button.setAttribute("aria-label", "Summary of: " + story.title);
-  button.setAttribute("aria-expanded", "false");
-  button.addEventListener("pointerenter", function (event) {
-    if (event.pointerType !== "mouse") return;
-    clearTimeout(summaryTimer);
-    if (summaryOpen !== button) summaryTimer = setTimeout(function () { openSummary(button, story); }, 80);
-  });
-  button.addEventListener("pointerleave", leaveSummary);
-  let withMouse = false;
-  button.addEventListener("pointerdown", function (event) { withMouse = event.pointerType === "mouse"; });
-  button.addEventListener("keydown", function () { withMouse = false; });
-  button.addEventListener("click", function () {
-    if (withMouse) return; // with a mouse, pointing at it is enough
-    clearTimeout(summaryTimer);
-    if (summaryOpen === button && summaryStays) return closeSummary();
-    openSummary(button, story);
-    summaryStays = true;
-  });
-  return button;
-}
-
-function openSummary(button, story) {
-  closeSummary();
-  summaryOpen = button;
-  button.setAttribute("aria-expanded", "true");
-  summaryBox.replaceChildren(make("p", story.about), make("small", "Written by " + story.from));
-  summaryBox.hidden = false;
-  // Under the button, or above it when there is no room, and never over the edge of the screen.
-  const place = button.getBoundingClientRect();
-  const [width, height] = [summaryBox.offsetWidth, summaryBox.offsetHeight];
-  const left = Math.min(place.right - width / 2 - place.width / 2, document.documentElement.clientWidth - width - 14);
-  const below = place.bottom + 8;
-  summaryBox.style.left = Math.max(14, left) + "px";
-  summaryBox.style.top = (below + height > window.innerHeight - 8 ? Math.max(8, place.top - height - 8) : below) + "px";
-}
-
-function closeSummary() {
-  clearTimeout(summaryTimer);
-  summaryOpen?.setAttribute("aria-expanded", "false");
-  summaryOpen = null;
-  summaryStays = false;
-  summaryBox.hidden = true;
-}
-
-// There is a moment to move the pointer from the button into the box, for example to copy the text.
-function leaveSummary(event) {
-  if (event.pointerType !== "mouse") return;
-  clearTimeout(summaryTimer);
-  if (!summaryStays) summaryTimer = setTimeout(closeSummary, 200);
-}
-summaryBox.addEventListener("pointerenter", function () { clearTimeout(summaryTimer); });
-summaryBox.addEventListener("pointerleave", leaveSummary);
-document.addEventListener("pointerdown", function (event) {
-  if (summaryOpen && !summaryBox.contains(event.target) && !summaryOpen.contains(event.target)) closeSummary();
-});
-document.addEventListener("keydown", function (event) {
-  if (event.key === "Escape" && summaryOpen) closeSummary();
-});
-newsScroll.addEventListener("scroll", function () { if (summaryOpen) closeSummary(); }, { passive: true });
-window.addEventListener("scroll", function () { if (summaryOpen) closeSummary(); }, { passive: true });
-window.addEventListener("resize", function () { if (summaryOpen) closeSummary(); });
 
 function addStories(title, stories) {
   if (stories.length === 0) return;
@@ -224,6 +145,7 @@ async function lookForNews() {
       showBigNews(news);
     }
     pool = null; // the next search loads the newest headlines too
+    for (const shelf in shelves) delete shelves[shelf]; // and the newest summaries
   } catch (error) {
     if (shown || searchBox.value.trim()) return; // what is on the page is still good
     const note = make("p", "The news could not load. We try again by itself in a minute. Until then, you can look at ");
@@ -257,10 +179,23 @@ function searchWords(text) {
 }
 
 function readPool(saved) {
-  return saved.stories.map(function ([title, link, number, minutes]) {
+  return saved.stories.map(function ([title, link, number, minutes, shelf]) {
     const from = saved.sites[number][1];
-    return { title: title, link: link, from: from, date: new Date(minutes * 60000).toISOString(), words: searchWords(title + " " + from) };
+    return { title: title, link: link, from: from, shelf: shelf, date: new Date(minutes * 60000).toISOString(), words: searchWords(title + " " + from) };
   });
+}
+
+// The summaries of all headlines are too much to load at once, so they are in 64 small files
+// ("shelves"). A search result knows its shelf, and that file loads when you open the summary.
+const shelves = {};
+async function searchSummary(story) {
+  const shelf = await (shelves[story.shelf] ||= getSaved("news-about-" + story.shelf).catch(function (error) {
+    delete shelves[story.shelf]; // so the next try loads it again
+    throw error;
+  }));
+  const text = shelf[story.link];
+  if (!text) throw new Error("No summary");
+  return text;
 }
 
 let poolLoading = null;

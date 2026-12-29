@@ -14,7 +14,8 @@ const folder = process.argv[2];
 const mostDays = Number(process.argv[3]) || 30; // how far back the first run looks
 const keepDays = 45;      // older headlines are thrown away
 const mostStories = 15;   // for each company or topic
-const notTopics = ["big-news.json", "news-search.json", "news-search-older.json", "news-abouts.json"]; // the files of the News page
+const notTopics = ["big-news.json", "news-search.json", "news-search-older.json"]; // the files of the News page
+const shelves = 64;       // the summaries for the search are in this many small files, "news-about-0" and so on
 const newsPageDays = 7;   // how far back the News page goes
 const source = "https://storage.googleapis.com/data.gdeltproject.org/gdeltv2/";
 const aboutSource = "https://storage.googleapis.com/data.gdeltproject.org/gdeltv3/gal/"; // the short descriptions
@@ -26,7 +27,7 @@ const code = ["lists.js", "news-rules.js"].map(function (file) {
 }).join("\n");
 const site = vm.runInNewContext(code + `
   ;({ stockLists, wikipediaPages, banks, fundTopics, groupTopics, rateTopics, newsSites, asianSites,
-      companySearch, fundSearch, oneFundSearch, groupSearch, bankSearch, rateSearch, headlinePattern, siteOf, bestStories })`);
+      companySearch, fundSearch, oneFundSearch, groupSearch, bankSearch, rateSearch, headlinePattern, siteOf, bestStories, isLawFirmAdvert })`);
 
 // Everything we look for. The same company is searched for once.
 function allSearches() {
@@ -131,7 +132,7 @@ function startOfDay(date, days) {
 // ---------- THE SUMMARIES ON THE NEWS PAGE ----------
 // News sites write a short description of each story themselves, for search engines and link previews.
 // GDELT collects these too, in another list with one file for each minute (many minutes have none).
-// We show that text as it is. A story without one gets no summary: we never write or guess one.
+// We show that text as it is. A story without one gets no summary: we never write or guess one. The page then shows "Visit the source".
 function linkKey(link) {
   return link.replace(/^https?:\/\/(?:www\.)?/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
 }
@@ -145,14 +146,19 @@ function tidyAbout(text, title) {
   return sentence ? sentence[0] : start.replace(/\s+\S*$/, "") + "…";
 }
 
-// Gives back { a link: its description } for the headlines of the News page.
+// Gives back { a link: its description } for these headlines.
+// "from" is null the first time. Then all the days are read, at the minutes that have files.
 async function readAbouts(stories, saved, from, until) {
   const wanted = new Map();
   for (const story of stories) if (!saved[linkKey(story.link)]) wanted.set(linkKey(story.link), story);
   const times = [];
-  for (let time = from; time <= until; time += 60000) times.push(time);
+  const start = Math.floor((from || until - keepDays * 86400000) / quarter) * quarter;
+  for (let time = start; time <= until; time += 60000) {
+    const minute = new Date(time).getUTCMinutes() % 15;
+    if (from || minute >= 1 && minute <= 3) times.push(time);
+  }
   const best = {};
-  await Promise.all(Array.from({ length: 12 }, async function () {
+  await Promise.all(Array.from({ length: 16 }, async function () {
     while (times.length > 0) {
       const name = new Date(times.shift()).toISOString().replace(/[-:T]/g, "").slice(0, 14);
       try {
@@ -182,24 +188,46 @@ async function readAbouts(stories, saved, from, until) {
   return abouts;
 }
 
-// A text that a site uses for several different stories is about the site, not about the story.
-function withAbouts(stories, abouts) {
+// Gives a function that looks up the summary of a story. A text that a site uses for several
+// different stories is about the site, not about the story. Adverts of law firms don't count either.
+// Neither do the texts of opinion sites: they are often written to make you curious, not to tell the story.
+function summaries(stories, abouts) {
   const titles = {};
   for (const story of stories) {
     const about = abouts[linkKey(story.link)];
     if (about) (titles[about] ||= new Set()).add(story.title.toLowerCase());
   }
-  return stories.map(function (story) {
-    const about = abouts[linkKey(story.link)];
-    return about && titles[about].size < 3 ? { ...story, about: about } : story;
-  });
+  return function (story) {
+    const about = (abouts[linkKey(story.link)] || "").replace(/^.{0,60}\/ ?PRNewswire ?\/ ?-+ ?/, "");
+    if (/\(opinion\)/.test(nameOf(story.site))) return undefined;
+    return about && titles[abouts[linkKey(story.link)]].size < 3 && !site.isLawFirmAdvert({ site: story.site, title: about }) ? about : undefined;
+  };
 }
 
-async function saveNewsPage(stories, time, newest, from) {
-  const nameOf = function (address) { return worldSites[address] || site.newsSites[address]; };
+// The summaries for the search on the News page, from the files of the last time.
+function shelfOf(link) {
+  let sum = 0;
+  for (const letter of link) sum = (sum * 31 + letter.codePointAt(0)) % 1000003;
+  return sum % shelves;
+}
+
+function loadShelves() {
+  const abouts = {};
+  for (let shelf = 0; shelf < shelves; shelf++) {
+    for (const [link, about] of Object.entries(load("news-about-" + shelf) || {})) abouts[linkKey(link)] = about;
+  }
+  return abouts;
+}
+
+function nameOf(address) {
+  return worldSites[address] || site.newsSites[address];
+}
+
+// The headlines of the News page: each once, the newest first.
+function newsPagePool(stories, newest) {
   const oldest = startOfDay(newest, newsPageDays);
   const seen = new Set();
-  const pool = stories.filter(function (story) {
+  return stories.filter(function (story) {
     const name = nameOf(story.site);
     const key = name + " " + tidyTitle(story.title).toLowerCase();
     if (!name || !countsAsNews(name) || site.asianSites.includes(story.site)) return false;
@@ -209,22 +237,26 @@ async function saveNewsPage(stories, time, newest, from) {
     return true;
   }).sort(function (a, b) { return b.date.localeCompare(a.date); });
 
-  // The first time, the descriptions of all the days are read. After that only the newest.
-  const saved = load("news-abouts");
-  const abouts = await readAbouts(pool, saved || {}, (saved ? from : new Date(oldest).getTime()) - quarter, new Date(time).getTime());
-  const events = bigNews(withAbouts(pool, abouts).map(function (story) { return { ...story, name: nameOf(story.site) }; }));
+}
+
+function saveNewsPage(pool, aboutOf, time, newest) {
+  const events = bigNews(pool.map(function (story) { return { ...story, about: aboutOf(story), name: nameOf(story.site) }; }));
   // Too few headlines means that something went wrong. Then the last good files stay.
   if (pool.length < 200 || events.length < 3) {
     console.log("News page kept as it was: only " + pool.length + " headlines and " + events.length + " important stories");
     return;
   }
   const save = function (file, what) { fs.writeFileSync(path.join(folder, file + ".json"), JSON.stringify(what)); };
-  save("news-abouts", abouts);
+  const shelf = Array.from({ length: shelves }, function () { return {}; });
+  for (const story of pool) {
+    if (aboutOf(story)) shelf[shelfOf(story.link)][story.link] = aboutOf(story);
+  }
+  shelf.forEach(function (abouts, number) { save("news-about-" + number, abouts); });
   const saveSearch = function (file, some) {
     const sites = [...new Set(some.map(function (story) { return story.site; }))];
     save(file, {
       sites: sites.map(function (address) { return [address, nameOf(address)]; }),
-      stories: some.map(function (story) { return [tidyTitle(story.title), story.link, sites.indexOf(story.site), Math.round(new Date(story.date) / 60000)]; }),
+      stories: some.map(function (story) { return [tidyTitle(story.title), story.link, sites.indexOf(story.site), Math.round(new Date(story.date) / 60000), ...(aboutOf(story) ? [shelfOf(story.link)] : [])]; }),
     });
   };
   // Today and the two days before it are in the first file. The older file hardly changes during a
@@ -287,15 +319,32 @@ async function run() {
   }
 
   const oldest = new Date(now - keepDays * 86400000).toISOString();
-  const names = new Set([...Object.keys(matches), ...fs.readdirSync(folder).filter(function (file) { return /^[a-z]+-.*\.json$/.test(file) && !notTopics.includes(file); }).map(function (file) { return file.slice(0, -5); })]);
+  const names = new Set([...Object.keys(matches), ...fs.readdirSync(folder).filter(function (file) { return /^[a-z]+-.*\.json$/.test(file) && !notTopics.includes(file) && !file.startsWith("news-about"); }).map(function (file) { return file.slice(0, -5); })]);
+  const lists = {};
   for (const name of names) {
     const all = [...(load(name) || []), ...(matches[name] || [])].filter(function (story) { return story.date > oldest; });
+    lists[name] = site.bestStories(all, mostStories);
+  }
+
+  // The summaries. Those of the last time are in the saved files.
+  const newestTime = new Date(newestRead).toISOString();
+  const pagePool = newsPagePool([...stories, ...(pool || [])], newestTime);
+  const listed = Object.values(lists).flat();
+  const known = loadShelves();
+  for (const story of listed) if (story.about) known[linkKey(story.link)] = story.about;
+  const all = [...pagePool, ...listed];
+  const aboutOf = summaries(all, await readAbouts(all, known, last?.summaries ? first - quarter : null, now));
+
+  for (const name of names) {
     const place = path.join(folder, name + ".json");
-    if (all.length > 0) fs.writeFileSync(place, JSON.stringify(site.bestStories(all, mostStories)));
+    const list = lists[name].map(function (story) { return { ...story, about: aboutOf(story) }; });
+    if (list.length > 0) fs.writeFileSync(place, JSON.stringify(list));
     else fs.rmSync(place, { force: true });
   }
-  await saveNewsPage([...stories, ...(pool || [])], new Date(now).toISOString(), new Date(newestRead).toISOString(), first);
-  fs.writeFileSync(path.join(folder, "updated.json"), JSON.stringify({ time: new Date(now).toISOString(), newest: new Date(newestRead).toISOString(), newsPageDays: newsPageDays }));
+  fs.rmSync(path.join(folder, "news-abouts.json"), { force: true }); // from before there were shelves
+  saveNewsPage(pagePool, aboutOf, new Date(now).toISOString(), newestTime);
+  fs.writeFileSync(path.join(folder, "updated.json"), JSON.stringify({ time: new Date(now).toISOString(), newest: new Date(newestRead).toISOString(), newsPageDays: newsPageDays, summaries: true }));
+  console.log(listed.filter(aboutOf).length + " of " + listed.length + " headlines on the details pages have a summary");
   console.log(read + " files read, " + stories.length + " headlines, " + names.size + " companies and topics saved");
 }
 

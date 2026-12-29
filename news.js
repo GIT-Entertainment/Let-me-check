@@ -72,7 +72,7 @@ async function getStories(search) {
   return ((await getSaved(search.file)) || []).filter(function (story) {
     return !isLawFirmAdvert(story);
   }).map(function (story) {
-    return { title: story.title, link: story.link, from: newsSites[story.site] || "", date: new Date(story.date) };
+    return { title: story.title, link: story.link, from: newsSites[story.site] || "", about: story.about, date: new Date(story.date) };
   }).filter(function (story) {
     return story.from && /^https?:\/\//.test(story.link) && story.date > oldest;
   });
@@ -85,7 +85,7 @@ async function askBankOfCanada() {
   const feed = new DOMParser().parseFromString(await answer.text(), "text/xml");
   return [...feed.getElementsByTagName("item")].map(function (item) {
     const read = function (tag) { return item.getElementsByTagName(tag)[0]?.textContent || ""; };
-    return { title: tidy(read("title")), link: read("link"), from: "Bank of Canada", date: new Date(read("dc:date")) };
+    return { title: tidy(read("title")), link: read("link"), from: "Bank of Canada", about: tidy(read("description")), date: new Date(read("dc:date")) };
   }).filter(function (story) {
     return story.link.startsWith("https://www.bankofcanada.ca/") && /rate|inflation|monetary/i.test(story.title);
   }).slice(0, 8);
@@ -101,6 +101,8 @@ function storyList(stories) {
     const link = outsideLink(story.title, story.link).firstChild;
     const day = isNaN(story.date) ? "" : " · " + story.date.toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" });
     item.append(link, make("small", story.from + day));
+    item.className = "with-summary"; // see summary.js
+    item.append(story.about ? summaryButton(story.title, story.from, function () { return story.about; }) : sourceLink(story.title, story.link));
     list.append(item);
   }
   return list;
