@@ -575,19 +575,53 @@ function showPriceLine(version, range) {
     }
     if (!converted && chartChoice("shares") === "yes") settings.showVolume = true;
     showWidget(chart, "symbol-overview", settings, "Loading prices…");
+    if (onTop && matchMedia("(hover: none)").matches) {
+      const candles = settings.chartType === "candlesticks";
+      showTipAfterTouch(chart, !candles ? "" : settings.showVolume ? "candles volume" : "candles");
+    }
   };
   const chart = make("div");
   chart.className = "chart";
   priceBox.classList.add("chart-box");
   priceBox.replaceChildren(chartButtons(version, converted, draw), chart);
-  // Only a touch leaves an older price on top. The browser doesn't tell this page about touches
-  // inside TradingView's graph, so the tip is there from the start.
-  if (onTop && matchMedia("(hover: none)").matches) {
-    const tip = make("p", "Tap the graph once for the current price.");
-    tip.className = "touch-tip";
-    chart.before(tip);
-  }
   draw();
+}
+
+// A touch leaves an older price on top of the graph, until the next tap. This tells the visitor so,
+// but only after a touch. The browser doesn't pass on touches inside TradingView's graph. It does say
+// that the page was "just used", for up to 5 seconds. If nothing outside the graph was touched, it
+// was the graph. Safari may say so for a tap but not for a drag, so there is no tip there yet.
+function showTipAfterTouch(chart, kind) {
+  const use = navigator.userActivation;
+  if (!use || navigator.vendor.startsWith("Apple")) return;
+  const graph = chart.firstElementChild; // a new one comes with every change of the buttons
+  let ours = performance.now(); // when something outside the graph was last used
+  let before = use.isActive;
+  const note = function () { ours = performance.now(); };
+  const events = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
+  const stop = function () {
+    clearInterval(timer);
+    for (const name of events) removeEventListener(name, note, true);
+  };
+  for (const name of events) addEventListener(name, note, { capture: true, passive: true });
+  const timer = setInterval(function () {
+    if (!graph.isConnected) return stop();
+    const since = performance.now() - ours;
+    const graphUsed = use.isActive && (since > 5500 || (!before && since > 500));
+    before = use.isActive;
+    if (!graphUsed || document.fullscreenElement) return;
+    // Another box of TradingView on the screen could be the one that was touched.
+    const seen = [...document.querySelectorAll("iframe")].filter(function (frame) {
+      const place = frame.getBoundingClientRect();
+      return place.height > 0 && place.bottom > 0 && place.top < innerHeight;
+    });
+    if (seen.length !== 1 || !chart.contains(seen[0])) return;
+    const tip = make("p", "Tap the graph once for the current price.");
+    tip.className = "touch-tip " + kind; // candles have more numbers on top, so less room
+    tip.setAttribute("role", "status");
+    chart.append(tip);
+    stop();
+  }, 200);
 }
 
 // ---------- THE BUTTONS INSIDE THE CHART ----------
