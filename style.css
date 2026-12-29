@@ -3497,8 +3497,73 @@ footer a {
   color: var(--accent);
 }
 
+/* The Summary button. On phones and tablets it is at the right end, beside the name of the news site. */
+.news-scroll .with-summary {
+  position: relative;
+}
+
+.news-scroll .summary {
+  position: absolute;
+  right: 0;
+  bottom: 12px;
+  min-height: 34px;
+  margin: 0;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+.news-scroll .with-summary > div {
+  min-height: 34px;
+  padding-right: 96px;
+}
+
+.summary[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+
+#summary-box {
+  position: fixed;
+  z-index: 50;
+  box-sizing: border-box;
+  width: min(400px, 100vw - 28px);
+  padding: 14px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  color: #fff;
+  background-color: #101d38;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 50%);
+}
+
+#summary-box[hidden] {
+  display: none;
+}
+
+#summary-box p {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+#summary-box small {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
 /* On a computer, everything about a headline is at the right end, so the headline has more room. */
 @media (min-width: 1001px) {
+  .news-scroll .headlines .with-summary {
+    grid-template-columns: minmax(0, 1fr) auto clamp(300px, 27%, 440px);
+  }
+
+  .news-scroll .summary {
+    position: static;
+  }
+
+  .news-scroll .with-summary > div {
+    min-height: 0;
+    padding-right: 0;
+  }
+
   .news-scroll .headlines li {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(300px, 27%, 440px);

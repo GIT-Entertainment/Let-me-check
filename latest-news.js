@@ -67,7 +67,12 @@ function storyLine(story) {
   const from = make("small", story.from + " · ");
   from.append(time);
   about.append(from);
-  line.append(link, about);
+  if (story.about) {
+    line.className = "with-summary";
+    line.append(link, summaryButton(story), about);
+  } else {
+    line.append(link, about);
+  }
   if (story.also) {
     const also = make("small", "Also reported by ");
     also.className = "also";
@@ -82,6 +87,79 @@ function storyLine(story) {
   return line;
 }
 
+// The Summary button. The small box with the text is on top of the page, so nothing in the list moves.
+// On a computer it opens when the pointer is on the button. A tap or the Enter key works too.
+const summaryBox = make("div");
+summaryBox.id = "summary-box";
+summaryBox.setAttribute("role", "status"); // screen readers read the text when it opens
+summaryBox.hidden = true;
+document.body.append(summaryBox);
+let summaryOpen = null; // the button whose summary shows now
+let summaryStays = false; // true after a click: then it stays when the pointer leaves
+let summaryTimer = 0;
+
+function summaryButton(story) {
+  const button = make("button", "Summary");
+  button.type = "button";
+  button.className = "summary";
+  button.setAttribute("aria-label", "Summary of: " + story.title);
+  button.setAttribute("aria-expanded", "false");
+  button.addEventListener("pointerenter", function (event) {
+    if (event.pointerType !== "mouse") return;
+    clearTimeout(summaryTimer);
+    if (summaryOpen !== button) summaryTimer = setTimeout(function () { openSummary(button, story); }, 80);
+  });
+  button.addEventListener("pointerleave", leaveSummary);
+  button.addEventListener("click", function () {
+    clearTimeout(summaryTimer);
+    if (summaryOpen === button && summaryStays) return closeSummary();
+    openSummary(button, story);
+    summaryStays = true;
+  });
+  return button;
+}
+
+function openSummary(button, story) {
+  closeSummary();
+  summaryOpen = button;
+  button.setAttribute("aria-expanded", "true");
+  summaryBox.replaceChildren(make("p", story.about), make("small", "Written by " + story.from));
+  summaryBox.hidden = false;
+  // Under the button, or above it when there is no room, and never over the edge of the screen.
+  const place = button.getBoundingClientRect();
+  const [width, height] = [summaryBox.offsetWidth, summaryBox.offsetHeight];
+  const left = Math.min(place.right - width / 2 - place.width / 2, document.documentElement.clientWidth - width - 14);
+  const below = place.bottom + 8;
+  summaryBox.style.left = Math.max(14, left) + "px";
+  summaryBox.style.top = (below + height > window.innerHeight - 8 ? Math.max(8, place.top - height - 8) : below) + "px";
+}
+
+function closeSummary() {
+  clearTimeout(summaryTimer);
+  summaryOpen?.setAttribute("aria-expanded", "false");
+  summaryOpen = null;
+  summaryStays = false;
+  summaryBox.hidden = true;
+}
+
+// There is a moment to move the pointer from the button into the box, for example to copy the text.
+function leaveSummary(event) {
+  if (event.pointerType !== "mouse") return;
+  clearTimeout(summaryTimer);
+  if (!summaryStays) summaryTimer = setTimeout(closeSummary, 200);
+}
+summaryBox.addEventListener("pointerenter", function () { clearTimeout(summaryTimer); });
+summaryBox.addEventListener("pointerleave", leaveSummary);
+document.addEventListener("pointerdown", function (event) {
+  if (summaryOpen && !summaryBox.contains(event.target) && !summaryOpen.contains(event.target)) closeSummary();
+});
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && summaryOpen) closeSummary();
+});
+newsScroll.addEventListener("scroll", function () { if (summaryOpen) closeSummary(); }, { passive: true });
+window.addEventListener("scroll", function () { if (summaryOpen) closeSummary(); }, { passive: true });
+window.addEventListener("resize", function () { if (summaryOpen) closeSummary(); });
+
 function addStories(title, stories) {
   if (stories.length === 0) return;
   const list = make("ul");
@@ -93,6 +171,7 @@ function addStories(title, stories) {
 function showBigNews(news) {
   shown = news;
   waiting = null;
+  closeSummary();
   showNewer.hidden = true;
   if (searchBox.value.trim()) return; // the search is open. The news is there when it closes.
   newsList.replaceChildren();
@@ -129,7 +208,7 @@ async function lookForNews() {
     const news = await getSaved("big-news");
     if (!Array.isArray(news.stories) || news.stories.length === 0) throw new Error("No stories");
     if (shown && news.time <= (waiting || shown).time) return;
-    const linksOf = function (one) { return one.stories.map(function (story) { return story.link + story.sites; }).join(); };
+    const linksOf = function (one) { return one.stories.map(function (story) { return story.link + story.sites + (story.about ? "s" : ""); }).join(); };
     if (shown && linksOf(news) === linksOf(shown)) {
       shown = news; // checked again, and nothing changed
       showUpdated();
@@ -219,6 +298,7 @@ async function search(more) {
     return;
   }
   showNewer.hidden = true;
+  closeSummary();
   let all;
   try {
     if (!pool && !find("news-title").textContent.startsWith("News with")) newsList.replaceChildren(make("p", "Searching…"));

@@ -14,9 +14,10 @@ const folder = process.argv[2];
 const mostDays = Number(process.argv[3]) || 30; // how far back the first run looks
 const keepDays = 45;      // older headlines are thrown away
 const mostStories = 15;   // for each company or topic
-const notTopics = ["big-news.json", "news-search.json", "news-search-older.json"]; // the files of the News page
+const notTopics = ["big-news.json", "news-search.json", "news-search-older.json", "news-abouts.json"]; // the files of the News page
 const newsPageDays = 7;   // how far back the News page goes
 const source = "https://storage.googleapis.com/data.gdeltproject.org/gdeltv2/";
+const aboutSource = "https://storage.googleapis.com/data.gdeltproject.org/gdeltv3/gal/"; // the short descriptions
 const quarter = 15 * 60 * 1000; // GDELT makes one file every 15 minutes
 
 // Use the same lists and rules as the website.
@@ -127,7 +128,74 @@ function startOfDay(date, days) {
   return new Date(new Date(date).setUTCHours(0, 0, 0, 0) - days * 86400000).toISOString();
 }
 
-function saveNewsPage(stories, time, newest) {
+// ---------- THE SUMMARIES ON THE NEWS PAGE ----------
+// News sites write a short description of each story themselves, for search engines and link previews.
+// GDELT collects these too, in another list with one file for each minute (many minutes have none).
+// We show that text as it is. A story without one gets no summary: we never write or guess one.
+function linkKey(link) {
+  return link.replace(/^https?:\/\/(?:www\.)?/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
+}
+
+function tidyAbout(text, title) {
+  text = plainText(String(text || "").replace(/<[^>]*>/g, " "));
+  if (text.length < 40 || tidyTitle(text).toLowerCase() === tidyTitle(title).toLowerCase()) return "";
+  if (text.length <= 300) return text;
+  const start = text.slice(0, 300);
+  const sentence = start.match(/^.{80,}[.!?]["”’]?(?= )/s); // whole sentences, if they fit
+  return sentence ? sentence[0] : start.replace(/\s+\S*$/, "") + "…";
+}
+
+// Gives back { a link: its description } for the headlines of the News page.
+async function readAbouts(stories, saved, from, until) {
+  const wanted = new Map();
+  for (const story of stories) if (!saved[linkKey(story.link)]) wanted.set(linkKey(story.link), story);
+  const times = [];
+  for (let time = from; time <= until; time += 60000) times.push(time);
+  const best = {};
+  await Promise.all(Array.from({ length: 12 }, async function () {
+    while (times.length > 0) {
+      const name = new Date(times.shift()).toISOString().replace(/[-:T]/g, "").slice(0, 14);
+      try {
+        const answer = await fetch(aboutSource + name + ".gal.json.gz", { signal: AbortSignal.timeout(20000) });
+        if (!answer.ok) continue; // no file for this minute
+        for (const line of zlib.gunzipSync(Buffer.from(await answer.arrayBuffer())).toString("utf8").split("\n")) {
+          const link = line.match(/"url": "([^"]+)"/);
+          const story = link && wanted.get(linkKey(link[1]));
+          if (!story) continue;
+          const found = JSON.parse(line);
+          const about = tidyAbout(found.desc, story.title);
+          // The same address can be read more than once. The text nearest in time fits the headline best.
+          const apart = Math.abs(new Date(found.date) - new Date(story.date));
+          if (about && !(best[linkKey(story.link)]?.apart <= apart)) best[linkKey(story.link)] = { about: about, apart: apart };
+        }
+      } catch (error) {
+        console.log("Skipped the descriptions of", name, error.message);
+      }
+    }
+  }));
+  const abouts = {};
+  for (const story of stories) {
+    const key = linkKey(story.link);
+    const about = saved[key] || best[key]?.about;
+    if (about) abouts[key] = about;
+  }
+  return abouts;
+}
+
+// A text that a site uses for several different stories is about the site, not about the story.
+function withAbouts(stories, abouts) {
+  const titles = {};
+  for (const story of stories) {
+    const about = abouts[linkKey(story.link)];
+    if (about) (titles[about] ||= new Set()).add(story.title.toLowerCase());
+  }
+  return stories.map(function (story) {
+    const about = abouts[linkKey(story.link)];
+    return about && titles[about].size < 3 ? { ...story, about: about } : story;
+  });
+}
+
+async function saveNewsPage(stories, time, newest, from) {
   const nameOf = function (address) { return worldSites[address] || site.newsSites[address]; };
   const oldest = startOfDay(newest, newsPageDays);
   const seen = new Set();
@@ -141,13 +209,17 @@ function saveNewsPage(stories, time, newest) {
     return true;
   }).sort(function (a, b) { return b.date.localeCompare(a.date); });
 
-  const events = bigNews(pool.map(function (story) { return { ...story, name: nameOf(story.site) }; }));
+  // The first time, the descriptions of all the days are read. After that only the newest.
+  const saved = load("news-abouts");
+  const abouts = await readAbouts(pool, saved || {}, (saved ? from : new Date(oldest).getTime()) - quarter, new Date(time).getTime());
+  const events = bigNews(withAbouts(pool, abouts).map(function (story) { return { ...story, name: nameOf(story.site) }; }));
   // Too few headlines means that something went wrong. Then the last good files stay.
   if (pool.length < 200 || events.length < 3) {
     console.log("News page kept as it was: only " + pool.length + " headlines and " + events.length + " important stories");
     return;
   }
   const save = function (file, what) { fs.writeFileSync(path.join(folder, file + ".json"), JSON.stringify(what)); };
+  save("news-abouts", abouts);
   const saveSearch = function (file, some) {
     const sites = [...new Set(some.map(function (story) { return story.site; }))];
     save(file, {
@@ -161,7 +233,7 @@ function saveNewsPage(stories, time, newest) {
   saveSearch("news-search", pool.filter(function (story) { return story.date >= recent; }));
   saveSearch("news-search-older", pool.filter(function (story) { return story.date < recent; }));
   save("big-news", { time: time, newest: newest, sites: new Set(pool.map(function (story) { return nameOf(story.site); })).size, stories: events });
-  console.log("News page: " + events.length + " important stories from " + pool.length + " headlines");
+  console.log("News page: " + events.length + " important stories from " + pool.length + " headlines, " + events.filter(function (one) { return one.about; }).length + " with a summary");
 }
 
 async function run() {
@@ -222,7 +294,7 @@ async function run() {
     if (all.length > 0) fs.writeFileSync(place, JSON.stringify(site.bestStories(all, mostStories)));
     else fs.rmSync(place, { force: true });
   }
-  saveNewsPage([...stories, ...(pool || [])], new Date(now).toISOString(), new Date(newestRead).toISOString());
+  await saveNewsPage([...stories, ...(pool || [])], new Date(now).toISOString(), new Date(newestRead).toISOString(), first);
   fs.writeFileSync(path.join(folder, "updated.json"), JSON.stringify({ time: new Date(now).toISOString(), newest: new Date(newestRead).toISOString(), newsPageDays: newsPageDays }));
   console.log(read + " files read, " + stories.length + " headlines, " + names.size + " companies and topics saved");
 }
