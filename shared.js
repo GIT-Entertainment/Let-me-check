@@ -334,9 +334,12 @@ function daysLeft(end) {
   return Math.max(0, Math.round((end - today) / (1000 * 60 * 60 * 24)));
 }
 
-// Interest is added once a year, so each year multiplies the amount again.
+// Interest is added once a year. We count in cents, and round each year's interest to a whole
+// cent, as money in an account is.
 function worthAfter(gic, years) {
-  return gic.amount * (1 + gic.rate / 100) ** years;
+  let cents = Math.round(gic.amount * 100);
+  for (let year = 1; year <= years; year++) cents += Math.round(cents * Math.round(gic.rate * 1000) / 100000);
+  return cents / 100;
 }
 
 
