@@ -2881,19 +2881,21 @@ summary {
   padding-right: 17px;
 }
 
-/* The circle in front of the logo removes the row. The button is 40px, a bit bigger than the
-   circle you see, so the circle lights up just before the pointer reaches it. */
+/* The circles in front of the logo: one removes the row, one puts it in the form to edit it.
+   Each button is a bit bigger than the circle you see, so the circle lights up just before
+   the pointer reaches it. */
 .gics :is(th, td):first-child:not(:last-child) {
-  width: 40px;
-  padding-right: 6px;
-  padding-left: 6px;
+  width: 68px;
+  padding-right: 8px;
+  padding-left: 9px;
 }
 
-button.remove-circle,
-button.remove-circle:hover {
-  display: grid;
+button.row-circle,
+button.row-circle:hover {
+  display: inline-grid;
+  vertical-align: middle;
   place-items: center;
-  width: 40px;
+  width: 34px;
   height: 40px;
   margin: -4px 0;
   padding: 0;
@@ -2903,31 +2905,41 @@ button.remove-circle:hover {
   box-shadow: none;
 }
 
-.remove-circle::before {
-  --dark-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' stroke='%230b1530' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M1.5 5h7'/%3E%3C/svg%3E");
+.remove-circle {
+  --light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 5h7'/%3E%3C/svg%3E");
+  --dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%230b1530' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 5h7'/%3E%3C/svg%3E");
+}
+
+.edit-circle {
+  --light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='white' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 8.8l.5-2.2 5-5 1.7 1.7-5 5z'/%3E%3C/svg%3E");
+  --dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%230b1530' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 8.8l.5-2.2 5-5 1.7 1.7-5 5z'/%3E%3C/svg%3E");
+}
+
+.row-circle::before {
   content: "";
   width: 22px;
   height: 22px;
   box-sizing: border-box;
   border: 1px solid var(--quiet);
   border-radius: 50%;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' stroke='white' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M1.5 5h7'/%3E%3C/svg%3E") center / 10px no-repeat;
+  background: var(--light) center / 11px no-repeat;
   opacity: 0.6;
   transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
 }
 
-.remove-circle:is(:focus-visible, :active)::before {
+.row-circle:is(:focus-visible, :active)::before,
+.being-edited .edit-circle::before {
   border-color: var(--accent);
   background-color: var(--accent);
-  background-image: var(--dark-minus);
+  background-image: var(--dark);
   opacity: 1;
 }
 
 @media (hover: hover) {
-  .remove-circle:hover::before {
+  .row-circle:hover::before {
     border-color: var(--accent);
     background-color: var(--accent);
-    background-image: var(--dark-minus);
+    background-image: var(--dark);
     opacity: 1;
   }
 }
@@ -2943,7 +2955,7 @@ button.remove-circle:hover {
   text-decoration: none;
 }
 
-.clickable:hover:not(:has(.remove-circle:hover)) .bank-name {
+.clickable:hover:not(:has(.row-circle:hover)) .bank-name {
   text-decoration: underline;
 }
 
@@ -3014,6 +3026,21 @@ button.remove-circle:hover {
   padding: 0;
   border: 1px solid var(--line);
   background-color: var(--card);
+}
+
+.being-edited {
+  background: rgb(165 212 255 / 12%);
+}
+
+#stop-editing {
+  grid-column: 1 / -1; /* on a phone or tablet it gets its own row */
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text); /* quieter than Save */
+}
+
+#stop-editing[hidden] {
+  display: none;
 }
 
 .gics .table-scroll {

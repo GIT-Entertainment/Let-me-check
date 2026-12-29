@@ -111,7 +111,7 @@ async function showGics() {
     firstCell.append(link);
     row.append(firstCell);
 
-    // Clicking anywhere else on the row opens it too, except the remove circle.
+    // Clicking anywhere else on the row opens it too, except the two circles.
     row.className = "clickable";
     row.addEventListener("click", function (event) {
       if (!event.target.closest("a, button")) link.click();
@@ -134,9 +134,10 @@ async function showGics() {
     // The circle in front of the logo removes the row.
     const button = make("button");
     button.type = "button";
-    button.className = "remove-circle";
+    button.className = "row-circle remove-circle";
     button.setAttribute("aria-label", "Remove " + gic.bank + " GIC");
     button.addEventListener("click", function () {
+      if (gic === editing) find("gic-form").reset(); // which stops the editing
       gics = gics.filter(function (other) {
         return other !== gic;
       });
@@ -144,6 +145,15 @@ async function showGics() {
     });
     const removeCell = make("td");
     removeCell.append(button);
+
+    // The circle with a pencil puts the row's details in the form, to change them.
+    const editButton = make("button");
+    editButton.type = "button";
+    editButton.className = "row-circle edit-circle";
+    editButton.setAttribute("aria-label", "Edit " + gic.bank + " GIC");
+    editButton.addEventListener("click", function () { startEditing(gic); });
+    removeCell.append(editButton);
+    row.classList.toggle("being-edited", gic === editing);
     row.prepend(removeCell);
     return row;
   });
@@ -177,6 +187,7 @@ function checkAmount() {
 find("amount").addEventListener("input", checkAmount);
 find("gic-form").addEventListener("reset", function () {
   setTimeout(checkAmount); // after the browser has emptied the boxes
+  if (editing) showEditing(null);
 });
 
 find("gic-form").addEventListener("submit", function (event) {
@@ -186,20 +197,39 @@ find("gic-form").addEventListener("submit", function (event) {
     find("message").textContent = "Type the name of the bank.";
     return;
   }
-  if (gics.length >= maximum) {
+  if (!editing && gics.length >= maximum) {
     find("message").textContent = "Your list is full (" + maximum + "). Remove one first, then add this one.";
     return;
   }
   // The rate is the bank's only if we filled it in and nothing it belongs to was changed.
   const ours = filledIn && filledIn.bank === bank && filledIn.currency === find("currency").value &&
     filledIn.years === Number(find("years").value) && filledIn.rate === Number(find("rate").value);
-  gics.push({
+  const typed = {
     bank: bank,
     amount: Number(find("amount").value),
     currency: find("currency").value,
     rate: Number(find("rate").value),
     start: find("start").value,
     years: Number(find("years").value),
+  };
+
+  if (editing) {
+    // The row keeps its place and the day it was added. Its rate stays the bank's only if you
+    // changed nothing that the rate belongs to.
+    const same = typed.bank === editing.bank && typed.currency === gicCurrency(editing) &&
+      typed.years === editing.years && typed.rate === editing.rate;
+    if (!same) {
+      typed.rateFrom = "typed";
+      delete editing.rateChecked;
+    }
+    Object.assign(editing, typed);
+    event.target.reset(); // this stops the editing too
+    finishChange("Saved your changes to the " + bank + " GIC.");
+    return;
+  }
+
+  gics.push({
+    ...typed,
     added: new Date().toLocaleDateString("en-CA"), // today, as 2026-12-31
     rateFrom: ours ? "bank" : "typed",
     ...(ours ? { rateChecked: filledIn.checked } : {}), // stays with this rate, also when the bank's rate changes later
@@ -209,6 +239,27 @@ find("gic-form").addEventListener("submit", function (event) {
   finishChange("Added the " + bank + " GIC.");
 });
 
+
+let editing = null; // the GIC of the table that is in the form to be changed
+
+// Marks the row that you edit, and gives the form the buttons for it. With null it stops.
+function showEditing(gic) {
+  editing = gic;
+  find("gic-form").querySelector("[type=submit]").textContent = gic ? "Save" : "Add GIC";
+  find("stop-editing").hidden = !gic;
+  find("message").textContent = gic ? "Change what you like for " + gic.bank + ", then press Save." : "";
+  showGics();
+}
+
+function startEditing(gic) {
+  find("gic-form").reset();
+  filledIn = null;
+  for (const name of ["bank", "amount", "rate", "start", "years"]) find(name).value = gic[name];
+  find("currency").value = gicCurrency(gic);
+  showEditing(gic);
+  find("gic-form").scrollIntoView({ block: "center" });
+  find("amount").focus({ preventScroll: true });
+}
 
 let filledIn = null; // the bank's GIC whose rate we put in the form
 

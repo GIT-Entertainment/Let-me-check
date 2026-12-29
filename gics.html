@@ -29,20 +29,20 @@
   <!-- The picture on an iPhone's home screen, when someone saves the website there -->
   <link rel="apple-touch-icon" href="phone-icon.png">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=f58666f4">
-  <script src="lists.js?v=f58666f4" defer></script>
-  <script src="logos.js?v=f58666f4" defer></script>
-  <script src="shared.js?v=f58666f4" defer></script>
-  <script src="search.js?v=f58666f4" defer></script>
-  <script src="my-lists.js?v=f58666f4" defer></script>
-  <script src="search-box.js?v=f58666f4" defer></script>
-  <script src="suggest.js?v=f58666f4" defer></script>
-  <script src="sky.js?v=f58666f4" defer></script>
-  <script src="cities.js?v=f58666f4" defer></script>
-  <script src="weather.js?v=f58666f4" defer></script>
-  <script src="market-hours.js?v=f58666f4" defer></script>
+  <link rel="stylesheet" href="style.css?v=83b7af28">
+  <script src="lists.js?v=83b7af28" defer></script>
+  <script src="logos.js?v=83b7af28" defer></script>
+  <script src="shared.js?v=83b7af28" defer></script>
+  <script src="search.js?v=83b7af28" defer></script>
+  <script src="my-lists.js?v=83b7af28" defer></script>
+  <script src="search-box.js?v=83b7af28" defer></script>
+  <script src="suggest.js?v=83b7af28" defer></script>
+  <script src="sky.js?v=83b7af28" defer></script>
+  <script src="cities.js?v=83b7af28" defer></script>
+  <script src="weather.js?v=83b7af28" defer></script>
+  <script src="market-hours.js?v=83b7af28" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="gics.js?v=f58666f4" defer blocking="render"></script>
+  <script src="gics.js?v=83b7af28" defer blocking="render"></script>
 </head>
 
 <body class="gics">
@@ -204,7 +204,7 @@
         <table>
           <thead>
             <tr>
-              <th><span class="for-readers">Remove</span></th><th>Bank</th><th>Buy in</th><th>Amount</th><th>Rate</th><th>Added on</th><th>Ends on</th><th>Days left</th><th>Worth at the end</th>
+              <th><span class="for-readers">Remove or edit</span></th><th>Bank</th><th>Buy in</th><th>Amount</th><th>Rate</th><th>Added on</th><th>Ends on</th><th>Days left</th><th>Worth at the end</th>
             </tr>
           </thead>
           <tbody id="gic-rows"></tbody>
@@ -229,6 +229,8 @@
         <label>Start date <input id="start" type="date" required></label>
         <label>Length (years) <input id="years" type="number" min="1" max="10" step="1" required></label>
         <button type="submit">Add GIC</button>
+        <!-- Shows only while you edit a GIC of the table -->
+        <button id="stop-editing" type="reset" hidden>Cancel</button>
       </form>
       <p id="message" role="status"></p>
     </section>
