@@ -785,6 +785,7 @@ async function showGic() {
     ...(gic.rateFrom === "bank" ? [["Where the rate is from", "The bank, checked " + niceDate(new Date(gic.rateChecked + "T12:00"))]] :
       gic.rateFrom === "typed" ? [["Where the rate is from", "Typed by you"]] : []),
     ["Length", gic.years + (gic.years === 1 ? " year" : " years")],
+    ...(gic.added ? [["Added on", niceDate(new Date(gic.added + "T12:00"))]] : []),
     ["Ends on", niceDate(end)],
     ["Days left", String(daysLeft(end) || "Finished")],
     ["Worth at the end", showMoney(worth, currency)],

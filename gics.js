@@ -122,6 +122,7 @@ async function showGics() {
       gicBuyIn(gic),
       showMoney(gic.amount, currency),
       rateCell(gic),
+      gic.added ? niceDate(new Date(gic.added + "T12:00")) : "Not saved", // we began saving this day on December 28, 2026
       niceDate(end),
       daysLeft(end) || "Finished",
       showMoney(worthAfter(gic, gic.years), currency),
@@ -150,7 +151,7 @@ async function showGics() {
   if (shown.length === 0) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
-    cell.colSpan = 8;
+    cell.colSpan = 9;
     cell.textContent = gics.length === 0 ? "None yet. Add your first one below." : "None in " + chosen.gicCurrency + ". Choose All at the top to see the others.";
     row.append(cell);
     shown.push(row);
@@ -198,6 +199,7 @@ find("gic-form").addEventListener("submit", function (event) {
     rate: Number(find("rate").value),
     start: find("start").value,
     years: Number(find("years").value),
+    added: new Date().toLocaleDateString("en-CA"), // today, as 2026-12-31
     rateFrom: ours ? "bank" : "typed",
     ...(ours ? { rateChecked: filledIn.checked } : {}), // stays with this rate, also when the bank's rate changes later
   });
