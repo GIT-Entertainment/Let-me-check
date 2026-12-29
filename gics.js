@@ -172,6 +172,15 @@ async function showGics() {
 }
 
 
+// "Days left" must be right too when the page stayed open past midnight.
+let shownOn = new Date().toDateString();
+document.addEventListener("visibilitychange", function () {
+  if (document.hidden || shownOn === new Date().toDateString()) return;
+  shownOn = new Date().toDateString();
+  showGics();
+});
+
+
 // ---------- 4. ADDING A GIC ----------
 // The arrows of the amount go up and down by $1,000, and you can type any amount.
 // The browser counts its steps from "min". So min follows what you typed: with 2,500.50
@@ -202,8 +211,10 @@ find("gic-form").addEventListener("submit", function (event) {
     return;
   }
   // The rate is the bank's only if we filled it in and nothing it belongs to was changed.
+  // It is the rate for a GIC that starts now, not for one from last year.
   const ours = filledIn && filledIn.bank === bank && filledIn.currency === find("currency").value &&
-    filledIn.years === Number(find("years").value) && filledIn.rate === Number(find("rate").value);
+    filledIn.years === Number(find("years").value) && filledIn.rate === Number(find("rate").value) &&
+    startFitsRate(find("start").value, filledIn.checked);
   const typed = {
     bank: bank,
     amount: Number(find("amount").value),
@@ -217,7 +228,8 @@ find("gic-form").addEventListener("submit", function (event) {
     // The row keeps its place and the day it was added. Its rate stays the bank's only if you
     // changed nothing that the rate belongs to.
     const same = typed.bank === editing.bank && typed.currency === gicCurrency(editing) &&
-      typed.years === editing.years && typed.rate === editing.rate;
+      typed.years === editing.years && typed.rate === editing.rate &&
+      (editing.rateFrom !== "bank" || typed.start === editing.start || startFitsRate(typed.start, editing.rateChecked));
     if (!same) {
       typed.rateFrom = "typed";
       delete editing.rateChecked;
@@ -239,6 +251,12 @@ find("gic-form").addEventListener("submit", function (event) {
   finishChange("Added the " + bank + " GIC.");
 });
 
+
+// True when a GIC starts on the day we checked the rate, or in the 5 days after it.
+function startFitsRate(start, checked) {
+  const days = (Date.parse(start) - Date.parse(checked)) / (1000 * 60 * 60 * 24);
+  return days >= 0 && days <= 5;
+}
 
 let editing = null; // the GIC of the table that is in the form to be changed
 
