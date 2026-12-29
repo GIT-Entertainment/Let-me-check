@@ -347,7 +347,7 @@ function worthAfter(gic, years) {
 const pageTop = document.querySelector(".top");
 const report = pageTop.querySelector(".report"); // only on the details pages
 const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
-// The News page doesn't scroll, so in a low window, such as a phone held sideways, its top is always small.
+// On the News page the news scrolls by itself, so in a low window, such as a phone held sideways, the top is always small.
 const lowNewsPage = matchMedia("(max-height: 560px)");
 let shrinkBy = 85; // how many pixels shorter the small top is
 let smallTop = 57; // how tall the small top is

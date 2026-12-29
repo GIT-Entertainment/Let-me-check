@@ -2792,7 +2792,8 @@ footer {
 
 /* Stocks, ETFs and GICs are made of separate boxes: the search with its filters, the
    categories, and the watch list. The big panel around them is not drawn. */
-.page:has(> .tools) {
+.page:has(> .tools),
+.news-page .page {
   padding: 0;
   border: 0;
   background: none;
@@ -2804,7 +2805,8 @@ footer {
 .categories,
 .categories + section,
 .gics main > *,
-.tools ~ footer {
+.tools ~ footer,
+.news-screen ~ footer {
   margin: 0 0 14px;
   padding: 14px 24px;
   border: 1px solid var(--line);
@@ -2838,7 +2840,8 @@ footer {
 
 .categories + section > :last-child,
 .gics main > * > :last-child,
-.tools ~ footer > :last-child {
+.tools ~ footer > :last-child,
+.news-screen ~ footer > :last-child {
   margin-bottom: 0;
 }
 
@@ -2898,7 +2901,8 @@ footer a {
   .categories,
   .categories + section,
   .gics main > *,
-  .tools ~ footer {
+  .tools ~ footer,
+  .news-screen ~ footer {
     margin-bottom: 10px;
     padding: 14px;
     border-radius: 16px;
@@ -3226,15 +3230,26 @@ footer a {
   display: flex;
   flex-direction: column;
   height: 100vh;
-  height: 100dvh;
+  height: 100svh; /* stays the same when a phone hides its address bar, so the news doesn't jump */
   padding-bottom: 0;
 }
 
 .news-page .page {
-  display: flex;
   flex: 1;
-  flex-direction: column;
   min-height: 0;
+}
+
+/* The search and the news fill the window. The small print comes after them. */
+.news-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.news-page .page::after {
+  content: "";
+  display: block;
+  height: 1px; /* so the strip of sky under the small print stays */
 }
 
 .news-page main {
@@ -3349,16 +3364,17 @@ footer a {
   min-height: 0;
   padding-right: 24px;
   overflow-y: auto;
-  overscroll-behavior: contain; /* at the end of the news, the page still doesn't move */
+  scrollbar-gutter: stable;
+}
+
+/* While the small print is in sight, scrolling moves the page and not the news.
+   latest-news.js adds "past-news". */
+.past-news .news-scroll {
+  overflow-y: hidden;
 }
 
 .news-scroll:focus-visible {
   outline-offset: -3px;
-}
-
-/* Until the stories are there, the small print waits below the edge. Then nothing jumps. */
-#news-list .loading-note {
-  min-height: 100vh;
 }
 
 .news-scroll h3 {
@@ -3416,11 +3432,6 @@ footer a {
   .news-scroll .headlines small {
     margin: 0;
   }
-}
-
-.news-scroll footer {
-  margin-top: 18px;
-  padding-bottom: 14px;
 }
 
 /* Shows when there is something new and you are reading further down */

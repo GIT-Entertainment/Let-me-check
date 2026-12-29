@@ -29,14 +29,14 @@
   <!-- The picture on an iPhone's home screen, when someone saves the website there -->
   <link rel="apple-touch-icon" href="phone-icon.png">
   <!-- style.css controls how all pages look. -->
-  <link rel="stylesheet" href="style.css?v=0ca0c5de">
-  <script src="lists.js?v=0ca0c5de" defer></script>
-  <script src="shared.js?v=0ca0c5de" defer></script>
-  <script src="sky.js?v=0ca0c5de" defer></script>
-  <script src="cities.js?v=0ca0c5de" defer></script>
-  <script src="weather.js?v=0ca0c5de" defer></script>
+  <link rel="stylesheet" href="style.css?v=c463e735">
+  <script src="lists.js?v=c463e735" defer></script>
+  <script src="shared.js?v=c463e735" defer></script>
+  <script src="sky.js?v=c463e735" defer></script>
+  <script src="cities.js?v=c463e735" defer></script>
+  <script src="weather.js?v=c463e735" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="latest-news.js?v=0ca0c5de" defer blocking="render"></script>
+  <script src="latest-news.js?v=c463e735" defer blocking="render"></script>
 </head>
 
 <body class="news-page">
@@ -83,9 +83,11 @@
     </nav>
   </div>
 
-  <!-- On this page only the news scrolls. Everything else stays still. -->
+  <!-- On this page the news scrolls by itself. After the last story, the page scrolls to the small print. -->
   <div class="page glass">
 
+  <!-- The search and the news fill the window together. -->
+  <div class="news-screen">
   <!-- One row: the page's name, and the search box -->
   <div class="tools">
   <h1>News</h1>
@@ -110,20 +112,21 @@
       <div class="news-scroll" id="news-scroll" tabindex="0" role="region" aria-labelledby="news-title">
         <button id="show-newer" type="button" hidden>Show newer stories</button>
         <div id="news-list"><p class="loading-note">Loading the latest news…</p></div>
-
-        <!-- The small print, after the last story -->
-        <footer>
-          <p>The headlines belong to the news companies. We link to their stories, and we don't write or change them. The time is when a story was found, which can be a little after it came out.</p>
-          <p>Headlines are found by the <a href="https://www.gdeltproject.org/">GDELT Project</a>. News can change quickly, and first reports are sometimes wrong. Read more than one source.</p>
-          <p>This site is for information only. It is not financial advice.</p>
-          <p>We count visits with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare</a>, without cookies: which pages are opened, from which country and on what kind of device. We can't see who you are. Your browser remembers when you were last here and that your device was counted, so neither is counted twice. What you search for stays in your browser.</p>
-          <p>The background follows the weather in the place you choose. That place is saved only in your browser and sent to
-            <a href="https://open-meteo.com/">Open-Meteo</a>, which provides the weather. City names come from <a href="https://www.geonames.org/">GeoNames</a>.</p>
-          <p>© 2026 Let Me Check. All rights reserved.</p>
-        </footer>
       </div>
     </section>
   </main>
+  </div>
+
+  <!-- The small print. It is below the window: you see it when you scroll past the last story. -->
+  <footer>
+    <p>The headlines belong to the news companies. We link to their stories, and we don't write or change them. The time is when a story was found, which can be a little after it came out.</p>
+    <p>Headlines are found by the <a href="https://www.gdeltproject.org/">GDELT Project</a>. News can change quickly, and first reports are sometimes wrong. Read more than one source.</p>
+    <p>This site is for information only. It is not financial advice.</p>
+    <p>We count visits with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare</a>, without cookies: which pages are opened, from which country and on what kind of device. We can't see who you are. Your browser remembers when you were last here and that your device was counted, so neither is counted twice. What you search for stays in your browser.</p>
+    <p>The background follows the weather in the place you choose. That place is saved only in your browser and sent to
+      <a href="https://open-meteo.com/">Open-Meteo</a>, which provides the weather. City names come from <a href="https://www.geonames.org/">GeoNames</a>.</p>
+    <p>© 2026 Let Me Check. All rights reserved.</p>
+  </footer>
 
   </div>
 

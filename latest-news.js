@@ -246,5 +246,11 @@ find("find-form").addEventListener("submit", function (event) {
 });
 newsScroll.addEventListener("touchstart", function () { searchBox.blur(); }, { passive: true });
 
+// After the last story, scrolling on moves the page to the small print. Scrolling up then
+// first moves the page back, and after that the news.
+window.addEventListener("scroll", function () {
+  document.body.classList.toggle("past-news", window.scrollY > 4);
+}, { passive: true });
+
 lookForNews();
 if (searchBox.value.trim()) search(); // the browser kept your words after a refresh
