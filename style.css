@@ -1602,6 +1602,18 @@ button.plus:hover,
   margin-top: -40px;
 }
 
+/* "1 day" or "1 month": how much time the line shows. It is at the right end of the price's row. */
+.card .period {
+  position: absolute;
+  right: 16px;
+  bottom: 204px; /* level with the price inside TradingView's box, which is 220px tall */
+  margin: 0;
+  border-color: var(--accent);
+  font-weight: 600;
+  color: var(--accent);
+  background-color: #10182b; /* so no star shows through */
+}
+
 .card > a {
   font-weight: 600;
   color: var(--text);

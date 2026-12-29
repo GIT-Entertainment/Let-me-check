@@ -162,7 +162,11 @@ function showCards() {
       showPriceLine(price, version);
     });
 
-    card.append(link, make("p", shortNotes[stock] || ""), label, price);
+    // How much time the line shows. See showPriceLine above.
+    const period = make("span", chosen.money === "" ? "1 day" : "1 month");
+    period.className = "label period";
+
+    card.append(link, make("p", shortNotes[stock] || ""), label, price, period);
     cards.push(card);
   }
 
