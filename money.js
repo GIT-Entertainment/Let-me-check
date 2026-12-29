@@ -221,7 +221,7 @@ const dashNote = "A dash (\u2014) means TradingView has no number for it.";
 function currencyLine(stock, hasPrice) {
   const currency = currencyOf(stock);
   if (!needsConverting(currency)) return [];
-  const note = make("p", "You chose " + chosen.money + ", but the numbers here are not converted." + (hasPrice ? " The price is in " + currency + "." : ""));
+  const note = make("p", "You chose " + chosen.money + " as your currency, but the numbers here are not converted." + (hasPrice ? " The price is in " + currency + "." : ""));
   note.className = "notice";
   return [note];
 }
