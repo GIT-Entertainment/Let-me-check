@@ -515,6 +515,8 @@ const periods = {
   "All": "all|1M",
 };
 
+let pickedPeriod = ""; // the time button the visitor pressed, for the full screen (see trader.js)
+
 // The buttons above the price line. They are our own, because TradingView's don't fit on a phone.
 function showPeriods(version) {
   const converted = needsConverting(currencyOf(version));
@@ -534,12 +536,14 @@ function showPeriods(version) {
     button.addEventListener("click", function () {
       for (const other of row.children) other.setAttribute("aria-pressed", other === button);
       showPriceLine(version, range);
+      pickedPeriod = name;
     });
     row.append(button);
   }
   priceBox.before(row);
   priceBox.parentElement.classList.add("with-periods");
   [...row.children].find(function (button) { return button.textContent === "1 year"; }).click(); // the one it starts with
+  pickedPeriod = ""; // that was us, not the visitor
 }
 
 function showPriceLine(version, range) {
@@ -552,7 +556,10 @@ function showPriceLine(version, range) {
       chartType: "area",
       ...lineColors,
       scalePosition: "right",
-      valuesTracking: "1", // a line down from the pointer, with the price and date beside it
+      // A dot on the line shows where you point. Its price and date replace the big price on
+      // top, where no finger covers them ("3"). A converted price has a long name there, which
+      // doesn't fit on a phone: then they show at the right and bottom edge, level with the dot ("0").
+      valuesTracking: converted && innerWidth < 600 ? "0" : "3",
       gridLineColor: "rgba(165, 212, 255, 0.28)", // dotted lines across, one at every price on the right
       scaleMode: chartChoice("scale") === "percent" ? "Percentage" : "Normal",
     };
@@ -568,7 +575,7 @@ function showPriceLine(version, range) {
   const chart = make("div");
   chart.className = "chart";
   priceBox.classList.add("chart-box");
-  priceBox.replaceChildren(chartButtons(converted, draw), chart);
+  priceBox.replaceChildren(chartButtons(version, converted, draw), chart);
   draw();
 }
 
@@ -591,7 +598,7 @@ function chartChoice(name) {
   return readSetting("chart-" + name);
 }
 
-function chartButtons(converted, draw) {
+function chartButtons(version, converted, draw) {
   const row = make("div");
   row.className = "chart-buttons";
   for (const [name, label, buttons] of chartGroups) {
@@ -625,24 +632,31 @@ function chartButtons(converted, draw) {
     row.append(group);
   }
   // Not on an iPhone: Safari has no full screen for a part of a page there.
-  if (document.fullscreenEnabled) row.append(fullScreenButton());
+  if (document.fullscreenEnabled) row.append(fullScreenButton(version));
   return row;
 }
 
-// Fills the whole screen with the chart and its time buttons. Esc also closes it.
-function fullScreenButton() {
-  const button = make("button");
+// Fills the whole screen with a bigger graph that has more tools (trader.js). Esc also closes it.
+// The graph on the page stays as it was underneath, and is back right away.
+function fullScreenButton(version) {
+  const button = make("button", "Full screen");
   button.type = "button";
   button.className = "full-screen";
-  const show = function () {
-    button.textContent = document.fullscreenElement ? "Close full screen" : "Full screen";
-  };
+  const place = priceBox.parentElement;
   button.addEventListener("click", function () {
-    if (document.fullscreenElement) document.exitFullscreen();
-    else priceBox.parentElement.requestFullscreen().catch(function () {}); // the browser said no
+    place.requestFullscreen().catch(function () {}); // the browser said no
   });
-  priceBox.parentElement.onfullscreenchange = show;
-  show();
+  place.onfullscreenchange = function () {
+    const open = document.fullscreenElement === place;
+    place.querySelector(".trader")?.remove();
+    place.classList.toggle("trading", open);
+    if (!open) return button.focus({ preventScroll: true });
+    const close = make("button", "Close full screen");
+    close.type = "button";
+    close.addEventListener("click", () => document.exitFullscreen());
+    place.append(showTraderChart(version, pickedPeriod, close));
+    pickedPeriod = ""; // from here on, the full screen remembers its own last choice
+  };
   return button;
 }
 
