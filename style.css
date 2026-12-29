@@ -867,9 +867,9 @@ button.plus:hover,
   }
 
   /* On the whole screen, the same place inside the space around the chart (.columns > :fullscreen) */
-  .with-periods:fullscreen .periods {
-    top: 28px;
-    right: 24px;
+  .with-periods:fullscreen .trader > .periods {
+    top: 18px;
+    right: 16px;
   }
 }
 
@@ -978,19 +978,172 @@ button.plus:hover,
   margin-left: auto;
 }
 
-/* The chart on the whole screen */
+/* The chart on the whole screen, with the tools in trader.js */
 .columns > :fullscreen {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  padding: 32px 24px 16px;
+  padding: 20px 16px 12px;
   background-color: #0b1930;
 }
 
-:fullscreen > .chart-box {
+/* The page's own chart waits underneath, out of sight. */
+.trading > .chart-box,
+.trading > .periods {
+  display: none;
+}
+
+.trader,
+.trader-frame {
+  display: flex;
   flex: 1;
-  height: auto;
+  flex-direction: column;
   min-height: 0;
+}
+
+.trader-frame {
+  position: relative;
+  gap: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding-top: 10px;
+}
+
+.trader .chart-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 0 12px;
+}
+
+.trader .chart-buttons .choice {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.trader .chart-buttons span {
+  margin-right: 4px;
+  font-size: 13px;
+}
+
+.trader button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.trader-end {
+  margin-left: auto;
+}
+
+.trader-note {
+  margin: 0;
+  padding: 0 12px;
+  color: #ffd166;
+  font-size: 14px;
+}
+
+.trader-frame > .chart {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* The explanations lie over the chart, so opening them doesn't move or reload it. */
+.trader-words {
+  position: absolute;
+  z-index: 2;
+  top: 52px;
+  right: 12px;
+  box-sizing: border-box;
+  width: min(560px, calc(100% - 24px));
+  max-height: calc(100% - 64px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 18px;
+  background-color: #14294a;
+  font-size: 14px;
+}
+
+.trader-words[hidden] {
+  display: none;
+}
+
+.trader-words dl {
+  margin: 0;
+}
+
+.trader-words dt {
+  font-weight: 600;
+}
+
+.trader-words dd {
+  margin: 0 0 10px;
+}
+
+.trader-words p {
+  margin: 0;
+}
+
+/* A tablet held upright: smaller buttons, so the first row stays one row. */
+@media (max-width: 1000px) {
+  .trader .chart-buttons {
+    gap: 6px 8px;
+  }
+
+  .trader .chart-buttons button {
+    min-width: 32px;
+    padding: 4px 7px;
+  }
+
+  .trader .chart-buttons .choice[aria-label="How long one candle lasts"] span {
+    display: none;
+  }
+}
+
+/* A phone on its side is not high enough for all the buttons: each row slides sideways,
+   and Close stays in sight. */
+@media (max-height: 500px) {
+  .trading > h3 {
+    display: none;
+  }
+
+  .columns > .trading:fullscreen {
+    padding-block: 8px 4px;
+  }
+
+  .trader > .periods {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-bottom: 6px;
+  }
+
+  .trader > .periods button {
+    flex: 1 0 auto;
+    padding-inline: 8px;
+  }
+
+  .trader-frame {
+    padding-top: 6px;
+  }
+
+  .trader-end {
+    position: sticky;
+    right: 0;
+    background-color: #0b1930;
+  }
+
+  .trader .chart-buttons,
+  .trader .chart-buttons .choice {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  .trader .chart-buttons {
+    overflow-x: auto;
+  }
 }
 
 /* On a phone they fill the row, so they are easy to tap. */
