@@ -653,6 +653,7 @@ function fullScreenButton(version) {
     if (!open) return button.focus({ preventScroll: true });
     const close = make("button", "Close full screen");
     close.type = "button";
+    close.className = "close-full";
     close.addEventListener("click", () => document.exitFullscreen());
     place.append(showTraderChart(version, pickedPeriod, close));
     pickedPeriod = ""; // from here on, the full screen remembers its own last choice
