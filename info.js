@@ -522,6 +522,7 @@ function showPeriods(version) {
   const converted = needsConverting(currencyOf(version));
   const row = make("div");
   row.className = "choice periods";
+  row.classList.toggle("eight", converted); // without "1 day", so that style.css can make even rows
   row.setAttribute("role", "group");
   row.setAttribute("aria-label", "How far back the price goes");
   for (const name in periods) {
