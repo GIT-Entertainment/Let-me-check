@@ -590,15 +590,16 @@ function showPriceLine(version, range) {
 // A touch leaves an older price on top of the graph, until the next tap. This tells the visitor so,
 // but only after a touch. The browser doesn't pass on touches inside TradingView's graph. It does say
 // that the page was "just used", for up to 5 seconds. If nothing outside the graph was touched, it
-// was the graph. Safari may say so for a tap but not for a drag, so there is no tip there yet.
+// was the graph. An iPhone says so too, when the finger lifts (tried on a real one). Scrolling the
+// page with a finger that starts on the graph doesn't count.
 function showTipAfterTouch(chart, kind) {
   const use = navigator.userActivation;
-  if (!use || navigator.vendor.startsWith("Apple")) return;
+  if (!use) return; // an older browser
   const graph = chart.firstElementChild; // a new one comes with every change of the buttons
   let ours = performance.now(); // when something outside the graph was last used
   let before = use.isActive;
   const note = function () { ours = performance.now(); };
-  const events = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
+  const events = ["pointerdown", "pointerup", "touchend", "click", "keydown", "scroll"];
   const stop = function () {
     clearInterval(timer);
     for (const name of events) removeEventListener(name, note, true);
