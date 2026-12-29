@@ -1606,9 +1606,11 @@ button.plus:hover,
 .card .period {
   position: absolute;
   right: 16px;
-  bottom: 204px; /* level with the price inside TradingView's box, which is 220px tall */
+  bottom: 206px; /* level with the price inside TradingView's box, which is 220px tall */
   margin: 0;
-  border-color: var(--accent);
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--accent);
   background-color: #10182b; /* so no star shows through */
