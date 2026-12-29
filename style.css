@@ -3047,6 +3047,38 @@ button.row-circle:hover {
   margin-top: 12px;
 }
 
+/* The length is a number and a choice in one place. */
+#gic-form .length {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px;
+  gap: 4px 6px;
+  font-size: 14px;
+}
+
+#gic-form .length :is(input, select) {
+  padding-left: 10px;
+}
+
+#gic-form .length input {
+  padding-right: 6px;
+}
+
+#gic-form .length select {
+  padding-right: 26px;
+  background-position: right 10px center;
+}
+
+#gic-form .length label {
+  grid-column: 1 / -1;
+}
+
+/* Touch screens have bigger letters in the boxes. */
+@media (pointer: coarse) {
+  #gic-form .length {
+    grid-template-columns: minmax(0, 1fr) 100px;
+  }
+}
+
 /* The boxes of the form fill the row too. */
 @media (max-width: 1199px) {
   #gic-form {
@@ -3056,6 +3088,10 @@ button.row-circle:hover {
 
   #gic-form > :first-child {
     grid-column: span 2;
+  }
+
+  #gic-form > [type=submit] {
+    grid-column: 1 / -1;
   }
 
   #gic-form :is(input, select) {

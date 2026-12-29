@@ -315,13 +315,30 @@ function loadGics() {
   return [];
 }
 
-// Adds the years to the start date.
-function endDate(gic) {
+// How long a GIC is, such as 18 and "months". GICs saved before you could choose have only years.
+function gicLength(gic) {
+  return { length: gic.length || gic.years, unit: gic.unit || "years" };
+}
+
+function lengthText(gic) {
+  const { length, unit } = gicLength(gic);
+  return length + " " + (length === 1 ? unit.slice(0, -1) : unit);
+}
+
+// The start date with some months added to it.
+function monthsLater(gic, months) {
   const [year, month, day] = gic.start.split("-").map(Number);
-  const end = new Date(year + gic.years, month - 1, day);
-  // February 29 does not exist every year, so use February 28 instead.
-  if (end.getMonth() !== month - 1) end.setDate(0);
+  const end = new Date(year, month - 1 + months, day);
+  // Some months have no 29th, 30th or 31st, so use their last day instead.
+  if (end.getDate() !== day) end.setDate(0);
   return end;
+}
+
+function endDate(gic) {
+  const { length, unit } = gicLength(gic);
+  if (unit !== "days") return monthsLater(gic, unit === "years" ? length * 12 : length);
+  const [year, month, day] = gic.start.split("-").map(Number);
+  return new Date(year, month - 1, day + length);
 }
 
 function niceDate(date) {
@@ -334,12 +351,37 @@ function daysLeft(end) {
   return Math.max(0, Math.round((end - today) / (1000 * 60 * 60 * 24)));
 }
 
-// Interest is added once a year. We count in cents, and round each year's interest to a whole
-// cent, as money in an account is.
-function worthAfter(gic, years) {
-  let cents = Math.round(gic.amount * 100);
-  for (let year = 1; year <= years; year++) cents += Math.round(cents * Math.round(gic.rate * 1000) / 100000);
+// What the amount and its interest are worth after some whole years, and maybe some days more.
+// Interest is added once a year. With "paid" the bank sends it to you, so the GIC earns
+// interest on the first amount only. We count in cents, and round each interest to a whole cent.
+function worthAfter(gic, years, days = 0) {
+  const start = Math.round(gic.amount * 100);
+  const rate = Math.round(gic.rate * 1000); // 4.25% is 4250
+  let cents = start;
+  for (let year = 1; year <= years; year++) {
+    cents += Math.round((gic.interest === "paid" ? start : cents) * rate / 100000);
+  }
+  if (days > 0) {
+    // Part of a year. Canadian banks pay the rate for the share of the year that passed.
+    // American banks name a rate that already counts interest on interest (APY).
+    const american = gicCurrency(gic) === "USD" && !usDollarBanks.includes(shortBankName(gic.bank));
+    const part = american ? (1 + rate / 100000) ** (days / 365) - 1 : rate / 100000 * days / 365;
+    cents += Math.round((gic.interest === "paid" ? start : cents) * part);
+  }
   return cents / 100;
+}
+
+// How many whole years fit in a GIC, and how many days are left after them.
+function gicYears(gic) {
+  const end = endDate(gic);
+  let years = 0;
+  while (monthsLater(gic, 12 * (years + 1)) <= end) years++;
+  return { years: years, days: Math.round((end - monthsLater(gic, 12 * years)) / (1000 * 60 * 60 * 24)) };
+}
+
+function worthAtEnd(gic) {
+  const { years, days } = gicYears(gic);
+  return worthAfter(gic, years, days);
 }
 
 

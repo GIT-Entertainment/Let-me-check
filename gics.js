@@ -93,6 +93,13 @@ function rateCell(gic) {
   return cell;
 }
 
+// What you have at the end. The small line says when the bank already sent you the interest.
+function worthCell(gic, currency) {
+  const cell = make("td", showMoney(worthAtEnd(gic), currency));
+  if (gic.interest === "paid") cell.append(make("small", "With the interest paid to you"));
+  return cell;
+}
+
 async function showGics() {
   if (chosen.money !== "") await loadRate();
   find("conversion-note").textContent = conversionNote();
@@ -125,7 +132,7 @@ async function showGics() {
       gic.added ? niceDate(new Date(gic.added + "T12:00")) : "Not saved", // we began saving this day on December 28, 2026
       niceDate(end),
       daysLeft(end) || "Finished",
-      showMoney(worthAfter(gic, gic.years), currency),
+      worthCell(gic, currency),
     ];
     for (const text of texts) {
       row.append(text instanceof Node ? text : make("td", text));
@@ -194,8 +201,17 @@ function checkAmount() {
   box.setCustomValidity(box.value !== "" && amount < 1 ? "Type an amount of $1 or more." : "");
 }
 find("amount").addEventListener("input", checkAmount);
+
+// The longest GIC you can type is 10 years, also when you count in months or days.
+function checkLength() {
+  find("length").max = { days: 3650, months: 120, years: 10 }[find("unit").value];
+}
+find("unit").addEventListener("change", checkLength);
 find("gic-form").addEventListener("reset", function () {
-  setTimeout(checkAmount); // after the browser has emptied the boxes
+  setTimeout(function () { // after the browser has emptied the boxes
+    checkAmount();
+    checkLength();
+  });
   if (editing) showEditing(null);
 });
 
@@ -213,7 +229,7 @@ find("gic-form").addEventListener("submit", function (event) {
   // The rate is the bank's only if we filled it in and nothing it belongs to was changed.
   // It is the rate for a GIC that starts now, not for one from last year.
   const ours = filledIn && filledIn.bank === bank && filledIn.currency === find("currency").value &&
-    filledIn.years === Number(find("years").value) && filledIn.rate === Number(find("rate").value) &&
+    filledIn.years === Number(find("length").value) && find("unit").value === "years" && filledIn.rate === Number(find("rate").value) &&
     startFitsRate(find("start").value, filledIn.checked);
   const typed = {
     bank: bank,
@@ -221,19 +237,22 @@ find("gic-form").addEventListener("submit", function (event) {
     currency: find("currency").value,
     rate: Number(find("rate").value),
     start: find("start").value,
-    years: Number(find("years").value),
+    length: Number(find("length").value),
+    unit: find("unit").value,
+    interest: find("interest").value,
   };
 
   if (editing) {
     // The row keeps its place and the day it was added. Its rate stays the bank's only if you
     // changed nothing that the rate belongs to.
     const same = typed.bank === editing.bank && typed.currency === gicCurrency(editing) &&
-      typed.years === editing.years && typed.rate === editing.rate &&
+      lengthText(typed) === lengthText(editing) && typed.rate === editing.rate &&
       (editing.rateFrom !== "bank" || typed.start === editing.start || startFitsRate(typed.start, editing.rateChecked));
     if (!same) {
       typed.rateFrom = "typed";
       delete editing.rateChecked;
     }
+    delete editing.years; // from before you could choose days or months
     Object.assign(editing, typed);
     event.target.reset(); // this stops the editing too
     finishChange("Saved your changes to the " + bank + " GIC.");
@@ -272,7 +291,11 @@ function showEditing(gic) {
 function startEditing(gic) {
   find("gic-form").reset();
   filledIn = null;
-  for (const name of ["bank", "amount", "rate", "start", "years"]) find(name).value = gic[name];
+  for (const name of ["bank", "amount", "rate", "start"]) find(name).value = gic[name];
+  find("length").value = gicLength(gic).length;
+  find("unit").value = gicLength(gic).unit;
+  find("interest").value = gic.interest || "stays";
+  checkLength();
   find("currency").value = gicCurrency(gic);
   showEditing(gic);
   find("gic-form").scrollIntoView({ block: "center" });
@@ -287,7 +310,7 @@ function fillForm(gic) {
   find("gic-form").reset();
   find("bank").value = gic.bank;
   find("currency").value = gic.currency;
-  find("years").value = gic.years;
+  find("length").value = gic.years;
   find("start").value = new Date().toLocaleDateString("en-CA"); // today, as 2026-12-31
   filledIn = isFresh(gic) ? gic : null;
   if (filledIn) find("rate").value = gic.rate;

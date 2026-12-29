@@ -766,13 +766,17 @@ async function showGic() {
   find("currency-note").textContent = conversionNote() || "Amounts are in " + currency + ".";
   find("short-line").textContent = chosen.money || currency;
   const end = endDate(gic);
-  const worth = worthAfter(gic, gic.years);
+  const worth = worthAtEnd(gic);
+  const paid = gic.interest === "paid";
 
   const growth = [["After", "Worth", "Interest so far"]];
-  for (let year = 1; year <= gic.years; year++) {
+  const { years, days } = gicYears(gic);
+  for (let year = 1; year <= years; year++) {
     const value = worthAfter(gic, year);
     growth.push([year + (year === 1 ? " year" : " years"), showMoney(value, currency), showMoney(value - gic.amount, currency)]);
   }
+  // A GIC that doesn't end after whole years gets one more line, for its end.
+  if (days > 0) growth.push([lengthText(gic), showMoney(worth, currency), showMoney(worth - gic.amount, currency)]);
   const growthBox = addBox("How it grows");
   const factsBox = addBox("The details");
   growthBox.className = factsBox.className = "box fit";
@@ -784,13 +788,15 @@ async function showGic() {
     ["Rate", gic.rate.toFixed(2) + "% a year"],
     ...(gic.rateFrom === "bank" ? [["Where the rate is from", "The bank, checked " + niceDate(new Date(gic.rateChecked + "T12:00"))]] :
       gic.rateFrom === "typed" ? [["Where the rate is from", "Typed by you"]] : []),
-    ["Length", gic.years + (gic.years === 1 ? " year" : " years")],
+    ["Length", lengthText(gic)],
+    ["Interest", paid ? "Paid out yearly" : "Stays in the GIC"],
     ...(gic.added ? [["Added on", niceDate(new Date(gic.added + "T12:00"))]] : []),
     ["Ends on", niceDate(end)],
     ["Days left", String(daysLeft(end) || "Finished")],
     ["Worth at the end", showMoney(worth, currency)],
   ]));
-  growthBox.after(make("p", "This assumes interest is added once a year and stays in the GIC. Your bank's terms may differ."));
+  growthBox.after(make("p", (paid ? "This counts the interest that the bank pays out to you every year. It is not added to the GIC." :
+    "This assumes interest is added once a year and stays in the GIC.") + " Your bank's terms may differ."));
 }
 
 
