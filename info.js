@@ -26,10 +26,7 @@ function showName(name) {
 // logo of the company that runs it, and a GIC shows the logo of its bank.
 function showLogo(name) {
   let tries = [id, otherVersion(id)];
-  if (gic) {
-    const bank = Object.keys(banks).find(function (short) { return gic.bank === short || gic.bank === banks[short]; });
-    tries = ["bank " + bank];
-  }
+  if (gic) tries = ["bank " + shortBankName(gic.bank)];
   if (isFund) tries = Object.keys(logos).filter(function (one) { return ("fund " + name).startsWith(one + " "); });
   const key = tries.find(function (one) { return Object.hasOwn(logos, one); });
   if (!key) return;
@@ -42,7 +39,7 @@ function showLogo(name) {
     find("report").classList.toggle("has-logo", yes);
   };
   picture.addEventListener("error", function () { show(false); });
-  picture.src = "logos/" + key.replace(/[^A-Za-z0-9]+/g, "-") + ".webp";
+  picture.src = logoFile(key);
   find("report").style.setProperty("--wide", wide);
   find("logo").classList.toggle("dark", logos[key] < 0); // a white logo needs a dark tile
   find("logo").replaceChildren(picture);

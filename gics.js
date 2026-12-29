@@ -40,6 +40,29 @@ function finishChange(text) {
 
 
 // ---------- 3. DRAWING THE TABLE ----------
+// The bank's logo on a white tile. A bank we have no logo for gets its first letter,
+// so all names in the table start at the same place.
+function bankLogo(bank) {
+  const tile = make("span");
+  tile.className = "bank-logo";
+  tile.setAttribute("aria-hidden", "true"); // the name is right beside it
+  const showLetter = function () {
+    tile.classList.add("letter");
+    tile.textContent = bank[0].toUpperCase();
+  };
+  const key = "bank " + shortBankName(bank);
+  if (!Object.hasOwn(logos, key)) {
+    showLetter();
+    return tile;
+  }
+  const picture = make("img");
+  picture.alt = "";
+  picture.addEventListener("error", showLetter);
+  picture.src = logoFile(key);
+  tile.append(picture);
+  return tile;
+}
+
 async function showGics() {
   if (chosen.money !== "") await loadRate();
   find("conversion-note").textContent = conversionNote();
@@ -52,6 +75,8 @@ async function showGics() {
     // The bank's name is a link to the page for this GIC.
     const link = make("a", gic.bank);
     link.href = "info.html?type=gic&id=" + place;
+    link.className = "bank-name";
+    link.prepend(bankLogo(gic.bank));
     const firstCell = make("td");
     firstCell.append(link);
     row.append(firstCell);

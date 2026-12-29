@@ -1,4 +1,4 @@
-// The logos in front of the names on the details pages. The pictures are in the logos folder.
+// The logos in front of the names on the details pages, and of the banks in the GIC table. The pictures are in the logos folder.
 // The number says how many times wider than tall a logo is. Below zero means a white logo,
 // which gets a dark tile. Logos belong to their companies and only show who the page is about.
 // They come from Wikimedia Commons (public domain) and Simple Icons (CC0).
@@ -472,3 +472,8 @@ const logos = {
   "NYSE:FTS": 6.6,
   "NASDAQ:PLTR": 4.1,
 };
+
+// The address of a logo's picture
+function logoFile(key) {
+  return "logos/" + key.replace(/[^A-Za-z0-9]+/g, "-") + ".webp";
+}

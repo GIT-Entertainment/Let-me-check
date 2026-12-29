@@ -248,6 +248,14 @@ const banks = {
   "Synchrony": "Synchrony Financial",
 };
 
+// The short name of the bank someone typed. "td" and "Toronto-Dominion Bank" both give "TD".
+function shortBankName(typed) {
+  const text = typed.trim().toLowerCase();
+  return Object.keys(banks).find(function (short) {
+    return text === short.toLowerCase() || text === banks[short].toLowerCase();
+  });
+}
+
 
 // WHERE THE COMPANIES BEHIND THE BANKS AND FUNDS TRADE
 // The Earnings and Dividends buttons use this. The first word is the Wikipedia title
