@@ -3290,7 +3290,25 @@ footer a {
   text-decoration: underline;
 }
 
+/* A bullet point in front of each headline, and the headline further from the edge */
+.news-scroll .headlines li {
+  padding-left: 28px;
+}
+
+.news-scroll .headlines .story::before {
+  content: "";
+  position: absolute;
+  top: calc(0.675em - 4px); /* the middle of the headline's first line */
+  left: -22px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--brand);
+}
+
 .news-scroll .headlines .story {
+  position: relative;
+  display: block;
   font-size: 19px;
   font-weight: 700;
   line-height: 1.35;
