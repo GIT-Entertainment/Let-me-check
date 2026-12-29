@@ -5,7 +5,6 @@
 const savedNews = "https://raw.githubusercontent.com/GIT-Entertainment/Let-me-check/headlines/";
 const lookAgainAfter = 2 * 60 * 1000; // looks for newer stories every 2 minutes
 const mostMatches = 100;
-const ruleWords = find("news-rule").textContent;
 
 const newsScroll = find("news-scroll");
 const newsList = find("news-list");
@@ -195,14 +194,12 @@ async function search() {
   const words = searchWords(text);
   if (words.length === 0) {
     find("news-title").textContent = "Latest news";
-    find("news-rule").textContent = ruleWords;
     newsScroll.scrollTop = 0;
     if (waiting || shown) showBigNews(waiting || shown);
     else lookForNews();
     return;
   }
   showNewer.hidden = true;
-  find("news-rule").textContent = "The search looks through every headline we found in the last 3 days.";
   let all;
   try {
     if (!pool && !find("news-title").textContent.startsWith("News with")) newsList.replaceChildren(make("p", "Searching…"));

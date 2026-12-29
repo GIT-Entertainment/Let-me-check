@@ -29,14 +29,14 @@
   <!-- The picture on an iPhone's home screen, when someone saves the website there -->
   <link rel="apple-touch-icon" href="phone-icon.png">
   <!-- style.css controls how all pages look. -->
-  <link rel="stylesheet" href="style.css?v=fd838298">
-  <script src="lists.js?v=fd838298" defer></script>
-  <script src="shared.js?v=fd838298" defer></script>
-  <script src="sky.js?v=fd838298" defer></script>
-  <script src="cities.js?v=fd838298" defer></script>
-  <script src="weather.js?v=fd838298" defer></script>
+  <link rel="stylesheet" href="style.css?v=d1fe6c32">
+  <script src="lists.js?v=d1fe6c32" defer></script>
+  <script src="shared.js?v=d1fe6c32" defer></script>
+  <script src="sky.js?v=d1fe6c32" defer></script>
+  <script src="cities.js?v=d1fe6c32" defer></script>
+  <script src="weather.js?v=d1fe6c32" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="latest-news.js?v=fd838298" defer blocking="render"></script>
+  <script src="latest-news.js?v=d1fe6c32" defer blocking="render"></script>
 </head>
 
 <body class="news-page">
@@ -86,17 +86,17 @@
   <!-- On this page only the news scrolls. Everything else stays still. -->
   <div class="page glass">
 
-  <!-- One row: the page's name, the search box, and how stories are chosen -->
+  <!-- One row: the page's name, and the search box -->
   <div class="tools">
   <h1>News</h1>
 
   <!-- latest-news.js shows the matches in the box below while you type. -->
   <form id="find-form" role="search">
     <label class="for-readers" for="find-box">Search the news</label>
-    <input id="find-box" type="search" placeholder="Search the news" maxlength="60" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <input id="find-box" type="search" placeholder="Search the news" maxlength="60" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="news-rule">
+    <!-- This shows inside the search box, and goes away as soon as you type. -->
+    <p id="news-rule"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 26l12 13L40 9"/></svg><span>Each story is reported by 3<span class="or-more"> or more</span> news companies</span></p>
   </form>
-
-  <p class="hint controls" id="news-rule">Each story here is reported by three or more news companies.</p>
   </div>
 
   <main>

@@ -3158,8 +3158,73 @@ footer a {
   backdrop-filter: blur(24px) saturate(1.4);
 }
 
+/* The search box goes to the right end of the page, with the message inside it. The message
+   can't be clicked: a click there goes to the box behind it. */
 #news-rule {
+  position: absolute;
+  top: 0;
+  right: 14px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
   margin: 0;
+  font-size: 14px;
+  color: var(--quiet);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#news-rule svg {
+  width: 15px;
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 7;
+}
+
+#find-box:not(:placeholder-shown) ~ #news-rule {
+  display: none;
+}
+
+/* A phone has no room for both on one line, so the box has two lines until you type. */
+@media (max-width: 599px) {
+  .news-page #find-box {
+    min-height: 62px;
+  }
+
+  .news-page #find-box:placeholder-shown {
+    padding-bottom: 27px;
+  }
+
+  #news-rule {
+    top: auto;
+    right: auto;
+    bottom: 9px;
+    left: 15px;
+    gap: 5px;
+    font-size: min(13px, 3.5vw);
+  }
+
+  #news-rule svg {
+    width: 13px;
+  }
+
+  /* No room for the check on the narrowest phones */
+  @media (max-width: 350px) {
+    #news-rule svg {
+      display: none;
+    }
+  }
+
+  /* "3+" is shorter than "3 or more" */
+  #news-rule .or-more {
+    font-size: 0;
+  }
+
+  #news-rule .or-more::before {
+    content: "+";
+    font-size: min(13px, 3.5vw);
+  }
 }
 
 .news-head {
@@ -3288,10 +3353,6 @@ footer a {
   .news-page .tools {
     flex-wrap: nowrap;
     padding: 8px 14px;
-  }
-
-  #news-rule {
-    display: none;
   }
 }
 
