@@ -498,9 +498,11 @@ const dividendHistory = {
     ],
   },
   "NASDAQ:COST": {
-    pays: true, money: "USD", checked: "2026-12-27",
-    source: ["Costco", "https://www.morningstar.com/news/globe-newswire/9845857/costco-wholesale-corporation-announces-quarterly-cash-dividend"],
+    pays: true, money: "USD", checked: "2026-12-28",
+    source: ["Costco", "https://www.sec.gov/Archives/edgar/data/0000909832/000090983226000134/costex9918-k111026.htm"],
+    note: "The $30 of Dec 4, 2026 was a special dividend, on top of the usual ones.",
     payments: [
+      ["2026-12-04", 30],
       ["2026-11-13", 1.47],
       ["2026-08-07", 1.47],
       ["2026-05-15", 1.47],
@@ -1481,14 +1483,14 @@ const dividendHistory = {
     ],
   },
   "NASDAQ:WDC": {
-    pays: true, money: "USD", checked: "2026-12-27",
-    source: ["Western Digital", "https://investor.wdc.com/stock-information/dividend-history"],
+    pays: true, money: "USD", checked: "2026-12-28",
+    source: ["Western Digital", "https://www.westerndigital.com/en-us/company/newsroom/press-releases/2026/2026-10-22-wd-reports-fiscal-first-quarter-2027-financial-results"],
     payments: [
-      ["2026-12-17", 0.18],
+      ["2026-12-17", 0.175],
       ["2026-09-17", 0.15],
       ["2026-06-17", 0.15],
-      ["2026-03-18", 0.13],
-      ["2025-12-18", 0.13],
+      ["2026-03-18", 0.125],
+      ["2025-12-18", 0.125],
       ["2025-09-18", 0.1],
       ["2025-06-18", 0.1],
     ],
