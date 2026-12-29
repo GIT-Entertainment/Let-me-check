@@ -29,20 +29,20 @@
   <!-- The picture on an iPhone's home screen, when someone saves the website there -->
   <link rel="apple-touch-icon" href="phone-icon.png">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=3682f368">
-  <script src="lists.js?v=3682f368" defer></script>
-  <script src="logos.js?v=3682f368" defer></script>
-  <script src="shared.js?v=3682f368" defer></script>
-  <script src="search.js?v=3682f368" defer></script>
-  <script src="my-lists.js?v=3682f368" defer></script>
-  <script src="search-box.js?v=3682f368" defer></script>
-  <script src="suggest.js?v=3682f368" defer></script>
-  <script src="sky.js?v=3682f368" defer></script>
-  <script src="cities.js?v=3682f368" defer></script>
-  <script src="weather.js?v=3682f368" defer></script>
-  <script src="market-hours.js?v=3682f368" defer></script>
+  <link rel="stylesheet" href="style.css?v=b586ec5f">
+  <script src="lists.js?v=b586ec5f" defer></script>
+  <script src="logos.js?v=b586ec5f" defer></script>
+  <script src="shared.js?v=b586ec5f" defer></script>
+  <script src="search.js?v=b586ec5f" defer></script>
+  <script src="my-lists.js?v=b586ec5f" defer></script>
+  <script src="search-box.js?v=b586ec5f" defer></script>
+  <script src="suggest.js?v=b586ec5f" defer></script>
+  <script src="sky.js?v=b586ec5f" defer></script>
+  <script src="cities.js?v=b586ec5f" defer></script>
+  <script src="weather.js?v=b586ec5f" defer></script>
+  <script src="market-hours.js?v=b586ec5f" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="gics.js?v=3682f368" defer blocking="render"></script>
+  <script src="gics.js?v=b586ec5f" defer blocking="render"></script>
 </head>
 
 <body class="gics">
@@ -227,7 +227,21 @@
         </label>
         <label>Rate (% a year) <input id="rate" type="number" min="0" max="30" step="0.01" required></label>
         <label>Start date <input id="start" type="date" required></label>
-        <label>Length (years) <input id="years" type="number" min="1" max="10" step="1" required></label>
+        <div class="length">
+          <label for="length">Length</label>
+          <input id="length" type="number" inputmode="numeric" min="1" max="10" step="1" required>
+          <select id="unit" aria-label="Days, months or years">
+            <option value="days">days</option>
+            <option value="months">months</option>
+            <option value="years" selected>years</option>
+          </select>
+        </div>
+        <label>Interest
+          <select id="interest">
+            <option value="stays">Stays in the GIC</option>
+            <option value="paid">Paid out yearly</option>
+          </select>
+        </label>
         <button type="submit">Add GIC</button>
         <!-- Shows only while you edit a GIC of the table -->
         <button id="stop-editing" type="reset" hidden>Cancel</button>
@@ -243,7 +257,7 @@
     <p>Your lists and the GICs you add are saved only in your own browser. Other visitors can't see them, and they don't follow you to another device.</p>
     <p>We count which stocks and ETFs are added, without knowing who added them.</p>
     <p>We count visits with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare</a>, without cookies: which pages are opened, from which country and on what kind of device. We can't see who you are. Your browser remembers when you were last here and that your device was counted, so neither is counted twice.</p>
-    <p>"Worth at the end" assumes interest is added once a year and stays in the GIC. Your bank's terms may differ.</p>
+    <p>"Worth at the end" is your amount plus all its interest, before tax. It assumes the bank counts interest once a year. If you choose "Paid out yearly", the interest is sent to you, so it earns nothing more in the GIC. For part of a year we count the days, out of 365. Your bank's terms may differ.</p>
     <p>The typical big bank rates come from the <a href="https://www.bankofcanada.ca/rates/interest-rates/posted-interest-rates-offered-by-chartered-banks/">Bank of Canada</a>.</p>
     <p>The background follows the weather in the place you choose. That place is saved only in your browser and sent to
       <a href="https://open-meteo.com/">Open-Meteo</a>, which provides the weather. City names come from <a href="https://www.geonames.org/">GeoNames</a>.</p>
