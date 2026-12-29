@@ -556,12 +556,12 @@ function showPriceLine(version, range) {
       chartType: "area",
       ...lineColors,
       scalePosition: "right",
-      // A dot on the line shows where you point. With a mouse, its price and date replace the big
-      // price on top until the pointer leaves ("3"). A finger never "leaves" for TradingView, so an
-      // old price would stay there. On touch screens the big price stays the latest one, and the
-      // price and date of the dot show at the right and bottom edge ("0"). A narrow window with a
-      // converted price does the same, because its long name doesn't fit on top.
-      valuesTracking: matchMedia("(hover: none)").matches || (converted && innerWidth < 600) ? "0" : "3",
+      // A dot on the line shows where you point. Its price and date replace the big price on
+      // top ("3"). With a mouse the latest price comes back when the pointer leaves. After a
+      // touch it comes back with one tap on the graph: TradingView has no setting for that.
+      // A converted price has a long name that doesn't fit on top on a phone: there the price
+      // and date of the dot show at the right and bottom edge ("0").
+      valuesTracking: converted && innerWidth < 600 ? "0" : "3",
       gridLineColor: "rgba(165, 212, 255, 0.28)", // dotted lines across, one at every price on the right
       scaleMode: chartChoice("scale") === "percent" ? "Percentage" : "Normal",
     };
