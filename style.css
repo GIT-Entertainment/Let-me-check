@@ -3247,6 +3247,18 @@ button.row-circle:hover {
   margin-top: 12px;
 }
 
+/* iPhones and iPads draw their own date box. They add its side space on top of its width, so it
+   ran over the box beside it, and they put the date in the middle. This makes it like the others. */
+#start {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+#start::-webkit-date-and-time-value {
+  min-height: 1.2em; /* the box keeps its height when it is empty */
+  text-align: left;
+}
+
 /* The length is a number and a choice in one place. */
 #gic-form .length {
   display: grid;
