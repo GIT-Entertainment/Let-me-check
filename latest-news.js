@@ -89,13 +89,14 @@ function storyLine(story) {
 
 // The Summary button. The small box with the text is on top of the page, so nothing in the list moves.
 // On a computer it opens when the pointer is on the button. A tap or the Enter key works too.
+// Clicking with a mouse does nothing.
 const summaryBox = make("div");
 summaryBox.id = "summary-box";
 summaryBox.setAttribute("role", "status"); // screen readers read the text when it opens
 summaryBox.hidden = true;
 document.body.append(summaryBox);
 let summaryOpen = null; // the button whose summary shows now
-let summaryStays = false; // true after a click: then it stays when the pointer leaves
+let summaryStays = false; // true after a tap or the Enter key: then it stays when the pointer leaves
 let summaryTimer = 0;
 
 function summaryButton(story) {
@@ -110,7 +111,11 @@ function summaryButton(story) {
     if (summaryOpen !== button) summaryTimer = setTimeout(function () { openSummary(button, story); }, 80);
   });
   button.addEventListener("pointerleave", leaveSummary);
+  let withMouse = false;
+  button.addEventListener("pointerdown", function (event) { withMouse = event.pointerType === "mouse"; });
+  button.addEventListener("keydown", function () { withMouse = false; });
   button.addEventListener("click", function () {
+    if (withMouse) return; // with a mouse, pointing at it is enough
     clearTimeout(summaryTimer);
     if (summaryOpen === button && summaryStays) return closeSummary();
     openSummary(button, story);

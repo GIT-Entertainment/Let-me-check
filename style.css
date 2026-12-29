@@ -3510,6 +3510,7 @@ footer a {
   margin: 0;
   padding: 4px 12px;
   font-size: 13px;
+  cursor: default; /* it opens by itself under the pointer, so it must not look like something to click */
 }
 
 .news-scroll .with-summary > div {
