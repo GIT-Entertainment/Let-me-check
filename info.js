@@ -548,6 +548,7 @@ function showPeriods(version) {
 
 function showPriceLine(version, range) {
   const converted = needsConverting(currencyOf(version));
+  const onTop = !(converted && innerWidth < 600); // where the price you point at shows
   const draw = function () {
     const settings = {
       symbols: [[symbol, convertedSymbol(version) + "|" + range.split("|")[0].toUpperCase()]],
@@ -561,7 +562,7 @@ function showPriceLine(version, range) {
       // touch it comes back with one tap on the graph: TradingView has no setting for that.
       // A converted price has a long name that doesn't fit on top on a phone: there the price
       // and date of the dot show at the right and bottom edge ("0").
-      valuesTracking: converted && innerWidth < 600 ? "0" : "3",
+      valuesTracking: onTop ? "3" : "0",
       gridLineColor: "rgba(165, 212, 255, 0.28)", // dotted lines across, one at every price on the right
       scaleMode: chartChoice("scale") === "percent" ? "Percentage" : "Normal",
     };
@@ -578,6 +579,13 @@ function showPriceLine(version, range) {
   chart.className = "chart";
   priceBox.classList.add("chart-box");
   priceBox.replaceChildren(chartButtons(version, converted, draw), chart);
+  // Only a touch leaves an older price on top. The browser doesn't tell this page about touches
+  // inside TradingView's graph, so the tip is there from the start.
+  if (onTop && matchMedia("(hover: none)").matches) {
+    const tip = make("p", "Tap the graph once for the current price.");
+    tip.className = "touch-tip";
+    chart.before(tip);
+  }
   draw();
 }
 

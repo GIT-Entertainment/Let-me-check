@@ -964,6 +964,13 @@ button.plus:hover,
   white-space: nowrap;
 }
 
+.touch-tip {
+  margin: 0;
+  padding: 8px 16px 0;
+  color: var(--quiet);
+  font-size: 13px;
+}
+
 .chart-box > .chart {
   position: relative;
   flex: 1;
