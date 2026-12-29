@@ -2899,6 +2899,13 @@ summary {
 
 /* Beside a rate in the table: is it the bank's, or did you type it? The words say it, and the
    colour and the tick make it quick to see. */
+/* Room for the longest rate, 30.00%, so that the tags start at the same place in every row. */
+.rate-number {
+  display: inline-block;
+  min-width: 6.3ch;
+  font-variant-numeric: tabular-nums;
+}
+
 .rate-tag {
   display: inline-block;
   margin-left: 8px;
@@ -2908,6 +2915,9 @@ summary {
   font-size: 12px;
   font-weight: 600;
   color: var(--quiet);
+  box-sizing: border-box;
+  min-width: 132px; /* the longest one, "Source not saved", fits */
+  text-align: center;
 }
 
 .rate-tag.from-bank {

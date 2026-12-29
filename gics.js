@@ -81,7 +81,10 @@ function gicsByBank() {
 // The rate, and where it comes from: a green tag for the bank's rate that we filled in, with the
 // day we checked it, and a grey one for a rate that you typed.
 function rateCell(gic) {
-  const cell = make("td", gic.rate.toFixed(2) + "%");
+  const cell = make("td");
+  const number = make("span", gic.rate.toFixed(2) + "%");
+  number.className = "rate-number";
+  cell.append(number);
   const tag = make("span", { bank: "Bank's rate", typed: "Typed by you" }[gic.rateFrom] || "Source not saved");
   tag.className = "rate-tag";
   tag.classList.toggle("from-bank", gic.rateFrom === "bank");
