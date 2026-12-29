@@ -111,7 +111,7 @@ async function showGics() {
     firstCell.append(link);
     row.append(firstCell);
 
-    // Clicking anywhere else on the row opens it too, except the Remove button.
+    // Clicking anywhere else on the row opens it too, except the remove circle.
     row.className = "clickable";
     row.addEventListener("click", function (event) {
       if (!event.target.closest("a, button")) link.click();
@@ -131,9 +131,11 @@ async function showGics() {
       row.append(text instanceof Node ? text : make("td", text));
     }
 
-    const button = document.createElement("button");
+    // The circle in front of the logo removes the row.
+    const button = make("button");
     button.type = "button";
-    button.textContent = "Remove";
+    button.className = "remove-circle";
+    button.title = "Remove";
     button.setAttribute("aria-label", "Remove " + gic.bank + " GIC");
     button.addEventListener("click", function () {
       gics = gics.filter(function (other) {
@@ -141,9 +143,9 @@ async function showGics() {
       });
       finishChange("Removed the " + gic.bank + " GIC.");
     });
-    const lastCell = document.createElement("td");
-    lastCell.append(button);
-    row.append(lastCell);
+    const removeCell = make("td");
+    removeCell.append(button);
+    row.prepend(removeCell);
     return row;
   });
 
