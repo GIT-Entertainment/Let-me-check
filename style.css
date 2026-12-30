@@ -1890,6 +1890,18 @@ button.full-screen:hover:enabled {
   flex: none;
   height: calc(100% - 32px + 40px) !important;
   margin-top: -40px;
+  pointer-events: none; /* or TradingView's logo gets wider, and sometimes stays wide */
+}
+
+/* Lies on top of TradingView's logo, so the logo can still be clicked */
+.card .logo-link {
+  position: absolute;
+  z-index: 2;
+  bottom: 56px;
+  left: 24px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
 }
 
 /* "1 day" or "1 month": how much time the line shows. It is at the right end of the price's row. */
