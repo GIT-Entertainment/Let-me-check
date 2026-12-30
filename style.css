@@ -979,9 +979,24 @@ button.plus:hover,
   left: 50%;
   min-height: 28px;
   padding: 2px 12px;
+  border: 0;
+  color: var(--quiet);
+  background: none;
   font-size: 13px;
   white-space: nowrap;
   transform: translateX(-50%);
+  animation: tip-in 0.5s ease-in;
+}
+
+/* It comes up slowly, from the moment the graph is touched */
+@keyframes tip-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .touch-tip {
+    animation: none;
+  }
 }
 
 @media (max-width: 599px) {
