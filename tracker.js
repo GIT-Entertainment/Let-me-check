@@ -109,6 +109,17 @@ function showPriceLine(box, version) {
     fontSize: "20",
     fontColor: "rgba(0, 0, 0, 0)",
   }, "Loading prices…");
+
+  // Inside its box, TradingView's logo gets wider under the mouse, and in Safari it then
+  // sometimes stays wide. So the mouse doesn't reach the box (see style.css), and this link
+  // on top of the logo opens the same website.
+  const logoLink = make("a");
+  logoLink.className = "logo-link";
+  logoLink.href = "https://www.tradingview.com/";
+  logoLink.target = "_blank";
+  logoLink.rel = "noopener nofollow";
+  logoLink.setAttribute("aria-label", "TradingView");
+  box.append(logoLink);
 }
 
 // True for a US stock while the US market is closed: its line goes on into after-hours
