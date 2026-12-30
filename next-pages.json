@@ -1,5 +1,4 @@
 [
-  ["NASDAQ:TSLA","stocks/tesla"],
   ["TSX:XEQT","etfs/xeqt"],
   ["NASDAQ:AMD","stocks/amd"],
   ["NASDAQ:SPCX","stocks/spacex"],

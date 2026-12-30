@@ -728,4 +728,5 @@ const usDollarBanks = ["BMO", "CIBC", "National Bank", "RBC", "Scotiabank", "Tan
 // "node make-pages.js". The others open info.html, which looks and works the same.
 const ownPages = {
   "NASDAQ:NVDA": "stocks/nvidia",
+  "NASDAQ:TSLA": "stocks/tesla",
 };
