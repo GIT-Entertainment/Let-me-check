@@ -964,52 +964,39 @@ button.plus:hover,
   white-space: nowrap;
 }
 
+/* Holding a finger on the graph moves the dot. It must not select the graph like text. */
+.chart-box,
+.tradingview-widget-container {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
 /* Under the price and date, in the middle, over an empty strip: nothing moves when it appears */
 .touch-tip {
   position: absolute;
-  top: 94px;
-  left: 0;
-  right: 0;
-  margin: 0;
-  color: var(--text);
+  top: 88px;
+  left: 50%;
+  min-height: 28px;
+  padding: 2px 12px;
   font-size: 13px;
-  text-align: center;
-  pointer-events: none;
-}
-
-/* Catches the tap that brings the current price back */
-.touch-cover {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
-}
-
-.touch-cover:hover:enabled,
-.touch-cover:active {
-  background: none;
+  white-space: nowrap;
+  transform: translateX(-50%);
 }
 
 @media (max-width: 599px) {
   .touch-tip {
-    top: 112px;
+    top: 108px;
   }
 
-  /* Candles: open, high, low and close fill the room, so it goes beside the date */
+  /* Candles: open, high, low and close fill the room, so it goes beside them */
   .touch-tip.candles {
-    top: 107px;
-    left: 100px;
+    top: 103px;
+    right: 8px;
+    left: auto;
+    padding: 2px 8px;
     font-size: min(12px, 3.1vw);
-    letter-spacing: -0.02em;
-  }
-
-  .touch-tip.volume {
-    top: 134px;
+    transform: none;
   }
 }
 

@@ -583,8 +583,7 @@ function showPriceLine(version, range) {
     if (!converted && chartChoice("shares") === "yes") settings.showVolume = true;
     showWidget(chart, "symbol-overview", settings, "Loading prices…");
     if (onTop && matchMedia("(hover: none)").matches) {
-      const candles = settings.chartType === "candlesticks";
-      showTipAfterTouch(chart, !candles ? "" : settings.showVolume ? "candles volume" : "candles", draw);
+      showTipAfterTouch(chart, settings.chartType === "candlesticks" ? "candles" : "", draw);
     }
   };
   const chart = make("div");
@@ -594,7 +593,7 @@ function showPriceLine(version, range) {
   draw();
 }
 
-// A touch leaves an older price on top of the graph. This tells the visitor so, and then one tap
+// A touch leaves an older price on top of the graph. Then this button appears, which
 // draws the graph again with the latest price. TradingView's graph doesn't tell our page about
 // touches or prices, so two signs from the browser have to do:
 // - "pressed" (:active): an iPhone gives it as soon as a finger is on the graph. After a moment
@@ -625,17 +624,12 @@ function showTipAfterTouch(chart, kind, drawAgain) {
 
   const show = function () {
     stop();
-    const tip = make("p", "Tap the graph once for the current price.");
+    // Only this small button lies over the graph, never anything bigger: the next slide must work.
+    const tip = make("button", "Tap here for the current price");
+    tip.type = "button";
     tip.className = "touch-tip " + kind; // candles have more numbers on top, so less room
-    tip.setAttribute("role", "status");
-    // Lies over the graph and catches the tap. The finger that is on the graph now isn't disturbed.
-    const cover = make("button");
-    cover.type = "button";
-    cover.className = "touch-cover";
-    cover.setAttribute("aria-label", "Show the current price");
-    cover.style.height = graph.firstElementChild.offsetHeight + "px";
-    cover.addEventListener("click", drawAgain);
-    chart.append(tip, cover);
+    tip.addEventListener("click", drawAgain);
+    chart.append(tip);
   };
 
   const timer = setInterval(function () {
