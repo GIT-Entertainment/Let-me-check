@@ -3021,4 +3021,20 @@ const dividendHistory = {
     source: ["Lululemon", "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000020/lulu-20260201.htm"],
     payments: [],
   },
+  "AMEX:SOXL": {
+    pays: true, money: "USD", checked: "2026-12-30",
+    source: ["Direxion", "https://www.direxion.com/product/daily-semiconductor-bull-3x-etf"],
+    payments: [
+      ["2027-01-06", 0.15176],
+      ["2026-09-29", 0.0929],
+      ["2025-09-30", 0.01008],
+      ["2025-07-01", 0.06799],
+    ],
+  },
+  "TSX:BBD.B": {
+    pays: false, checked: "2026-12-30",
+    source: ["Bombardier", "https://bombardier.com/en/investors/shares-dividends/common-shares-class-b"],
+    note: "Bombardier stopped the dividend on these shares in February 2015. The last one was paid on December 31, 2014.",
+    payments: [],
+  },
 };

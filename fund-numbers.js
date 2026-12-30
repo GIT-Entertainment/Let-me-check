@@ -264,4 +264,14 @@ const fundNumbers = {
     holdings: [["Taiwan Semiconductor Manufacturing", 18.59], ["Nvidia", 17.17], ["Broadcom", 16.32], ["Advanced Micro Devices", 12.66], ["ASML", 9.2]], held: "2026-11-30",
     source: ["Global X", "https://www.globalx.ca/product/chps"], checked: "2026-12-26",
   },
+  "TSX:VGRO": {
+    money: "CAD", fee: 0.19, size: [10940000000, null], paid: [1.8, "2026-11-30"], count: 7,
+    holdings: [["Vanguard Morningstar US Total Market Index ETF", 36.66], ["Vanguard FTSE Canada All Cap Index ETF", 24.4], ["Vanguard FTSE Developed All Cap ex North America Index ETF", 14.3], ["Vanguard Canadian Aggregate Bond Index ETF", 11.67], ["Vanguard FTSE Emerging Markets All Cap Index ETF", 5.47]], held: "2026-11-30",
+    source: ["Vanguard Canada", "https://www.vanguard.ca/en/product/etf/asset-allocation/9579/vanguard-growth-etf-portfolio"], checked: "2026-12-30",
+  },
+  "AMEX:SOXL": {
+    money: "USD", fee: 0.75,
+    note: "This fund aims for three times what its index does on one single day. Over a longer time the result can be very different. The fee is 0.75% after a discount and 0.91% without it.",
+    source: ["Direxion", "https://www.direxion.com/product/daily-semiconductor-bull-3x-etf"], checked: "2026-12-30",
+  },
 };
