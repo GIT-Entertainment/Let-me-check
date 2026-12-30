@@ -2990,4 +2990,20 @@ const dividendHistory = {
       ["2026-11-02", 0.059587],
     ],
   },
+  "TSX:GS": {
+    pays: true, money: "CAD", checked: "2026-12-29",
+    source: ["CIBC", "https://cdr.cibc.com/documents/corporate-actions/2457/en/gs-dividend-final.pdf"],
+    note: "This is for one Toronto share (CDR), before tax. CIBC changes the company's US dollars into Canadian dollars, so the amount moves a little each time. Older payments are not listed yet.",
+    payments: [
+      ["2027-01-07", 0.23746],
+    ],
+  },
+  "TSX:HD": {
+    pays: true, money: "CAD", checked: "2026-12-29",
+    source: ["CIBC", "https://cdr.cibc.com/documents/corporate-actions/2442/en/hd-dividend-final.pdf"],
+    note: "This is for one Toronto share (CDR), before tax. CIBC changes the company's US dollars into Canadian dollars, so the amount moves a little each time. Older payments are not listed yet.",
+    payments: [
+      ["2026-12-24", 0.144419],
+    ],
+  },
 };
