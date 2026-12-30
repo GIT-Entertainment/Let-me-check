@@ -202,6 +202,7 @@ skyPicture.addEventListener("webglcontextlost", function (event) {
 });
 skyPicture.addEventListener("webglcontextrestored", function () {
   startChip();
+  if (picturesFreed) return; // "pageshow" below gives them their size back
   fitSky();
 });
 
@@ -228,6 +229,7 @@ function fitTop() {
   topPicture.height = Math.round(topHeight * weatherPicture.height / skyPicture.clientHeight);
   topPicture.style.width = skyPicture.clientWidth + "px";
   topPicture.style.height = topHeight + "px";
+  topPen.setTransform(topPicture.width / skyWidth, 0, 0, topPicture.height / topHeight, 0, 0);
 }
 
 function fitSky() {
@@ -271,18 +273,29 @@ softRound.addColorStop(1, "rgba(255, 255, 255, 0)");
 flakePen.fillStyle = softRound;
 flakePen.fillRect(0, 0, 64, 64);
 
+// The top of the page has its own copy of the sky. What is high enough to show there is drawn
+// twice: on the big picture and on the top. Copying the whole big picture to the top for every
+// moment takes time and memory that a phone may not have.
+const bigOnly = [pen];
+const bigAndTop = [pen, topPen];
+function pensFor(y) {
+  return y < topHeight ? bigAndTop : bigOnly;
+}
+
 function drawStars(time) {
   const seen = (1 - Math.max(sky.day, sky.warm * 0.8)) * Math.max(0, 1 - sky.clouds * 1.25) * (1 - sky.fog);
   if (seen < 0.02) return;
-  pen.fillStyle = "#ffffff";
+  pen.fillStyle = topPen.fillStyle = "#ffffff";
   for (const star of stars) {
     const low = 1 - (star.y / skyHeight) * 0.7;
-    pen.globalAlpha = seen * low * (0.62 + 0.38 * Math.sin(time * 1.3 + star.blink * 5));
-    pen.beginPath();
-    pen.arc(star.x, star.y, star.size, 0, 7);
-    pen.fill();
+    for (const one of pensFor(star.y - star.size)) {
+      one.globalAlpha = seen * low * (0.62 + 0.38 * Math.sin(time * 1.3 + star.blink * 5));
+      one.beginPath();
+      one.arc(star.x, star.y, star.size, 0, 7);
+      one.fill();
+    }
   }
-  pen.globalAlpha = 1;
+  pen.globalAlpha = topPen.globalAlpha = 1;
 }
 
 function drawRain(seconds) {
@@ -291,7 +304,7 @@ function drawRain(seconds) {
   const count = Math.round(rain.length * Math.min(1, 0.25 + sky.rain * 0.75));
   // Three groups from far to near, so each group can be drawn in one go
   for (let group = 0; group < 3; group++) {
-    pen.beginPath();
+    for (const one of bigAndTop) one.beginPath();
     for (let i = 0; i < count; i++) {
       const drop = rain[i];
       if (Math.min(2, Math.floor(drop.near * 3)) !== group) continue;
@@ -303,12 +316,16 @@ function drawRain(seconds) {
         drop.y = -Math.random() * 120;
         drop.x = Math.random() * (skyWidth * 1.2) - skyWidth * 0.2;
       }
-      pen.moveTo(drop.x, drop.y);
-      pen.lineTo(drop.x - long * lean, drop.y - long);
+      for (const one of pensFor(drop.y - long)) {
+        one.moveTo(drop.x, drop.y);
+        one.lineTo(drop.x - long * lean, drop.y - long);
+      }
     }
-    pen.lineWidth = [0.7, 1.1, 1.7][group];
-    pen.strokeStyle = "rgba(214, 228, 245, " + [0.24, 0.32, 0.36][group] * (0.65 + sky.day * 0.35) + ")";
-    pen.stroke();
+    for (const one of bigAndTop) {
+      one.lineWidth = [0.7, 1.1, 1.7][group];
+      one.strokeStyle = "rgba(214, 228, 245, " + [0.24, 0.32, 0.36][group] * (0.65 + sky.day * 0.35) + ")";
+      one.stroke();
+    }
   }
   drawSplashes(seconds);
 }
@@ -326,13 +343,13 @@ function drawSplashes(seconds) {
       });
     }
   }
-  pen.fillStyle = "rgba(225, 236, 250, 0.65)";
+  pen.fillStyle = topPen.fillStyle = "rgba(225, 236, 250, 0.65)";
   splashes = splashes.filter(function (splash) {
     splash.age += seconds;
     splash.up -= 520 * seconds;
     splash.x += splash.across * seconds;
     splash.y -= splash.up * seconds;
-    pen.fillRect(splash.x, splash.y, 1.5, 1.5);
+    for (const one of pensFor(splash.y)) one.fillRect(splash.x, splash.y, 1.5, 1.5);
     return splash.age < 0.3;
   });
 }
@@ -349,10 +366,12 @@ function drawSnow(time, seconds) {
     if (flake.x > skyWidth + 20) flake.x = -20;
     // The closest flakes are big and out of focus, like in a photo.
     const size = 2.2 + flake.near * 7 + (flake.near > 0.86 ? 12 : 0);
-    pen.globalAlpha = flake.near > 0.86 ? 0.3 : 0.5 + flake.near * 0.45;
-    pen.drawImage(flakePicture, flake.x - size / 2, flake.y - size / 2, size, size);
+    for (const one of pensFor(flake.y - size / 2)) {
+      one.globalAlpha = flake.near > 0.86 ? 0.3 : 0.5 + flake.near * 0.45;
+      one.drawImage(flakePicture, flake.x - size / 2, flake.y - size / 2, size, size);
+    }
   }
-  pen.globalAlpha = 1;
+  pen.globalAlpha = topPen.globalAlpha = 1;
 }
 
 // A lightning bolt is a line that keeps bending, with a few thinner branches.
@@ -392,19 +411,21 @@ function drawLightning(seconds) {
   bolt.age += seconds;
   flash = Math.min(1, bolt.age / 0.08) * Math.exp(-Math.max(0, bolt.age - 0.08) * 2.6);
   const seen = Math.max(0, 1 - bolt.age / 0.55);
-  pen.lineCap = pen.lineJoin = "round";
-  for (const line of bolt.lines) {
-    pen.beginPath();
-    for (const [x, y] of line.points) pen.lineTo(x, y);
-    pen.strokeStyle = "rgba(150, 170, 255, " + seen * 0.16 + ")";
-    pen.lineWidth = line.thick * 7;
-    pen.stroke();
-    pen.strokeStyle = "rgba(190, 205, 255, " + seen * 0.35 + ")";
-    pen.lineWidth = line.thick * 2.6;
-    pen.stroke();
-    pen.strokeStyle = "rgba(255, 255, 255, " + seen + ")";
-    pen.lineWidth = line.thick;
-    pen.stroke();
+  for (const one of bigAndTop) {
+    one.lineCap = one.lineJoin = "round";
+    for (const line of bolt.lines) {
+      one.beginPath();
+      for (const [x, y] of line.points) one.lineTo(x, y);
+      one.strokeStyle = "rgba(150, 170, 255, " + seen * 0.16 + ")";
+      one.lineWidth = line.thick * 7;
+      one.stroke();
+      one.strokeStyle = "rgba(190, 205, 255, " + seen * 0.35 + ")";
+      one.lineWidth = line.thick * 2.6;
+      one.stroke();
+      one.strokeStyle = "rgba(255, 255, 255, " + seen + ")";
+      one.lineWidth = line.thick;
+      one.stroke();
+    }
   }
   if (bolt.age > 2.5) bolt = null;
 }
@@ -426,18 +447,13 @@ function drawStill() {
 
 // matchColors is false when the sky is the same as before. Measuring its colors takes time.
 function drawSky(seconds, matchColors = true) {
+  if (picturesFreed) return; // nobody sees this page now
   skyClock += seconds;
   // Change slowly from the old weather to the new weather.
   const step = firstSky || !skyMoving || !pageReady ? 1 : 1 - Math.exp(-seconds * 1.6);
   for (const name in nextSky) sky[name] += (nextSky[name] - sky[name]) * step;
   firstSky = false;
   cloudTime += seconds * (0.010 + Math.min(sky.wind, 70) * 0.0007);
-
-  pen.clearRect(0, 0, skyWidth, skyHeight);
-  drawStars(skyClock);
-  drawLightning(seconds);
-  drawSnow(skyClock, seconds);
-  drawRain(seconds);
 
   if (skyWorks) {
     chip.viewport(0, 0, skyPicture.width, skyPicture.height);
@@ -453,7 +469,12 @@ function drawSky(seconds, matchColors = true) {
     skyWasChanging = changing;
     skyDrawn++;
   }
-  drawTop();
+  drawTop(); // first the sky and clouds, because the rest is drawn over them
+  pen.clearRect(0, 0, skyWidth, skyHeight);
+  drawStars(skyClock);
+  drawLightning(seconds);
+  drawSnow(skyClock, seconds);
+  drawRain(seconds);
 }
 
 // An iPhone doesn't draw the sky behind its clock or behind Safari's toolbar. It shows one
@@ -490,13 +511,12 @@ function matchPageColor(colors) {
   document.body.style.setProperty("--sky-bottom", bottom);
 }
 
-// Copies the strip of sky behind the top.
+// Copies the strip of sky and clouds behind the top. That picture is small.
 function drawTop() {
-  topPen.clearRect(0, 0, topPicture.width, topPicture.height);
-  for (const picture of skyWorks ? [skyPicture, weatherPicture] : [weatherPicture]) {
-    const strip = picture.height * topHeight / skyPicture.clientHeight;
-    topPen.drawImage(picture, 0, 0, picture.width, strip, 0, 0, topPicture.width, topPicture.height);
-  }
+  topPen.clearRect(0, 0, skyWidth, topHeight);
+  if (!skyWorks) return;
+  const strip = skyPicture.height * topHeight / skyPicture.clientHeight;
+  topPen.drawImage(skyPicture, 0, 0, skyPicture.width, strip, 0, 0, skyWidth, topHeight);
 }
 
 function nextMoment(now) {
@@ -686,12 +706,26 @@ startChip();
 fitSky();
 const skyContinues = continueSky(); // weather.js needs to know this too
 
-window.addEventListener("pagehide", saveSky);
+// Safari keeps the last few pages in memory for the Back button, with their pictures. A phone
+// has little room for that, so a page that is kept makes its pictures tiny.
+let picturesFreed = false;
+window.addEventListener("pagehide", function (event) {
+  saveSky();
+  if (!event.persisted) return; // this page is not kept
+  cancelAnimationFrame(frameWaiting);
+  cancelAnimationFrame(stillWaiting);
+  for (const picture of [skyPicture, weatherPicture, topPicture]) picture.width = picture.height = 1;
+  picturesFreed = true;
+});
 
 // The Back button can bring back a page exactly as it was. Its sky then goes on from the
 // page you came from as well.
 window.addEventListener("pageshow", function (event) {
-  if (event.persisted && continueSky()) moveSky(skyMoving);
+  if (!event.persisted) return;
+  picturesFreed = false;
+  if (!continueSky()) fitSky();
+  moveSky(skyMoving);
+  if (!skyMoving || !pageReady) drawSky(0); // right away, so nobody sees the empty pictures
 });
 
 // The top got taller, for example because a company has a long name.

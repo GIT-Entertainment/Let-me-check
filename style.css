@@ -3522,6 +3522,29 @@ footer a {
     margin-right: 5px;
   }
 
+  /* Blurring the sky behind tall boxes takes a lot of memory, and Safari closes a page that
+     takes too much. So on a phone these boxes are a little darker, and nothing is blurred. */
+  .page,
+  .report,
+  .tools,
+  .categories,
+  .categories + section,
+  .gics main > *,
+  .tools ~ footer,
+  .news-page .news-box,
+  .news-screen ~ footer {
+    isolation: isolate; /* what is inside a box stays in its own layer, as with the blur */
+    background-color: rgba(17, 32, 56, 0.88);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* The panel around separate boxes is still not drawn */
+  .page:has(> .tools),
+  .news-page .page {
+    background: none;
+  }
+
   /* The boxes of the list pages: smaller spaces on a phone */
   .tools,
   .categories,
