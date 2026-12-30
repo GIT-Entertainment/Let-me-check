@@ -3,6 +3,9 @@
 // GitHub also runs it after every change and once a day (.github/workflows/pages.yml), so the
 // pages always follow info.html, lawsuits.js, dividends.js, fund-numbers.js and lists.js.
 //
+// "node make-pages.js --next" first gives one more its own page: the next one in next-pages.json, which
+// has the names people in Canada search for most at the top. GitHub does that once a day.
+//
 // A page is a copy of info.html with its own name, title and description, and with the checked
 // facts already written in it. Everything that is live, such as the price and the news, still
 // loads when someone opens the page. Never edit the made pages by hand: the next run replaces them.
@@ -83,7 +86,7 @@ function swapMeta(page, start, text) {
   return swap(page, line, "  <meta " + start + ' content="' + safe(text) + '">');
 }
 
-function makePage(id, place) {
+function makePage(id, place, isNew) {
   const type = { stocks: "stock", etfs: "etf", gics: "gic" }[place.split("/")[0]];
   if (!type || !/^\w+\/[a-z0-9-]+$/.test(place)) throw new Error("The address " + place + " is not like stocks/nvidia");
   const facts = factsOf(type, id);
@@ -109,11 +112,13 @@ function makePage(id, place) {
     const dividends = [new Part("h2", (type === "etf" ? "Dividends and distributions of " : "Dividends of ") + name), section("Dividends", facts.dividends())];
     if (type === "stock") {
       if (!facts.hasLawsuits) throw new Error(id + " has no checked lawsuit summary");
-      title = name + " (" + symbol + ") stock: lawsuits, dividends and news | Let Me Check";
-      description = "See " + name + "'s price, dividend history, earnings and lawsuits in plain words, before you invest.";
+      const called = id === "NASDAQ:GOOGL" ? "Google" : name; // the name people search for
+      title = called + " (" + symbol + ") stock: lawsuits, dividends and news | Let Me Check";
+      description = "See " + called + "'s price, dividend history, earnings and lawsuits in plain words, before you invest.";
       written = [new Part("h2", name + " lawsuits and investigations"), section("Lawsuits", facts.lawsuits()), ...dividends];
     } else {
-      if (!facts.hasFund) throw new Error(id + " has no fund numbers checked in the last 30 days");
+      // Later, numbers that got too old are left out, and the page says so, like info.html does.
+      if (isNew && !facts.hasFund) throw new Error(id + " has no fund numbers checked in the last 30 days");
       title = symbol + " ETF: fee, holdings, dividends and news | Let Me Check";
       description = "See the price, yearly fee, biggest holdings and past payments of " + name + " (" + symbol + ") in plain words, before you invest.";
       written = [new Part("h2", "Fund numbers of " + name), section("Fund", facts.fund()), ...dividends];
@@ -147,7 +152,45 @@ function section(topic, parts) {
 }
 
 
-// ---------- 3. ALL PAGES ----------
+// ---------- 3. ONE MORE PAGE ----------
+// The next one gets its line under ownPages in lists.js. One without enough checked facts keeps
+// its place in the line and is tried again the next day.
+function addNext() {
+  const line = JSON.parse(read("next-pages.json"));
+  const place = line.findIndex(function ([id, address]) {
+    try {
+      makePage(id, address, true);
+      return true;
+    } catch (error) {
+      console.log("::warning::" + address + " has to wait: " + error.message);
+      return false;
+    }
+  });
+  if (place < 0) return console.log(line.length ? "None of them is ready" : "All of them have a page");
+  const [[id, address]] = line.splice(place, 1);
+  const lists = read("lists.js");
+  const all = lists.match(/^const ownPages = \{\n[^]*?(?=^\};$)/m)[0];
+  fs.writeFileSync("lists.js", lists.replace(all, function () { return all + "  " + JSON.stringify(id) + ": " + JSON.stringify(address) + ",\n"; }));
+  fs.writeFileSync("next-pages.json", "[\n" + line.map(function (one) { return "  " + JSON.stringify(one); }).join(",\n") + "\n]\n");
+  console.log("new: " + address);
+  newCode();
+}
+
+// Changes the code after "?v=" in every page, because lists.js changed. So visitors get the new one.
+function newCode() {
+  const files = fs.readdirSync(".").filter(function (file) { return file.endsWith(".js") || file === "style.css"; }).sort();
+  const sum = require("crypto").createHash("sha256");
+  for (const file of files) sum.update(fs.readFileSync(file));
+  const code = sum.digest("hex").slice(0, 8);
+  for (const file of fs.readdirSync(".").filter(function (one) { return one.endsWith(".html"); })) {
+    fs.writeFileSync(file, read(file).replace(/((?:src|href)="\/?[\w-]+\.(?:js|css))(?:\?v=\w+)?"/g, '$1?v=' + code + '"'));
+  }
+}
+
+if (process.argv.includes("--next")) addNext();
+
+
+// ---------- 4. ALL PAGES ----------
 const ownPages = vm.runInNewContext(read("lists.js") + ";ownPages");
 let failed = false;
 const save = function (file, text) {
