@@ -463,7 +463,7 @@ function makeStarterCard(gic) {
   card.classList.toggle("night", isClosed("toronto")); // the same night look as the other pages
 
   const link = make("a", gic.bank);
-  link.href = "info.html?type=gic&id=" + encodeURIComponent(gic.bank);
+  link.href = detailsAddress("gic", gic.bank);
 
   const label = make("span", "Buy in " + gic.currency);
   label.className = "label";

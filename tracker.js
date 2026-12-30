@@ -161,7 +161,7 @@ function showCards() {
     // The link is stretched over the whole card in style.css, except the
     // place with TradingView's logo, which must stay clickable.
     const link = make("a", name);
-    link.href = "info.html?type=" + (isStocksPage ? "stock" : "etf") + "&id=" + encodeURIComponent(stock);
+    link.href = detailsAddress(isStocksPage ? "stock" : "etf", stock);
 
     const label = make("span", buyIn(stock));
     label.className = "label";

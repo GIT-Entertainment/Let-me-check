@@ -1,0 +1,180 @@
+// Makes the pages that search engines can find by name, such as stocks/nvidia.html, and the list of
+// all pages for them (sitemap.xml). Which ones: ownPages in lists.js. Run it with: node make-pages.js
+// GitHub also runs it after every change and once a day (.github/workflows/pages.yml), so the
+// pages always follow info.html, lawsuits.js, dividends.js, fund-numbers.js and lists.js.
+//
+// A page is a copy of info.html with its own name, title and description, and with the checked
+// facts already written in it. Everything that is live, such as the price and the news, still
+// loads when someone opens the page. Never edit the made pages by hand: the next run replaces them.
+process.env.TZ = "America/Toronto"; // so "today" is the same everywhere
+const fs = require("fs");
+const vm = require("vm");
+
+const website = "https://letmecheck.ca/";
+const read = function (file) { return fs.readFileSync(file, "utf8"); };
+
+
+// ---------- 1. THE WEBSITE'S OWN FUNCTIONS ----------
+// The facts are written by the same functions that show them when someone clicks a button. So the
+// text can't differ. Those functions make parts of a page, and this is all they need for it here.
+const safe = function (text) { return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+
+class Part {
+  constructor(tag, text) { this.tag = tag; this.inside = text ? [text] : []; this.attributes = {}; }
+  get children() { return this.inside.filter(function (one) { return one instanceof Part; }); }
+  append(...parts) { this.inside.push(...parts); }
+  setAttribute(name, value) { this.attributes[name] = value; }
+  querySelector(tag) {
+    for (const child of this.children) {
+      const found = child.tag === tag ? child : child.querySelector(tag);
+      if (found) return found;
+    }
+    return null;
+  }
+  toString() {
+    let start = "<" + this.tag;
+    if (this.className) start += ' class="' + safe(this.className) + '"';
+    for (const name of ["href", "target", "rel"]) if (this[name]) start += " " + name + '="' + safe(this[name]) + '"';
+    for (const name in this.attributes) start += " " + name + '="' + safe(this.attributes[name]) + '"';
+    return start + ">" + this.inside.map(function (one) { return one instanceof Part ? String(one) : safe(one); }).join("") + "</" + this.tag + ">";
+  }
+}
+
+// Copies one function out of a file. It ends at the first line that is only a "}".
+function take(file, name) {
+  const found = read(file).match(new RegExp("^function " + name + "\\([^]*?^}$", "m"));
+  if (!found) throw new Error(file + " has no function " + name + " any more. Change make-pages.js too.");
+  return found[0];
+}
+
+const code = [
+  read("lists.js"), read("lawsuits.js"), read("dividends.js"), read("fund-numbers.js"),
+  read("shared.js").match(/^const places = \{[^]*?^\};$/m)[0],
+  read("fund.js").match(/^const daysTrusted.*$/m)[0],
+  ...["niceName", "companyName", "niceDate", "isFresh"].map(function (name) { return take("shared.js", name); }),
+  ...["outsideLink", "makeTable"].map(function (name) { return take("info.js", name); }),
+  take("money.js", "historyParts"),
+  ...["shortDay", "bigMoney", "trustedNumbers", "fundTables", "fundTable"].map(function (name) { return take("fund.js", name); }),
+  "const isFund = type === 'etf'; const listed = null;",
+].join("\n");
+
+// Runs those functions for one stock, ETF or bank.
+function factsOf(type, id) {
+  const make = function (tag, text) { return new Part(tag, text); };
+  const room = vm.createContext({ type: type, id: id, make: make, sizeButton: function () { return ""; }, console: console });
+  return vm.runInContext(code + `
+    ;({ lawsuits: lawsuitParts, dividends: () => historyParts(id), fund: () => fundTables(id),
+      hasLawsuits: Object.hasOwn(officialLawsuits, id), hasDividends: Object.hasOwn(dividendHistory, id),
+      hasFund: Boolean(trustedNumbers(id)), name: fundNames[id] || companyName(id), note: shortNotes[id] || "",
+      niceName, niceDate, isFresh, gic: bankGics.find((one) => one.bank === id) })`, room);
+}
+
+
+// ---------- 2. ONE PAGE ----------
+// Changes one piece of info.html, and stops if that piece isn't there exactly once.
+function swap(page, old, fresh) {
+  if (page.split(old).length !== 2) throw new Error("info.html changed, and this is not in it once: " + old);
+  return page.replace(old, function () { return fresh; });
+}
+
+function swapMeta(page, start, text) {
+  const line = page.split("\n").find(function (one) { return one.trim().startsWith("<meta " + start); });
+  if (!line) throw new Error("info.html has no <meta " + start);
+  return swap(page, line, "  <meta " + start + ' content="' + safe(text) + '">');
+}
+
+function makePage(id, place) {
+  const type = { stocks: "stock", etfs: "etf", gics: "gic" }[place.split("/")[0]];
+  if (!type || !/^\w+\/[a-z0-9-]+$/.test(place)) throw new Error("The address " + place + " is not like stocks/nvidia");
+  const facts = factsOf(type, id);
+  const symbol = id.split(":")[1];
+  let name = facts.name;
+  let line, title, description, written;
+
+  // A page needs facts of its own. Search engines leave out pages that are nearly empty.
+  if (type === "gic") {
+    if (!facts.gic) throw new Error(id + " is not in bankGics");
+    const { rate, currency, checked, note } = facts.gic;
+    name = id + " GICs";
+    line = "";
+    title = id + " GIC rate, interest and news | Let Me Check";
+    description = "The 1-year GIC rate at " + id + ", when it was last checked, interest over the years and news about the bank, in plain words.";
+    written = [new Part("h2", "Rate for 1 year at " + id), new Part("p", facts.isFresh(facts.gic) ?
+      rate.toFixed(2) + "% a year, in " + currency + ". Checked on the bank's page on " + facts.niceDate(new Date(checked + "T12:00")) + ". A bank can change its rate at any time." :
+      "We could not confirm the rate at our last check. Please see it on the bank's own page."), new Part("p", note)];
+  } else {
+    if (!name) throw new Error(id + " has no name in lists.js");
+    if (!facts.hasDividends) throw new Error(id + " has no checked dividends");
+    line = facts.niceName(id) + (facts.note ? " · " + facts.note : "");
+    const dividends = [new Part("h2", (type === "etf" ? "Dividends and distributions of " : "Dividends of ") + name), section("Dividends", facts.dividends())];
+    if (type === "stock") {
+      if (!facts.hasLawsuits) throw new Error(id + " has no checked lawsuit summary");
+      title = name + " (" + symbol + ") stock: lawsuits, dividends and news | Let Me Check";
+      description = "See " + name + "'s price, dividend history, earnings and lawsuits in plain words, before you invest.";
+      written = [new Part("h2", name + " lawsuits and investigations"), section("Lawsuits", facts.lawsuits()), ...dividends];
+    } else {
+      if (!facts.hasFund) throw new Error(id + " has no fund numbers checked in the last 30 days");
+      title = symbol + " ETF: fee, holdings, dividends and news | Let Me Check";
+      description = "See the price, yearly fee, biggest holdings and past payments of " + name + " (" + symbol + ") in plain words, before you invest.";
+      written = [new Part("h2", "Fund numbers of " + name), section("Fund", facts.fund()), ...dividends];
+    }
+  }
+
+  let page = read("info.html");
+  // These two make every link and file work from inside a folder, such as stocks/.
+  page = swap(page, "base-uri 'none'", "base-uri 'self'");
+  page = swap(page, '<meta charset="utf-8">', '<meta charset="utf-8">\n  <!-- make-pages.js made this page from info.html. Don\'t edit it here. -->');
+  page = swap(page, '  <meta name="viewport"', '  <base href="/">\n  <meta name="viewport"');
+  if (!/http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' /.test(page)) throw new Error("The safety rule in info.html is broken");
+  page = swap(page, "<title>Details | Let Me Check</title>", "<title>" + safe(title) + "</title>\n  <link rel=\"canonical\" href=\"" + website + place + "\">");
+  page = swapMeta(page, 'name="description"', description);
+  page = swapMeta(page, 'property="og:title"', title.replace(" | Let Me Check", ""));
+  page = swapMeta(page, 'property="og:description"', description);
+  page = swap(page, '  <meta property="og:type"', '  <meta property="og:url" content="' + website + place + '">\n  <meta property="og:type"');
+  page = swap(page, '<body class="details">', '<body class="details" data-type="' + type + '" data-id="' + safe(id) + '">');
+  page = swap(page, '<h1 id="name"></h1>', '<h1 id="name">' + safe(name) + "</h1>");
+  page = swap(page, '<p id="company"></p>', '<p id="company">' + safe(line) + "</p>");
+  page = swap(page, "    <!-- The background, in plain words.", "    <!-- The checked facts. The same text shows when someone opens these parts with the buttons. -->\n" +
+    '    <div id="written" hidden>\n' + written.map(function (part) { return "      " + part + "\n"; }).join("") + "    </div>\n\n    <!-- The background, in plain words.");
+  return page;
+}
+
+function section(topic, parts) {
+  const part = new Part("section");
+  part.setAttribute("data-topic", topic);
+  part.append(...parts);
+  return part;
+}
+
+
+// ---------- 3. ALL PAGES ----------
+const ownPages = vm.runInNewContext(read("lists.js") + ";ownPages");
+let failed = false;
+const save = function (file, text) {
+  if (fs.existsSync(file) && read(file) === text) return;
+  fs.writeFileSync(file, text);
+  console.log("made " + file);
+};
+
+for (const id in ownPages) {
+  try {
+    const page = makePage(id, ownPages[id]);
+    fs.mkdirSync(ownPages[id].split("/")[0], { recursive: true });
+    save(ownPages[id] + ".html", page);
+  } catch (error) {
+    // The page from last time stays, the others are still made, and GitHub reports the problem.
+    failed = true;
+    console.log("::error::" + ownPages[id] + " was not remade: " + error.message);
+  }
+}
+
+// The list of pages for search engines
+const places = ["", "etfs.html", "gics.html", "news.html", ...Object.values(ownPages)];
+save("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  places.map(function (place) { return "  <url><loc>" + website + place + "</loc></url>\n"; }).join("") + "</urlset>\n");
+
+// Cloudflare needs to be told that stocks/nvidia is the file stocks/nvidia.html. GitHub knows it.
+save("_redirects", read("_redirects").split("# Pages made by make-pages.js")[0] + "# Pages made by make-pages.js\n" +
+  Object.values(ownPages).map(function (place) { return "/" + place + " /" + place + ".html 200\n"; }).join(""));
+
+if (failed) process.exitCode = 1;

@@ -1,0 +1,50 @@
+# Makes the companies' own pages again, such as stocks/nvidia, after every change of the website and
+# once a day (make-pages.js). If one can't be made, the old one stays, this run fails, and GitHub
+# sends the owner an email.
+name: Make the own pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 5 * * *" # a little after midnight in Toronto, because some lines depend on the day
+  workflow_dispatch: # adds a "Run workflow" button on the Actions page
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: own-pages
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The long code is one exact version of GitHub's checkout tool (v4.4.0), so nobody can swap it.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false # only the last step gets the key that can save files
+      - name: Make the pages and save what changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in 1 2 3; do # someone else can change the website at the same moment
+            git fetch -q --depth 1 origin main
+            git reset -q --hard FETCH_HEAD
+            node make-pages.js && good=yes || good=no
+            git add -A
+            if git diff --cached --quiet; then saved=nothing; break; fi
+            git commit -q -m "Make the own pages again"
+            git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+            git push -q "https://github.com/$GITHUB_REPOSITORY.git" HEAD:main && saved=yes && break
+            saved=no
+          done
+          # A save made with this key doesn't publish the website by itself, so this asks for it.
+          if [ "$saved" = yes ]; then
+            curl -sS --fail -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
+          [ "$good" = yes ] && [ "$saved" != no ]
+        env:
+          TOKEN: ${{ github.token }}

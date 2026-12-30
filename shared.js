@@ -12,6 +12,12 @@ function make(tag, text) {
   return element;
 }
 
+// The address of the page about one stock, ETF or GIC. Some have their own page (ownPages in lists.js).
+function detailsAddress(type, id) {
+  if (Object.hasOwn(ownPages, id)) return ownPages[id];
+  return "info.html?type=" + type + "&id=" + encodeURIComponent(id);
+}
+
 // "TSX:SU" becomes "SU · Toronto", which is nicer to read.
 const places = {
   US: "United States",

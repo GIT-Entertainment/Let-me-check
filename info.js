@@ -3,10 +3,15 @@
 
 
 // ---------- 1. WHAT SHOULD THIS PAGE SHOW? ----------
-// The web address ends with something like ?type=stock&id=NASDAQ:NVDA
+// The web address ends with something like ?type=stock&id=TSX:RY
+// A company with its own page, such as stocks/nvidia, has it written in <body> instead.
 const address = new URLSearchParams(location.search);
-const type = address.get("type"); // "stock", "etf" or "gic"
-const id = address.get("id") || "";
+const onOwnPage = Boolean(document.body.dataset.id);
+const type = document.body.dataset.type || address.get("type"); // "stock", "etf" or "gic"
+const id = document.body.dataset.id || address.get("id") || "";
+
+// An old link to something that has its own page now goes there.
+if (!onOwnPage && Object.hasOwn(ownPages, id)) location.replace(ownPages[id]);
 
 // For a GIC, the id is a place in your own list, such as 0, or the name of a bank.
 const isBank = type === "gic" && Object.hasOwn(banks, id);
@@ -334,7 +339,9 @@ async function showTopic(name) {
   if (name === "") return;
 
   const topic = topics[name];
-  box.replaceChildren(make("h2", topic.title), make("p", "Loading…"));
+  // On its own page, the official lawsuit summary is already in the page, so it shows right away.
+  const written = name === "Lawsuits" ? document.querySelector("#written [data-topic=Lawsuits]") : null;
+  box.replaceChildren(make("h2", topic.title), ...(written ? written.cloneNode(true).children : []), make("p", "Loading…"));
   if (topic.file && !(await loadLater(topic.file))) {
     if (openTopic !== name) return;
     box.replaceChildren(make("h2", topic.title), make("p", "This part could not load. Check your internet connection, then open it again."), closeButton());
@@ -951,6 +958,7 @@ function setBackButton() {
   if (gic || type === "etf") find("back").href = find("menu-" + type).href;
   find("back").addEventListener("click", function (event) {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return; // opens in a new tab
+    if (onOwnPage && document.referrer.includes("/info.html")) return; // came through an old link
     if (history.length < 2 || !document.referrer.startsWith(location.origin + "/")) return;
     event.preventDefault();
     history.back();
@@ -977,10 +985,10 @@ if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
   } else {
     listedPromise.then(function () {
       showStockOrFund();
-      document.title = find("name").textContent + " | Let Me Check";
+      if (!onOwnPage) document.title = find("name").textContent + " | Let Me Check";
     });
   }
-  if (gic) document.title = find("name").textContent + " | Let Me Check";
+  if (gic && !onOwnPage) document.title = find("name").textContent + " | Let Me Check";
 
   // The chart loads out of sight until the background text above it is there, or for 3
   // seconds at most. Text that arrives even later goes under the chart. So the chart never

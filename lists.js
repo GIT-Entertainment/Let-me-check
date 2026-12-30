@@ -720,3 +720,12 @@ const startingGicCount = 3;
 
 // Banks that offer GICs or term deposits in US dollars as well as Canadian.
 const usDollarBanks = ["BMO", "CIBC", "National Bank", "RBC", "Scotiabank", "Tangerine", "TD"];
+
+
+// COMPANIES, FUNDS AND BANKS WITH THEIR OWN PAGE
+// Search engines can find these by name, such as letmecheck.ca/stocks/nvidia. To add one, write a
+// line here: its symbol (or the bank's name above) and its address, in small letters. Then run
+// "node make-pages.js". The others open info.html, which looks and works the same.
+const ownPages = {
+  "NASDAQ:NVDA": "stocks/nvidia",
+};
