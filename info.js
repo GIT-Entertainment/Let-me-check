@@ -994,10 +994,18 @@ if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
   // seconds at most. Text that arrives even later goes under the chart. So the chart never
   // moves down while someone is looking at it.
   const boxes = find("boxes");
+  // On a phone the price comes first: nothing waits, and the text goes under the graph and the news.
+  const priceFirst = !isBank && matchMedia("(max-width: 800px), (max-width: 1000px) and (max-height: 500px)").matches;
+  // True while new text can't push away what someone is reading.
+  const early = function () {
+    return priceFirst ? scrollY < 100 : boxes.classList.contains("waiting");
+  };
   const note = make("p", "Loading…");
   note.className = "hint loading-note";
-  boxes.classList.add("waiting");
-  boxes.before(note);
+  if (!priceFirst) {
+    boxes.classList.add("waiting");
+    boxes.before(note);
+  }
   const showBoxes = function () {
     boxes.classList.remove("waiting");
     note.remove();
@@ -1006,14 +1014,16 @@ if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
 
   companyPromise.then(function (company) {
     if (company && company !== "problem") {
-      if (!boxes.classList.contains("waiting")) (isBank ? boxes : boxes.parentElement).append(find("background"));
+      const ratios = boxes.querySelector(".ratios");
+      if (priceFirst && ratios && early()) ratios.nextElementSibling.after(find("background")); // after the first news
+      else if (priceFirst || !early()) (isBank ? boxes : boxes.parentElement).append(find("background"));
       showBackground(company);
     }
     // No Wikipedia page? TradingView has a short description too.
     else if (!gic) {
       const about = addBox(isFund ? "About this fund" : "About the company");
       // Always after the chart, the ratios and the first news, even if the news was quicker to load.
-      if (boxes.classList.contains("waiting")) boxes.querySelector(".ratios").nextElementSibling.after(about.parentElement);
+      if (early()) boxes.querySelector(".ratios").nextElementSibling.after(about.parentElement);
       showWidget(about, "symbol-profile", { symbol: exactSymbol() });
     }
     showBoxes();
