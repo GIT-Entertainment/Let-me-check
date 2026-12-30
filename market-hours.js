@@ -108,7 +108,7 @@ function isClosed(key, now) {
   return found !== null && found.state.endsWith("closed");
 }
 
-// The words for one market, such as "closed. Prices are from Thursday, December 24."
+// The words for one market, such as "closed. Prices are from Thursday, Dec 24."
 function marketNews(key, now) {
   const found = marketState(key, now);
   if (!found) return "";
@@ -116,7 +116,7 @@ function marketNews(key, now) {
   if (found.state === "open") return "open. Prices are about 15 minutes behind.";
   if (found.state === "just closed") return "just closed. The last prices show after about 15 minutes.";
   return "closed. Prices are from " + new Date(found.pricesFrom + "T12:00:00Z").toLocaleDateString("en-US", {
-    timeZone: "UTC", weekday: "long", month: "long", day: "numeric",
+    timeZone: "UTC", weekday: "long", month: "short", day: "numeric",
   }) + ".";
 }
 
