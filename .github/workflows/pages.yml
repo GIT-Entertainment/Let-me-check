@@ -1,5 +1,6 @@
 # Makes the companies' own pages again, such as stocks/nvidia, after every change of the website and
-# once a day (make-pages.js). If one can't be made, the old one stays, this run fails, and GitHub
+# once a day (make-pages.js). The daily run also gives one more company, fund or bank its own page: the
+# next one in next-pages.json. If one can't be made, the old one stays, this run fails, and GitHub
 # sends the owner an email.
 name: Make the own pages
 
@@ -33,10 +34,10 @@ jobs:
           for try in 1 2 3; do # someone else can change the website at the same moment
             git fetch -q --depth 1 origin main
             git reset -q --hard FETCH_HEAD
-            node make-pages.js && good=yes || good=no
+            node make-pages.js $NEXT && good=yes || good=no
             git add -A
             if git diff --cached --quiet; then saved=nothing; break; fi
-            git commit -q -m "Make the own pages again"
+            git commit -q -m "Make the own pages"
             git config http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
             git push -q "https://github.com/$GITHUB_REPOSITORY.git" HEAD:main && saved=yes && break
             saved=no
@@ -48,3 +49,4 @@ jobs:
           [ "$good" = yes ] && [ "$saved" != no ]
         env:
           TOKEN: ${{ github.token }}
+          NEXT: ${{ github.event_name == 'schedule' && '--next' || '' }}
