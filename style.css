@@ -1041,6 +1041,12 @@ button.full-screen:hover:enabled {
   border-color: white;
 }
 
+/* While it is open, two fingers sideways on a trackpad move the graph. Without this, Safari may
+   read the same movement as "go back a page". */
+html:has(.trading) {
+  overscroll-behavior: none;
+}
+
 /* The chart on the whole screen, with the tools in trader.js */
 .columns > :fullscreen {
   display: flex;
