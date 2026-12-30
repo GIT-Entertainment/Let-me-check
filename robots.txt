@@ -1,0 +1,5 @@
+# For search engines: every page may be found, and this is the list of them.
+User-agent: *
+Allow: /
+
+Sitemap: https://letmecheck.ca/sitemap.xml

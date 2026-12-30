@@ -171,8 +171,7 @@ async function findListed(stock, type) {
 
 // The page for one search result
 function resultAddress(item) {
-  if (item.type === "gic") return "info.html?type=gic&id=" + encodeURIComponent(item.name);
-  return "info.html?type=" + item.type + "&id=" + encodeURIComponent(resultStock(item));
+  return detailsAddress(item.type, item.type === "gic" ? item.name : resultStock(item));
 }
 
 // Some companies trade in both countries. This picks the version from lists.js if
