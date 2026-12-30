@@ -3006,4 +3006,19 @@ const dividendHistory = {
       ["2026-12-24", 0.144419],
     ],
   },
+  "TSX:AC": {
+    pays: false, checked: "2026-12-30",
+    source: ["Air Canada", "https://content.presspage.com/uploads/3167/2fd08a03-6e01-4e62-ab62-9c1000e1261a/2025aif.pdf"],
+    payments: [],
+  },
+  "NASDAQ:SOFI": {
+    pays: false, checked: "2026-12-30",
+    source: ["SoFi", "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm"],
+    payments: [],
+  },
+  "NASDAQ:LULU": {
+    pays: false, checked: "2026-12-30",
+    source: ["Lululemon", "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000020/lulu-20260201.htm"],
+    payments: [],
+  },
 };

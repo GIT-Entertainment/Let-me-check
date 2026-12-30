@@ -2387,6 +2387,44 @@ const officialLawsuits = {
         "The US looked into whether contractors working for Lowe's followed the rules for lead paint. In November 2025, Lowe's agreed to pay US$12.5 million, without admitting fault. In March 2026, a court still had to approve the agreement."],
     ],
   },
+  "NYSE:RDDT": {
+    filed: "2026-10-30", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1713445/000171344526000116/rddt-20260930.htm",
+    cases: [
+      ["Investors and Google Search, from June 2025", "Open",
+        "Investors say Reddit misled them about how Google Search and its AI answers affected the company. In August 2026 the court dismissed the claims but allowed a new version, which was filed in October 2026. Reddit had until late November 2026 to ask the court to dismiss it again. Some shareholders also sued Reddit's directors and managers over the same matter."],
+      ["UK privacy fine", "Reddit is appealing",
+        "In February 2026 the UK's privacy regulator fined Reddit £14.5 million under the UK's data protection law."],
+    ],
+  },
+  "NASDAQ:SOFI": {
+    filed: "2026-11-05", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+    cases: [
+      ["Interest on customers' cash", "Open",
+        "A customer of SoFi's investing service says it paid little or no interest on cash that was moved to partner banks. The customer wants to sue for other customers too. In September 2026 SoFi asked the court to dismiss the case. SoFi says it will defend itself, and that it can't estimate a possible loss."],
+    ],
+  },
+  "NYSE:BB": {
+    filed: "2026-12-18", through: "2026-11-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000166/bbry-20261130.htm",
+    cases: [
+      ["Canadian investors from 2013", "Settled, waiting for the court's approval",
+        "Investors who bought BlackBerry shares in 2013 say some of its financial statements were misleading. In December 2026 BlackBerry agreed to settle this case and two others for C$29 million in total. The trial planned for early 2027 is off."],
+    ],
+  },
+  "NASDAQ:LULU": {
+    filed: "2026-12-08", through: "2026-11-01",
+    report: "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000150/lulu-20261101.htm",
+    cases: [
+      ["Investors and products, 2023 and 2024", "Open",
+        "Investors say Lululemon misled them about its products and its stock of goods between December 2023 and July 2024. In March 2026 the court dismissed some of the claims and let others go on. Shareholders also sued directors and managers over the same matter, and those cases wait for this one."],
+      ["Investors and sales in 2026", "Open",
+        "A lawsuit from November 2026 says Lululemon misled investors between March and September 2026 about its business in North America and China."],
+      ["Shoppers and import taxes", "Open",
+        "Two lawsuits from 2026 want shoppers to be paid back for US import taxes that they say were part of Lululemon's prices. The US Supreme Court struck down those taxes in February 2026. Lululemon asked the courts to dismiss both cases, or to pause them."],
+    ],
+  },
 };
 
 // After this many days the page says how old the report is. Yearly reports can take longer than
