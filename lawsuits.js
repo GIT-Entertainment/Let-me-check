@@ -2389,7 +2389,8 @@ const officialLawsuits = {
   },
 };
 
-// After this many days a newer report is probably out.
+// After this many days the page says how old the report is. Yearly reports can take longer than
+// quarterly ones, so an old report can still be the newest. We look for new ones every day.
 const reportIsOldAfter = 100;
 const yearlyReportIsOldAfter = 400;
 
@@ -2408,7 +2409,7 @@ function lawsuitParts() {
     niceDate(new Date(official.through + "T12:00")) + ". Claims in a lawsuit are not proven facts."));
   const oldAfter = official.yearly ? yearlyReportIsOldAfter : reportIsOldAfter;
   if (new Date() - filed > oldAfter * 24 * 60 * 60 * 1000) {
-    parts.push(make("p", "A newer report is probably out, so some of this may have changed."));
+    parts.push(make("p", "This report is more than " + (official.yearly ? "a year" : "3 months") + " old, so some of this may have changed."));
   }
   if (official.opening) parts.push(make("p", official.opening));
   if (official.cases.length > 0) {
