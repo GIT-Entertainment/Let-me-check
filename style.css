@@ -4542,7 +4542,7 @@ html:has(.no-top) {
   min-width: 0;
 }
 
-/* The border goes around TradingView's own frame, which is shown a little smaller. */
+/* The border goes around TradingView's own frame. The frame is taller, so its empty edges are cut off. */
 #market-moves > div {
   flex: 1;
   box-sizing: border-box;
@@ -4554,9 +4554,10 @@ html:has(.no-top) {
 }
 
 #market-moves iframe {
-  width: 125% !important;
+  width: 106.4% !important;
   height: 74px !important;
-  transform: scale(0.8);
+  margin-top: -8px;
+  transform: scale(0.94); /* so TradingView's logo is not cut off */
   transform-origin: 0 0;
 }
 
@@ -4603,6 +4604,14 @@ html:has(.no-top) {
     align-items: baseline;
     justify-content: space-between;
     gap: 0 14px;
+  }
+
+  /* Shown a little smaller, so both markets fit beside each other */
+  #market-moves iframe {
+    width: 125% !important;
+    margin-top: 0;
+    transform: scale(0.8);
+    transform-origin: 0 0;
   }
 
   .market-side {
