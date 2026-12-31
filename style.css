@@ -3655,7 +3655,7 @@ footer a {
   /* The matches use the full width. */
   #find-results {
     right: auto;
-    width: calc(100vw - 50px);
+    width: calc(100vw - 16px);
   }
 
   /* The search box has the first row to itself. Edit is beside the name of the list. */
@@ -4614,8 +4614,8 @@ html:has(.no-top) {
   }
 }
 
-/* The line between the search and the news. It is on the sky, so it has a dark shadow. */
-.news-notes {
+/* The line under the search, with the messages. It is on the sky, so it has a dark shadow. */
+.sky-notes {
   display: flex;
   flex: none;
   flex-wrap: wrap;
@@ -4630,42 +4630,70 @@ html:has(.no-top) {
   text-shadow: 0 0 2px rgba(5, 16, 36, 0.8), 0 1px 4px rgba(5, 16, 36, 0.75), 0 0 12px rgba(5, 16, 36, 0.65), 0 0 26px rgba(5, 16, 36, 0.55);
 }
 
-.news-notes #market-line,
-.news-notes #news-updated {
+.sky-notes #market-line,
+.sky-notes #news-updated {
   margin: 0;
 }
 
 @media (max-width: 800px), (max-width: 1000px) and (max-height: 500px) {
-  .news-notes {
+  .sky-notes {
     margin-top: -10px;
     padding: 5px 15px 6px;
   }
 }
 
-/* On this page the heading and the search float on the sky, without a box around them.
-   That saves room for the news. */
-.news-page .tools {
+/* On all four pages, the search and the filters float on the sky, without a box
+   around them. That saves room. To get the boxes back, delete everything from here on. */
+.page .tools {
   margin-bottom: 14px;
-  padding: 0 25px;
+  padding: 0;
   border: 0;
   background: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
-.news-page .tools h1 {
-  text-shadow: 0 0 2px rgba(5, 16, 36, 0.75), 0 1px 4px rgba(5, 16, 36, 0.7), 0 0 12px rgba(5, 16, 36, 0.6), 0 0 26px rgba(5, 16, 36, 0.5);
+/* The menu shows which page this is, so only screen readers and search engines need the heading. */
+.page .tools h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.news-page #find-box {
+.page #find-box,
+.page .tools .choice button:not([aria-pressed="true"]) {
   background-color: var(--glass);
   -webkit-backdrop-filter: blur(24px) saturate(1.4);
   backdrop-filter: blur(24px) saturate(1.4);
 }
 
 @media (max-width: 800px), (max-width: 1000px) and (max-height: 500px) {
-  .news-page .tools {
+  .page .tools {
     margin-bottom: 10px;
     padding: 0;
+  }
+}
+
+/* Nothing to say about the list? Then its heading runs across the whole box. */
+.list-head:not(:has(.market-notes > p:not([hidden]))) .list-title {
+  grid-column: 1 / -1;
+}
+
+/* A long message on a small phone gets two lines, also in the middle. */
+.sky-notes p {
+  text-align: center;
+}
+
+/* Safari on an iPhone closes a page that blurs too much, so there the boxes are only a little darker. */
+@media (max-width: 1000px) {
+  .page #find-box,
+  .page .tools .choice button:not([aria-pressed="true"]) {
+    background-color: rgba(17, 32, 56, 0.76);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
