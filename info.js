@@ -7,8 +7,9 @@
 // A company with its own page, such as stocks/nvidia, has it written in <body> instead.
 const address = new URLSearchParams(location.search);
 const onOwnPage = Boolean(document.body.dataset.id);
-const type = document.body.dataset.type || address.get("type"); // "stock", "etf" or "gic"
-const id = document.body.dataset.id || address.get("id") || "";
+const pressed = address.get("tvwidgetsymbol"); // a company someone clicked in a list on the page of a market
+const type = document.body.dataset.type || (pressed ? "stock" : address.get("type")); // "stock", "etf", "gic" or "market"
+const id = document.body.dataset.id || pressed || address.get("id") || "";
 
 // An old link to something that has its own page now goes there.
 if (!onOwnPage && Object.hasOwn(ownPages, id)) location.replace(ownPages[id]);
@@ -271,7 +272,7 @@ const topics = {
 let listed = null;
 
 async function lookUp() {
-  if (gic || !symbol || Object.hasOwn(shortNotes, id)) return;
+  if (gic || type === "market" || !symbol || Object.hasOwn(shortNotes, id)) return;
   try {
     listed = await findListed(id, isFund ? "etf" : "stock");
   } catch (error) {
@@ -656,7 +657,7 @@ const candleColors = {
 // the value that is saved, the text on it, and what it does. The first one is where it starts.
 const chartGroups = [
   ["shape", "How the price is drawn", [["line", "Line", "The closing price as a line"], ["candles", "Candles", "Each candle shows the first, last, highest and lowest price"]]],
-  ["scale", "The numbers on the right", [["price", "$", "Show the price"], ["percent", "%", "Show the change in percent since the start"]]],
+  ["scale", "The numbers on the right", [["price", id === "TSX:TSX" ? "Pts" : "$", "Show the price"], ["percent", "%", "Show the change in percent since the start"]]],
   ["shares", "Shares traded", [["yes", "Shares traded", "Bars at the bottom: how many shares were bought and sold"]]],
 ];
 
@@ -933,6 +934,7 @@ whenListsChange(showPlus);
 // place on that page. If you opened this page from a link somewhere else, it opens the list
 // this one belongs to.
 function setBackButton() {
+  if (type === "market") find("back").href = "news.html";
   if (gic || type === "etf") find("back").href = find("menu-" + type).href;
   find("back").addEventListener("click", function (event) {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return; // opens in a new tab
@@ -946,7 +948,9 @@ function setBackButton() {
 
 // ---------- 6. START ----------
 setBackButton();
-if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
+if (type === "market") {
+  showMarket(); // see market.js
+} else if (gic || ((type === "stock" || isFund) && /^[A-Z]+:[A-Z0-9.-]+$/.test(id))) {
   find("menu-" + type).setAttribute("aria-current", "page");
   showTopicButtons();
   showPlus();

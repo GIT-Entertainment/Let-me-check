@@ -4,24 +4,47 @@
 // The numbers come from TradingView. It doesn't let other websites show the S&P 500 itself,
 // so the United States has SPY, a large fund that follows it. Both trade in market hours only,
 // so the message about the market is right for both.
-const canada = { proName: "TSX:TSX", title: "Canada (S&P/TSX index)", short: "Canada" };
-const unitedStates = { proName: "AMEX:SPY", title: "United States (S&P 500 fund)", short: "US (SPY)" };
+const canada = { proName: "TSX:TSX", title: "Canada (S&P/TSX index)", short: "Canada", page: "markets/canada", about: "Canadian stock market" };
+const unitedStates = { proName: "AMEX:SPY", title: "United States (S&P 500 fund)", short: "US (SPY)", page: "markets/united-states", about: "US stock market" };
 
 // market-hours.js writes if the markets are open, and which day the prices are from.
 showMarketLine([canada.proName, unitedStates.proName]);
 
-// Side by side in one box, with short names in a small window. On a phone each has its own
-// small box, because TradingView would only show one of them.
+// The numbers of both markets are one box of TradingView. Over the empty middle of each half lies a
+// small graph of the day, and over each half a link that opens our own page about that market.
+// On a phone each market has its own box, with the graph under the numbers.
 const onPhone = window.matchMedia("(max-width: 700px)");
-const littleRoom = window.matchMedia("(max-width: 1250px)");
-function showMoves() {
-  const both = [canada, unitedStates].map(function (one) {
-    return { proName: one.proName, title: littleRoom.matches ? one.short : one.title };
+const littleRoom = window.matchMedia("(max-width: 1500px)");
+
+function numbersOf(ones) {
+  const box = make("div");
+  box.className = "numbers-part";
+  showWidget(box, "tickers", {
+    symbols: ones.map(function (one) { return { proName: one.proName, title: littleRoom.matches ? one.short : one.title }; }),
+    showSymbolLogo: !onPhone.matches, width: undefined, height: undefined,
   });
-  const groups = onPhone.matches ? [[both[0]], [both[1]]] : [both];
+  return box;
+}
+
+function graphOf(one) {
+  const part = make("div");
+  part.className = "one-market";
+  const graph = make("div");
+  graph.className = "graph-part";
+  showWidget(graph, "mini-symbol-overview", { symbol: one.proName, dateRange: "1D", chartOnly: true, noTimeScale: true });
+  const link = make("a");
+  link.href = one.page;
+  link.title = "Open the page about the " + one.about;
+  link.setAttribute("aria-label", one.about + ", graph and news");
+  part.append(graph, link);
+  return part;
+}
+
+function showMoves() {
+  const groups = onPhone.matches ? [[canada], [unitedStates]] : [[canada, unitedStates]];
   find("market-moves").replaceChildren(...groups.map(function (group) {
     const box = make("div");
-    showWidget(box, "tickers", { symbols: group, showSymbolLogo: !onPhone.matches, width: undefined, height: undefined });
+    box.append(numbersOf(group), ...group.map(graphOf));
     return box;
   }));
 }

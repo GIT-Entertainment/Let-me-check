@@ -33,6 +33,10 @@ function newsPlan() {
       american: american, links: "\"" + gic.bank + "\" " + (american ? "CD rates" : "GIC rates"),
     };
   }
+  if (type === "market") {
+    const topic = topicOf(markets[id].news); // the Canadian market, or the stock market
+    return { own: null, ownTitle: "", sector: fundSearch(topic), sectorTitle: topic.about + " news", links: markets[id].index };
+  }
   if (isFund) {
     // Some funds hold one company only, such as "Harvest SpaceX Enhanced High Income Shares ETF".
     const fund = knownName() || "";

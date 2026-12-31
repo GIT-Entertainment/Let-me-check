@@ -133,6 +133,25 @@ function makePage(id, place, isNew) {
     }
   }
 
+  return fillPage({ type, id, place, name, line, title, description, written });
+}
+
+function makeMarket(id, market) {
+  const words = [new Part("h2", "What this market is"), ...market.about.map(function (text) { return new Part("p", text); })];
+  const page = fillPage({ type: "market", id: id, place: market.page, name: market.name, line: market.line, title: market.title, description: market.description, written: words });
+  // Only these pages need market.js. It gets the same code after "?v=" as the other files.
+  const last = page.match(/  <script src="info\.js(\?v=\w+)?"/);
+  if (!last) throw new Error("info.html has no info.js");
+  const help = page.match(/<ul>\s*<li><strong>Lawsuits:[^]*?<\/ul>[^]*?A green check means it is there\.<\/p>/);
+  if (!help) throw new Error("the help in info.html changed");
+  return swap(swap(swap(page, last[0], '  <script src="market.js' + (last[1] || "") + '" defer></script>\n' + last[0]), help[0],
+    "<p>The buttons at the top go from one market to the other. In the lists, click a company to open its page.</p>"),
+    "This page brings together what is worth knowing about one company, fund or bank before you invest.",
+    "This page shows how a whole stock market is doing: its graph, its biggest companies and the latest news.");
+}
+
+// Puts everything about one page in a copy of info.html.
+function fillPage({ type, id, place, name, line, title, description, written }) {
   let page = read("info.html");
   // These two make every link and file work from inside a folder, such as stocks/.
   page = swap(page, "base-uri 'none'", "base-uri 'self'");
@@ -211,6 +230,18 @@ const save = function (file, text) {
   console.log("made " + file);
 };
 
+// The two pages about a whole market (market.js)
+const markets = vm.runInNewContext(read("market.js").match(/^const markets = [^]*?^};$/m)[0] + ";markets");
+for (const id in markets) {
+  try {
+    fs.mkdirSync("markets", { recursive: true });
+    save(markets[id].page + ".html", makeMarket(id, markets[id]));
+  } catch (error) {
+    failed = true;
+    console.log("::error::" + markets[id].page + " was not remade: " + error.message);
+  }
+}
+
 for (const id in ownPages) {
   try {
     const page = makePage(id, ownPages[id]);
@@ -224,12 +255,12 @@ for (const id in ownPages) {
 }
 
 // The list of pages for search engines
-const places = ["", "etfs.html", "gics.html", "news.html", ...Object.values(ownPages)];
+const places = ["", "etfs.html", "gics.html", "news.html", ...Object.values(markets).map(function (one) { return one.page; }), ...Object.values(ownPages)];
 save("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   places.map(function (place) { return "  <url><loc>" + website + place + "</loc></url>\n"; }).join("") + "</urlset>\n");
 
 // Cloudflare needs to be told that stocks/nvidia is the file stocks/nvidia.html. GitHub knows it.
 save("_redirects", read("_redirects").split("# Pages made by make-pages.js")[0] + "# Pages made by make-pages.js\n" +
-  Object.values(ownPages).map(function (place) { return "/" + place + " /" + place + ".html 200\n"; }).join(""));
+  [...Object.values(markets).map(function (one) { return one.page; }), ...Object.values(ownPages)].map(function (place) { return "/" + place + " /" + place + ".html 200\n"; }).join(""));
 
 if (failed) process.exitCode = 1;

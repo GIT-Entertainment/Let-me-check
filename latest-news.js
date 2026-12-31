@@ -8,6 +8,16 @@ const lookAgainAfter = 2 * 60 * 1000; // looks for newer stories every 2 minutes
 const mostMatches = 100;
 
 const newsScroll = find("news-scroll");
+
+// On a computer only the news scrolls. On a phone the whole page does (see the end of style.css).
+const pageScrolls = matchMedia("(max-width: 800px), (max-width: 1000px) and (max-height: 500px)");
+function howFar() {
+  return pageScrolls.matches ? window.scrollY : newsScroll.scrollTop;
+}
+function toStart() {
+  newsScroll.scrollTop = 0;
+  if (pageScrolls.matches && window.scrollY > 0 && document.activeElement !== searchBox) window.scrollTo(0, 0);
+}
 const newsList = find("news-list");
 const searchBox = find("find-box");
 const showNewer = find("show-newer");
@@ -140,7 +150,7 @@ async function lookForNews() {
     if (shown && linksOf(news) === linksOf(shown)) {
       shown = news; // checked again, and nothing changed
       showUpdated();
-    } else if (shown && newsScroll.scrollTop > 40) {
+    } else if (shown && howFar() > 40) {
       waiting = news; // you are reading, so nothing moves until you press the button
       showNewer.hidden = Boolean(searchBox.value.trim());
     } else {
@@ -158,7 +168,7 @@ async function lookForNews() {
 }
 
 showNewer.addEventListener("click", function () {
-  newsScroll.scrollTop = 0;
+  toStart();
   showBigNews(waiting);
 });
 
@@ -234,7 +244,7 @@ async function search(more) {
   const words = searchWords(text);
   if (words.length === 0) {
     find("news-title").textContent = "Today's market";
-    newsScroll.scrollTop = 0;
+    toStart();
     if (waiting || shown) showBigNews(waiting || shown);
     else lookForNews();
     return;
@@ -277,7 +287,7 @@ async function search(more) {
     newsList.append(list);
   }
   newsList.append(googleLine(text));
-  if (more !== true) newsScroll.scrollTop = 0;
+  if (more !== true) toStart();
 }
 
 let typing = 0;
@@ -298,7 +308,9 @@ newsScroll.addEventListener("touchstart", function () { searchBox.blur(); }, { p
 // After the last story, scrolling on moves the page to the small print. Scrolling up then
 // first moves the page back, and after that the news.
 window.addEventListener("scroll", function () {
-  document.body.classList.toggle("past-news", window.scrollY > 4);
+  document.body.classList.toggle("past-news", !pageScrolls.matches && window.scrollY > 4);
+  const head = document.querySelector(".news-head");
+  document.body.classList.toggle("numbers-stay", pageScrolls.matches && head.getBoundingClientRect().top < parseFloat(getComputedStyle(head).top) + 1);
 }, { passive: true });
 
 lookForNews();
