@@ -26,7 +26,7 @@ const code = ["lists.js", "news-rules.js"].map(function (file) {
   return fs.readFileSync(path.join(__dirname, file), "utf8");
 }).join("\n");
 const site = vm.runInNewContext(code + `
-  ;({ stockLists, wikipediaPages, banks, fundTopics, groupTopics, rateTopics, newsSites, asianSites,
+  ;({ stockLists, wikipediaPages, moreNames, banks, fundTopics, groupTopics, rateTopics, newsSites, asianSites,
       companySearch, fundSearch, oneFundSearch, groupSearch, bankSearch, rateSearch, headlinePattern, siteOf, bestStories, isLawFirmAdvert })`);
 
 // Everything we look for. The same company is searched for once.
@@ -34,7 +34,7 @@ function allSearches() {
   const searches = {};
   const add = function (search) { if (!searches[search.file]) searches[search.file] = search; };
   for (const stock of Object.values(site.stockLists).flat()) {
-    add(site.companySearch(site.wikipediaPages[stock].replace(/ \(.*\)$/, ""), [stock.split(":")[1]], true));
+    add(site.companySearch((site.wikipediaPages[stock] || site.moreNames[stock]).replace(/ \(.*\)$/, ""), [stock.split(":")[1]], true));
   }
   for (const [name, us, toronto] of JSON.parse(fs.readFileSync(path.join(__dirname, "companies.json"), "utf8"))) {
     add(site.companySearch(name, [us && us.split(":")[1], toronto].filter(Boolean), false));

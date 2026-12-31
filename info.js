@@ -272,7 +272,7 @@ const topics = {
 let listed = null;
 
 async function lookUp() {
-  if (gic || type === "market" || !symbol || Object.hasOwn(shortNotes, id)) return;
+  if (gic || type === "market" || !symbol || (Object.hasOwn(shortNotes, id) && !Object.hasOwn(moreNames, id))) return;
   try {
     listed = await findListed(id, isFund ? "etf" : "stock");
   } catch (error) {

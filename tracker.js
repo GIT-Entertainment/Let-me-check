@@ -77,16 +77,46 @@ function showCategories() {
   }
 }
 
-// A price line loads only when its card comes into view, so a long list opens fast.
-const waiting = new Map();
+// A price line loads only when its card comes near the screen, so a long list opens fast. Once the
+// card is far away again its line is taken out, or 24 of them fill the memory of a phone. Its box
+// keeps its height, so nothing on the page moves, and the line comes back when the card does.
+const priceLines = new Map(); // for each box: what draws its line
+const near = new Set();
+const emptied = new Map(); // for each box without its line: the address of the line
 const seen = new IntersectionObserver(function (changes) {
   for (const change of changes) {
-    if (!change.isIntersecting) continue;
-    seen.unobserve(change.target);
-    waiting.get(change.target)?.();
-    waiting.delete(change.target);
+    const box = change.target;
+    if (!change.isIntersecting) {
+      near.delete(box);
+      continue;
+    }
+    near.add(box);
+    // Cards you scroll past quickly don't load.
+    setTimeout(function () {
+      if (!near.has(box)) return;
+      if (!box.hasChildNodes()) priceLines.get(box)?.();
+      else if (emptied.has(box)) {
+        openInFrame(box, emptied.get(box));
+        emptied.delete(box);
+      }
+    }, window.scrollY > 0 ? 150 : 0);
   }
 }, { rootMargin: "300px" });
+const farAway = new IntersectionObserver(function (changes) {
+  for (const change of changes) {
+    const box = change.target;
+    const frame = box.querySelector("iframe");
+    if (change.isIntersecting || !frame || emptied.has(box)) continue;
+    emptied.set(box, frame.src);
+    openInFrame(box, "about:blank");
+  }
+}, { rootMargin: "1000px" });
+
+// TradingView's frame stays and only shows another page: a browser doesn't give the memory back
+// when the frame is taken away. "replace" keeps the Back button working.
+function openInFrame(box, address) {
+  box.querySelector("iframe").contentWindow.location.replace(address);
+}
 
 // Every card uses the same kind of TradingView box with the same settings, so all cards
 // look the same. It is the only kind that has a line and can also convert a price.
@@ -140,7 +170,9 @@ function showCards() {
   const cards = [];
   const missing = [];
   const versions = [];
-  waiting.clear();
+  priceLines.clear();
+  near.clear();
+  emptied.clear();
 
   for (const stock of stocks) {
     // Show the company's name if lists.js has it. For a fund that name is
@@ -169,7 +201,7 @@ function showCards() {
     const price = make("div");
     price.className = "price";
     card.classList.toggle("night", isClosed(marketOf(version)));
-    waiting.set(price, function () {
+    priceLines.set(price, function () {
       showPriceLine(price, version);
     });
 
@@ -185,10 +217,12 @@ function showCards() {
   find("cards").replaceChildren(...cards);
   showMarketLine(versions);
   find("after-hours").hidden = !versions.some(hasAfterHours);
-  scrollIfLong(find("cards"), cards.length, category + " list");
-  find("scroll-note").textContent = cards.length > scrollAfter ? "Scroll inside the list to see all " + cards.length + "." : "";
   seen.disconnect();
-  for (const price of waiting.keys()) seen.observe(price);
+  farAway.disconnect();
+  for (const price of priceLines.keys()) {
+    seen.observe(price);
+    farAway.observe(price);
+  }
   const place = chosen.market === "toronto" ? "Toronto" : "New York";
   find("hidden-note").textContent = missing.length === 0 ? "" :
     "Not shown, because we have no " + place + " version for " + (missing.length === 1 ? "it: " : "them: ") + missing.join(", ").replace(/\.$/, "") + ".";
