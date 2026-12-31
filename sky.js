@@ -222,9 +222,14 @@ let flashPlace = 0.5;
 let nextBolt = 4;
 let cloudTime = 40;
 
+// How tall the top is now. While it glides (shared.js), only the box with the sky has the full height.
+function tallTop() {
+  return Math.max(topBox.parentElement.offsetHeight, topBox.offsetHeight);
+}
+
 // Makes the copy of the sky as tall as the top of the page.
 function fitTop() {
-  topHeight = topBox.parentElement.offsetHeight;
+  topHeight = tallTop();
   topPicture.width = weatherPicture.width;
   topPicture.height = Math.round(topHeight * weatherPicture.height / skyPicture.clientHeight);
   topPicture.style.width = skyPicture.clientWidth + "px";
@@ -730,7 +735,7 @@ window.addEventListener("pageshow", function (event) {
 
 // The top got taller, for example because a company has a long name.
 new ResizeObserver(function () {
-  if (topBox.parentElement.offsetHeight <= topHeight) return;
+  if (tallTop() <= topHeight) return;
   fitTop();
   drawSky(0, !pageColors);
 }).observe(topBox.parentElement);
@@ -738,7 +743,7 @@ new ResizeObserver(function () {
 // Safari can run this file before style.css is there. Then the sizes above are wrong, so
 // this checks them once everything has loaded.
 window.addEventListener("load", function () {
-  if (topPicture.style.width === skyPicture.clientWidth + "px" && topBox.parentElement.offsetHeight <= topHeight + 1 && topHeight < window.innerHeight) return;
+  if (topPicture.style.width === skyPicture.clientWidth + "px" && tallTop() <= topHeight + 1 && topHeight < window.innerHeight) return;
   fitTop();
   drawSky(0, !pageColors);
 });
