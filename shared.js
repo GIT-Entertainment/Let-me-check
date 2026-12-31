@@ -399,7 +399,7 @@ function worthAtEnd(gic) {
 const pageTop = document.querySelector(".top");
 const report = pageTop.querySelector(".report"); // only on the details pages
 const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
-// On the News page the news scrolls by itself, so in a low window, such as a phone held sideways, the top is always small.
+// On the News page, in a low window, such as a phone held sideways, the top is always small.
 const lowNewsPage = matchMedia("(max-height: 560px)");
 let shrinkBy = 85; // how many pixels shorter the small top is
 let smallTop = 57; // how tall the small top is
@@ -426,6 +426,7 @@ function measureTop() {
   const big = pageTop.offsetHeight;
   pageTop.style.setProperty("--p", 1);
   smallTop = pageTop.offsetHeight;
+  setSize.setProperty("--small-top", smallTop + "px"); // style.css puts the second row there
   shrinkBy = Math.max(1, big - smallTop);
   moveTop();
 }
@@ -461,11 +462,10 @@ if (corner) {
 }
 
 
-// ---------- ONE ROW THAT STAYS, ON A PHONE ----------
-// On a phone only two slim things stay at the top while you scroll: the small top, and one row
+// ---------- ONE ROW THAT STAYS ----------
+// On every device, only two slim things stay at the top while you scroll: the small top, and one row
 // under it: the name of the list you are in, with its Edit button. "part" is the list it belongs
 // to. An empty box keeps the row's place in the list, so nothing on the page jumps.
-const phoneSize = matchMedia("(max-width: 800px), (max-width: 1000px) and (max-height: 500px)");
 const rowHeight = 46; // the same as in style.css
 const partsWithRow = [];
 
@@ -475,7 +475,7 @@ function keepRowAtTop(row, part) {
   const look = function () {
     const was = row.classList.contains("stays");
     const left = part.getBoundingClientRect().bottom - smallTop; // how much of the list is still in sight
-    const stay = phoneSize.matches && (was ? place : row).getBoundingClientRect().top < smallTop - 1 && left > 0;
+    const stay = (was ? place : row).getBoundingClientRect().top < smallTop - 1 && left > 0;
     // At the end of a list, the next name pushes this one up and out, and takes its place.
     row.style.transform = stay && left < rowHeight ? "translateY(" + (left - rowHeight) + "px)" : "";
     if (stay === was) return;
@@ -558,7 +558,7 @@ function typeCalmly(input, list) {
     if (input.closest(".top")) return; // the top is always in sight
     const space = input.closest("label") ? 34 : 18; // a box with a word above it needs more
     // In a list, the row that stays at the top needs room too.
-    const under = phoneSize.matches && partsWithRow.some(function (part) { return part.contains(input); }) ? rowHeight : 0;
+    const under = partsWithRow.some(function (part) { return part.contains(input); }) ? rowHeight : 0;
     const goal = window.scrollY + input.getBoundingClientRect().top - smallTop - under - space;
     window.scrollTo({ top: Math.max(0, goal), behavior: lessMotion.matches ? "auto" : "smooth" });
   });

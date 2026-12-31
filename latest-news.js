@@ -9,14 +9,9 @@ const mostMatches = 100;
 
 const newsScroll = find("news-scroll");
 
-// On a computer only the news scrolls. On a phone the whole page does (see the end of style.css).
-const pageScrolls = matchMedia("(max-width: 800px), (max-width: 1000px) and (max-height: 500px)");
-function howFar() {
-  return pageScrolls.matches ? window.scrollY : newsScroll.scrollTop;
-}
+// Back to the first story, for new stories or a search.
 function toStart() {
-  newsScroll.scrollTop = 0;
-  if (pageScrolls.matches && window.scrollY > 0 && document.activeElement !== searchBox) window.scrollTo(0, 0);
+  if (window.scrollY > 0 && document.activeElement !== searchBox) window.scrollTo(0, 0);
 }
 const newsList = find("news-list");
 const searchBox = find("find-box");
@@ -150,7 +145,7 @@ async function lookForNews() {
     if (shown && linksOf(news) === linksOf(shown)) {
       shown = news; // checked again, and nothing changed
       showUpdated();
-    } else if (shown && howFar() > 40) {
+    } else if (shown && window.scrollY > 40) {
       waiting = news; // you are reading, so nothing moves until you press the button
       showNewer.hidden = Boolean(searchBox.value.trim());
     } else {
@@ -305,12 +300,10 @@ find("find-form").addEventListener("submit", function (event) {
 });
 newsScroll.addEventListener("touchstart", function () { searchBox.blur(); }, { passive: true });
 
-// After the last story, scrolling on moves the page to the small print. Scrolling up then
-// first moves the page back, and after that the news.
+// Once the numbers of the markets have stopped under the small top, they get a solid background.
 window.addEventListener("scroll", function () {
-  document.body.classList.toggle("past-news", !pageScrolls.matches && window.scrollY > 4);
   const head = document.querySelector(".news-head");
-  document.body.classList.toggle("numbers-stay", pageScrolls.matches && head.getBoundingClientRect().top < parseFloat(getComputedStyle(head).top) + 1);
+  document.body.classList.toggle("numbers-stay", head.getBoundingClientRect().top < parseFloat(getComputedStyle(head).top) + 1);
 }, { passive: true });
 
 lookForNews();
