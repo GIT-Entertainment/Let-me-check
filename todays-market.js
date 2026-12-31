@@ -1,46 +1,33 @@
 // The markets on the News page: how the Canadian and the US market moved, beside the heading, and the biggest headlines about the markets. Facts only, no opinions.
 
 // ---------- 1. THE PRICES ----------
-// The numbers come from TradingView. It doesn't let other websites show the big US indexes
-// themselves, so for the United States these are large funds that follow them. All of them
-// trade in market hours only, so the message about the market is right for each one.
-const moves = [
-  { proName: "TSX:TSX", title: "Canada (TSX)", short: "Canada" },
-  { proName: "AMEX:SPY", title: "S&P 500 fund", short: "US (SPY)" },
-  { proName: "NASDAQ:QQQ", title: "Nasdaq 100 fund" },
-  { proName: "AMEX:DIA", title: "Dow Jones fund" },
-];
-const roomForOne = 235; // pixels that one market needs
+// The numbers come from TradingView. It doesn't let other websites show the S&P 500 itself,
+// so the United States has SPY, a large fund that follows it. Both trade in market hours only,
+// so the message about the market is right for both.
+const canada = { proName: "TSX:TSX", title: "Canada (S&P/TSX index)", short: "Canada" };
+const unitedStates = { proName: "AMEX:SPY", title: "United States (S&P 500 fund)", short: "US (SPY)" };
 
 // market-hours.js writes if the markets are open, and which day the prices are from.
-showMarketLine(moves.map(function (one) { return one.proName; }));
+showMarketLine([canada.proName, unitedStates.proName]);
 
-// A wide window shows all four, a smaller one three or two. On a phone, Canada and the US
-// each have their own small box, because TradingView would only show one of them.
+// Side by side in one box, with short names in a small window. On a phone each has its own
+// small box, because TradingView would only show one of them.
 const onPhone = window.matchMedia("(max-width: 700px)");
-let movesShown = "";
+const littleRoom = window.matchMedia("(max-width: 1250px)");
 function showMoves() {
-  const place = find("market-moves");
-  const count = Math.min(moves.length, Math.max(2, Math.floor(place.clientWidth / roomForOne)));
-  const now = onPhone.matches ? "phone" : String(count);
-  if (now === movesShown) return;
-  movesShown = now;
-  const groups = onPhone.matches ? moves.slice(0, 2).map(function (one) { return [{ proName: one.proName, title: one.short }]; }) :
-    [moves.slice(0, count).map(function (one) { return { proName: one.proName, title: one.title }; })];
-  place.replaceChildren(...groups.map(function (group) {
+  const both = [canada, unitedStates].map(function (one) {
+    return { proName: one.proName, title: littleRoom.matches ? one.short : one.title };
+  });
+  const groups = onPhone.matches ? [[both[0]], [both[1]]] : [both];
+  find("market-moves").replaceChildren(...groups.map(function (group) {
     const box = make("div");
     showWidget(box, "tickers", { symbols: group, showSymbolLogo: !onPhone.matches, width: undefined, height: undefined });
     return box;
   }));
 }
 showMoves();
-
-// The window changed, or a phone was turned. It waits until you are done.
-let resizing = 0;
-window.addEventListener("resize", function () {
-  clearTimeout(resizing);
-  resizing = setTimeout(showMoves, 300);
-});
+onPhone.addEventListener("change", showMoves); // the phone was turned, or the window changed
+littleRoom.addEventListener("change", showMoves);
 
 
 // ---------- 2. THE HEADLINES ----------
