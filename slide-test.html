@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>Slide test</title>
+<style>
+  html { overscroll-behavior: none; }
+  body { margin: 0; padding: 24px; background: #0b1930; color: #fff; font: 20px/1.4 system-ui; }
+  button { margin: 8px 12px 8px 0; padding: 12px 22px; font: inherit; }
+  #stage { display: none; flex-direction: column; box-sizing: border-box; padding: 16px; background: #0b1930; }
+  #stage.open { display: flex; position: fixed; inset: 0; }
+  #do { margin: 0 0 10px; font-weight: 700; }
+  #area { flex: 1; min-height: 0; }
+  #area > *, #area iframe { width: 100%; height: 100%; border: 0; }
+  pre { font-size: 15px; white-space: pre-wrap; }
+</style>
+<!-- A temporary page: where does a two-finger slide get lost in Safari on a Mac? It sends nothing anywhere. -->
+<div id="talk"></div>
+<div id="stage"><p id="do"></p><div id="area"></div></div>
+<script>
+  const by = (id) => document.getElementById(id);
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const lines = [];
+  let ours = 0, pad = [];
+  addEventListener("wheel", () => ours++, { capture: true, passive: true });
+  addEventListener("message", (event) => { if (Array.isArray(event.data) && event.data[0] === "wheel") pad.push(event.data); });
+
+  const ask = function (text, answers) {
+    return new Promise(function (done) {
+      const words = document.createElement("p");
+      words.textContent = text;
+      by("talk").replaceChildren(words, ...answers.map(function (answer) {
+        const button = document.createElement("button");
+        button.textContent = answer;
+        button.addEventListener("click", () => done(answer));
+        return button;
+      }));
+    });
+  };
+
+  const graph = function () {
+    const box = document.createElement("div");
+    box.innerHTML = '<div class="tradingview-widget-container__widget" style="height:100%"></div>';
+    const script = document.createElement("script");
+    script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+    script.async = true;
+    script.textContent = JSON.stringify({ autosize: true, symbol: "NASDAQ:NVDA", interval: "D", range: "12M", theme: "dark", style: "1", hide_top_toolbar: true, allow_symbol_change: false });
+    box.className = "tradingview-widget-container";
+    box.append(script);
+    return box;
+  };
+
+  // A frame from "somewhere else", like TradingView's, that tells us which movements reach it.
+  const probe = function () {
+    const frame = document.createElement("iframe");
+    frame.sandbox = "allow-scripts";
+    frame.srcdoc = '<body style="margin:0;height:100vh;background:#1d3a66"><script>addEventListener("wheel",function(e){e.preventDefault();parent.postMessage(["wheel",Math.round(e.deltaX),Math.round(e.deltaY),e.cancelable],"*")},{passive:false})<\/script>';
+    return frame;
+  };
+
+  const show = async function (what, full, text, seconds) {
+    ours = 0; pad = [];
+    by("do").textContent = text;
+    by("area").replaceChildren(what);
+    by("stage").classList.add("open");
+    if (full) await by("stage").requestFullscreen().catch((error) => lines.push("full screen refused: " + error.message));
+    await wait(seconds * 1000);
+    if (document.fullscreenElement) await document.exitFullscreen();
+    by("stage").classList.remove("open");
+    by("area").replaceChildren();
+    await wait(300);
+  };
+
+  (async function () {
+    await ask("This test takes about one minute. It has 4 short parts.", ["Start"]);
+    for (const [name, full] of [["page", false], ["full screen", true]]) {
+      if (full) await ask("Part 2 opens the graph in full screen.", ["Start part 2"]);
+      await show(graph(), full, "Put the pointer on the graph. Slide two fingers sideways a few times, then up and down. This closes by itself.", 14);
+      const side = await ask("Did the graph move sideways?", ["Yes", "No"]);
+      const zoom = await ask("Did it zoom when you slid up and down?", ["Yes", "No"]);
+      lines.push("graph, " + name + ": sideways " + side + ", up/down " + zoom + ", reached our page " + ours);
+    }
+    for (const [name, full] of [["page", false], ["full screen", true]]) {
+      await ask(full ? "Part 4 is the same blue box in full screen." : "Part 3 shows a blue box. Nothing will move in it, and that is fine.", ["Start"]);
+      await show(probe(), full, "Put the pointer on the blue box. Slide two fingers sideways, then up and down.", 8);
+      const most = (n) => Math.max(0, ...pad.map((one) => Math.abs(one[n])));
+      lines.push("box, " + name + ": " + pad.length + " movements, most sideways " + most(1) + ", most up/down " + most(2) + ", can be stopped " + pad.filter((one) => one[3]).length + ", reached our page " + ours);
+    }
+    const result = document.createElement("pre");
+    result.textContent = lines.join("\n") + "\n" + navigator.userAgent;
+    const done = document.createElement("p");
+    done.textContent = "Done. Please send a screenshot of this. Thank you!";
+    by("talk").replaceChildren(done, result);
+  })();
+</script>
+</html>
