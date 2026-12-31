@@ -15,83 +15,68 @@
   #area > *, #area iframe { width: 100%; height: 100%; border: 0; }
   pre { font-size: 15px; white-space: pre-wrap; }
 </style>
-<!-- A temporary page: where does a two-finger slide get lost in Safari on a Mac? It sends nothing anywhere. -->
-<div id="talk"></div>
-<div id="stage"><p id="do"></p><div id="area"></div></div>
+<!-- A temporary page: which change makes a two-finger slide work in Safari on a Mac? It sends nothing anywhere. -->
+<div id="talk"><p>I have three possible fixes for the two-finger slide in Safari. This takes under a minute.</p><button id="start">Start</button></div>
+<div id="stage"><p id="do"></p><p style="margin:0"><button id="yes">It moved</button><button id="no">It did not move</button></p><div id="area"></div></div>
 <script>
   const by = (id) => document.getElementById(id);
-  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-  const lines = [];
-  let ours = 0, pad = [];
-  addEventListener("wheel", () => ours++, { capture: true, passive: true });
-  addEventListener("message", (event) => { if (Array.isArray(event.data) && event.data[0] === "wheel") pad.push(event.data); });
-
-  const ask = function (text, answers) {
-    return new Promise(function (done) {
-      const words = document.createElement("p");
-      words.textContent = text;
-      by("talk").replaceChildren(words, ...answers.map(function (answer) {
-        const button = document.createElement("button");
-        button.textContent = answer;
-        button.addEventListener("click", () => done(answer));
-        return button;
-      }));
-    });
-  };
+  const settings = { autosize: true, symbol: "NASDAQ:NVDA", interval: "D", range: "12M", theme: "dark", style: "1", hide_top_toolbar: true, allow_symbol_change: false };
+  const embed = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
 
   const graph = function () {
     const box = document.createElement("div");
+    box.className = "tradingview-widget-container";
     box.innerHTML = '<div class="tradingview-widget-container__widget" style="height:100%"></div>';
     const script = document.createElement("script");
-    script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+    script.src = embed;
     script.async = true;
-    script.textContent = JSON.stringify({ autosize: true, symbol: "NASDAQ:NVDA", interval: "D", range: "12M", theme: "dark", style: "1", hide_top_toolbar: true, allow_symbol_change: false });
-    box.className = "tradingview-widget-container";
+    script.textContent = JSON.stringify(settings);
     box.append(script);
     return box;
   };
 
-  // A frame from "somewhere else", like TradingView's, that tells us which movements reach it.
-  const probe = function () {
-    const frame = document.createElement("iframe");
-    frame.sandbox = "allow-scripts";
-    frame.srcdoc = '<body style="margin:0;height:100vh;background:#1d3a66"><script>addEventListener("wheel",function(e){e.preventDefault();parent.postMessage(["wheel",Math.round(e.deltaX),Math.round(e.deltaY),e.cancelable],"*")},{passive:false})<\/script>';
-    return frame;
+  // Asks the browser to hand every trackpad movement here to the page first, not to its own scrolling.
+  const listen = function (box) {
+    box.addEventListener("wheel", () => {}, { passive: false });
+    return box;
   };
 
-  const show = async function (what, full, text, seconds) {
-    ours = 0; pad = [];
-    by("do").textContent = text;
-    by("area").replaceChildren(what);
+  // TradingView's frame says "never scrolls", which may make Safari skip it.
+  const scrollable = function (box) {
+    new MutationObserver(function (changes, watcher) {
+      const frame = box.querySelector("iframe");
+      if (!frame) return;
+      watcher.disconnect();
+      frame.removeAttribute("scrolling");
+      frame.src = frame.src;
+    }).observe(box, { childList: true, subtree: true });
+    return box;
+  };
+
+  // The graph inside a frame of our own.
+  const wrapped = function () {
+    const frame = document.createElement("iframe");
+    frame.srcdoc = '<!doctype html><style>html,body,div,iframe{height:100%;width:100%;margin:0;border:0}body{overflow:hidden}</style>' + graph().outerHTML +
+      '<script>addEventListener("wheel",function(){},{passive:false})<\/script>';
+    return listen(frame);
+  };
+
+  const ways = [() => listen(graph()), () => scrollable(listen(graph())), wrapped];
+
+  by("start").addEventListener("click", async function () {
     by("stage").classList.add("open");
-    if (full) await by("stage").requestFullscreen().catch((error) => lines.push("full screen refused: " + error.message));
-    await wait(seconds * 1000);
+    await by("stage").requestFullscreen().catch(() => {});
+    let works = 0;
+    for (let n = 1; n <= ways.length && !works; n++) {
+      by("do").textContent = "Graph " + n + " of " + ways.length + ". Put the pointer on the graph and slide two fingers sideways, then up and down.";
+      by("area").replaceChildren(ways[n - 1]());
+      if (await new Promise((done) => { by("yes").onclick = () => done(true); by("no").onclick = () => done(false); })) works = n;
+    }
     if (document.fullscreenElement) await document.exitFullscreen();
     by("stage").classList.remove("open");
     by("area").replaceChildren();
-    await wait(300);
-  };
-
-  (async function () {
-    await ask("This test takes about one minute. It has 4 short parts.", ["Start"]);
-    for (const [name, full] of [["page", false], ["full screen", true]]) {
-      if (full) await ask("Part 2 opens the graph in full screen.", ["Start part 2"]);
-      await show(graph(), full, "Put the pointer on the graph. Slide two fingers sideways a few times, then up and down. This closes by itself.", 14);
-      const side = await ask("Did the graph move sideways?", ["Yes", "No"]);
-      const zoom = await ask("Did it zoom when you slid up and down?", ["Yes", "No"]);
-      lines.push("graph, " + name + ": sideways " + side + ", up/down " + zoom + ", reached our page " + ours);
-    }
-    for (const [name, full] of [["page", false], ["full screen", true]]) {
-      await ask(full ? "Part 4 is the same blue box in full screen." : "Part 3 shows a blue box. Nothing will move in it, and that is fine.", ["Start"]);
-      await show(probe(), full, "Put the pointer on the blue box. Slide two fingers sideways, then up and down.", 8);
-      const most = (n) => Math.max(0, ...pad.map((one) => Math.abs(one[n])));
-      lines.push("box, " + name + ": " + pad.length + " movements, most sideways " + most(1) + ", most up/down " + most(2) + ", can be stopped " + pad.filter((one) => one[3]).length + ", reached our page " + ours);
-    }
-    const result = document.createElement("pre");
-    result.textContent = lines.join("\n") + "\n" + navigator.userAgent;
-    const done = document.createElement("p");
-    done.textContent = "Done. Please send a screenshot of this. Thank you!";
-    by("talk").replaceChildren(done, result);
-  })();
+    by("talk").innerHTML = "<p></p>";
+    by("talk").firstChild.textContent = works ? "Done. Graph " + works + " works. Please tell Claude: graph " + works + "." : "Done. None of them moved. Please tell Claude: none.";
+  });
 </script>
 </html>
