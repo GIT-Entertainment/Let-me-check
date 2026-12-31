@@ -45,7 +45,7 @@ function niceName(stock) {
 // The company's name from lists.js. Some Wikipedia titles end with a note in
 // brackets, such as "Amazon (company)", and this leaves the note out.
 function companyName(stock) {
-  return (wikipediaPages[stock] || "").replace(/ \(.*\)$/, "");
+  return (wikipediaPages[stock] || moreNames[stock] || "").replace(/ \(.*\)$/, "");
 }
 
 // Stocks you add from the United States are saved as "US:TSLA".

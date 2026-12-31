@@ -1858,13 +1858,6 @@ html:has(.trading) {
   margin: 0;
 }
 
-#scroll-note {
-  margin: 8px 0 0;
-  color: var(--quiet);
-  font-size: 14px;
-}
-
-#scroll-note:empty,
 #hidden-note:empty {
   display: none;
 }
