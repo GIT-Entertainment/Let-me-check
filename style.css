@@ -4530,67 +4530,89 @@ html:has(.no-top) {
   min-width: 0;
 }
 
-/* The border goes around TradingView's numbers. Each half also has a small graph of the day in its
-   empty middle, and a link over all of it that opens our page about that market. */
+/* One box for each market: TradingView's price and graph, our name of the market, and a link over
+   all of it that opens our page about that market. */
 #market-moves > div {
+  --size: 0.82; /* TradingView's part is shown a little smaller */
   position: relative;
   flex: 1;
   box-sizing: border-box;
   min-width: 0;
-  height: 60px;
+  height: 97px;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 14px;
 }
 
-.one-market {
+#market-moves iframe {
+  width: calc(100% / var(--size)) !important;
+  height: 130px !important; /* lower than this, TradingView makes the graph narrow */
+  transform: scale(var(--size));
+  transform-origin: 0 0;
+}
+
+.market-name {
   position: absolute;
-  inset: 0 50% 0 0;
+  top: 12px;
+  right: 46px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
 }
 
-.one-market + .one-market {
-  inset: 0 0 0 50%;
+.market-name span {
+  color: var(--quiet);
 }
 
-.one-market a {
+.market-name img {
+  width: 20px;
+  height: auto;
+  border-radius: 2px;
+}
+
+#market-moves a {
   position: absolute;
   z-index: 1;
   inset: 0;
   border-radius: 13px;
 }
 
-.one-market a:hover {
+#market-moves a:hover {
   background-color: rgba(165, 212, 255, 0.08);
 }
 
-.one-market a:focus-visible {
+#market-moves a:focus-visible {
   outline-offset: -3px;
 }
 
-.graph-part {
-  position: absolute;
-  inset: 7px 100px 7px 245px;
-}
-
-.graph-part iframe {
-  width: 100% !important;
-  height: 44px !important;
-}
-
-@media (max-width: 1500px) {
-  .graph-part {
-    right: 90px;
-    left: 165px;
+/* In narrow boxes only the flag has room. */
+@media (max-width: 1150px) {
+  .market-name span {
+    display: none;
   }
 }
 
-/* TradingView's frame is taller than the box, so its empty edges are cut off. */
-.numbers-part iframe {
-  width: 106.4% !important;
-  height: 74px !important;
-  margin-top: -8px;
-  transform: scale(0.94);
-  transform-origin: 0 0;
+@media (max-width: 700px) {
+  .market-name {
+    top: 14px;
+    right: 34px;
+  }
+
+  .market-name b {
+    display: none;
+  }
+}
+
+@media (max-width: 370px) {
+  .market-credit {
+    font-size: 12px; /* fits beside the heading */
+  }
+
+  .news-page .head-words {
+    gap: 0 6px;
+  }
 }
 
 #market-moves .tradingview-widget-copyright {
@@ -4624,29 +4646,9 @@ html:has(.no-top) {
     padding-bottom: 8px;
   }
 
-  /* Shown a little smaller, so both markets fit beside each other */
-  /* The graph is under the numbers. */
   #market-moves > div {
-    height: 94px;
-  }
-
-  #market-moves .one-market {
-    inset: 0;
-  }
-
-  .graph-part {
-    inset: 54px 6px 4px;
-  }
-
-  .graph-part iframe {
-    height: 34px !important;
-  }
-
-  .numbers-part iframe {
-    width: 125% !important;
-    margin-top: 0;
-    transform: scale(0.8);
-    transform-origin: 0 0;
+    --size: 0.74;
+    height: 90px;
   }
 }
 
@@ -4818,7 +4820,21 @@ html:has(.no-top) {
 .news-page.numbers-stay .news-head {
   background-color: #14243e; /* solid, so the news doesn't shine through */
   box-shadow: 0 0 0 100vmax #14243e; /* and from one side of the window to the other */
-  clip-path: inset(0 -100vmax);
+  clip-path: inset(0 -100vmax var(--cut, 0px)); /* the graphs slide away (todays-market.js) */
+}
+
+.numbers-stay .news-head::after {
+  content: "";
+  position: absolute;
+  right: -21px; /* to the sides of the window */
+  bottom: var(--cut, 0px);
+  left: -21px;
+  height: 1px;
+  background-color: var(--line);
+}
+
+.head-words {
+  transform: translateY(calc(var(--cut, 0px) / -2)); /* stays level with the numbers */
 }
 
 #show-newer {
@@ -4839,6 +4855,11 @@ html:has(.no-top) {
     margin-left: -14px;
     padding-right: 14px;
     padding-left: 14px;
+  }
+
+  .numbers-stay .news-head::after {
+    right: -9px;
+    left: -9px;
   }
 
   #show-newer {

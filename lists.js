@@ -625,55 +625,55 @@ const otherVersions = {
 // page: where the bank shows its rate. buy: its own page about the product, if that is another one.
 const bankGics = [
   {
-    bank: "RBC", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-28",
+    bank: "RBC", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-31",
     note: "Canada's largest bank. From $1,000.",
     page: "https://www.rbcroyalbank.com/investments/gic-rates.html",
     buy: "https://www.rbcroyalbank.com/investments/gics.html",
   },
   {
-    bank: "TD", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-28",
+    bank: "TD", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-31",
     note: "A large bank with many branches. From $1,000.",
     page: "https://www.td.com/ca/en/personal-banking/personal-investing/products/gic/non-cashable-gic/what-td-offers",
   },
   {
-    bank: "EQ Bank", currency: "CAD", rate: 3.80, years: 1, checked: "2026-12-28",
+    bank: "EQ Bank", currency: "CAD", rate: 3.75, years: 1, checked: "2026-12-31",
     note: "An online bank with no branches.",
     page: "https://www.eqbank.ca/rates",
   },
   {
-    bank: "Marcus", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-28",
+    bank: "Marcus", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-31",
     note: "Goldman Sachs's online bank. From $500.",
     page: "https://www.marcus.com/us/en/savings/high-yield-cds/cd-rates",
     buy: "https://www.marcus.com/us/en/savings/high-yield-cds",
   },
   {
-    bank: "Ally Bank", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-28",
+    bank: "Ally Bank", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-31",
     note: "An online bank. No minimum amount.",
     page: "https://www.ally.com/bank/high-yield-cd/",
   },
   {
-    bank: "Capital One", currency: "USD", rate: 4.70, years: 1, checked: "2026-12-28",
+    bank: "Capital One", currency: "USD", rate: 4.70, years: 1, checked: "2026-12-31",
     note: "A large American bank. No minimum amount.",
     page: "https://www.capitalone.com/bank/cds/online-cds/",
   },
   {
-    bank: "Scotiabank", currency: "CAD", rate: 2.45, years: 1, checked: "2026-12-28",
+    bank: "Scotiabank", currency: "CAD", rate: 2.45, years: 1, checked: "2026-12-31",
     note: "A large bank with many branches. From $500.",
     page: "https://www.scotiabank.com/ca/en/personal/rates-prices/gic-rates.html",
     buy: "https://www.scotiabank.com/ca/en/personal/investing/guaranteed-investment-certificates/non-redeemable-gics.html",
   },
   {
-    bank: "National Bank", currency: "CAD", rate: 3.35, years: 1, checked: "2026-12-28",
+    bank: "National Bank", currency: "CAD", rate: 3.35, years: 1, checked: "2026-12-31",
     note: "A large bank based in Montreal.",
     page: "https://www.nbc.ca/personal/savings-investments/gic/non-redeemable.html",
   },
   {
-    bank: "Tangerine", currency: "CAD", rate: 3.75, years: 1, checked: "2026-12-28",
+    bank: "Tangerine", currency: "CAD", rate: 3.75, years: 1, checked: "2026-12-31",
     note: "An online bank that belongs to Scotiabank.",
     page: "https://www.tangerine.ca/en/personal/invest/guaranteed-investments/gic",
   },
   {
-    bank: "Oaken", currency: "CAD", rate: 3.95, years: 1, checked: "2026-12-28",
+    bank: "Oaken", currency: "CAD", rate: 3.85, years: 1, checked: "2026-12-31",
     note: "The online savings brand of Home Trust. From $100.",
     page: "https://www.oaken.com/en/rates",
     buy: "https://www.oaken.com/personal/",
@@ -697,13 +697,13 @@ const bankGics = [
     buy: "https://www.simplii.com/en/investments/gic.html",
   },
   {
-    bank: "Citi", currency: "USD", rate: 4.50, years: 1, checked: "2026-12-28",
+    bank: "Citi", currency: "USD", rate: 4.50, years: 1, checked: "2026-12-31",
     note: "A large American bank. From $500.",
     page: "https://www.citi.com/banking/current-interest-rates/cd?type=fixed-rate-cd",
     buy: "https://www.citi.com/banking/cd-account",
   },
   {
-    bank: "Sallie Mae", currency: "USD", rate: 4.65, years: 1, checked: "2026-12-28",
+    bank: "Sallie Mae", currency: "USD", rate: 4.65, years: 1, checked: "2026-12-31",
     note: "Best known for student loans. From $2,500.",
     page: "https://www.salliemae.com/savings/certificates-of-deposit/",
   },

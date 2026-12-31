@@ -4,53 +4,45 @@
 // The numbers come from TradingView. It doesn't let other websites show the S&P 500 itself,
 // so the United States has SPY, a large fund that follows it. Both trade in market hours only,
 // so the message about the market is right for both.
-const canada = { proName: "TSX:TSX", title: "Canada (S&P/TSX index)", short: "Canada", page: "markets/canada", about: "Canadian stock market" };
-const unitedStates = { proName: "AMEX:SPY", title: "United States (S&P 500 fund)", short: "US (SPY)", page: "markets/united-states", about: "US stock market" };
+const canada = { proName: "TSX:TSX", name: "Canada", index: "S&P/TSX index", flag: "flag-cad.svg", page: "markets/canada", about: "Canadian stock market" };
+const unitedStates = { proName: "AMEX:SPY", name: "United States", index: "S&P 500 fund", flag: "flag-usd.svg", page: "markets/united-states", about: "US stock market" };
 
 // market-hours.js writes if the markets are open, and which day the prices are from.
 showMarketLine([canada.proName, unitedStates.proName]);
 
-// The numbers of both markets are one box of TradingView. Over the empty middle of each half lies a
-// small graph of the day, and over each half a link that opens our own page about that market.
-// On a phone each market has its own box, with the graph under the numbers.
-const onPhone = window.matchMedia("(max-width: 700px)");
-const littleRoom = window.matchMedia("(max-width: 1500px)");
-
-function numbersOf(ones) {
+// Each market is one box of TradingView: the price, the change and the graph of the day. So there is
+// one TradingView logo for each market, and it has to stay in sight. Over the box lies a link that
+// opens our own page about that market.
+function boxOf(market) {
   const box = make("div");
-  box.className = "numbers-part";
-  showWidget(box, "tickers", {
-    symbols: ones.map(function (one) { return { proName: one.proName, title: littleRoom.matches ? one.short : one.title }; }),
-    showSymbolLogo: !onPhone.matches, width: undefined, height: undefined,
-  });
+  showWidget(box, "mini-symbol-overview", { symbol: market.proName, dateRange: "1D", noTimeScale: true });
+  const label = make("p");
+  label.className = "market-name";
+  const flag = make("img");
+  flag.src = market.flag;
+  flag.alt = "";
+  label.append(flag, make("b", market.name), make("span", market.index));
+  const link = make("a");
+  link.href = market.page;
+  link.title = "Open the page about the " + market.about;
+  link.setAttribute("aria-label", market.about + ", graph and news");
+  box.append(label, link);
   return box;
 }
+find("market-moves").replaceChildren(boxOf(canada), boxOf(unitedStates));
 
-function graphOf(one) {
-  const part = make("div");
-  part.className = "one-market";
-  const graph = make("div");
-  graph.className = "graph-part";
-  showWidget(graph, "mini-symbol-overview", { symbol: one.proName, dateRange: "1D", chartOnly: true, noTimeScale: true });
-  const link = make("a");
-  link.href = one.page;
-  link.title = "Open the page about the " + one.about;
-  link.setAttribute("aria-label", one.about + ", graph and news");
-  part.append(graph, link);
-  return part;
+// While you read the news, the names and numbers stay under the small top, and the graphs slide
+// away behind the news. --cut says how much of the bottom is gone. It follows the scroll.
+function cutGraphs() {
+  const head = document.querySelector(".news-head");
+  const stopsAt = parseFloat(getComputedStyle(head).top);
+  const past = stopsAt - head.nextElementSibling.getBoundingClientRect().top + head.offsetHeight; // scrolled since it stopped
+  const numbersEnd = find("market-moves").offsetTop + (matchMedia("(max-width: 700px)").matches ? 57 : 64);
+  document.body.classList.toggle("numbers-stay", past > 0);
+  head.style.setProperty("--cut", Math.max(0, Math.min(past, head.offsetHeight - numbersEnd)) + "px");
 }
-
-function showMoves() {
-  const groups = onPhone.matches ? [[canada], [unitedStates]] : [[canada, unitedStates]];
-  find("market-moves").replaceChildren(...groups.map(function (group) {
-    const box = make("div");
-    box.append(numbersOf(group), ...group.map(graphOf));
-    return box;
-  }));
-}
-showMoves();
-onPhone.addEventListener("change", showMoves); // the phone was turned, or the window changed
-littleRoom.addEventListener("change", showMoves);
+addEventListener("scroll", cutGraphs, { passive: true });
+addEventListener("resize", cutGraphs);
 
 
 // ---------- 2. THE HEADLINES ----------
