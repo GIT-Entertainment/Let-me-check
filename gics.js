@@ -542,6 +542,7 @@ startGicEditor("USD");
 // the buttons here; they are for people who use a screen reader.
 addChoice("Show GICs", "gicCurrency", gicChoices, showAllGics);
 addChoice("Show all amounts in", "money", moneyChoices, showAllGics);
+for (const title of document.querySelectorAll(".gic-lists .group-head")) keepRowAtTop(title, title.closest("section")); // see shared.js
 showRates();
 showAllGics();
 

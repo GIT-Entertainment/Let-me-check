@@ -946,6 +946,18 @@ function setBackButton() {
 }
 
 
+// On a phone the six buttons become one row that slides, once you scroll. If the open one is
+// outside of the screen then, the row slides to it.
+addEventListener("scroll", function () {
+  const row = find("topic-buttons");
+  const pressed = row.querySelector('[aria-pressed="true"]');
+  const slides = row.scrollWidth > row.clientWidth + 1;
+  if (slides && !row.dataset.slid && pressed) row.scrollLeft = pressed.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft - 6;
+  if (slides) row.dataset.slid = "yes";
+  else delete row.dataset.slid;
+}, { passive: true });
+
+
 // ---------- 6. START ----------
 setBackButton();
 if (type === "market") {

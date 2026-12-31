@@ -4841,3 +4841,170 @@ html:has(.no-top) {
 .cards.rates .card {
   display: block;
 }
+
+/* On a computer a box of news scrolls inside, so this button isn't needed there. */
+.all-headlines {
+  display: none;
+}
+
+/* PHONES: ONLY TWO SLIM THINGS STAY AT THE TOP, as on the News page. The first is the small top.
+   The second is one row: the name of the list with its Edit button (Stocks, ETFs and GICs), or
+   the name and the buttons of a company, fund or bank. Everything else scrolls away. */
+@media (max-width: 800px), (max-width: 1000px) and (max-height: 500px) {
+  /* The row at the top. shared.js adds "stays". */
+  .page .stays {
+    position: fixed;
+    z-index: 4;
+    top: 52px;
+    right: 0;
+    left: 0;
+    box-sizing: border-box;
+    height: 47px;
+    margin: 0;
+    padding: 5px 16px;
+    border: solid var(--line);
+    border-width: 1px 0;
+    border-radius: 0;
+    background-color: #14243e; /* solid, so the page doesn't shine through */
+  }
+
+  .page section:has(.stays) {
+    z-index: 4; /* above the boxes around it */
+  }
+
+  .stays h2 {
+    overflow: hidden;
+    font-size: 17px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .stays .edit-button {
+    min-height: 35px;
+    padding: 4px 14px;
+  }
+
+  /* The open category, beside "My Watch List" */
+  .stays #list-name {
+    position: static;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    font-stretch: 100%;
+    color: var(--quiet);
+    clip-path: none;
+  }
+
+  .typing-sideways .stays,
+  .no-top .stays {
+    visibility: hidden;
+  }
+
+  /* Long lists scroll with the page, not inside a box of their own. */
+  .cards.scrolls {
+    max-height: none !important;
+    margin-right: 0 !important;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+  }
+
+  .page .more-below {
+    display: none;
+  }
+
+  .columns > div > .box.news {
+    height: auto;
+    overflow: visible;
+  }
+
+  .box.news:not(.expanded) .headlines > li:nth-child(n + 6) {
+    display: none;
+  }
+
+  .all-headlines {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    font-size: 14px;
+  }
+}
+
+/* The top of a company, fund, bank or market on a phone. While you scroll, it becomes one row, as
+   tall as the row of categories: Back, the name and the buttons, which slide sideways. The second
+   row of three buttons moves up beside the first one. All of it follows your finger, with --p. */
+@media (max-width: 800px), (max-width: 1000px) and (max-height: 500px) {
+  .report {
+    row-gap: calc(8px * (1 - var(--p)));
+    width: calc(100% - 16px * (1 - var(--p)));
+    padding: calc(12px - 7px * var(--p)) calc(16px - 8px * var(--p)) calc(12px - 7px * var(--p));
+    border-radius: calc(20px * (1 - var(--p))) calc(20px * (1 - var(--p))) 0 0;
+  }
+
+  #logo,
+  #add-button {
+    opacity: calc(1 - 3 * var(--p));
+  }
+
+  .report.has-logo #slim-line {
+    padding-left: 0;
+  }
+
+  #slim-name {
+    max-width: 92px;
+    font-size: 16px;
+  }
+
+  #short-line {
+    display: none;
+  }
+
+  .report #topic-buttons {
+    --tall-now: calc(40px - 5px * var(--p));
+    --wide-now: calc((100vw - 62px) / 3 * (1 - var(--p)) + 92px * var(--p));
+    position: relative; /* above the logo and the plus, which fade away */
+    grid-template-columns: repeat(3, var(--wide-now));
+    grid-auto-rows: var(--tall-now);
+    /* The second row first goes to the right (--aside), and then up (--up), so no button covers another. */
+    --aside: min(1, 1.7 * var(--p));
+    --up: max(0, 2.5 * var(--p) - 1.5);
+    height: calc(var(--tall-now) + (var(--tall-now) + 6px) * (1 - var(--up)));
+    margin: calc(-34px * var(--p)) calc(-8px * var(--p)) 0 calc(144px * var(--aside));
+    overflow: auto hidden;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .report #topic-buttons button {
+    min-height: 0;
+    padding: 4px;
+    font-size: calc(15px - 2px * var(--p));
+  }
+
+  .report #topic-buttons button:nth-child(n + 4) {
+    transform: translate(calc((300% + 18px) * var(--aside)), calc((-100% - 6px) * var(--up)));
+  }
+
+  /* A market has two buttons, and they already say its name. */
+  [data-type="market"] .report #topic-buttons {
+    grid-template-columns: 1fr 1fr;
+    height: var(--tall-now);
+    margin: calc(-34px * var(--p)) 0 0 calc(44px * var(--p));
+  }
+
+  [data-type="market"] #slim-line {
+    visibility: hidden;
+  }
+}
+
+/* A phone held sideways has all six in one row from the start. */
+@media (min-width: 600px) and (max-width: 1000px) and (max-height: 500px) {
+  .report #topic-buttons {
+    grid-template-columns: repeat(6, calc((100vw - 80px) / 6 * (1 - var(--p)) + 86px * var(--p)));
+    height: var(--tall-now);
+  }
+
+  .report #topic-buttons button:nth-child(n + 4) {
+    transform: none;
+  }
+}

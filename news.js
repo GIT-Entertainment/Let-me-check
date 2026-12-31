@@ -148,7 +148,27 @@ function addStories(title, stories) {
   const box = addBox(title);
   box.className = "box news";
   box.append(storyList(stories));
+  allHeadlines(box);
   return box;
+}
+
+// On a phone a box shows its first 5 headlines, so the news doesn't scroll inside a page that
+// scrolls too. This button shows the others. style.css hides the button on a computer.
+function allHeadlines(box) {
+  if (box.querySelectorAll(".headlines > li").length <= 5) return;
+  const button = make("button", "All headlines");
+  button.type = "button";
+  button.className = "all-headlines";
+  button.setAttribute("aria-expanded", "false");
+  button.addEventListener("click", function () {
+    const place = button.getBoundingClientRect().top;
+    const open = box.classList.toggle("expanded");
+    button.textContent = (open ? "Fewer" : "All") + " headlines";
+    button.setAttribute("aria-expanded", open);
+    // The page got shorter, so move it to keep the button where you pressed it.
+    if (!open) scrollBy({ top: button.getBoundingClientRect().top - place, behavior: "instant" });
+  });
+  box.after(button);
 }
 
 // Puts all the news on the page.
@@ -176,6 +196,7 @@ async function showNews() {
       const time = new Date(updated.time).toLocaleString("en-CA", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
       news.append(make("p", "Last checked " + endDot(time)));
     }
+    allHeadlines(news);
   } else {
     news.replaceChildren(make("p", failed ? "The headlines could not load. Refresh the page in a minute, or use the links below." :
       "No headlines from the last few weeks. The links below may have more."));

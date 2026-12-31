@@ -461,6 +461,48 @@ if (corner) {
 }
 
 
+// ---------- ONE ROW THAT STAYS, ON A PHONE ----------
+// On a phone only two slim things stay at the top while you scroll: the small top, and one row
+// under it: the name of the list you are in, with its Edit button. "part" is the list it belongs
+// to. An empty box keeps the row's place in the list, so nothing on the page jumps.
+const phoneSize = matchMedia("(max-width: 800px), (max-width: 1000px) and (max-height: 500px)");
+const rowHeight = 46; // the same as in style.css
+const partsWithRow = [];
+
+function keepRowAtTop(row, part) {
+  partsWithRow.push(part);
+  const place = make("div");
+  const look = function () {
+    const was = row.classList.contains("stays");
+    const left = part.getBoundingClientRect().bottom - smallTop; // how much of the list is still in sight
+    const stay = phoneSize.matches && (was ? place : row).getBoundingClientRect().top < smallTop - 1 && left > 0;
+    // At the end of a list, the next name pushes this one up and out, and takes its place.
+    row.style.transform = stay && left < rowHeight ? "translateY(" + (left - rowHeight) + "px)" : "";
+    if (stay === was) return;
+    if (stay) {
+      const now = getComputedStyle(row);
+      place.style.cssText = "flex: none; height: " + row.offsetHeight + "px; margin: " + now.marginTop + " 0 " + now.marginBottom;
+      row.before(place);
+    } else {
+      place.remove();
+    }
+    row.classList.toggle("stays", stay);
+  };
+  addEventListener("scroll", look, { passive: true });
+  addEventListener("resize", function () {
+    place.remove(); // the phone was turned, so measure again
+    row.style.transform = "";
+    row.classList.remove("stays");
+    look();
+  });
+  // Edit opens at the start of the list, so go there.
+  row.addEventListener("click", function (event) {
+    if (!event.target.closest("button") || !row.classList.contains("stays")) return;
+    scrollTo(0, scrollY + place.getBoundingClientRect().top - smallTop - 8);
+  });
+}
+
+
 // ---------- TYPING ON A PHONE ----------
 // A phone's keyboard covers half of the screen, and the phone then moves the page by itself,
 // again and again. This keeps the page still: one tap on a search box brings it right under
@@ -515,7 +557,9 @@ function typeCalmly(input, list) {
     input.focus({ preventScroll: true });
     if (input.closest(".top")) return; // the top is always in sight
     const space = input.closest("label") ? 34 : 18; // a box with a word above it needs more
-    const goal = window.scrollY + input.getBoundingClientRect().top - smallTop - space;
+    // In a list, the row that stays at the top needs room too.
+    const under = phoneSize.matches && partsWithRow.some(function (part) { return part.contains(input); }) ? rowHeight : 0;
+    const goal = window.scrollY + input.getBoundingClientRect().top - smallTop - under - space;
     window.scrollTo({ top: Math.max(0, goal), behavior: lessMotion.matches ? "auto" : "smooth" });
   });
 

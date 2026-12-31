@@ -441,6 +441,7 @@ find("category-buttons").append(...Object.keys(startingLists).map(function (name
   });
 }));
 addSlideBar(find("category-buttons"), find("categories"));
+keepRowAtTop(find("list-title"), find("list-head").parentElement);
 // The "New here?" panel on the ETFs page says what each category means.
 if (!isStocksPage) {
   for (const name in etfCategoryNotes) {
