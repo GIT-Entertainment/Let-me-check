@@ -495,6 +495,11 @@ function setGliding(yes) {
   if (cornerSizes[0]) pageTop.style.setProperty("--corner-width", cornerSizes[yes ? 0 : 1]);
   if (!yes && row && window.scrollY >= shrinkBy) {
     setPart(1);
+    // From here on the row slides sideways by itself. On an iPhone its buttons could stay invisible after
+    // a slow scroll, so the browser throws away its pictures of the row and draws it again.
+    row.style.display = "none";
+    row.getBoundingClientRect();
+    row.style.display = "";
     row.scrollLeft = rowSlide;
   }
 }
