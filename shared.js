@@ -1,5 +1,12 @@
 // Small helpers that more than one page uses.
 
+// The address bar shows letmecheck.ca and letmecheck.ca/news, without "index.html" or ".html",
+// which are only the names of the files. The page itself stays as it is.
+if (location.protocol === "https:" || location.hostname === "localhost") {
+  const short = location.pathname.replace(/^\/index\.html$/, "/").replace(/^\/(news|etfs|gics)\.html$/, "/$1");
+  if (short !== location.pathname) history.replaceState(history.state, "", short + location.search + location.hash);
+}
+
 // Finds a part of the page by its id.
 function find(id) {
   return document.getElementById(id);
