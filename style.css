@@ -4497,8 +4497,8 @@ html:has(.no-top) {
   }
 }
 
-/* The top row of the news: the heading, how the markets moved (todays-market.js), and the
-   messages about the market and the news. It stays in sight while the news scrolls. */
+/* The top row of the news: the heading, and how the markets moved (todays-market.js).
+   It stays in sight while the news scrolls. */
 #market-news[hidden] {
   display: none;
 }
@@ -4518,12 +4518,6 @@ html:has(.no-top) {
 
 .head-words h2 {
   overflow-wrap: anywhere;
-}
-
-.market-side {
-  flex: none;
-  min-width: 215px; /* so the numbers don't move when the minutes change */
-  text-align: right;
 }
 
 .market-credit a {
@@ -4562,13 +4556,7 @@ html:has(.no-top) {
 }
 
 #market-moves .tradingview-widget-copyright {
-  display: none; /* the one beside the numbers is enough */
-}
-
-@media (max-width: 1250px) {
-  .market-side {
-    max-width: 230px;
-  }
+  display: none; /* the one under the heading is enough */
 }
 
 /* Tablets and phones: the numbers have their own row. */
@@ -4578,11 +4566,12 @@ html:has(.no-top) {
   }
 
   .head-words {
-    flex: 1;
-    max-width: none;
-  }
-
-  .market-side {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 14px;
     max-width: none;
   }
 
@@ -4597,15 +4586,6 @@ html:has(.no-top) {
     padding-bottom: 8px;
   }
 
-  .head-words {
-    display: flex;
-    flex-wrap: wrap;
-    flex-basis: 100%;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0 14px;
-  }
-
   /* Shown a little smaller, so both markets fit beside each other */
   #market-moves iframe {
     width: 125% !important;
@@ -4613,15 +4593,9 @@ html:has(.no-top) {
     transform: scale(0.8);
     transform-origin: 0 0;
   }
-
-  .market-side {
-    flex: 1;
-    order: 2;
-    text-align: left;
-  }
 }
 
-/* A phone held sideways: one row, without the message about the market */
+/* A phone held sideways: everything in one row */
 @media (max-width: 1000px) and (max-height: 560px) {
   .news-page .news-head {
     flex-wrap: nowrap;
@@ -4629,6 +4603,7 @@ html:has(.no-top) {
   }
 
   .head-words {
+    display: block;
     flex: none;
     max-width: 200px;
   }
@@ -4637,22 +4612,32 @@ html:has(.no-top) {
     flex-basis: 0;
     order: 0;
   }
-
-  .market-side {
-    flex: none;
-    order: 0;
-    width: 120px;
-    min-width: 0;
-    text-align: right;
-  }
-
-  #market-line {
-    display: none;
-  }
 }
 
-/* The two messages are close together, also on a phone. */
-.market-side #market-line,
-.market-side #news-updated {
+/* The line between the search and the news. It is on the sky, so it has a dark shadow. */
+.news-notes {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  margin-top: -14px;
+  padding: 5px 25px 6px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  text-shadow: 0 0 2px rgba(5, 16, 36, 0.8), 0 1px 4px rgba(5, 16, 36, 0.75), 0 0 12px rgba(5, 16, 36, 0.65), 0 0 26px rgba(5, 16, 36, 0.55);
+}
+
+.news-notes #market-line,
+.news-notes #news-updated {
   margin: 0;
+}
+
+@media (max-width: 800px), (max-width: 1000px) and (max-height: 500px) {
+  .news-notes {
+    margin-top: -10px;
+    padding: 5px 15px 6px;
+  }
 }

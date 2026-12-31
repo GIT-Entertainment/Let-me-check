@@ -29,17 +29,17 @@
   <!-- The picture on an iPhone's home screen, when someone saves the website there -->
   <link rel="apple-touch-icon" href="phone-icon.png">
   <!-- style.css controls how all pages look. -->
-  <link rel="stylesheet" href="style.css?v=e75c6fe1">
-  <script src="lists.js?v=e75c6fe1" defer></script>
-  <script src="shared.js?v=e75c6fe1" defer></script>
-  <script src="sky.js?v=e75c6fe1" defer></script>
-  <script src="cities.js?v=e75c6fe1" defer></script>
-  <script src="weather.js?v=e75c6fe1" defer></script>
+  <link rel="stylesheet" href="style.css?v=ca028ae3">
+  <script src="lists.js?v=ca028ae3" defer></script>
+  <script src="shared.js?v=ca028ae3" defer></script>
+  <script src="sky.js?v=ca028ae3" defer></script>
+  <script src="cities.js?v=ca028ae3" defer></script>
+  <script src="weather.js?v=ca028ae3" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="market-hours.js?v=e75c6fe1" defer></script>
-  <script src="summary.js?v=e75c6fe1" defer></script>
-  <script src="todays-market.js?v=e75c6fe1" defer></script>
-  <script src="latest-news.js?v=e75c6fe1" defer blocking="render"></script>
+  <script src="market-hours.js?v=ca028ae3" defer></script>
+  <script src="summary.js?v=ca028ae3" defer></script>
+  <script src="todays-market.js?v=ca028ae3" defer></script>
+  <script src="latest-news.js?v=ca028ae3" defer blocking="render"></script>
 </head>
 
 <body class="news-page">
@@ -106,9 +106,15 @@
   </form>
   </div>
 
+  <!-- One line between the two boxes: if the markets are open, and how new the news is -->
+  <div class="news-notes">
+    <p id="market-line"></p>
+    <p id="news-updated" role="status"></p>
+  </div>
+
   <main>
     <section class="news-box">
-      <!-- One row that stays in sight: the heading, how the markets moved, and how new everything is.
+      <!-- One row that stays in sight: the heading, and how the markets moved.
            todays-market.js fills in the numbers. -->
       <div class="news-head">
         <div class="head-words">
@@ -116,10 +122,6 @@
           <p class="hint market-credit"><a href="https://www.tradingview.com/" target="_blank" rel="noopener nofollow">Data by TradingView</a></p>
         </div>
         <div id="market-moves" role="group" aria-label="How the Canadian and US markets moved"></div>
-        <div class="market-side">
-          <p class="hint" id="market-line"></p>
-          <p class="hint" id="news-updated" role="status"></p>
-        </div>
       </div>
 
       <!-- The part that scrolls. latest-news.js fills it in. -->
