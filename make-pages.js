@@ -230,6 +230,10 @@ const save = function (file, text) {
   console.log("made " + file);
 };
 
+// The Stocks page has two addresses: letmecheck.ca and letmecheck.ca/stocks. So stocks.html is a copy
+// of index.html. Search engines know that it is the same page, from the line with "canonical".
+save("stocks.html", read("index.html"));
+
 // The two pages about a whole market (market.js)
 const markets = vm.runInNewContext(read("market.js").match(/^const markets = [^]*?^};$/m)[0] + ";markets");
 for (const id in markets) {

@@ -1,9 +1,10 @@
 // Small helpers that more than one page uses.
 
-// The address bar shows letmecheck.ca and letmecheck.ca/news, without "index.html" or ".html",
-// which are only the names of the files. The page itself stays as it is.
+// The address bar shows letmecheck.ca/stocks and letmecheck.ca/news, without "index.html" or ".html",
+// which are only the names of the files. The page itself stays as it is. stocks.html is a copy of
+// index.html (make-pages.js), so change only index.html.
 if (location.protocol === "https:" || location.hostname === "localhost") {
-  const short = location.pathname.replace(/^\/index\.html$/, "/").replace(/^\/(news|etfs|gics)\.html$/, "/$1");
+  const short = location.pathname.replace(/^\/index\.html$/, "/stocks").replace(/^\/(news|stocks|etfs|gics)\.html$/, "/$1");
   if (short !== location.pathname) history.replaceState(history.state, "", short + location.search + location.hash);
 }
 
@@ -626,7 +627,7 @@ document.addEventListener("DOMContentLoaded", function () {
 // When you come back with Back, you see the same place again. Many browsers do this by
 // themselves, but not always, and never for the lists.
 if (document.querySelector(".tools")) {
-  const placeName = "place " + (location.pathname === "/" ? "/index.html" : location.pathname);
+  const placeName = "place " + (location.pathname === "/" ? "/stocks" : location.pathname);
 
   window.addEventListener("pagehide", function () {
     const lists = [...document.querySelectorAll(".cards")].map(function (list) { return list.scrollTop; });
