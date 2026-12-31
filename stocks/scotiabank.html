@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- Notes like this one are for you. Visitors never see them on the page. -->
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <!-- make-pages.js made this page from info.html. Don't edit it here. -->
+  <!-- A safety rule: the browser only runs code from this site and TradingView, and
+       only talks to the services listed here. Using a new service? Add it here first. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js https://s3.tradingview.com/external-embedding/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://en.wikipedia.org https://www.bankofcanada.ca https://api.open-meteo.com https://geocoding-api.open-meteo.com https://raw.githubusercontent.com https://letmecheck-counter.letmecheck.workers.dev https://cloudflareinsights.com; frame-src https://www.tradingview-widget.com https://s.tradingview.com https://www.tradingview.com; base-uri 'self'; form-action 'self'">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- This website is already dark. These two lines ask phones and dark mode tools to leave its colors alone. -->
+  <meta name="color-scheme" content="dark">
+  <meta name="darkreader-lock">
+  <title>Bank of Nova Scotia (BNS) stock: lawsuits, dividends and news | Let Me Check</title>
+  <link rel="canonical" href="https://letmecheck.ca/stocks/scotiabank">
+  <!-- The line search engines show under the page's name -->
+  <meta name="description" content="See Bank of Nova Scotia's price, dividend history, earnings and lawsuits in plain words, before you invest.">
+  <!-- The name, line and picture that show when someone shares a link to this page -->
+  <meta property="og:title" content="Bank of Nova Scotia (BNS) stock: lawsuits, dividends and news">
+  <meta property="og:description" content="See Bank of Nova Scotia's price, dividend history, earnings and lawsuits in plain words, before you invest.">
+  <meta property="og:url" content="https://letmecheck.ca/stocks/scotiabank">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Let Me Check">
+  <meta property="og:image" content="https://letmecheck.ca/share-picture.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo.svg">
+  <!-- The picture on an iPhone's home screen, when someone saves the website there -->
+  <link rel="apple-touch-icon" href="phone-icon.png">
+  <!-- Gets the connection to TradingView ready early, so prices show up sooner. -->
+  <link rel="preconnect" href="https://www.tradingview-widget.com">
+  <link rel="preconnect" href="https://s3.tradingview.com">
+  <!-- style.css controls how all the pages look. -->
+  <link rel="stylesheet" href="style.css?v=e7e93118">
+  <script src="lists.js?v=e7e93118" defer></script>
+  <script src="shared.js?v=e7e93118" defer></script>
+  <script src="search.js?v=e7e93118" defer></script>
+  <script src="my-lists.js?v=e7e93118" defer></script>
+  <script src="sky.js?v=e7e93118" defer></script>
+  <script src="cities.js?v=e7e93118" defer></script>
+  <script src="weather.js?v=e7e93118" defer></script>
+  <script src="news-rules.js?v=e7e93118" defer></script>
+  <script src="summary.js?v=e7e93118" defer></script>
+  <script src="news.js?v=e7e93118" defer></script>
+  <script src="money.js?v=e7e93118" defer></script>
+  <script src="fund-numbers.js?v=e7e93118" defer></script>
+  <script src="fund.js?v=e7e93118" defer></script>
+  <script src="ratios.js?v=e7e93118" defer></script>
+  <script src="trader.js?v=e7e93118" defer></script>
+  <script src="logos.js?v=e7e93118" defer></script>
+  <!-- The two longest lists only load when someone opens Dividends or Lawsuits. A template does
+       nothing by itself: loadLater in info.js takes the address from it. -->
+  <template id="later">
+    <script src="dividends.js?v=e7e93118"></script>
+    <script src="lawsuits.js?v=e7e93118"></script>
+  </template>
+  <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
+  <script src="info.js?v=e7e93118" defer blocking="render"></script>
+</head>
+
+<body class="details" data-type="stock" data-id="TSX:BNS">
+
+  <!-- The top of every page. sky.js draws the sky behind it. -->
+  <div class="top">
+    <div class="top-row">
+
+      <!-- The name of your website. Clicking it opens the first page. -->
+      <a class="site-name" href="index.html">
+        <!-- The logo: a check mark that turns into a rising arrow -->
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 26l12 13L40 9M26 8h15v15"/></svg>
+        <span>
+          Let Me <b>Check</b>
+          <small>Pre-investment reports</small>
+        </span>
+      </a>
+
+      <!-- The two small buttons in the corner. Each one opens a panel under it. -->
+      <div class="corner">
+        <!-- On a phone only the question mark shows. shared.js closes the panel. -->
+        <details class="intro">
+          <summary><span class="words">New here</span>?</summary>
+          <div class="corner-menu glass">
+            <h2>What is this page?</h2>
+            <p>This page brings together what is worth knowing about one company, fund or bank before you invest.</p>
+            <ul>
+              <li><strong>Lawsuits:</strong> court cases and investigations, and where they stand.</li>
+              <li><strong>Investments:</strong> where the company puts its money.</li>
+              <li><strong>Investors:</strong> who owns part of the company.</li>
+              <li><strong>CEO:</strong> who makes the decisions, with news about them.</li>
+              <li><strong>Earnings:</strong> how much money it makes, and when it reports next.</li>
+              <li id="dividends-help"><strong>Dividends:</strong> what it pays to people who own it.</li>
+            </ul>
+            <p>Click a button to open it, and click it again to close it.</p>
+            <p>Press the plus to add this one to your own list. A green check means it is there.</p>
+            <p id="chart-help">In the chart, <strong>Candles</strong> show the first, last, highest and lowest price of a short time, a day, a week or a month: green when the price went up, red when it went down. Point at one to see its numbers: O is the first price, H the highest, L the lowest and C the last. <strong>%</strong> shows the change since the start of the chart. <strong>Shares traded</strong> adds bars for how many shares were bought and sold.</p>
+            <p>A small orange D beside a price means it is delayed, usually by about 15 minutes.</p>
+          </div>
+        </details>
+
+        <!-- The weather. weather.js fills it in. -->
+        <section id="weather" aria-label="Weather"></section>
+      </div>
+    </div>
+
+    <!-- The menu. Each link opens another page of your website. -->
+    <nav>
+      <a href="news.html">News</a>
+      <a id="menu-stock" href="index.html">Stocks</a>
+      <a id="menu-etf" href="etfs.html">ETFs</a>
+      <a id="menu-gic" href="gics.html">GICs</a>
+    </nav>
+
+    <!-- Back and the name on the left, the six buttons in the middle, and at the right end
+         the plus that adds this one to your list. It is part of the top, so it stays in
+         view while the rest of the page scrolls. -->
+    <header class="report" id="report">
+      <div class="report-start">
+      <!-- Goes back to the page you came from. info.js says where that is. -->
+      <a class="plus back" id="back" href="index.html" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></a>
+      <!-- info.js puts the logo here, if there is one in the logos folder. -->
+      <div id="logo" hidden></div>
+      <div class="report-name">
+        <div class="name-lines">
+          <h1 id="name">Bank of Nova Scotia</h1>
+          <p id="company">BNS · Toronto</p>
+          <p id="currency-note"></p>
+        </div>
+        <!-- Shows after you scroll down, in place of the three lines above -->
+        <p id="slim-line" aria-hidden="true"><span id="slim-name"></span><span id="short-line"></span></p>
+      </div>
+      </div>
+      <div class="buttons center" id="topic-buttons"></div>
+      <div id="add-button"></div>
+    </header>
+  </div>
+
+  <!-- Everything below sits on a dark glass panel, so it is easy to read. -->
+  <div class="page glass under-report">
+
+  <!-- This one page is used for every stock, ETF and GIC.
+       info.js reads the end of the web address to know which one to show. -->
+  <main>
+
+    <!-- What a button shows. It stays hidden until you click one. -->
+    <section class="topic" id="topic" hidden></section>
+
+    <!-- The checked facts. The same text shows when someone opens these parts with the buttons. -->
+    <div id="written" hidden>
+      <h2>Bank of Nova Scotia lawsuits and investigations</h2>
+      <section data-topic="Lawsuits"><h3>From the company's official report</h3><p>Report from Dec 2, 2026, for the period that ended on Oct 31, 2026. Claims in a lawsuit are not proven facts.</p><p>Scotiabank's report names one case. It says it does not expect legal matters to seriously affect its finances.</p><ul><li><strong>Tax in Peru: </strong><strong class="status">In arbitration.</strong> Peru asked for $176 million in tax and interest on transactions from before Scotiabank bought its unit there. Scotiabank lost the case about the tax itself in May 2024 and paid $34 million. Since October 2022 it has been in arbitration against Peru over the late interest, and it has set aside $142 million for it.</li></ul><p>Companies can leave out smaller cases, and a report gives the company's own side.</p><p><a href="https://www.sec.gov/Archives/edgar/data/9631/000119312526484375/d168818dex993.htm" target="_blank" rel="noopener">Read the official report (look for “Legal Proceedings” or “Contingencies”)</a></p></section>
+      <h2>Dividends of Bank of Nova Scotia</h2>
+      <section data-topic="Dividends"><h3>Dividends: <span class="yes">YES</span></h3><div class="box history" role="region" aria-label="Past payments"><table><tr><th>Date paid</th><th>Per share</th></tr><tr><td>Jan 27, 2027 (coming up)</td><td>$1.14 CAD</td></tr><tr><td>Oct 28, 2026</td><td>$1.14 CAD</td></tr><tr><td>Jul 29, 2026</td><td>$1.14 CAD</td></tr><tr><td>Apr 28, 2026</td><td>$1.10 CAD</td></tr><tr><td>Jan 28, 2026</td><td>$1.10 CAD</td></tr></table></div><p class="hint">From the announcements of <a href="https://www.scotiabank.com/ca/en/about/investors-shareholders/equity-investors/common-share-data.html" target="_blank" rel="noopener">Scotiabank</a>. Checked Dec 26, 2026.</p></section>
+    </div>
+
+    <!-- The background, in plain words. info.js fills it in. -->
+    <section class="background" id="background" hidden></section>
+
+    <!-- info.js adds the boxes that fit: a chart for a stock, sums for a GIC. -->
+    <div class="columns" id="boxes"></div>
+
+  </main>
+
+  <footer>
+    <p>This site is for information only. It is not financial advice.</p>
+    <p>This page loads information from TradingView, Wikipedia and GitHub, which can see which companies are viewed.</p>
+    <p>We count which stocks and ETFs are added, without knowing who added them.</p>
+    <p>We count visits with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare</a>, without cookies: which pages are opened, from which country and on what kind of device. We can't see who you are. Your browser remembers when you were last here and that your device was counted, so neither is counted twice.</p>
+    <p>Prices can be delayed. Prices, charts and some stories come from
+      <a href="https://www.tradingview.com/">TradingView</a>. Headlines are found by
+      <a href="https://www.gdeltproject.org/">the GDELT Project</a> and belong to the news site named under each one.
+      Interest rate announcements come from the <a href="https://www.bankofcanada.ca/">Bank of Canada</a>. Company facts come from
+      <a href="https://en.wikipedia.org/">Wikipedia</a>, shared under
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and can be incomplete or out of date.
+      Lawsuit summaries marked official come from the companies' own reports, most of them filed with the <a href="https://www.sec.gov/">SEC</a>, the US regulator.</p>
+    <p>The background follows the weather in the place you choose. That place is saved only in your browser and sent to
+      <a href="https://open-meteo.com/">Open-Meteo</a>, which provides the weather. City names come from <a href="https://www.geonames.org/">GeoNames</a>.</p>
+    <p>© 2026 Let Me Check. All rights reserved.</p>
+  </footer>
+
+  </div>
+
+  <!-- Says where something was added. my-lists.js fills it in. -->
+  <div id="popup" role="status"></div>
+
+</body>
+</html>
