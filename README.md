@@ -7,7 +7,7 @@ Visit it at https://letmecheck.ca
 - `index.html`, `etfs.html`, `gics.html`: the three pages with lists
 - `info.html`: the page for one stock, ETF or GIC
 - `stocks/`: companies with their own page, which search engines can find by name. `make-pages.js` makes them from `info.html` and the checked facts, for everything under `ownPages` in `lists.js`. Never edit them by hand. GitHub makes them again after every change and once a day
-- `next-pages.json`: who gets their own page next, one a day. The order is how much people in Canada searched for them on Google in 2026 (Google Trends)
+- `next-pages.json`: who gets their own page next, five a day. The order is how much people in Canada searched for them on Google in 2026 (Google Trends)
 - `sitemap.xml` and `robots.txt`: the list of pages for search engines. `make-pages.js` writes the first one
 - `news.html` and `latest-news.js`: the News page, with its search
 - `404.html`: the page people see when an address does not exist

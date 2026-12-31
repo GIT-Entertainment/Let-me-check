@@ -1,9 +1,4 @@
 [
-  ["TSX:XEQT","etfs/xeqt"],
-  ["NASDAQ:AMD","stocks/amd"],
-  ["NASDAQ:SPCX","stocks/spacex"],
-  ["NASDAQ:GOOGL","stocks/google"],
-  ["TSX:TD","stocks/td-bank"],
   ["TSX:VFV","etfs/vfv"],
   ["NASDAQ:QQQ","etfs/qqq"],
   ["NASDAQ:AMZN","stocks/amazon"],

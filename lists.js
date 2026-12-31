@@ -729,4 +729,9 @@ const usDollarBanks = ["BMO", "CIBC", "National Bank", "RBC", "Scotiabank", "Tan
 const ownPages = {
   "NASDAQ:NVDA": "stocks/nvidia",
   "NASDAQ:TSLA": "stocks/tesla",
+  "TSX:XEQT": "etfs/xeqt",
+  "NASDAQ:AMD": "stocks/amd",
+  "NASDAQ:SPCX": "stocks/spacex",
+  "NASDAQ:GOOGL": "stocks/google",
+  "TSX:TD": "stocks/td-bank",
 };
