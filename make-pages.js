@@ -3,8 +3,8 @@
 // GitHub also runs it after every change and once a day (.github/workflows/pages.yml), so the
 // pages always follow info.html, lawsuits.js, dividends.js, fund-numbers.js and lists.js.
 //
-// "node make-pages.js --next" first gives one more its own page: the next one in next-pages.json, which
-// has the names people in Canada search for most at the top. GitHub does that once a day.
+// "node make-pages.js --next" first gives five more their own page (newPagesADay below): the next ones in
+// next-pages.json, which has the names people in Canada search for most at the top. GitHub does that once a day.
 //
 // A page is a copy of info.html with its own name, title and description, and with the checked
 // facts already written in it. Everything that is live, such as the price and the news, still
@@ -187,7 +187,8 @@ function newCode() {
   }
 }
 
-if (process.argv.includes("--next")) addNext();
+const newPagesADay = 5;
+if (process.argv.includes("--next")) for (let count = 0; count < newPagesADay; count++) addNext();
 
 
 // ---------- 4. ALL PAGES ----------
