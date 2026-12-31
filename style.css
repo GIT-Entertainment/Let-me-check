@@ -4620,8 +4620,8 @@ html:has(.no-top) {
   flex: none;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0 24px;
+  justify-content: center; /* both messages in the middle */
+  gap: 0 28px;
   margin-top: -14px;
   padding: 5px 25px 6px;
   font-size: 14px;
