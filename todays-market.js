@@ -22,27 +22,26 @@ function boxOf(market) {
   flag.src = market.flag;
   flag.alt = "";
   label.append(flag, make("b", market.name), make("span", market.index));
+  const period = make("span", "1 day"); // how much time the graph shows, like on the cards
+  period.className = "market-period";
   const link = make("a");
   link.href = market.page;
   link.title = "Open the page about the " + market.about;
-  link.setAttribute("aria-label", market.about + ", graph and news");
-  box.append(label, link);
+  link.setAttribute("aria-label", market.about + ", graph of 1 day, and news");
+  box.append(label, period, link);
   return box;
 }
 find("market-moves").replaceChildren(boxOf(canada), boxOf(unitedStates));
 
-// While you read the news, the names and numbers stay under the small top, and the graphs slide
-// away behind the news. --cut says how much of the bottom is gone. It follows the scroll.
-function cutGraphs() {
+// While you read the news, the numbers and the graphs stay under the small top. Then the row gets a
+// solid colour, so the news doesn't shine through.
+function markStaying() {
   const head = document.querySelector(".news-head");
-  const stopsAt = parseFloat(getComputedStyle(head).top);
-  const past = stopsAt - head.nextElementSibling.getBoundingClientRect().top + head.offsetHeight; // scrolled since it stopped
-  const numbersEnd = find("market-moves").offsetTop + (matchMedia("(max-width: 700px)").matches ? 57 : 64);
+  const past = parseFloat(getComputedStyle(head).top) - head.nextElementSibling.getBoundingClientRect().top + head.offsetHeight; // scrolled since it stopped
   document.body.classList.toggle("numbers-stay", past > 0);
-  head.style.setProperty("--cut", Math.max(0, Math.min(past, head.offsetHeight - numbersEnd)) + "px");
 }
-addEventListener("scroll", cutGraphs, { passive: true });
-addEventListener("resize", cutGraphs);
+addEventListener("scroll", markStaying, { passive: true });
+addEventListener("resize", markStaying);
 
 
 // ---------- 2. THE HEADLINES ----------
