@@ -4764,6 +4764,19 @@ html:has(.no-top) {
   height: 440px;
 }
 
+[data-type="market"] #topic-buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+}
+
+[data-type="market"] #topic-buttons img {
+  width: 26px;
+  border-radius: 3px;
+}
+
 @media (max-width: 800px) {
   [data-type="market"] #topic-buttons {
     grid-template-columns: 1fr 1fr;

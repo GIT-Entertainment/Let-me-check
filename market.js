@@ -7,7 +7,7 @@
 // page of the United States shows SPY, a large fund that follows it.
 const markets = {
   "TSX:TSX": {
-    page: "markets/canada", button: "Canada", name: "Canadian stock market",
+    page: "markets/canada", button: "Canada", flag: "flag-cad.svg", name: "Canadian stock market",
     line: "S&P/TSX Composite index · Toronto",
     note: "The number below is the index itself. It is counted in points, not in dollars.",
     index: "S&P/TSX Composite", fund: "TSX:XIC", list: "TSX", news: "canada",
@@ -18,7 +18,7 @@ const markets = {
     description: "See how the Canadian stock market moved today: the S&P/TSX graph, the biggest companies in it and the latest news, in plain words.",
   },
   "AMEX:SPY": {
-    page: "markets/united-states", button: "United States", name: "US stock market",
+    page: "markets/united-states", button: "United States", flag: "flag-usd.svg", name: "US stock market",
     line: "S&P 500, shown through the fund SPY · United States",
     note: "The price below is of SPY in USD, a large fund that follows the S&P 500. It is not the index itself.",
     index: "S&P 500", fund: "AMEX:SPY", list: "US", news: "",
@@ -42,6 +42,10 @@ function showMarket() {
   find("topic-buttons").replaceChildren(...Object.keys(markets).map(function (one) {
     const button = make("button", markets[one].button);
     button.type = "button";
+    const flag = make("img");
+    flag.src = markets[one].flag;
+    flag.alt = ""; // the word beside it already says which country
+    button.prepend(flag);
     button.setAttribute("aria-pressed", one === id);
     button.addEventListener("click", function () {
       if (one !== id) location.replace(markets[one].page); // so Back still goes to where you came from
