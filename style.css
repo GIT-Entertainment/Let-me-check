@@ -4572,6 +4572,20 @@ html:has(.no-top) {
   border-radius: 2px;
 }
 
+/* How much time the graph shows, level with the price. It looks like the one on the cards. */
+.market-period {
+  position: absolute;
+  top: 37px;
+  right: 12px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--accent);
+  background-color: #10182b;
+}
+
 #market-moves a {
   position: absolute;
   z-index: 1;
@@ -4601,6 +4615,41 @@ html:has(.no-top) {
   }
 
   .market-name b {
+    display: none;
+  }
+
+  /* No room beside the numbers, so it stands between the flag and TradingView's logo. */
+  .market-name {
+    right: 63px;
+  }
+
+  .market-name img {
+    width: 15px;
+  }
+
+  .market-period {
+    top: 11px;
+    right: 28px;
+    padding: 0 2px;
+    font-size: 11px;
+  }
+}
+
+/* Here the change is on a line of its own, so there is room beside the price. */
+@media (max-width: 328px) {
+  .market-name {
+    right: 34px;
+  }
+
+  .market-period {
+    top: 34px;
+    right: 6px;
+  }
+}
+
+/* Too narrow for the flag. The names TSX and SPY stay. */
+@media (min-width: 329px) and (max-width: 369px) {
+  .market-name {
     display: none;
   }
 }
@@ -4782,7 +4831,7 @@ html:has(.no-top) {
 /* TWO SLIM ROWS AT THE TOP, ON EVERY PAGE AND EVERY DEVICE.
    While you scroll, only two slim things stay: the small top, and one row under it that fits the
    page. Everything else scrolls away with the page, and nothing scrolls inside a box of its own.
-   - News: how the markets moved.
+   - News: how the markets moved, with their graphs.
    - Stocks, ETFs and GICs: the name of the list with its Edit button. shared.js adds "stays".
    - A company, fund, bank or market: Back, the name and the buttons. They follow --p.
    A new page follows this rule too. --small-top is how tall the small top is (shared.js). */
@@ -4820,25 +4869,21 @@ html:has(.no-top) {
 .news-page.numbers-stay .news-head {
   background-color: #14243e; /* solid, so the news doesn't shine through */
   box-shadow: 0 0 0 100vmax #14243e; /* and from one side of the window to the other */
-  clip-path: inset(0 -100vmax var(--cut, 0px)); /* the graphs slide away (todays-market.js) */
+  clip-path: inset(0 -100vmax);
 }
 
 .numbers-stay .news-head::after {
   content: "";
   position: absolute;
   right: -21px; /* to the sides of the window */
-  bottom: var(--cut, 0px);
+  bottom: 0;
   left: -21px;
   height: 1px;
   background-color: var(--line);
 }
 
-.head-words {
-  transform: translateY(calc(var(--cut, 0px) / -2)); /* stays level with the numbers */
-}
-
 #show-newer {
-  top: 150px;
+  top: 184px; /* under the markets */
 }
 
 /* On a tablet or phone the heading has its own line. It goes behind the top, and the numbers stay. */
@@ -4874,7 +4919,14 @@ html:has(.no-top) {
   }
 
   #show-newer {
-    top: 145px;
+    top: 172px;
+  }
+}
+
+/* The heading has two lines here. */
+@media (max-width: 334px) {
+  .news-page .news-box > .news-head {
+    top: calc(var(--small-top, 53px) - 48px);
   }
 }
 
