@@ -61,14 +61,22 @@ const code = [
   "const isFund = type === 'etf'; const listed = null;",
 ].join("\n");
 
+// The name of one that is not on the starting lists, from the lists of the search box
+function searchName(type, id) {
+  const found = JSON.parse(read(type === "etf" ? "funds.json" : "companies.json")).find(function (one) {
+    return one[1] === id || (type === "stock" && one[2] && "TSX:" + one[2] === id);
+  });
+  return found ? found[0] : "";
+}
+
 // Runs those functions for one stock, ETF or bank.
 function factsOf(type, id) {
   const make = function (tag, text) { return new Part(tag, text); };
-  const room = vm.createContext({ type: type, id: id, make: make, sizeButton: function () { return ""; }, console: console });
+  const room = vm.createContext({ type: type, id: id, make: make, searchName: searchName(type, id), sizeButton: function () { return ""; }, console: console });
   return vm.runInContext(code + `
     ;({ lawsuits: lawsuitParts, dividends: () => historyParts(id), fund: () => fundTables(id),
       hasLawsuits: Object.hasOwn(officialLawsuits, id), hasDividends: Object.hasOwn(dividendHistory, id),
-      hasFund: Boolean(trustedNumbers(id)), name: fundNames[id] || companyName(id), note: shortNotes[id] || "",
+      hasFund: Boolean(trustedNumbers(id)), name: fundNames[id] || companyName(id) || searchName, note: shortNotes[id] || "",
       niceName, niceDate, isFresh, gic: bankGics.find((one) => one.bank === id) })`, room);
 }
 
@@ -106,7 +114,7 @@ function makePage(id, place, isNew) {
       rate.toFixed(2) + "% a year, in " + currency + ". Checked on the bank's page on " + facts.niceDate(new Date(checked + "T12:00")) + ". A bank can change its rate at any time." :
       "We could not confirm the rate at our last check. Please see it on the bank's own page."), new Part("p", note)];
   } else {
-    if (!name) throw new Error(id + " has no name in lists.js");
+    if (!name) throw new Error(id + " has no name in lists.js, companies.json or funds.json");
     if (!facts.hasDividends) throw new Error(id + " has no checked dividends");
     line = facts.niceName(id) + (facts.note ? " · " + facts.note : "");
     const dividends = [new Part("h2", (type === "etf" ? "Dividends and distributions of " : "Dividends of ") + name), section("Dividends", facts.dividends())];
@@ -161,12 +169,14 @@ function addNext() {
     try {
       makePage(id, address, true);
       return true;
-    } catch (error) {
-      console.log("::warning::" + address + " has to wait: " + error.message);
-      return false;
+    } catch {
+      return false; // its facts are not checked yet
     }
   });
-  if (place < 0) return console.log(line.length ? "None of them is ready" : "All of them have a page");
+  if (place < 0) {
+    console.log(line.length + " are waiting for checked facts");
+    return false;
+  }
   const [[id, address]] = line.splice(place, 1);
   const lists = read("lists.js");
   const all = lists.match(/^const ownPages = \{\n[^]*?(?=^\};$)/m)[0];
@@ -174,6 +184,7 @@ function addNext() {
   fs.writeFileSync("next-pages.json", "[\n" + line.map(function (one) { return "  " + JSON.stringify(one); }).join(",\n") + "\n]\n");
   console.log("new: " + address);
   newCode();
+  return true;
 }
 
 // Changes the code after "?v=" in every page, because lists.js changed. So visitors get the new one.
@@ -188,7 +199,7 @@ function newCode() {
 }
 
 const newPagesADay = 20;
-if (process.argv.includes("--next")) for (let count = 0; count < newPagesADay; count++) addNext();
+if (process.argv.includes("--next")) for (let count = 0; count < newPagesADay && addNext(); count++);
 
 
 // ---------- 4. ALL PAGES ----------
