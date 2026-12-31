@@ -284,6 +284,16 @@ async function lookUp() {
 }
 
 const listedPromise = lookUp();
+
+// One without its own page gets an address such as letmecheck.ca/go/nyse-nio in the browser. Behind it is
+// a small page with the name in it (make-pages.js), so a link you share shows the company or fund.
+function showShareAddress() {
+  if (onOwnPage || Object.hasOwn(ownPages, id) || (!listed && !isBank && !Object.hasOwn(shortNotes, id))) return;
+  let real = id; // the version in our lists: "US:B" has no page, "NYSE:B" does
+  if (listed && listed.toronto !== id) real = listed.us;
+  const place = "/go/" + ((isBank ? "gic-" : "") + real).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  if (location.protocol === "https:" || location.hostname === "localhost") history.replaceState(history.state, "", place);
+}
 const companyPromise = listedPromise.then(getCompany).catch(function () {
   return "problem";
 });
@@ -939,6 +949,7 @@ function setBackButton() {
   find("back").addEventListener("click", function (event) {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return; // opens in a new tab
     if (onOwnPage && document.referrer.includes("/info.html")) return; // came through an old link
+    if (document.referrer.includes("/go/")) return; // came through a link that someone shared
     if (history.length < 2 || !document.referrer.startsWith(location.origin + "/")) return;
     event.preventDefault();
     history.back();
@@ -980,9 +991,11 @@ if (type === "market") {
     listedPromise.then(function () {
       showStockOrFund();
       if (!onOwnPage) document.title = find("name").textContent + " | Let Me Check";
+      showShareAddress();
     });
   }
   if (gic && !onOwnPage) document.title = find("name").textContent + " | Let Me Check";
+  if (gic) showShareAddress();
 
   // The chart loads out of sight until the background text above it is there, or for 3
   // seconds at most. Text that arrives even later goes under the chart. So the chart never

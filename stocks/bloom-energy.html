@@ -8,6 +8,8 @@
   <!-- A safety rule: the browser only runs code from this site and TradingView, and
        only talks to the services listed here. Using a new service? Add it here first. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js https://s3.tradingview.com/external-embedding/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://en.wikipedia.org https://www.bankofcanada.ca https://api.open-meteo.com https://geocoding-api.open-meteo.com https://raw.githubusercontent.com https://letmecheck-counter.letmecheck.workers.dev https://cloudflareinsights.com; frame-src https://www.tradingview-widget.com https://s.tradingview.com https://www.tradingview.com; base-uri 'self'; form-action 'self'">
+  <!-- Every link and file here starts from the start of the website, also when the address is
+       letmecheck.ca/go/nyse-nio (see showShareAddress in info.js). -->
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- This website is already dark. These two lines ask phones and dark mode tools to leave its colors alone. -->
@@ -34,31 +36,31 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all the pages look. -->
-  <link rel="stylesheet" href="style.css?v=d455e10f">
-  <script src="lists.js?v=d455e10f" defer></script>
-  <script src="shared.js?v=d455e10f" defer></script>
-  <script src="search.js?v=d455e10f" defer></script>
-  <script src="my-lists.js?v=d455e10f" defer></script>
-  <script src="sky.js?v=d455e10f" defer></script>
-  <script src="cities.js?v=d455e10f" defer></script>
-  <script src="weather.js?v=d455e10f" defer></script>
-  <script src="news-rules.js?v=d455e10f" defer></script>
-  <script src="summary.js?v=d455e10f" defer></script>
-  <script src="news.js?v=d455e10f" defer></script>
-  <script src="money.js?v=d455e10f" defer></script>
-  <script src="fund-numbers.js?v=d455e10f" defer></script>
-  <script src="fund.js?v=d455e10f" defer></script>
-  <script src="ratios.js?v=d455e10f" defer></script>
-  <script src="trader.js?v=d455e10f" defer></script>
-  <script src="logos.js?v=d455e10f" defer></script>
+  <link rel="stylesheet" href="style.css?v=53d9f00f">
+  <script src="lists.js?v=53d9f00f" defer></script>
+  <script src="shared.js?v=53d9f00f" defer></script>
+  <script src="search.js?v=53d9f00f" defer></script>
+  <script src="my-lists.js?v=53d9f00f" defer></script>
+  <script src="sky.js?v=53d9f00f" defer></script>
+  <script src="cities.js?v=53d9f00f" defer></script>
+  <script src="weather.js?v=53d9f00f" defer></script>
+  <script src="news-rules.js?v=53d9f00f" defer></script>
+  <script src="summary.js?v=53d9f00f" defer></script>
+  <script src="news.js?v=53d9f00f" defer></script>
+  <script src="money.js?v=53d9f00f" defer></script>
+  <script src="fund-numbers.js?v=53d9f00f" defer></script>
+  <script src="fund.js?v=53d9f00f" defer></script>
+  <script src="ratios.js?v=53d9f00f" defer></script>
+  <script src="trader.js?v=53d9f00f" defer></script>
+  <script src="logos.js?v=53d9f00f" defer></script>
   <!-- The two longest lists only load when someone opens Dividends or Lawsuits. A template does
        nothing by itself: loadLater in info.js takes the address from it. -->
   <template id="later">
-    <script src="dividends.js?v=d455e10f"></script>
-    <script src="lawsuits.js?v=d455e10f"></script>
+    <script src="dividends.js?v=53d9f00f"></script>
+    <script src="lawsuits.js?v=53d9f00f"></script>
   </template>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="info.js?v=d455e10f" defer blocking="render"></script>
+  <script src="info.js?v=53d9f00f" defer blocking="render"></script>
 </head>
 
 <body class="details" data-type="stock" data-id="NYSE:BE">
