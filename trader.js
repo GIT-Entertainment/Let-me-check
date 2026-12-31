@@ -186,7 +186,7 @@ function showTraderChart(version, period, closeButton) {
   for (const tool of traderTools) if (inNewYork || !tool.newYork) explain(tool.text, tool.meaning);
   for (const [other, text, meaning] of compareWith) if (other !== ownSymbol) explain(text, meaning);
   explain("Percentages", "They can differ a little from the graph on the page, because each graph starts counting at its own first moment.");
-  explain("Zoom and move", "Scroll or pinch to zoom, and drag to go back in time. Right-click the prices on the right for percentages or a logarithmic scale.");
+  explain("Zoom and move", "Drag the graph to go back in time. For buttons to zoom and move, bring the pointer near the bottom of the graph. Two fingers on a trackpad work too, but not in Safari on a Mac. Right-click the prices on the right for percentages or a logarithmic scale.");
   words.append(list, make("p", "These tools describe past prices. They don't say what a price will do next."));
   const wordsButton = make("button", "What these mean");
   wordsButton.type = "button";
