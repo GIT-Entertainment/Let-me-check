@@ -208,17 +208,19 @@ body:not(.ready) .page > * {
   gap: 8px;
   min-height: calc(44px - 6px * var(--p, 0));
   padding: 0 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--edge);
   border-radius: 22px;
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-  background-color: var(--card);
+  --edge: var(--line);
+  --fill: var(--card);
+  background-color: var(--fill);
 }
 
 .corner summary:hover,
 .corner details[open] summary {
-  border-color: var(--accent);
+  --edge: var(--accent);
 }
 
 .intro summary {
@@ -503,7 +505,10 @@ nav a {
   justify-content: center;
   min-width: calc(150px - 46px * var(--p));
   padding: 3px 12px 0;
-  border-bottom: 3px solid transparent;
+  --edge: transparent;
+  --fill: transparent;
+  border-bottom: 3px solid var(--edge);
+  background-color: var(--fill);
   font-family: "Archivo", sans-serif;
   font-size: calc(18px - 2px * var(--p));
   font-stretch: 112%;
@@ -514,12 +519,12 @@ nav a {
 }
 
 nav a:hover {
-  background-color: rgba(255, 255, 255, 0.08);
+  --fill: rgba(255, 255, 255, 0.08);
 }
 
 /* The page you are on now */
 nav a[aria-current="page"] {
-  border-bottom-color: var(--brand);
+  --edge: var(--brand);
 }
 
 .site-name span {
@@ -2251,28 +2256,30 @@ form button {
 
 #category-buttons button,
 #topic-buttons button {
+  --edge: rgba(165, 212, 255, 0.6);
+  --fill: #2a4668; /* not see-through, so the names stay easy to read everywhere */
   min-height: 48px;
   padding: 8px 14px;
-  border-color: rgba(165, 212, 255, 0.6);
+  border-color: var(--edge);
   font-family: "Archivo", sans-serif;
   font-size: 16px;
   font-weight: 700;
   font-stretch: 100%;
   white-space: nowrap;
   color: #ffffff;
-  background-color: #2a4668; /* not see-through, so the names stay easy to read everywhere */
+  background-color: var(--fill);
 }
 
 #category-buttons button:hover,
 #topic-buttons button:hover {
-  background-color: #3b608b;
+  --fill: #3b608b;
 }
 
 #category-buttons button[aria-pressed="true"],
 #topic-buttons button[aria-pressed="true"] {
-  border-color: var(--brand);
+  --edge: var(--brand);
+  --fill: var(--brand);
   color: #06251a;
-  background-color: var(--brand);
 }
 
 /* On a wide window, less space around the words fits all of them in one row. */
@@ -2884,7 +2891,7 @@ details li {
 #add-button .plus {
   width: calc(48px - 14px * var(--p));
   height: calc(48px - 14px * var(--p));
-  font-size: calc(28px - 6px * var(--p));
+  font-size: calc(28px - 8.17px * var(--p)); /* shrinks as much as the button */
 }
 
 .top:has(.report) {
@@ -4951,20 +4958,34 @@ html:has(.no-top) {
 }
 
 /* --- The name of a list --- */
-.page .stays {
-  position: fixed;
+.page .sticks {
+  position: sticky;
   z-index: 4;
   top: calc(var(--small-top, 57px) - 1px);
-  right: 0;
-  left: 0;
+}
+
+/* The solid color, with a thin line above and below it, goes from one side of the window to the other. */
+.page .stays {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   box-sizing: border-box;
   height: 47px;
-  margin: 0;
-  padding: 5px max(44px, 50% - 1076px); /* the same edges as the lists */
-  border: solid var(--line);
-  border-width: 1px 0;
-  border-radius: 0;
-  background-color: #14243e; /* solid, so the page doesn't shine through */
+  margin-top: 0;
+  padding: 5px 0;
+  border: 0;
+  border-image: linear-gradient(var(--line) 1px, #14243e 1px calc(100% - 1px), var(--line) calc(100% - 1px)) fill 0 / 0 / 0 100vmax;
+}
+
+.stays .list-title {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.stays .market-notes {
+  display: none;
 }
 
 .stays h2 {
@@ -4998,15 +5019,11 @@ html:has(.no-top) {
 /* The two GIC lists are beside each other here, so their names share the row. */
 @media (min-width: 1430px) {
   .card-groups:not(:has(> section[hidden])) > :first-child .stays {
-    right: 50%;
-    padding-right: 8px;
-    padding-left: max(44px, 50% - 1076px);
+    border-image-outset: 0 16px 0 100vmax;
   }
 
   .card-groups:not(:has(> section[hidden])) > :last-child .stays {
-    left: 50%;
-    padding-right: max(44px, 50% - 1076px);
-    padding-left: 8px;
+    border-image-outset: 0 100vmax 0 16px;
   }
 }
 
@@ -5060,10 +5077,6 @@ html:has(body:not(.no-top) .tools) {
 }
 
 @media (max-width: 800px), (max-width: 1000px) and (max-height: 500px) {
-  .page .stays {
-    padding: 5px 16px;
-  }
-
   .columns > div > .box.news {
     min-height: 0;
   }
@@ -5231,4 +5244,137 @@ html:has(body:not(.no-top) .tools) {
     flex-basis: 100%;
     min-height: 21px;
   }
+}
+
+/* --- The top glides --- */
+/* While the top moves, shared.js moves pictures of its pieces, and the sizes stay those of the big top.
+   The background of a button, and of the row with the name, is then a piece of its own (::before),
+   so it can change its shape without the words getting narrow. */
+.words-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+}
+
+/* The box itself has the size of the small top. Its color is never seen, because the sky covers it,
+   but an iPhone uses that color behind its clock. */
+.top.gliding {
+  height: var(--small-top);
+  border-color: transparent;
+  box-sizing: border-box;
+  pointer-events: none; /* the lower part is empty while the top is getting smaller */
+}
+
+.gliding :is(a, button, summary) {
+  pointer-events: auto;
+}
+
+.back-box {
+  display: none;
+}
+
+.gliding .back-box {
+  display: block;
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border: 1px solid var(--edge);
+  border-radius: inherit;
+  background-color: var(--fill);
+}
+
+.gliding > * {
+  flex-shrink: 0;
+}
+
+.gliding .top-sky {
+  bottom: auto;
+  box-sizing: border-box;
+  height: var(--big-top);
+  border-bottom: 1px solid var(--line);
+}
+
+.gliding:has(.report) .top-sky {
+  border-bottom: 0;
+}
+
+/* The soft blend at the top of the sky (see .top-sky::after) */
+.gliding .top-sky::after {
+  content: none;
+}
+
+.gliding .top-sky .back-box {
+  z-index: auto;
+  inset: 0 0 auto;
+  height: 120px;
+  border: 0;
+  background: linear-gradient(rgb(var(--sky-top)), rgba(var(--sky-top), 0.65) 35px, rgba(var(--sky-top), 0.25) 75px, rgba(var(--sky-top), 0) 120px);
+}
+
+.gliding .corner summary,
+.gliding nav a,
+.gliding .report #topic-buttons button {
+  position: relative;
+  border-color: transparent;
+  background: none;
+}
+
+.gliding nav a .back-box {
+  inset: 0 0 -3px;
+  border-width: 0 0 3px;
+}
+
+[data-type="market"] .gliding #topic-buttons .back-box {
+  inset: 0;
+  border: 0;
+}
+
+.gliding nav {
+  border-color: transparent;
+}
+
+.gliding nav > .back-box {
+  inset: -1px 0 auto;
+  height: 1px;
+  border: 0;
+  background-color: rgba(255, 255, 255, 0.2);
+  transform-origin: 0 0;
+}
+
+.gliding .report {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.gliding .report > .back-box {
+  --edge: var(--line);
+  --fill: var(--glass);
+  transform-origin: 0 0;
+}
+
+@media (max-width: 1000px) {
+  .gliding .report > .back-box {
+    --fill: rgba(17, 32, 56, 0.88);
+  }
+}
+
+.gliding .report-name {
+  overflow: visible;
+  clip-path: inset(0 -100vw 0 0);
+}
+
+.gliding #slim-line {
+  right: auto;
+  width: var(--slim-width, 100%);
+  max-width: none;
+}
+
+.gliding .report #topic-buttons {
+  overflow: hidden;
+  overflow: clip; /* newer browsers: it can't be slid sideways at all */
 }

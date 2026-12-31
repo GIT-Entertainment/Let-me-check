@@ -406,17 +406,30 @@ function worthAtEnd(gic) {
 // are in style.css, where they use --p.
 const pageTop = document.querySelector(".top");
 const report = pageTop.querySelector(".report"); // only on the details pages
+const corner = pageTop.querySelector(".corner");
 const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
 // On the News page, in a low window, such as a phone held sideways, the top is always small.
 const lowNewsPage = matchMedia("(max-height: 560px)");
 let shrinkBy = 85; // how many pixels shorter the small top is
 let smallTop = 57; // how tall the small top is
 let measuredFor = "";
+let partNow = -1;
 
+// Moves the top to where it belongs for how far you scrolled.
 function moveTop() {
   let part = Math.min(1, Math.max(0, window.scrollY / shrinkBy));
   if (lowNewsPage.matches && document.body.classList.contains("news-page")) part = 1;
   if (lessMotion.matches) part = Math.floor(part); // for people who asked for no movement
+  // While a menu is open, or the steps aren't ready yet, the browser places everything again and again.
+  const glide = part < 1 && steps.length > 0 && !lessMotion.matches && !pageTop.querySelector("details[open]");
+  if (glide !== gliding) setGliding(glide);
+  if (!glide) setPart(part);
+  else if (!scrollClock) for (const step of steps) step.motion.currentTime = part * 1000;
+}
+
+function setPart(part) {
+  if (part === partNow) return;
+  partNow = part;
   pageTop.style.setProperty("--p", part.toFixed(3));
 }
 
@@ -424,7 +437,8 @@ function moveTop() {
 // moveTop() puts everything back before it draws.
 function measureTop() {
   const setSize = document.documentElement.style;
-  pageTop.style.setProperty("--p", 0);
+  forgetSteps(); // they are made again for the new sizes
+  setPart(0);
   if (report) {
     pageTop.style.setProperty("--name-height", report.querySelector(".name-lines").offsetHeight + "px");
     // The rest of the page starts right below the row with the name.
@@ -432,11 +446,13 @@ function measureTop() {
     setSize.setProperty("--report-height", report.offsetHeight + space + "px");
   }
   const big = pageTop.offsetHeight;
-  pageTop.style.setProperty("--p", 1);
+  setSize.setProperty("--big-top", big + "px");
+  setPart(1);
   smallTop = pageTop.offsetHeight;
   setSize.setProperty("--small-top", smallTop + "px"); // style.css puts the second row there
   shrinkBy = Math.max(1, big - smallTop);
   moveTop();
+  makeStepsSoon();
 }
 
 // Measures again only if the window or the words changed, and not while the top moves.
@@ -447,6 +463,240 @@ function measureIfNew() {
   measuredFor = now;
   measureTop();
 }
+
+// ---------- THE FIXED TOP, BUTTER SMOOTH ----------
+// Giving words and buttons a new size many times a second is slow work, and the words shake a little.
+// So the browser does that work once, before anyone scrolls: makeSteps() puts the top in 21 positions
+// from big to small, and writes down where each piece is. After that, scrolling only moves and scales
+// pictures of those pieces, which the graphics chip does. style.css still decides how it all looks:
+// change a size there, and the movement follows. "gliding" on .top means that the pictures are used.
+const stepCount = 20;
+let steps = []; // one for each moving piece: { motion, effect }
+let gliding = false;
+let stepsTimer;
+let cornerSizes = ["", ""]; // how wide the corner is in the big top and in the small one
+let rowSlide = 0; // how far the row of section buttons is slid sideways in the small top
+
+// Newer browsers can tie a movement to the scrolling itself, so it never runs behind your finger.
+let scrollClock = null;
+try {
+  if (window.ScrollTimeline && CSS.supports("animation-range", "0px 10px")) scrollClock = new ScrollTimeline({ source: document.documentElement, axis: "block" });
+} catch (error) {
+  // An older browser. Then moveTop() moves the pieces.
+}
+
+function setGliding(yes) {
+  const row = pageTop.querySelector("#topic-buttons");
+  gliding = yes;
+  pageTop.classList.toggle("gliding", yes);
+  if (yes) setPart(0);
+  if (yes && row) row.scrollLeft = 0; // the pictures are slid sideways instead
+  for (const step of steps) step.motion.effect = yes ? step.effect : null;
+  if (cornerSizes[0]) pageTop.style.setProperty("--corner-width", cornerSizes[yes ? 0 : 1]);
+  if (!yes && row && window.scrollY >= shrinkBy) {
+    setPart(1);
+    row.scrollLeft = rowSlide;
+  }
+}
+
+function forgetSteps() {
+  if (gliding) setGliding(false);
+  for (const step of steps) step.motion.cancel();
+  steps = [];
+}
+
+function makeStepsSoon() {
+  clearTimeout(stepsTimer);
+  stepsTimer = setTimeout(makeSteps, 120);
+}
+
+// Puts the words of a button in a box of their own, so they can keep their shape while the button changes.
+function wordsOf(button) {
+  let words = button.querySelector(":scope > .words-box");
+  if (!words) {
+    words = make("span");
+    words.className = "words-box";
+    words.append(...button.childNodes);
+    button.append(words);
+  }
+  return words;
+}
+
+// The background of a piece, as a piece of its own. style.css only shows it while the top glides.
+function backOf(element) {
+  let back = element.querySelector(":scope > .back-box");
+  if (!back) {
+    back = make("i");
+    back.className = "back-box";
+    back.setAttribute("aria-hidden", "true");
+    element.prepend(back);
+  }
+  return back;
+}
+
+// All the moving pieces. "size" says what a piece does besides moving: "box" also gets another size, and
+// "words" follow the size of their letters. "back" is a second picture behind it: its background.
+// "inside" is a piece that this one lies in. "from" is the spot that is followed: 0.5 is the middle,
+// and "right" is the right edge.
+function findPieces() {
+  const pieces = [];
+  const add = function (element, options) {
+    if (!element || !element.getClientRects().length) return null;
+    const piece = { element, from: 0, places: [], ...options };
+    pieces.push(piece);
+    return piece;
+  };
+  const one = (selector) => pageTop.querySelector(selector);
+  add(one(".site-name svg"), { size: "box" });
+  add(one(".site-name span"), { size: "words" });
+  for (const button of pageTop.querySelectorAll(".corner summary")) add(button, { from: 0.5, back: true });
+  add(one("nav"), { onlyBack: true, back: true, lineOnly: true });
+  for (const link of pageTop.querySelectorAll("nav a")) {
+    const words = wordsOf(link);
+    const button = add(link, { from: 0.5, back: true });
+    add(words, { from: 0.5, size: "words", inside: button });
+  }
+  if (!report) return pieces;
+  add(report, { onlyBack: true, back: true });
+  add(one("#back"), { size: "box" });
+  add(one("#logo"), { size: "box" });
+  const name = add(one(".report-name"), {});
+  add(one(".name-lines"), { inside: name });
+  add(one("#slim-line"), { inside: name });
+  const row = add(one("#topic-buttons"), { right: true }); // so it never covers the plus
+  for (const button of one("#topic-buttons").children) {
+    const words = wordsOf(button);
+    const piece = add(button, { from: 0.5, back: true, inside: row, slides: true });
+    add(words, { from: 0.5, size: "words", inside: piece });
+  }
+  add(one("#add-button .plus"), { size: "box" });
+  return pieces;
+}
+
+// Where a piece is now, how big its letters are, and how well you can see it.
+function lookAt(piece) {
+  const box = piece.element.getBoundingClientRect();
+  let seen = 1;
+  for (let part = piece.element; part !== pageTop; part = part.parentElement) seen *= getComputedStyle(part).opacity;
+  const style = getComputedStyle(piece.element);
+  if (piece.lineOnly) { // the thin line above the menu fades by its color
+    const color = style.borderTopColor.match(/[\d.]+/g);
+    seen = color.length > 3 ? color[3] / 0.2 : 1;
+  }
+  return {
+    x: box.left + box.width * (piece.right ? 1 : piece.from), left: box.left, y: box.top + box.height * piece.from,
+    width: box.width, height: box.height, letters: parseFloat(style.fontSize), seen: seen,
+  };
+}
+
+function makeAllSteps() {
+  if (lessMotion.matches || !pageTop.animate || document.hidden || !pageTop.offsetHeight) return;
+  const row = pageTop.querySelector("#topic-buttons");
+  const wasSlid = row ? row.scrollLeft : 0;
+  const pieces = findPieces();
+  const heights = [];
+  const slides = []; // how far the row can slide at every step
+  for (let i = 0; i <= stepCount; i++) {
+    setPart(i / stepCount);
+    // On a phone the menu keeps clear of the corner, and the corner gets smaller too.
+    if (corner) pageTop.style.setProperty("--corner-width", corner.offsetWidth + "px");
+    if (i === 0) cornerSizes[0] = pageTop.style.getPropertyValue("--corner-width");
+    if (row) row.scrollLeft = 0;
+    heights.push(pageTop.offsetHeight);
+    slides.push(row ? row.scrollWidth - row.clientWidth : 0);
+    for (const piece of pieces) piece.places.push(lookAt(piece));
+  }
+  cornerSizes[1] = pageTop.style.getPropertyValue("--corner-width");
+  if (report) pageTop.style.setProperty("--slim-width", report.querySelector("#slim-line").offsetWidth + "px");
+
+  // If a section is open, the row slides until its button is in sight.
+  const pressed = report && document.body.dataset.type !== "market" && row.querySelector('[aria-pressed="true"]');
+  rowSlide = wasSlid;
+  if (pressed && slides[stepCount] > 1) {
+    const [button, box] = [pressed.getBoundingClientRect(), row.getBoundingClientRect()];
+    rowSlide = button.right > box.right ? button.left - box.left - 6 : 0;
+  }
+  rowSlide = Math.max(0, Math.min(rowSlide, slides[stepCount]));
+  if (row) row.scrollLeft = rowSlide;
+
+  const move = function (element, frames, sliding) {
+    // Only what really changes, because every extra change is work for the browser.
+    if (frames.every((frame) => frame.opacity === frames[0].opacity)) for (const frame of frames) delete frame.opacity;
+    if (!sliding && frames.every((frame) => frame.transform === frames[0].transform && !("opacity" in frame))) return;
+    const effect = new KeyframeEffect(element, frames, { duration: scrollClock ? "auto" : 1000, fill: "both" });
+    const motion = new Animation(effect, scrollClock || document.timeline);
+    if (scrollClock) {
+      motion.rangeStart = "0px";
+      motion.rangeEnd = shrinkBy + "px";
+      motion.play();
+    } else {
+      motion.pause();
+    }
+    steps.push({ motion, effect, sliding });
+  };
+  const put = (x, y, wide = 1, tall = 1) => "translate(" + x.toFixed(2) + "px, " + y.toFixed(2) + "px) scale(" + wide.toFixed(4) + ", " + tall.toFixed(4) + ")";
+
+  for (const piece of pieces) {
+    const { places, inside, from } = piece;
+    const first = places[0];
+    const frames = (slide) => places.map(function (now, i) {
+      const x = now.x - first.x - (inside ? inside.places[i].x - inside.places[0].x : 0) - (piece.slides ? Math.min(slide, slides[i]) : 0);
+      const y = now.y - first.y - (inside ? inside.places[i].y - inside.places[0].y : 0);
+      const size = piece.size === "box" ? [now.width / first.width, now.height / first.height] : piece.size === "words" ? [now.letters / first.letters, now.letters / first.letters] : [];
+      const frame = { transform: put(x, y, ...size), opacity: inside?.element.matches("nav a, button") ? 1 : now.seen };
+      // Buttons that were slid sideways stay out of sight behind the name.
+      if (piece.right && slide >= 1) frame.clipPath = "inset(0 0 0 " + Math.max(0, now.left - now.x - first.left + first.x).toFixed(1) + "px)";
+      return frame;
+    });
+    if (!piece.onlyBack) {
+      piece.element.style.transformOrigin = from ? "50% 50%" : "0 0";
+      move(piece.element, frames(rowSlide), (piece.slides || piece.right) && frames);
+    }
+    if (piece.back) {
+      move(backOf(piece.element), places.map((now) => piece.onlyBack
+        ? { transform: put(now.x - first.x, now.y - first.y, now.width / first.width, piece.lineOnly ? 1 : now.height / first.height), opacity: piece.lineOnly ? now.seen : 1 }
+        : { transform: put(0, 0, now.width / first.width, now.height / first.height) }));
+    }
+  }
+  // The sky behind it all is cut off at the bottom: its box moves up, and what is in it moves down as much.
+  const sky = pageTop.querySelector(".top-sky");
+  if (sky) {
+    const down = heights.map((height) => ({ transform: put(0, heights[0] - height) }));
+    move(sky, heights.map((height) => ({ transform: put(0, height - heights[0]) })));
+    move(sky.querySelector("canvas"), down);
+    move(backOf(sky), down); // the soft blend at the top
+  }
+  for (const step of steps) step.motion.effect = null; // moveTop() switches them on when they are needed
+}
+
+function makeSteps() {
+  forgetSteps();
+  try {
+    makeAllSteps();
+  } catch (error) {
+    forgetSteps(); // a browser that can't do this: the top still shrinks, a little less smoothly
+  }
+  watchWords.takeRecords(); // the changes above were ours
+  partNow = -1;
+  moveTop();
+}
+
+// New words, such as the temperature or a company's name, have another size.
+const watchWords = new MutationObserver(makeStepsSoon);
+watchWords.observe(pageTop, { childList: true, characterData: true, subtree: true });
+pageTop.addEventListener("load", makeStepsSoon, true); // a logo arrived
+pageTop.addEventListener("toggle", moveTop, true); // "New here?" or the weather opened or closed
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden && !steps.length) makeStepsSoon();
+});
+lessMotion.addEventListener?.("change", makeStepsSoon);
+
+// When someone slid the row of buttons sideways, it goes back from there as the top grows.
+pageTop.querySelector("#topic-buttons")?.addEventListener("scroll", function () {
+  if (gliding || partNow !== 1 || Math.abs(this.scrollLeft - rowSlide) < 1) return;
+  rowSlide = this.scrollLeft;
+  for (const step of steps) if (step.sliding) step.effect.setKeyframes(step.sliding(rowSlide));
+}, { passive: true });
 
 window.addEventListener("scroll", moveTop, { passive: true });
 window.addEventListener("resize", measureIfNew);
@@ -462,10 +712,12 @@ measureIfNew();
 
 // On a phone the menu moves in between the logo and the corner, so it needs to know how
 // wide the corner is. That changes when the weather loads.
-const corner = pageTop.querySelector(".corner");
 if (corner) {
   new ResizeObserver(function () {
-    pageTop.style.setProperty("--corner-width", corner.offsetWidth + "px");
+    const width = corner.offsetWidth + "px";
+    if (pageTop.style.getPropertyValue("--corner-width") === width) return;
+    pageTop.style.setProperty("--corner-width", width);
+    makeStepsSoon();
   }).observe(corner);
 }
 
@@ -473,40 +725,54 @@ if (corner) {
 // ---------- ONE ROW THAT STAYS ----------
 // On every device, only two slim things stay at the top while you scroll: the small top, and one row
 // under it: the name of the list you are in, with its Edit button. "part" is the list it belongs
-// to. An empty box keeps the row's place in the list, so nothing on the page jumps.
-const rowHeight = 46; // the same as in style.css
+// to. The browser itself keeps the row there ("sticky" in style.css) and lets the next list push it
+// out, so that is as smooth as the scrolling. This only gives the row its slim look, with extra
+// space under it, so nothing on the page jumps. "wide": on a computer the row with everything beside
+// the name sticks, because the browser keeps the name inside that one.
+const rowHeight = 46; // about as tall as in style.css
 const partsWithRow = [];
 
-function keepRowAtTop(row, part) {
+function keepRowAtTop(name, part, wide = name) {
   partsWithRow.push(part);
-  const place = make("div");
+  let row, under; // under: how far the row is from the start of the list
+  const start = () => part.getBoundingClientRect().top + under;
   const look = function () {
-    const was = row.classList.contains("stays");
-    const left = part.getBoundingClientRect().bottom - smallTop; // how much of the list is still in sight
-    const stay = (was ? place : row).getBoundingClientRect().top < smallTop - 1 && left > 0;
-    // At the end of a list, the next name pushes this one up and out, and takes its place.
-    row.style.transform = stay && left < rowHeight ? "translateY(" + (left - rowHeight) + "px)" : "";
-    if (stay === was) return;
-    if (stay) {
-      const now = getComputedStyle(row);
-      place.style.cssText = "flex: none; height: " + row.offsetHeight + "px; margin: " + now.marginTop + " 0 " + now.marginBottom;
-      row.before(place);
-    } else {
-      place.remove();
-    }
+    const stay = start() < smallTop - 1;
+    if (stay === row.classList.contains("stays")) return;
+    // What comes after the row must not move, so the space under it makes up for the slim look.
+    let after = row;
+    do {
+      while (!after.nextElementSibling) after = after.parentElement;
+      after = after.nextElementSibling;
+    } while (!after.getClientRects().length && part.contains(after));
+    const place = () => after.getBoundingClientRect().top - part.getBoundingClientRect().top;
+    const was = place();
+    row.style.marginBottom = "";
     row.classList.toggle("stays", stay);
+    if (!stay) return;
+    row.style.marginBottom = "100px"; // more than enough, and then less by what is too much
+    row.style.marginBottom = Math.max(0, 100 - (place() - was)) + "px";
   };
-  addEventListener("scroll", look, { passive: true });
-  addEventListener("resize", function () {
-    place.remove(); // the phone was turned, so measure again
-    row.style.transform = "";
-    row.classList.remove("stays");
+  const measure = function () { // also when a phone is turned
+    if (row) {
+      row.classList.remove("sticks", "stays");
+      row.style.marginBottom = "";
+    }
+    row = getComputedStyle(wide).display === "contents" ? name : wide;
+    under = row.getBoundingClientRect().top - part.getBoundingClientRect().top;
+    row.classList.add("sticks");
     look();
-  });
+  };
+  measure();
+  addEventListener("scroll", look, { passive: true });
+  addEventListener("resize", measure);
+  addEventListener("load", measure);
+  // A line above the name can arrive later.
+  new ResizeObserver(function () { if (!row.classList.contains("stays")) measure(); }).observe(part);
   // Edit opens at the start of the list, so go there.
-  row.addEventListener("click", function (event) {
+  name.addEventListener("click", function (event) {
     if (!event.target.closest("button") || !row.classList.contains("stays")) return;
-    scrollTo(0, scrollY + place.getBoundingClientRect().top - smallTop - 8);
+    scrollTo(0, scrollY + start() - smallTop - 8);
   });
 }
 
