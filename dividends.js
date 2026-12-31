@@ -3057,4 +3057,14 @@ const dividendHistory = {
     note: "Bombardier stopped the dividend on these shares in February 2015. The last one was paid on December 31, 2014.",
     payments: [],
   },
+  "NASDAQ:CIBR": {
+    pays: true, money: "USD", checked: "2026-12-31",
+    source: ["First Trust", "https://www.ftportfolios.com/Retail/Etf/EtfDividHistory.aspx?Ticker=CIBR"],
+    payments: [
+      ["2026-12-31", 0.062],
+      ["2026-09-30", 0.0029],
+      ["2026-06-30", 0.0721],
+      ["2026-03-31", 0.1098],
+    ],
+  },
 };
