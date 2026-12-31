@@ -29,17 +29,17 @@
   <!-- The picture on an iPhone's home screen, when someone saves the website there -->
   <link rel="apple-touch-icon" href="phone-icon.png">
   <!-- style.css controls how all pages look. -->
-  <link rel="stylesheet" href="style.css?v=a80ab7a6">
-  <script src="lists.js?v=a80ab7a6" defer></script>
-  <script src="shared.js?v=a80ab7a6" defer></script>
-  <script src="sky.js?v=a80ab7a6" defer></script>
-  <script src="cities.js?v=a80ab7a6" defer></script>
-  <script src="weather.js?v=a80ab7a6" defer></script>
+  <link rel="stylesheet" href="style.css?v=4a9e5324">
+  <script src="lists.js?v=4a9e5324" defer></script>
+  <script src="shared.js?v=4a9e5324" defer></script>
+  <script src="sky.js?v=4a9e5324" defer></script>
+  <script src="cities.js?v=4a9e5324" defer></script>
+  <script src="weather.js?v=4a9e5324" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="market-hours.js?v=a80ab7a6" defer></script>
-  <script src="summary.js?v=a80ab7a6" defer></script>
-  <script src="todays-market.js?v=a80ab7a6" defer></script>
-  <script src="latest-news.js?v=a80ab7a6" defer blocking="render"></script>
+  <script src="market-hours.js?v=4a9e5324" defer></script>
+  <script src="summary.js?v=4a9e5324" defer></script>
+  <script src="todays-market.js?v=4a9e5324" defer></script>
+  <script src="latest-news.js?v=4a9e5324" defer blocking="render"></script>
 </head>
 
 <body class="news-page">
@@ -68,6 +68,7 @@
             <p>A story shows here only when several news companies report it. News about money and companies needs at least three, other serious news at least four, and anything else eight. So one site alone, or one person's opinion, never decides what is important.</p>
             <p>We compare the headlines of about 30 news companies from Canada, the United States and the rest of the world, every day and night. The page looks for new stories by itself while it is open.</p>
             <p>Summary shows a few words about the story, written by the news company itself, not by us.</p>
+            <p>The numbers at the top show how the markets moved: for Canada the S&amp;P/TSX index, for the United States SPY, a fund that follows about 500 of the largest US companies (the S&amp;P 500).</p>
             <p>Click a headline to read the story on the news site. Some sites ask you to pay or sign up.</p>
             <p>The search looks through all the headlines of the last seven days, also the ones that are not in the list.</p>
           </div>
@@ -107,20 +108,19 @@
 
   <main>
     <section class="news-box">
+      <!-- One row that stays in sight: the heading, how the markets moved, and the market message.
+           todays-market.js fills in the numbers. -->
       <div class="news-head">
-        <h2 id="news-title">Latest news</h2>
-        <p class="hint" id="news-updated" role="status"></p>
-      </div>
-
-      <!-- How the markets moved. todays-market.js fills it in. It stays in sight and gets smaller while the news scrolls. -->
-      <section id="todays-market" aria-labelledby="todays-title">
-        <div class="market-head">
-          <h3 id="todays-title">Today's market</h3>
-          <p class="hint" id="market-line"></p>
+        <div class="head-words">
+          <h2 id="news-title">Latest news</h2>
+          <p class="hint" id="news-updated" role="status"></p>
         </div>
-        <div id="market-moves"></div>
-        <p class="hint" id="market-words">SPY is a fund that follows about 500 of the largest US companies, the S&amp;P 500.</p>
-      </section>
+        <div id="market-moves" role="group" aria-label="How the Canadian and US markets moved"></div>
+        <div class="market-side">
+          <p class="hint" id="market-line"></p>
+          <p class="hint market-credit"><a href="https://www.tradingview.com/" target="_blank" rel="noopener nofollow">Data by TradingView</a></p>
+        </div>
+      </div>
 
       <!-- The part that scrolls. latest-news.js fills it in. -->
       <div class="news-scroll" id="news-scroll" tabindex="0" role="region" aria-labelledby="news-title">
@@ -136,6 +136,7 @@
   <footer>
     <p>The headlines belong to the news companies. We link to their stories, and we don't write or change them. The summaries are the short descriptions that the news companies publish with their stories. A story without one has a link to the source instead. The time is when a story was found, which can be a little after it came out.</p>
     <p>Headlines and summaries are found by the <a href="https://www.gdeltproject.org/">GDELT Project</a>. News can change quickly, and first reports are sometimes wrong. Read more than one source.</p>
+    <p>The market numbers come from <a href="https://www.tradingview.com/" target="_blank" rel="noopener nofollow">TradingView</a>. SPY is a fund, so it can move a little differently from the S&amp;P 500 itself.</p>
     <p>This site is for information only. It is not financial advice.</p>
     <p>We count visits with <a href="https://www.cloudflare.com/web-analytics/">Cloudflare</a>, without cookies: which pages are opened, from which country and on what kind of device. We can't see who you are. Your browser remembers when you were last here and that your device was counted, so neither is counted twice. What you search for stays in your browser.</p>
     <p>The background follows the weather in the place you choose. That place is saved only in your browser and sent to

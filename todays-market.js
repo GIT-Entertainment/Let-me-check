@@ -1,5 +1,4 @@
-// The part "Today's market" at the top of the News page: how the Canadian and the US market
-// moved, and the biggest headlines about the markets. Facts only, no opinions.
+// The markets on the News page: how the Canadian and the US market moved, beside the heading, and the biggest headlines about the markets. Facts only, no opinions.
 
 // ---------- 1. THE PRICES ----------
 // The numbers come from TradingView. It doesn't let other websites show the S&P 500 itself,
@@ -19,15 +18,6 @@ function showMoves() {
 }
 showMoves();
 onPhone.addEventListener("change", showMoves); // the phone was turned, or the window changed
-
-// While you scroll through the news, this part gets small and the numbers stay in sight (.slim in
-// style.css). It grows back only at the very top, so it never jumps back and forth.
-function shrinkMarket() {
-  const market = find("todays-market");
-  const down = find("news-scroll").scrollTop;
-  market.classList.toggle("slim", down > (market.classList.contains("slim") ? 4 : 30));
-}
-find("news-scroll").addEventListener("scroll", shrinkMarket, { passive: true });
 
 // market-hours.js writes if the markets are open, and which day the prices are from.
 showMarketLine(["TSX:TSX", "AMEX:SPY"]);
