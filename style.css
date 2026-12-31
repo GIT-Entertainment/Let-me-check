@@ -4497,70 +4497,208 @@ html:has(.no-top) {
   }
 }
 
-/* "Today's market" at the top of the news (todays-market.js) */
-#todays-market[hidden] {
+/* "Today's market" above the news (todays-market.js). It stays in sight. While the news scrolls it
+   is "slim": on a computer the numbers move up between the heading and the message, and on
+   smaller screens only the numbers stay. */
+#market-news[hidden] {
   display: none;
 }
 
-/* The heading, with the message about the market at the right end. On a phone it goes under the heading. */
+#todays-market {
+  position: relative;
+  flex: none;
+  margin-right: 24px;
+  padding-top: 14px;
+  border-bottom: 1px solid transparent;
+}
+
+#todays-market.slim {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-color: var(--line);
+}
+
+#todays-market,
+.market-head,
+#market-moves,
+#market-moves > div,
+#market-moves iframe,
+#market-words {
+  transition: 0.25s ease;
+  transition-property: height, max-height, margin, padding, opacity, transform, width, border-color;
+}
+
 .market-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 2px 14px;
-  margin: 18px 0 10px;
+  min-height: 26px;
+  margin-bottom: 8px;
 }
 
 .market-head > * {
-  margin: 0 !important;
+  margin: 0;
+}
+
+.market-head h3 {
+  font-size: 18px;
 }
 
 #market-moves {
-  display: grid;
+  display: flex;
   gap: 8px;
 }
 
-/* TradingView's frames with the numbers. The border goes around TradingView's own box. */
+/* The border goes around TradingView's own frame. */
 #market-moves > div {
-  height: 76px;
-}
-
-#market-moves iframe {
+  flex: 1;
   box-sizing: border-box;
-  height: 76px !important;
-  border: 1px solid var(--line) !important;
+  min-width: 0;
+  height: 76px;
+  overflow: hidden;
+  border: 1px solid var(--line);
   border-radius: 14px;
 }
 
-/* The words under the numbers, with the credit at the right end. One credit is enough for both frames. */
-#market-moves {
-  position: relative;
+#market-moves iframe {
+  height: 74px !important;
+  transform-origin: 0 0;
+}
+
+/* The words under the numbers, with TradingView's credit at the right end */
+#market-words {
+  max-height: 80px;
+  margin: 0;
+  padding: 5px 150px 0 0;
+  overflow: hidden;
 }
 
 #market-moves .tradingview-widget-copyright {
-  display: none;
-}
-
-#market-moves > :last-child .tradingview-widget-copyright {
   position: absolute;
-  top: 100%;
   right: 0;
-  display: block;
-  line-height: 32px;
+  bottom: -6px;
+  line-height: 27px;
 }
 
-#todays-market #market-words {
-  margin: 0;
-  padding: 5px 150px 0 0;
+#market-moves > div:not(:last-child) .tradingview-widget-copyright {
+  display: none; /* one credit is enough for both frames */
 }
 
-@media (max-width: 599px) {
-  #todays-market #market-words {
-    padding: 32px 0 0;
+.slim #market-words {
+  max-height: 0;
+  padding-top: 0;
+  opacity: 0;
+}
+
+.slim #market-moves > div {
+  height: 60px;
+}
+
+.slim #market-moves iframe {
+  width: 125% !important;
+  transform: scale(0.8);
+}
+
+@media (min-width: 1001px) {
+  .slim .market-head {
+    flex-wrap: nowrap;
+    height: 60px;
+    margin-bottom: 0;
   }
 
-  #market-moves > :last-child .tradingview-widget-copyright {
+  .slim .market-head h3 {
+    padding-bottom: 20px; /* room for the credit under it */
+  }
+
+  .slim #market-line {
+    max-width: 270px;
+    text-align: right;
+  }
+
+  .slim #market-moves {
+    margin: -60px 290px 0 180px;
+  }
+
+  .slim #market-moves .tradingview-widget-copyright {
+    right: auto;
+    bottom: 11px;
     left: 0;
+  }
+}
+
+/* Tablets and phones: only the numbers stay. TradingView's logo is in them. */
+@media (max-width: 1000px) {
+  .market-head,
+  #market-words {
+    overflow: hidden;
+  }
+
+  .slim .market-head {
+    height: 0;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .slim .tradingview-widget-copyright {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  #todays-market {
+    margin-right: 14px;
+  }
+
+  #market-moves > div {
+    height: 60px;
+  }
+
+  #market-moves iframe {
+    width: 125% !important;
+    transform: scale(0.8);
+  }
+
+  #market-words {
+    padding: 5px 0 27px;
+  }
+
+  .slim #market-words {
+    padding: 0;
+  }
+
+  #market-moves .tradingview-widget-copyright {
+    bottom: 0;
+    left: 0;
+  }
+}
+
+/* No room for more than the numbers on a phone held sideways */
+@media (max-width: 1000px) and (max-height: 560px) {
+  .market-head,
+  #market-words,
+  #market-moves .tradingview-widget-copyright {
+    display: none;
+  }
+
+  #todays-market {
+    padding: 6px 0;
+  }
+
+  #market-moves > div {
+    height: 60px;
+  }
+
+  #market-moves iframe {
+    width: 125% !important;
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #todays-market,
+  #todays-market * {
+    transition: none;
   }
 }

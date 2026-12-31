@@ -7,10 +7,10 @@
 const canada = { proName: "TSX:TSX", title: "Canada (S&P/TSX index)" };
 const unitedStates = { proName: "AMEX:SPY", title: "United States (SPY fund)" };
 
-// Side by side in one box. A phone has room for only one in a box, so there each has its own.
+// Side by side in one box. A phone is too narrow for that, so there each has its own small box.
 const onPhone = window.matchMedia("(max-width: 700px)");
 function showMoves() {
-  const groups = onPhone.matches ? [[canada], [unitedStates]] : [[canada, unitedStates]];
+  const groups = onPhone.matches ? [[{ ...canada, title: "Canada" }], [{ ...unitedStates, title: "US (SPY)" }]] : [[canada, unitedStates]];
   find("market-moves").replaceChildren(...groups.map(function (group) {
     const box = make("div");
     showWidget(box, "tickers", { symbols: group, showSymbolLogo: false, width: undefined, height: undefined });
@@ -19,6 +19,15 @@ function showMoves() {
 }
 showMoves();
 onPhone.addEventListener("change", showMoves); // the phone was turned, or the window changed
+
+// While you scroll through the news, this part gets small and the numbers stay in sight (.slim in
+// style.css). It grows back only at the very top, so it never jumps back and forth.
+function shrinkMarket() {
+  const market = find("todays-market");
+  const down = find("news-scroll").scrollTop;
+  market.classList.toggle("slim", down > (market.classList.contains("slim") ? 4 : 30));
+}
+find("news-scroll").addEventListener("scroll", shrinkMarket, { passive: true });
 
 // market-hours.js writes if the markets are open, and which day the prices are from.
 showMarketLine(["TSX:TSX", "AMEX:SPY"]);

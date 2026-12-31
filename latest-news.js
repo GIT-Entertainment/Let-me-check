@@ -101,7 +101,7 @@ function showBigNews(news) {
   showNewer.hidden = true;
   if (searchBox.value.trim()) return; // the search is open. The news is there when it closes.
   newsList.replaceChildren();
-  find("todays-market").hidden = false;
+  find("market-news").hidden = false;
 
   // First the three stories that most news companies reported in the last 12 hours. Then all others by day.
   const aboutMarket = showMarketNews(news.stories); // todays-market.js
@@ -240,7 +240,7 @@ async function search(more) {
     return;
   }
   showNewer.hidden = true;
-  find("todays-market").hidden = true; // a search shows only its matches
+  find("market-news").hidden = true; // a search shows only its matches
   closeSummary();
   let all;
   try {
