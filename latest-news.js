@@ -300,11 +300,5 @@ find("find-form").addEventListener("submit", function (event) {
 });
 newsScroll.addEventListener("touchstart", function () { searchBox.blur(); }, { passive: true });
 
-// Once the numbers of the markets have stopped under the small top, they get a solid background.
-window.addEventListener("scroll", function () {
-  const head = document.querySelector(".news-head");
-  document.body.classList.toggle("numbers-stay", head.getBoundingClientRect().top < parseFloat(getComputedStyle(head).top) + 1);
-}, { passive: true });
-
 lookForNews();
 if (searchBox.value.trim()) search(); // the browser kept your words after a refresh
