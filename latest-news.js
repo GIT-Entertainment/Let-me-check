@@ -123,7 +123,7 @@ function showUpdated() {
   if (!shown || searchBox.value.trim()) return;
   const time = new Date(shown.newest);
   const old = Date.now() - time > 3 * 3600000;
-  line.textContent = old ? "The news may be behind. Newest: " + timeWords(time) : "Updated " + timeWords(new Date(shown.time));
+  line.textContent = old ? "The news may be behind. Newest: " + timeWords(time) : "News updated " + timeWords(new Date(shown.time));
   line.classList.toggle("behind", old);
 }
 
@@ -233,7 +233,7 @@ async function search(more) {
   const text = searchBox.value.trim();
   const words = searchWords(text);
   if (words.length === 0) {
-    find("news-title").textContent = "Latest news";
+    find("news-title").textContent = "Today's market";
     newsScroll.scrollTop = 0;
     if (waiting || shown) showBigNews(waiting || shown);
     else lookForNews();

@@ -29,17 +29,17 @@
   <!-- The picture on an iPhone's home screen, when someone saves the website there -->
   <link rel="apple-touch-icon" href="phone-icon.png">
   <!-- style.css controls how all pages look. -->
-  <link rel="stylesheet" href="style.css?v=4a9e5324">
-  <script src="lists.js?v=4a9e5324" defer></script>
-  <script src="shared.js?v=4a9e5324" defer></script>
-  <script src="sky.js?v=4a9e5324" defer></script>
-  <script src="cities.js?v=4a9e5324" defer></script>
-  <script src="weather.js?v=4a9e5324" defer></script>
+  <link rel="stylesheet" href="style.css?v=cda34a37">
+  <script src="lists.js?v=cda34a37" defer></script>
+  <script src="shared.js?v=cda34a37" defer></script>
+  <script src="sky.js?v=cda34a37" defer></script>
+  <script src="cities.js?v=cda34a37" defer></script>
+  <script src="weather.js?v=cda34a37" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="market-hours.js?v=4a9e5324" defer></script>
-  <script src="summary.js?v=4a9e5324" defer></script>
-  <script src="todays-market.js?v=4a9e5324" defer></script>
-  <script src="latest-news.js?v=4a9e5324" defer blocking="render"></script>
+  <script src="market-hours.js?v=cda34a37" defer></script>
+  <script src="summary.js?v=cda34a37" defer></script>
+  <script src="todays-market.js?v=cda34a37" defer></script>
+  <script src="latest-news.js?v=cda34a37" defer blocking="render"></script>
 </head>
 
 <body class="news-page">
@@ -108,22 +108,22 @@
 
   <main>
     <section class="news-box">
-      <!-- One row that stays in sight: the heading, how the markets moved, and the market message.
+      <!-- One row that stays in sight: the heading, how the markets moved, and how new everything is.
            todays-market.js fills in the numbers. -->
       <div class="news-head">
         <div class="head-words">
-          <h2 id="news-title">Latest news</h2>
-          <p class="hint" id="news-updated" role="status"></p>
+          <h2 id="news-title">Today's market</h2>
+          <p class="hint market-credit"><a href="https://www.tradingview.com/" target="_blank" rel="noopener nofollow">Data by TradingView</a></p>
         </div>
         <div id="market-moves" role="group" aria-label="How the Canadian and US markets moved"></div>
         <div class="market-side">
           <p class="hint" id="market-line"></p>
-          <p class="hint market-credit"><a href="https://www.tradingview.com/" target="_blank" rel="noopener nofollow">Data by TradingView</a></p>
+          <p class="hint" id="news-updated" role="status"></p>
         </div>
       </div>
 
       <!-- The part that scrolls. latest-news.js fills it in. -->
-      <div class="news-scroll" id="news-scroll" tabindex="0" role="region" aria-labelledby="news-title">
+      <div class="news-scroll" id="news-scroll" tabindex="0" role="region" aria-label="Latest news">
         <button id="show-newer" type="button" hidden>Show newer stories</button>
         <div id="market-news"></div>
         <div id="news-list"><p class="loading-note">Loading the latest news…</p></div>
