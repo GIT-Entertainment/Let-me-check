@@ -53,7 +53,7 @@ function timeWords(date) {
 
 // The time words change while the page is open.
 function updateTimes() {
-  for (const time of newsList.querySelectorAll("time")) time.textContent = timeWords(new Date(time.dateTime));
+  for (const time of newsScroll.querySelectorAll("time")) time.textContent = timeWords(new Date(time.dateTime));
 }
 
 // One line of the list. "also" and "sites" are only there for important stories.
@@ -101,9 +101,11 @@ function showBigNews(news) {
   showNewer.hidden = true;
   if (searchBox.value.trim()) return; // the search is open. The news is there when it closes.
   newsList.replaceChildren();
+  find("todays-market").hidden = false;
 
   // First the three stories that most news companies reported in the last 12 hours. Then all others by day.
-  const stories = news.stories;
+  const aboutMarket = showMarketNews(news.stories); // todays-market.js
+  const stories = news.stories.filter(function (story) { return !aboutMarket.includes(story); });
   const recent = stories.filter(function (story) { return Date.now() - new Date(story.date) < 12 * 3600000; });
   const most = recent.sort(function (a, b) { return b.sites - a.sites; }).slice(0, 3);
   addStories("Most reported now", most);
@@ -238,6 +240,7 @@ async function search(more) {
     return;
   }
   showNewer.hidden = true;
+  find("todays-market").hidden = true; // a search shows only its matches
   closeSummary();
   let all;
   try {

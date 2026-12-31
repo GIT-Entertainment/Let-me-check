@@ -4496,3 +4496,61 @@ html:has(.no-top) {
     right: 46px;
   }
 }
+
+/* "Today's market" at the top of the news (todays-market.js) */
+#todays-market[hidden] {
+  display: none;
+}
+
+#todays-market .hint {
+  margin: 2px 0 10px;
+}
+
+#market-moves {
+  display: grid;
+  gap: 8px;
+}
+
+/* TradingView's frames with the numbers. The border goes around TradingView's own box. */
+#market-moves > div {
+  height: 76px;
+}
+
+#market-moves iframe {
+  box-sizing: border-box;
+  height: 76px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 14px;
+}
+
+/* The words under the numbers, with the credit at the right end. One credit is enough for both frames. */
+#market-moves {
+  position: relative;
+}
+
+#market-moves .tradingview-widget-copyright {
+  display: none;
+}
+
+#market-moves > :last-child .tradingview-widget-copyright {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  display: block;
+  line-height: 32px;
+}
+
+#todays-market #market-words {
+  margin: 0;
+  padding: 5px 150px 0 0;
+}
+
+@media (max-width: 599px) {
+  #todays-market #market-words {
+    padding: 32px 0 0;
+  }
+
+  #market-moves > :last-child .tradingview-widget-copyright {
+    left: 0;
+  }
+}
