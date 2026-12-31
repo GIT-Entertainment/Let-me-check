@@ -5162,3 +5162,21 @@ html:has(body:not(.no-top) .tools) {
     transform: none;
   }
 }
+
+/* --- News: nothing jumps while the stories load --- */
+/* The list is always at least as tall as the screen, so the small print waits below the edge. */
+.news-scroll {
+  min-height: 100vh;
+}
+
+.news-scroll .loading-note {
+  margin-top: 0;
+}
+
+/* On a phone, "News updated" has its own line. This keeps the room for it free from the start. */
+@media (max-width: 560px) {
+  .news-page .sky-notes #news-updated {
+    flex-basis: 100%;
+    min-height: 21px;
+  }
+}
