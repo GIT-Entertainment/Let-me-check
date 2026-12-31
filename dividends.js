@@ -268,9 +268,10 @@ const dividendHistory = {
     ],
   },
   "TSX:XEQT": {
-    pays: true, money: "CAD", checked: "2026-12-26",
-    source: ["iShares by BlackRock", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["iShares by BlackRock", "https://www.globenewswire.com/news-release/2026/12/30/3428367/0/en/blackrock-canada-announces-final-december-cash-distributions-for-the-ishares-etfs.html"],
     payments: [
+      ["2027-01-05", 0.18844],
       ["2026-09-29", 0.102],
       ["2026-06-30", 0.322],
       ["2026-03-31", 0.091],
@@ -278,9 +279,10 @@ const dividendHistory = {
     ],
   },
   "TSX:XIC": {
-    pays: true, money: "CAD", checked: "2026-12-26",
-    source: ["iShares by BlackRock", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["iShares by BlackRock", "https://www.globenewswire.com/news-release/2026/12/30/3428367/0/en/blackrock-canada-announces-final-december-cash-distributions-for-the-ishares-etfs.html"],
     payments: [
+      ["2027-01-05", 0.29046],
       ["2026-09-29", 0.285],
       ["2026-06-30", 0.291],
       ["2026-03-31", 0.272],
@@ -288,9 +290,10 @@ const dividendHistory = {
     ],
   },
   "TSX:XMD": {
-    pays: true, money: "CAD", checked: "2026-12-26",
-    source: ["iShares by BlackRock", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["iShares by BlackRock", "https://www.globenewswire.com/news-release/2026/12/30/3428367/0/en/blackrock-canada-announces-final-december-cash-distributions-for-the-ishares-etfs.html"],
     payments: [
+      ["2027-01-05", 0.13558],
       ["2026-09-29", 0.182],
       ["2026-06-30", 0.217],
       ["2026-03-31", 0.149],
@@ -298,9 +301,10 @@ const dividendHistory = {
     ],
   },
   "TSX:XUU": {
-    pays: true, money: "CAD", checked: "2026-12-26",
-    source: ["iShares by BlackRock", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["iShares by BlackRock", "https://www.globenewswire.com/news-release/2026/12/30/3428367/0/en/blackrock-canada-announces-final-december-cash-distributions-for-the-ishares-etfs.html"],
     payments: [
+      ["2027-01-05", 0.28322],
       ["2026-09-29", 0.171],
       ["2026-06-30", 0.16],
       ["2026-03-31", 0.127],
@@ -308,25 +312,28 @@ const dividendHistory = {
     ],
   },
   "TSX:XEF": {
-    pays: true, money: "CAD", checked: "2026-12-26",
-    source: ["iShares by BlackRock", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["iShares by BlackRock", "https://www.globenewswire.com/news-release/2026/12/30/3428367/0/en/blackrock-canada-announces-final-december-cash-distributions-for-the-ishares-etfs.html"],
     payments: [
+      ["2027-01-05", 0.32503],
       ["2026-06-30", 0.79],
       ["2026-01-05", 0.41452],
     ],
   },
   "TSX:XQQ": {
-    pays: true, money: "CAD", checked: "2026-12-26",
-    source: ["iShares by BlackRock", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["iShares by BlackRock", "https://www.globenewswire.com/news-release/2026/12/30/3428367/0/en/blackrock-canada-announces-final-december-cash-distributions-for-the-ishares-etfs.html"],
     payments: [
+      ["2027-01-05", 0.26292],
       ["2026-06-30", 0.072],
       ["2026-01-05", 0.08347],
     ],
   },
   "TSX:XGD": {
-    pays: true, money: "CAD", checked: "2026-12-26",
-    source: ["iShares by BlackRock", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["iShares by BlackRock", "https://www.globenewswire.com/news-release/2026/12/30/3428367/0/en/blackrock-canada-announces-final-december-cash-distributions-for-the-ishares-etfs.html"],
     payments: [
+      ["2027-01-05", 0.19944],
       ["2026-06-30", 0.244],
       ["2026-01-05", 0.17455],
     ],
@@ -1214,18 +1221,20 @@ const dividendHistory = {
     ],
   },
   "TSX:VFV": {
-    pays: true, money: "CAD", checked: "2026-12-27",
-    source: ["Vanguard Canada", "https://www.vanguard.ca/content/dam/intl/americas/canada/en/documents/TSX-VIC_Press-Release_September-21-2026-Distributions-English.pdf"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["Vanguard Canada", "https://www.globenewswire.com/news-release/2026/12/30/3428516/0/en/vanguard-announces-final-cash-distributions-for-the-vanguard-etfs.html"],
     payments: [
+      ["2027-01-07", 0.47375],
       ["2026-10-06", 0.40776],
       ["2026-07-06", 0.39537],
       ["2026-04-06", 0.42389],
     ],
   },
   "TSX:VDY": {
-    pays: true, money: "CAD", checked: "2026-12-27",
-    source: ["Vanguard Canada", "https://www.vanguard.ca/content/dam/intl/americas/canada/en/documents/TSX-VIC_Press-Release_November-13-2026-Distributions-English.pdf"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["Vanguard Canada", "https://www.globenewswire.com/news-release/2026/12/30/3428516/0/en/vanguard-announces-final-cash-distributions-for-the-vanguard-etfs.html"],
     payments: [
+      ["2027-01-07", 0.16173],
       ["2026-11-27", 0.2102],
       ["2026-10-23", 0.15963],
       ["2026-09-25", 0.18622],
@@ -1234,9 +1243,10 @@ const dividendHistory = {
     ],
   },
   "TSX:VAB": {
-    pays: true, money: "CAD", checked: "2026-12-27",
-    source: ["Vanguard Canada", "https://www.vanguard.ca/content/dam/intl/americas/canada/en/documents/CBOE-TSX-VIC_Press-Release_November-24-2026-Distributions-English.pdf"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["Vanguard Canada", "https://www.globenewswire.com/news-release/2026/12/30/3428516/0/en/vanguard-announces-final-cash-distributions-for-the-vanguard-etfs.html"],
     payments: [
+      ["2027-01-07", 0.04504],
       ["2026-12-08", 0.06737],
       ["2026-11-09", 0.06661],
       ["2026-10-08", 0.06189],
@@ -1254,9 +1264,10 @@ const dividendHistory = {
     ],
   },
   "TSX:XDIV": {
-    pays: true, money: "CAD", checked: "2026-12-27",
-    source: ["BlackRock Canada", "https://finviz.com/news/424429/blackrock-canada-announces-november-cash-distributions-for-the-ishares-etfs"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.globenewswire.com/news-release/2026/12/30/3428367/0/en/blackrock-canada-announces-final-december-cash-distributions-for-the-ishares-etfs.html"],
     payments: [
+      ["2027-01-05", 0.119],
       ["2026-11-30", 0.119],
       ["2026-10-30", 0.119],
       ["2026-09-29", 0.12],
@@ -1264,9 +1275,10 @@ const dividendHistory = {
     ],
   },
   "TSX:XEI": {
-    pays: true, money: "CAD", checked: "2026-12-27",
-    source: ["BlackRock Canada", "https://finviz.com/news/424429/blackrock-canada-announces-november-cash-distributions-for-the-ishares-etfs"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.globenewswire.com/news-release/2026/12/30/3428367/0/en/blackrock-canada-announces-final-december-cash-distributions-for-the-ishares-etfs.html"],
     payments: [
+      ["2027-01-05", 0.11],
       ["2026-11-30", 0.11],
       ["2026-10-30", 0.11],
       ["2026-09-29", 0.114],
@@ -1274,9 +1286,10 @@ const dividendHistory = {
     ],
   },
   "TSX:XBB": {
-    pays: true, money: "CAD", checked: "2026-12-27",
-    source: ["BlackRock Canada", "https://finviz.com/news/424429/blackrock-canada-announces-november-cash-distributions-for-the-ishares-etfs"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.globenewswire.com/news-release/2026/12/30/3428367/0/en/blackrock-canada-announces-final-december-cash-distributions-for-the-ishares-etfs.html"],
     payments: [
+      ["2027-01-05", 0.082],
       ["2026-11-30", 0.082],
       ["2026-10-30", 0.082],
       ["2026-09-29", 0.081],
@@ -1284,9 +1297,10 @@ const dividendHistory = {
     ],
   },
   "TSX:XRE": {
-    pays: true, money: "CAD", checked: "2026-12-27",
-    source: ["BlackRock Canada", "https://finviz.com/news/424429/blackrock-canada-announces-november-cash-distributions-for-the-ishares-etfs"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.globenewswire.com/news-release/2026/12/30/3428367/0/en/blackrock-canada-announces-final-december-cash-distributions-for-the-ishares-etfs.html"],
     payments: [
+      ["2027-01-05", 0.36037],
       ["2026-11-30", 0.058],
       ["2026-10-30", 0.058],
       ["2026-09-29", 0.057],
@@ -1294,17 +1308,19 @@ const dividendHistory = {
     ],
   },
   "TSX:XSP": {
-    pays: true, money: "CAD", checked: "2026-12-27",
-    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.globenewswire.com/news-release/2026/12/30/3428367/0/en/blackrock-canada-announces-final-december-cash-distributions-for-the-ishares-etfs.html"],
     payments: [
+      ["2027-01-05", 0.42888],
       ["2026-06-30", 0.302],
       ["2026-01-05", 0.55599],
     ],
   },
   "TSX:XCHP": {
-    pays: true, money: "CAD", checked: "2026-12-27",
-    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.globenewswire.com/news-release/2026/12/30/3428367/0/en/blackrock-canada-announces-final-december-cash-distributions-for-the-ishares-etfs.html"],
     payments: [
+      ["2027-01-05", 0.01225],
       ["2026-06-30", 0.069],
       ["2026-01-05", 0.14199],
     ],
@@ -2029,10 +2045,11 @@ const dividendHistory = {
     ],
   },
   "TSX:VEQT": {
-    pays: true, money: "CAD", checked: "2026-12-27",
-    source: ["Vanguard Canada", "https://digital-assets.vanguard.com/intl/americas/canada/en/documents/Distribution-history-en-2025.pdf"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["Vanguard Canada", "https://www.globenewswire.com/news-release/2026/12/30/3428516/0/en/vanguard-announces-final-cash-distributions-for-the-vanguard-etfs.html"],
     note: "This fund pays once a year, in January.",
     payments: [
+      ["2027-01-07", 0.78563],
       ["2026-01-07", 0.76018],
     ],
   },
@@ -2554,9 +2571,10 @@ const dividendHistory = {
     ],
   },
   "TSX:XEG": {
-    pays: true, money: "CAD", checked: "2026-12-28",
-    source: ["BlackRock Canada", "https://finviz.com/news/392948/blackrock-canada-announces-september-cash-distributions-for-the-ishares-etfs"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.globenewswire.com/news-release/2026/12/30/3428367/0/en/blackrock-canada-announces-final-december-cash-distributions-for-the-ishares-etfs.html"],
     payments: [
+      ["2027-01-05", 0.09411],
       ["2026-09-29", 0.173],
       ["2026-06-30", 0.15],
       ["2026-03-31", 0.167],
@@ -2564,17 +2582,19 @@ const dividendHistory = {
     ],
   },
   "TSX:XUS": {
-    pays: true, money: "CAD", checked: "2026-12-28",
-    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/literature/press-release/pr-2026-06-18-en.pdf"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.globenewswire.com/news-release/2026/12/30/3428367/0/en/blackrock-canada-announces-final-december-cash-distributions-for-the-ishares-etfs.html"],
     payments: [
+      ["2027-01-05", 0.37485],
       ["2026-06-30", 0.25],
       ["2026-01-05", 0.48767],
     ],
   },
   "TSX:VGRO": {
-    pays: true, money: "CAD", checked: "2026-12-28",
-    source: ["Vanguard Canada", "https://www.vanguard.ca/content/dam/intl/americas/canada/en/documents/CBOE-TSX-VIC_Press-Release_September-23-2026-Distributions-English.pdf"],
+    pays: true, money: "CAD", checked: "2026-12-31",
+    source: ["Vanguard Canada", "https://www.globenewswire.com/news-release/2026/12/30/3428516/0/en/vanguard-announces-final-cash-distributions-for-the-vanguard-etfs.html"],
     payments: [
+      ["2027-01-07", 0.23409],
       ["2026-10-08", 0.18914],
       ["2026-07-09", 0.23492],
       ["2026-04-09", 0.1723],
