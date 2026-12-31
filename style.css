@@ -4502,8 +4502,18 @@ html:has(.no-top) {
   display: none;
 }
 
-#todays-market .hint {
-  margin: 2px 0 10px;
+/* The heading, with the message about the market at the right end. On a phone it goes under the heading. */
+.market-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 14px;
+  margin: 18px 0 10px;
+}
+
+.market-head > * {
+  margin: 0 !important;
 }
 
 #market-moves {

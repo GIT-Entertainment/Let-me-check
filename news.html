@@ -29,17 +29,17 @@
   <!-- The picture on an iPhone's home screen, when someone saves the website there -->
   <link rel="apple-touch-icon" href="phone-icon.png">
   <!-- style.css controls how all pages look. -->
-  <link rel="stylesheet" href="style.css?v=81f08af1">
-  <script src="lists.js?v=81f08af1" defer></script>
-  <script src="shared.js?v=81f08af1" defer></script>
-  <script src="sky.js?v=81f08af1" defer></script>
-  <script src="cities.js?v=81f08af1" defer></script>
-  <script src="weather.js?v=81f08af1" defer></script>
+  <link rel="stylesheet" href="style.css?v=cf693724">
+  <script src="lists.js?v=cf693724" defer></script>
+  <script src="shared.js?v=cf693724" defer></script>
+  <script src="sky.js?v=cf693724" defer></script>
+  <script src="cities.js?v=cf693724" defer></script>
+  <script src="weather.js?v=cf693724" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="market-hours.js?v=81f08af1" defer></script>
-  <script src="summary.js?v=81f08af1" defer></script>
-  <script src="todays-market.js?v=81f08af1" defer></script>
-  <script src="latest-news.js?v=81f08af1" defer blocking="render"></script>
+  <script src="market-hours.js?v=cf693724" defer></script>
+  <script src="summary.js?v=cf693724" defer></script>
+  <script src="todays-market.js?v=cf693724" defer></script>
+  <script src="latest-news.js?v=cf693724" defer blocking="render"></script>
 </head>
 
 <body class="news-page">
@@ -117,8 +117,10 @@
         <button id="show-newer" type="button" hidden>Show newer stories</button>
         <!-- How the markets moved. todays-market.js fills it in. It scrolls away with the news. -->
         <section id="todays-market" aria-labelledby="todays-title">
-          <h3 id="todays-title">Today's market</h3>
-          <p class="hint" id="market-line"></p>
+          <div class="market-head">
+            <h3 id="todays-title">Today's market</h3>
+            <p class="hint" id="market-line"></p>
+          </div>
           <div id="market-moves"></div>
           <p class="hint" id="market-words">SPY is a fund that follows about 500 of the largest US companies, the S&amp;P 500.</p>
           <div id="market-news"></div>
