@@ -4836,3 +4836,8 @@ html:has(.no-top) {
     top: 145px;
   }
 }
+
+/* The three typical rates on the GICs page: the time on top and its rate below, on every screen. */
+.cards.rates .card {
+  display: block;
+}
