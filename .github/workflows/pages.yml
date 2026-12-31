@@ -1,5 +1,5 @@
 # Makes the companies' own pages again, such as stocks/nvidia, after every change of the website and
-# once a day (make-pages.js). The daily run also gives five more companies, funds or banks their own page:
+# once a day (make-pages.js). The daily run also gives twenty more companies, funds or banks their own page:
 # the next ones in next-pages.json. If one can't be made, the old one stays, this run fails, and GitHub
 # sends the owner an email.
 name: Make the own pages
