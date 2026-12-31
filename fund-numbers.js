@@ -274,4 +274,114 @@ const fundNumbers = {
     note: "This fund aims for three times what its index does on one single day. Over a longer time the result can be very different. The fee is 0.75% after a discount and 0.91% without it.",
     source: ["Direxion", "https://www.direxion.com/product/daily-semiconductor-bull-3x-etf"], checked: "2026-12-30",
   },
+  "TSX:XEG": {
+    money: "CAD", fee: 0.61, size: [2115452459, "2026-12-30"], paid: [2.38, "2026-12-29"], count: 25,
+    holdings: [["Suncor Energy", 25.83], ["Canadian Natural Resources", 24.87], ["Cenovus Energy", 11.9], ["Imperial Oil", 6.05], ["Tourmaline Oil", 5.55]], held: "2026-12-29",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/239839/ishares-sptsx-capped-energy-index-etf"], checked: "2026-12-31",
+  },
+  "TSX:XMD": {
+    money: "CAD", fee: 0.6, size: [930328605, "2026-12-30"], paid: [1.05, "2026-12-29"], count: 148,
+    holdings: [["Bombardier", 3.06], ["Great-West Lifeco", 2.52], ["RB Global", 2.45], ["Ovintiv", 2.34], ["Brookfield Renewable", 2.05]], held: "2026-12-29",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/239845/ishares-sptsx-completion-index-etf"], checked: "2026-12-31",
+  },
+  "TSX:XUS": {
+    money: "CAD", fee: 0.09, size: [13889526180, "2026-12-30"], paid: [1.12, "2026-12-29"], count: 1, through: 505,
+    holdings: [["iShares Core S&P 500 ETF", 99.94]], held: "2026-12-29",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/251422/ishares-sp-500-index-etf"], checked: "2026-12-31",
+  },
+  "TSX:XUU": {
+    money: "CAD", fee: 0.07, size: [4714467330, "2026-12-30"], paid: [1.04, "2026-12-29"], count: 126, through: 2428,
+    holdings: [["iShares Core S&P Total U.S. Stock Market ETF", 47.79], ["iShares Core S&P 500 ETF", 46.13], ["iShares Core S&P Mid-Cap ETF", 2.45], ["iShares Core S&P Small-Cap ETF", 0.97], ["Space Exploration Technologies (SpaceX)", 0.41]], held: "2026-12-29",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/272104/ishares-core-sp-us-total-market-index-etf"], checked: "2026-12-31",
+  },
+  "AMEX:IVV": {
+    money: "USD", fee: 0.03, size: [865140000000, "2026-12-30"], paid: [1.14, "2026-11-30"], count: 505,
+    holdings: [["Apple", 7.82], ["Microsoft", 5.38], ["Nvidia", 5.29], ["Amazon", 4.23], ["Broadcom", 2.98]], held: "2026-12-29",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239726/ishares-core-s-p-500-etf"], checked: "2026-12-31",
+  },
+  "AMEX:IWM": {
+    money: "USD", fee: 0.19, size: [71234000000, "2026-12-30"], paid: [1.0, "2026-11-30"], count: 1976,
+    holdings: [["Alkermes", 0.4], ["TG Therapeutics", 0.34], ["CareTrust REIT", 0.33], ["Brinker International", 0.33], ["Protagonist Therapeutics", 0.33]], held: "2026-12-29",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239710/ishares-russell-2000-etf"], checked: "2026-12-31",
+  },
+  "AMEX:AGG": {
+    money: "USD", fee: 0.03, size: [139318000000, "2026-12-30"], paid: [4.23, "2026-12-29"], count: 13495,
+    holdings: [["US government bond, due Aug 2036", 0.51], ["US government bond, due Feb 2035", 0.4], ["US government bond, due Feb 2030", 0.39], ["US government bond, due Nov 2034", 0.39], ["US government bond, due Aug 2034", 0.39]], held: "2026-12-29",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239458/ishares-core-u-s-aggregate-bond-etf"], checked: "2026-12-31",
+  },
+  "NYSE:SGOV": {
+    money: "USD", fee: 0.09, size: [127719000000, "2026-12-30"], paid: [3.65, "2026-12-29"],
+    holdings: [["US treasury bill, due Feb 16, 2027", 8.95], ["US treasury bill, due Feb 2, 2027", 8.32], ["US treasury bill, due Feb 9, 2027", 8.27], ["US treasury bill, due Jan 12, 2027", 6.83], ["US treasury bill, due Jan 5, 2027", 6.16]], held: "2026-12-29",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/314116/ishares-0-3-month-treasury-bond-etf"], checked: "2026-12-31",
+  },
+  "NASDAQ:IBIT": {
+    money: "USD", fee: 0.25, size: [34005000000, "2026-12-30"],
+    holds: "Bitcoin",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/333011/ishares-bitcoin-trust-etf"], checked: "2026-12-31",
+  },
+  "AMEX:VTI": {
+    money: "USD", fee: 0.03, size: [677700000000, "2026-11-30"], count: 3486,
+    holdings: [["Apple", 7.3], ["Microsoft", 5.11], ["Nvidia", 4.93], ["Amazon", 3.55], ["Alphabet (Google), class A", 2.45]], held: "2026-11-30",
+    source: ["Vanguard", "https://investor.vanguard.com/investment-products/etfs/profile/vti"], checked: "2026-12-31",
+  },
+  "NASDAQ:BND": {
+    money: "USD", fee: 0.03, size: [167300000000, "2026-11-30"], count: 11426,
+    holdings: [["Fannie Mae mortgage bonds paying 2%", 1.31], ["Freddie Mac mortgage bonds paying 5.5%", 1.24], ["Fannie Mae mortgage bonds paying 5.5%", 0.98], ["Fannie Mae mortgage bonds paying 2.5%", 0.98], ["Freddie Mac mortgage bonds paying 2%", 0.94]], held: "2026-11-30",
+    source: ["Vanguard", "https://investor.vanguard.com/investment-products/etfs/profile/bnd"], checked: "2026-12-31",
+  },
+  "AMEX:DIA": {
+    money: "USD", fee: 0.16, size: [45465410000, "2026-12-29"], paid: [1.44, "2026-12-29"], count: 30,
+    holdings: [["Goldman Sachs", 9.58], ["Caterpillar", 6.88], ["Amgen", 5.61], ["Microsoft", 5.44], ["Visa", 5.26]], held: "2026-12-29",
+    source: ["State Street", "https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-dow-jones-industrial-average-etf-trust-dia"], checked: "2026-12-31",
+  },
+  "AMEX:XLF": {
+    money: "USD", fee: 0.08, size: [49429940000, "2026-12-29"], paid: [1.52, "2026-12-29"], count: 77,
+    holdings: [["Berkshire Hathaway", 13.88], ["JPMorgan Chase", 10.5], ["Visa", 9.79], ["Mastercard", 6.98], ["Bank of America", 3.85]], held: "2026-12-29",
+    source: ["State Street", "https://www.ssga.com/us/en/intermediary/etfs/state-street-financial-select-sector-spdr-etf-xlf"], checked: "2026-12-31",
+  },
+  "AMEX:XLP": {
+    money: "USD", fee: 0.08, size: [15519980000, "2026-12-29"], paid: [2.76, "2026-12-29"], count: 34,
+    holdings: [["Walmart", 10.97], ["Costco", 9.28], ["Procter & Gamble", 8.05], ["Coca-Cola", 7.26], ["Philip Morris International", 5.73]], held: "2026-12-29",
+    source: ["State Street", "https://www.ssga.com/us/en/intermediary/etfs/state-street-consumer-staples-select-sector-spdr-etf-xlp"], checked: "2026-12-31",
+  },
+  "AMEX:XLV": {
+    money: "USD", fee: 0.08, size: [47214380000, "2026-12-29"], paid: [1.44, "2026-12-29"], count: 61,
+    holdings: [["Eli Lilly", 16.35], ["Johnson & Johnson", 9.47], ["AbbVie", 7.9], ["Merck", 5.15], ["UnitedHealth", 4.8]], held: "2026-12-29",
+    source: ["State Street", "https://www.ssga.com/us/en/intermediary/etfs/state-street-health-care-select-sector-spdr-etf-xlv"], checked: "2026-12-31",
+  },
+  "AMEX:XLE": {
+    money: "USD", fee: 0.08, size: [39456270000, "2026-12-29"], paid: [2.45, "2026-12-29"], count: 22,
+    holdings: [["ExxonMobil", 22.6], ["Chevron", 17.97], ["ConocoPhillips", 7.01], ["Valero Energy", 4.82], ["Phillips 66", 4.65]], held: "2026-12-29",
+    source: ["State Street", "https://www.ssga.com/us/en/intermediary/etfs/state-street-energy-select-sector-spdr-etf-xle"], checked: "2026-12-31",
+  },
+  "TSX:ZSP": {
+    money: "CAD", fee: 0.09, size: [25356600000, "2026-11-30"], pace: [0.82, "2026-11-30"], count: 505,
+    holdings: [["Apple", 8.16], ["Nvidia", 5.83], ["Microsoft", 5.71], ["Amazon", 4.01], ["Alphabet (Google), class A", 2.73]], held: "2026-11-30",
+    source: ["BMO", "https://df.bmogam.com/assets/static/etf-profiles-pdfs/BMO%20S&P%20500%20Index%20ETF_Factsheet_EN_ZSP.pdf"], checked: "2026-12-31",
+  },
+  "TSX:ZQQ": {
+    money: "CAD", fee: 0.39, size: [2943990000, "2026-11-30"], pace: [0.25, "2026-11-30"], count: 101,
+    holdings: [["Apple", 9.07], ["Nvidia", 6.45], ["Microsoft", 6.35], ["Amazon", 4.9], ["Tesla", 3.82]], held: "2026-11-30",
+    source: ["BMO", "https://df.bmogam.com/assets/static/etf-profiles-pdfs/BMO%20NASDAQ%20100%20Equity%20Hedged%20to%20CAD%20Index%20ETF_Factsheet_EN_ZQQ.pdf"], checked: "2026-12-31",
+  },
+  "NASDAQ:QQQM": {
+    money: "USD", fee: 0.15, size: [113041818883, "2026-12-30"], count: 101,
+    holdings: [["Apple", 7.53], ["Microsoft", 5.23], ["Nvidia", 5.02], ["Amazon", 4.48], ["Broadcom", 4.29]], held: "2026-12-30",
+    source: ["Invesco", "https://www.invesco.com/us/en/financial-products/etfs/invesco-nasdaq-100-etf.html"], checked: "2026-12-31",
+  },
+  "AMEX:RSP": {
+    money: "USD", fee: 0.2, size: [109168741927, "2026-12-30"], count: 503,
+    holdings: [["Paramount Skydance", 0.26], ["Broadcom", 0.25], ["Everpure", 0.25], ["Jabil", 0.25], ["Fortinet", 0.25]], held: "2026-12-30",
+    source: ["Invesco", "https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-equal-weight-etf.html"], checked: "2026-12-31",
+  },
+  "TSX:CASH": {
+    money: "CAD", fee: 0.11, size: [6170077770, "2026-12-30"], pace: [2.42, "2026-12-30"],
+    holdings: [["National Bank cash account", 49.54], ["Scotiabank cash account", 27.78], ["CIBC cash account", 14.58], ["Scotiabank cash account 2", 4.77], ["CIBC Mellon cash account", 3.34]], held: "2026-11-30",
+    source: ["Global X", "https://www.globalx.ca/product/cash"], checked: "2026-12-31",
+  },
+  "NASDAQ:CIBR": {
+    money: "USD", fee: 0.58, size: [23531289288, "2026-12-30"], paid: [0.39, "2026-11-30"], count: 44,
+    holdings: [["Cisco", 9.09], ["Palo Alto Networks", 8.41], ["Cloudflare", 8.16], ["Broadcom", 7.88], ["CrowdStrike", 7.51]], held: "2026-12-30",
+    source: ["First Trust", "https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=CIBR"], checked: "2026-12-31",
+  },
 };
