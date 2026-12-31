@@ -153,10 +153,9 @@ function makeMarket(id, market) {
 // Puts everything about one page in a copy of info.html.
 function fillPage({ type, id, place, name, line, title, description, written }) {
   let page = read("info.html");
-  // These two make every link and file work from inside a folder, such as stocks/.
-  page = swap(page, "base-uri 'none'", "base-uri 'self'");
+  // This line makes every link and file work from inside a folder, such as stocks/.
+  if (!page.includes('<base href="/">')) throw new Error("info.html has no <base> any more");
   page = swap(page, '<meta charset="utf-8">', '<meta charset="utf-8">\n  <!-- make-pages.js made this page from info.html. Don\'t edit it here. -->');
-  page = swap(page, '  <meta name="viewport"', '  <base href="/">\n  <meta name="viewport"');
   if (!/http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' /.test(page)) throw new Error("The safety rule in info.html is broken");
   page = swap(page, "<title>Details | Let Me Check</title>", "<title>" + safe(title) + "</title>\n  <link rel=\"canonical\" href=\"" + website + place + "\">");
   page = swapMeta(page, 'name="description"', description);
@@ -257,6 +256,82 @@ for (const id in ownPages) {
     console.log("::error::" + ownPages[id] + " was not remade: " + error.message);
   }
 }
+
+// The small pages for sharing, in the folder "go": one for every company, fund and bank of the search box.
+// Most names have no page of their own. Their address in the browser is go/nyse-nio, so that an app such
+// as WhatsApp can show the name. go.js sends people on to the real page. Search engines leave these out.
+function shareAddress(type, id) { // the same as in info.js
+  return "go/" + ((type === "gic" ? "gic-" : "") + id).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}
+
+function makeSharePage(type, id, name) {
+  const symbol = id.split(":")[1];
+  let title = name + " (" + symbol + ") stock: price, earnings and news";
+  let description = "See the price, earnings, news and background of " + name + " in plain words, before you invest.";
+  if (type === "etf") {
+    title = symbol + " ETF: price, background and news";
+    description = "See the price, news and background of " + name + " (" + symbol + ") in plain words, before you invest.";
+  }
+  if (type === "gic") {
+    title = id + " GICs: interest and news";
+    description = "Interest over the years and news about " + id + " in plain words, before you invest.";
+  }
+  if (Object.hasOwn(ownPages, id) && fs.existsSync(ownPages[id] + ".html")) { // the same words as its own page
+    const page = read(ownPages[id] + ".html");
+    const words = function (start) { return page.split("<meta " + start + ' content="')[1].split('"')[0].replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"); };
+    title = words('property="og:title"');
+    description = words('property="og:description"');
+  }
+  const goesTo = Object.hasOwn(ownPages, id) ? "/" + ownPages[id] : "/info.html?type=" + type + "&id=" + encodeURIComponent(id);
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- make-pages.js made this page. Don't edit it here. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <title>${safe(title)} | Let Me Check</title>
+  <meta name="description" content="${safe(description)}">
+  <meta property="og:title" content="${safe(title)}">
+  <meta property="og:description" content="${safe(description)}">
+  <meta property="og:url" content="${website}${shareAddress(type, id)}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Let Me Check">
+  <meta property="og:image" content="${website}share-picture.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <script src="/go.js" defer></script>
+</head>
+<body><a href="${safe(goesTo)}">${safe(name)}</a></body>
+</html>
+`;
+}
+
+const startingFunds = vm.runInNewContext(read("lists.js") + ";fundNames");
+const shared = new Map();
+for (const [name, us, toronto] of JSON.parse(read("companies.json"))) {
+  if (us) shared.set(us, ["stock", name]);
+  if (toronto) shared.set("TSX:" + toronto, ["stock", name]);
+}
+for (const [name, id] of JSON.parse(read("funds.json"))) shared.set(id, ["etf", name]);
+for (const id in ownPages) if (!shared.has(id) && id.includes(":")) shared.set(id, [ownPages[id].startsWith("etfs/") ? "etf" : "stock", factsOf(ownPages[id].startsWith("etfs/") ? "etf" : "stock", id).name]);
+for (const id of Object.keys(vm.runInNewContext(read("lists.js") + ";banks"))) shared.set(id, ["gic", id + " GICs"]);
+for (const id of Object.keys(vm.runInNewContext(read("lists.js") + ";shortNotes"))) { // the starting lists
+  const type = Object.hasOwn(startingFunds, id) ? "etf" : "stock";
+  if (!shared.has(id)) shared.set(id, [type, factsOf(type, id).name]);
+}
+fs.mkdirSync("go", { recursive: true });
+let madeToShare = 0;
+for (const [id, [type, name]] of shared) {
+  const file = shareAddress(type, id) + ".html";
+  const page = makeSharePage(type, id, name);
+  if (fs.existsSync(file) && read(file) === page) continue;
+  fs.writeFileSync(file, page);
+  madeToShare++;
+}
+if (madeToShare) console.log("made " + madeToShare + " small pages for sharing");
 
 // The list of pages for search engines
 const places = ["", "etfs.html", "gics.html", "news.html", ...Object.values(markets).map(function (one) { return one.page; }), ...Object.values(ownPages)];

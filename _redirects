@@ -1,5 +1,7 @@
 # The bare address shows the Stocks page. 200 means that the address stays the same.
 / /index.html 200
+# The small pages for sharing
+/go/* /go/:splat.html 200
 # Pages made by make-pages.js
 /markets/canada /markets/canada.html 200
 /markets/united-states /markets/united-states.html 200
