@@ -1611,4 +1611,211 @@ const companyBackground = {
     ],
     checked: "2027-01-01",
   },
+  "NASDAQ:NFLX": {
+    about: [
+      "Netflix is a streaming service. Its members pay each month to watch TV series, films and live shows, and to play games.",
+      "It offers several plans, including a cheaper one with ads.",
+    ],
+    started: "1997",
+    office: "Los Gatos, California, US",
+    employees: "About 16,000 full-time (December 2025)",
+    ceo: ["Ted Sarandos and Greg Peters", "Co-Chief Executive Officers", "They share the job"],
+    leaders: [
+      ["Spencer Neumann", "Chief Financial Officer"],
+      ["David Hyman", "Chief Legal Officer and Secretary"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm", "2026-01-23"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000214/nflx-20260726.htm", "2026-07-30"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NYSE:ORCL": {
+    about: [
+      "Oracle sells software and computing services that companies and governments use to run their work, including AI tools.",
+      "Customers can use them over the internet, known as the cloud, or on their own computers.",
+    ],
+    started: "1977",
+    office: "Austin, Texas, US",
+    employees: "About 141,000 full-time (May 2026)",
+    ceo: ["Clayton M. Magouyrk and Michael D. Sicilia", "Chief Executive Officers", "Both since September 2025. They share the job"],
+    chair: "Lawrence J. Ellison, who founded Oracle and is also Chief Technology Officer",
+    leaders: [
+      ["Hilary Maxson", "Chief Financial Officer"],
+      ["Mark Hura", "President, Global Field Operations"],
+      ["Stuart Levey", "Chief Legal Officer"],
+      ["Safra A. Catz", "Executive Vice Chair of the Board"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm", "2026-06-22"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NASDAQ:CSCO": {
+    about: [
+      "Cisco designs and sells equipment and software that connect computers and networks to the internet and keep them secure.",
+      "It sells around the world.",
+    ],
+    started: "1984",
+    office: "San Jose, California, US",
+    employees: "About 82,400 (July 2026)",
+    ceo: ["Charles H. Robbins", "Chair and Chief Executive Officer", "CEO since July 2015 and chair since December 2017"],
+    leaders: [
+      ["Mark Patterson", "Chief Financial Officer"],
+      ["Jeetendra Patel", "President and Chief Product Officer"],
+      ["Deborah L. Stahlkopf", "Chief Legal Officer"],
+      ["Thimaya Subaiya", "Executive Vice President, Operations"],
+      ["Oliver Tuszik", "Chief Sales Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm", "2026-09-02"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NYSE:MA": {
+    about: [
+      "Mastercard runs a worldwide network that moves card and other electronic payments between shoppers, stores and banks.",
+      "Its brands are Mastercard, Maestro and Cirrus.",
+    ],
+    office: "Purchase, New York, US",
+    employees: "About 39,800 (December 2025)",
+    ceo: ["Michael Miebach", "President and Chief Executive Officer", "January 2021"],
+    leaders: [
+      ["Ling Hai", "Chief Financial Officer"],
+      ["Sachin Mehra", "Chief Business Officer"],
+      ["Jorn Lambert", "Chief Product Officer"],
+      ["Edward McLaughlin", "President and Chief Technology Officer, Mastercard Technology"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm", "2026-02-11"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000037/ma-20260529.htm", "2026-06-02"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NYSE:HD": {
+    about: [
+      "Home Depot is the world's largest home improvement store chain by sales. It sells building materials, tools, and lawn and garden products.",
+      "It had 2,359 stores in the United States, Canada and Mexico at the start of February 2026.",
+    ],
+    started: "1978",
+    office: "Atlanta, Georgia, US",
+    employees: "About 472,400 (February 2026)",
+    ceo: ["Richard V. McPhail", "Chief Executive Officer", "November 23, 2026"],
+    chair: "Edward P. Decker, who was CEO before",
+    leaders: [
+      ["Ann-Marie Campbell", "President and Chief Operating Officer"],
+      ["Jordan Broggi", "Chief Financial Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm", "2026-03-18"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/354950/000035495026000182/hd-20261113.htm", "2026-11-17"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NYSE:DIS": {
+    about: [
+      "Disney has three parts: entertainment, sports and experiences. It makes films and shows, and runs the streaming services Disney+ and Hulu.",
+      "Experiences include theme parks such as Walt Disney World and Disneyland, and Disney Cruise Line.",
+    ],
+    office: "Burbank, California, US",
+    employees: "About 234,000 (October 2026)",
+    ceo: ["Joshua W. D'Amaro", "Chief Executive Officer", "March 18, 2026"],
+    chair: "James P. Gorman",
+    leaders: [
+      ["Dana M. Walden", "President and Chief Creative Officer"],
+      ["Hugh F. Johnston", "Chief Financial Officer"],
+      ["Horacio E. Gutierrez", "Chief Legal and Global Affairs Officer"],
+      ["Sonia L. Coleman", "Chief People Officer"],
+      ["Paul M. Roeder", "Chief Communications Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/dis-20261003.htm", "2026-11-17"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NYSE:BAC": {
+    about: [
+      "Bank of America is one of the world's largest financial companies. It offers banking, investing and other money services.",
+      "It serves people, small and large companies, big investors and governments.",
+    ],
+    office: "Charlotte, North Carolina, US",
+    employees: "About 213,000 (December 2025)",
+    ceo: ["Brian T. Moynihan", "Chair and Chief Executive Officer", "CEO since January 2010 and chair since October 2014"],
+    leaders: [
+      ["Dean C. Athanasia", "Co-President"],
+      ["James P. DeMare", "Co-President"],
+      ["Alastair M. Borthwick", "Chief Financial Officer"],
+      ["Hari Gopalkrishnan", "Chief Technology and Information Officer"],
+      ["Sheri Bronstein", "Chief People Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/70858/000007085826000157/bac-20251231.htm", "2026-02-25"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NASDAQ:QCOM": {
+    about: [
+      "Qualcomm develops computing and wireless technology. Its Snapdragon chips are used in phones.",
+      "Its technology is also used in cars, connected devices and data centres.",
+    ],
+    started: "1985",
+    office: "San Diego, California, US",
+    employees: "About 57,000 (September 2026)",
+    ceo: ["Cristiano R. Amon", "President and Chief Executive Officer", "June 2021"],
+    chair: "Mark D. McLaughlin",
+    leaders: [
+      ["Akash Palkhiwala", "Chief Financial Officer and Chief Operating Officer"],
+      ["Baaziz Achour", "Chief Technology Officer"],
+      ["Ann Chaplin", "General Counsel and Corporate Secretary"],
+      ["Heather Ace", "Chief Human Resources Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm", "2026-11-04"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NYSE:PG": {
+    about: [
+      "Procter & Gamble makes everyday household and personal care products. Its brands include Tide, Downy, Dawn, Febreze, Swiffer and Vicks.",
+      "Its products are sold in about 180 countries and territories.",
+    ],
+    started: "1837",
+    office: "Cincinnati, Ohio, US",
+    employees: "About 104,000 (June 2026)",
+    ceo: ["Shailesh G. Jejurikar", "Chairman, President and Chief Executive Officer", ""],
+    leaders: [
+      ["Andre Schulten", "Chief Financial Officer"],
+      ["Sundar G. Raman", "Chief Executive Officer, Fabric and Home Care"],
+      ["Freddy Bharucha", "Chief Executive Officer, Beauty"],
+      ["Paul Gama", "Chief Executive Officer, Health Care"],
+      ["Hesham Tohamy Abd El Hak", "Chief Executive Officer, Baby and Feminine Care"],
+      ["Juliana Azevedo", "Chief Executive Officer, Grooming"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm", "2026-08-04"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NASDAQ:GM": {
+    about: [
+      "General Motors designs, builds and sells trucks, crossovers, cars and car parts. Its brands are Chevrolet, GMC, Buick and Cadillac.",
+      "It also owns parts of other carmakers, mainly in China.",
+    ],
+    started: "2009, as the company it is today",
+    office: "Detroit, Michigan, US",
+    employees: "About 156,000 (December 2025)",
+    ceo: ["Mary T. Barra", "Chair and Chief Executive Officer", ""],
+    leaders: [
+      ["Mark L. Reuss", "President. He becomes Vice Chair on January 11, 2027"],
+      ["Sterling J. Anderson", "Chief Product Officer. He becomes President on January 11, 2027"],
+      ["Paul A. Jacobson", "Chief Financial Officer"],
+      ["Rory V. Harvey", "President, Global Markets"],
+      ["Grant M. Dixton", "Chief Legal and Public Policy Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm", "2026-01-27"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/1467858/000119312526496757/d172624d8k.htm", "2026-12-15"],
+    ],
+    checked: "2027-01-01",
+  },
 };
