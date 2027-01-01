@@ -100,6 +100,14 @@ function worthCell(gic, currency) {
   return cell;
 }
 
+// The day the GIC starts. The small line says when you added it to this table. We began saving that
+// day on December 28, 2026, so older rows don't have the line.
+function startCell(gic) {
+  const cell = make("td", niceDate(new Date(gic.start + "T12:00")));
+  if (gic.added) cell.append(make("small", "Added " + niceDate(new Date(gic.added + "T12:00"))));
+  return cell;
+}
+
 async function showGics() {
   if (chosen.money !== "") await loadRate();
   find("conversion-note").textContent = conversionNote();
@@ -129,7 +137,7 @@ async function showGics() {
       gicBuyIn(gic),
       showMoney(gic.amount, currency),
       rateCell(gic),
-      gic.added ? niceDate(new Date(gic.added + "T12:00")) : "Not saved", // we began saving this day on December 28, 2026
+      startCell(gic),
       niceDate(end),
       daysLeft(end) || "Finished",
       worthCell(gic, currency),

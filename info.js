@@ -898,6 +898,7 @@ async function showGic() {
     ["Length", lengthText(gic)],
     ["Interest", paid ? "Paid out yearly" : "Stays in the GIC"],
     ...(gic.added ? [["Added on", niceDate(new Date(gic.added + "T12:00"))]] : []),
+    ["Starts on", niceDate(new Date(gic.start + "T12:00"))],
     ["Ends on", niceDate(end)],
     ["Days left", String(daysLeft(end) || "Finished")],
     ["Worth at the end", showMoney(worth, currency)],
