@@ -11,6 +11,7 @@ Visit it at https://letmecheck.ca
 - `next-pages.json`: who gets their own page next, up to twenty a day. A name waits there until its facts are checked. The order is how much people in Canada searched for them on Google in 2026 (Google Trends)
 - `sitemap.xml` and `robots.txt`: the list of pages for search engines. `make-pages.js` writes the first one
 - `news.html` and `latest-news.js`: the News page, with its search
+- `about.html`: who is behind the website, the contact address, and the privacy page
 - `404.html`: the page people see when an address does not exist
 - `share-picture.png`, `phone-icon.png`: the picture that shows when someone shares a link, and the icon on an iPhone
 - `lists.js`: the starting lists. This is the easiest file to edit.

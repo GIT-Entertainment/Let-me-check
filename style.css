@@ -5376,3 +5376,59 @@ html:has(body:not(.no-top) .tools) {
   overflow: hidden;
   overflow: clip; /* newer browsers: it can't be slid sideways at all */
 }
+
+/* ---------- The About page (about.html) ---------- */
+/* The boxes for about, contact and privacy */
+.about-parts {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.about-parts section {
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--card);
+}
+
+.about-parts h2 {
+  margin-top: 0;
+}
+
+.about-parts h3 {
+  margin-top: 20px;
+}
+
+.about-parts section > :last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 1001px) {
+  .about-parts {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  #privacy {
+    grid-column: 1 / -1;
+    columns: 2;
+    column-gap: 48px;
+  }
+
+  #privacy h2 {
+    column-span: all;
+  }
+
+  #privacy h2 + p {
+    margin-top: 0;
+  }
+
+  #privacy :is(p, li) {
+    break-inside: avoid;
+  }
+
+  #privacy #contacts {
+    margin-top: 0;
+    break-before: column;
+  }
+}
