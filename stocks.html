@@ -34,20 +34,20 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=c4ee65e7">
+  <link rel="stylesheet" href="style.css?v=4a037984">
   <!-- These files do the work. "defer" means: run them once the page is ready. -->
-  <script src="lists.js?v=c4ee65e7" defer></script>
-  <script src="shared.js?v=c4ee65e7" defer></script>
-  <script src="search.js?v=c4ee65e7" defer></script>
-  <script src="my-lists.js?v=c4ee65e7" defer></script>
-  <script src="search-box.js?v=c4ee65e7" defer></script>
-  <script src="suggest.js?v=c4ee65e7" defer></script>
-  <script src="sky.js?v=c4ee65e7" defer></script>
-  <script src="cities.js?v=c4ee65e7" defer></script>
-  <script src="weather.js?v=c4ee65e7" defer></script>
-  <script src="market-hours.js?v=c4ee65e7" defer></script>
+  <script src="lists.js?v=4a037984" defer></script>
+  <script src="shared.js?v=4a037984" defer></script>
+  <script src="search.js?v=4a037984" defer></script>
+  <script src="my-lists.js?v=4a037984" defer></script>
+  <script src="search-box.js?v=4a037984" defer></script>
+  <script src="suggest.js?v=4a037984" defer></script>
+  <script src="sky.js?v=4a037984" defer></script>
+  <script src="cities.js?v=4a037984" defer></script>
+  <script src="weather.js?v=4a037984" defer></script>
+  <script src="market-hours.js?v=4a037984" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="tracker.js?v=c4ee65e7" defer blocking="render"></script>
+  <script src="tracker.js?v=4a037984" defer blocking="render"></script>
 </head>
 
 <body class="stocks">
@@ -180,6 +180,8 @@
           </form>
           <p class="hint">Not in the search? Add it here by its symbol.</p>
           <button id="reset" class="reset" type="button">Go back to the starting list</button>
+          <!-- Keeps all your lists safe in a link. See "SAVING YOUR LISTS AS A LINK" in my-lists.js. -->
+          <button class="save-link" type="button">Save my lists as a link</button>
         </div>
 
         <div class="edit-items">

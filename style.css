@@ -3140,6 +3140,63 @@ summary {
   margin-top: 16px;
 }
 
+/* "Save my lists as a link" sits under it, or beside it where there is room */
+.save-link {
+  margin-top: 8px;
+}
+
+/* The box in the middle of the window that shows the link, or asks before using one.
+   The page behind it is dimmed. my-lists.js makes it. */
+#link-box {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background-color: rgba(4, 10, 22, 0.6);
+}
+
+#link-box > div {
+  width: min(520px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 20px 24px;
+  background-color: rgba(17, 32, 56, 0.96);
+}
+
+#link-box h2 {
+  margin: 0 0 8px;
+}
+
+#link-box p {
+  margin: 8px 0;
+}
+
+#link-box input {
+  width: 100%;
+  margin: 8px 0 4px;
+  font-size: 16px; /* smaller letters make an iPhone zoom in */
+}
+
+.link-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.link-buttons .main {
+  border-color: var(--brand);
+  font-weight: 700;
+  color: #06251a;
+  background-color: var(--brand);
+}
+
 /* The GICs page */
 /* Three small cards fill the row, on a phone too */
 .cards.rates {

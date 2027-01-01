@@ -8,6 +8,15 @@ if (location.protocol === "https:" || location.hostname === "localhost") {
   if (short !== location.pathname) history.replaceState(history.state, "", short + location.search + location.hash);
 }
 
+// A link that holds saved lists ends with "#lists=" and the lists (see my-lists.js). They are taken
+// out of the address bar at once, before anything else runs, so the address that is counted as a
+// visit never contains them.
+let listsInLink = "";
+if (location.hash.startsWith("#lists=")) {
+  listsInLink = location.hash.slice(7);
+  history.replaceState(history.state, "", location.pathname + location.search);
+}
+
 // Finds a part of the page by its id.
 function find(id) {
   return document.getElementById(id);

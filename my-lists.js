@@ -315,7 +315,212 @@ function whenListsChange(then) {
 }
 
 
-// ---------- 6. THE SMALL MESSAGE ----------
+// ---------- 6. SAVING YOUR LISTS AS A LINK ----------
+// Your lists live in this browser only, and a browser can clear what a website saved, for example
+// Safari when you haven't visited for a while. A link keeps them safe: the lists are written in the
+// link itself, after "#lists=". Opening the link offers to put them back, on any device.
+// The part of an address after # is never sent to a website, so we don't receive your lists.
+
+// Everything you changed: your Stocks and ETFs lists by category, and both GIC lists.
+// A list you never changed is left out, so the link stays short.
+function listsToSave() {
+  const all = { s: {}, e: {}, g: {}, n: {}, o: {} };
+  let others = {};
+  try {
+    others = JSON.parse(localStorage.getItem("other-versions")) || {};
+    for (const [letter, type] of [["s", "stock"], ["e", "etf"]]) {
+      for (const name of Object.keys(startingListsOf[type])) {
+        if (localStorage.getItem(storageName(type, name)) === null) continue;
+        all[letter][name] = loadList(type, name);
+        for (const stock of all[letter][name]) {
+          if (names[stock]) all.n[stock] = names[stock];
+          if (others[stock]) all.o[stock] = others[stock];
+        }
+      }
+    }
+    for (const currency of ["CAD", "USD"]) {
+      if (localStorage.getItem("gic-list-" + currency) !== null) all.g[currency] = loadGicList(currency);
+    }
+  } catch (error) {
+    // The browser keeps nothing, so there is nothing to save.
+  }
+  return all;
+}
+
+// Letters and numbers only, so a chat app or an email doesn't break the link.
+function makeListLink() {
+  const bytes = new TextEncoder().encode(JSON.stringify(listsToSave()));
+  let text = "";
+  for (const byte of bytes) text += String.fromCharCode(byte);
+  const page = { stock: "stocks", etf: "etfs", gic: "gics" }[pageKind];
+  return "https://letmecheck.ca/" + page + "#lists=" + btoa(text).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+// Reads the lists from a link. Anyone can write a link, so every part is checked: only our own
+// categories, only things that look like a symbol, only banks we know, and never more than a list holds.
+// The answer is null if the link is broken.
+function readListLink(text) {
+  let found;
+  try {
+    if (text.length > 60000) return null;
+    const letters = atob(text.replace(/-/g, "+").replace(/_/g, "/"));
+    found = JSON.parse(new TextDecoder().decode(Uint8Array.from(letters, function (letter) { return letter.charCodeAt(0); })));
+  } catch (error) {
+    return null;
+  }
+  if (!found || typeof found !== "object") return null;
+  const isSymbol = function (stock) {
+    return typeof stock === "string" && /^[A-Z]{2,6}:[A-Z0-9.]{1,12}$/.test(stock) && Object.hasOwn(places, stock.split(":")[0]);
+  };
+  const part = function (letter) { return found[letter] && typeof found[letter] === "object" ? found[letter] : {}; };
+  const all = { s: {}, e: {}, g: {}, n: {}, o: {} };
+  for (const [letter, type] of [["s", "stock"], ["e", "etf"]]) {
+    for (const name of Object.keys(startingListsOf[type])) {
+      const list = part(letter)[name];
+      if (!Array.isArray(list)) continue;
+      all[letter][name] = [...new Set(list.filter(isSymbol))].slice(0, maximum);
+      for (const stock of all[letter][name]) {
+        const known = part("n")[stock];
+        const other = part("o")[stock];
+        if (typeof known === "string" && known.trim()) all.n[stock] = known.trim().slice(0, 80);
+        if (isSymbol(other)) all.o[stock] = other;
+      }
+    }
+  }
+  for (const currency of ["CAD", "USD"]) {
+    const list = part("g")[currency];
+    if (!Array.isArray(list)) continue;
+    all.g[currency] = [...new Set(list.filter(function (bank) {
+      return typeof bank === "string" && gicOf(bank)?.currency === currency;
+    }))].slice(0, maximum);
+  }
+  return all;
+}
+
+// Makes the lists in this browser the same as the ones in the link. A list that is not in the
+// link goes back to its starting list. Gives back false if the browser doesn't allow saving.
+function useListsFrom(all) {
+  try {
+    for (const [letter, type] of [["s", "stock"], ["e", "etf"]]) {
+      for (const name of Object.keys(startingListsOf[type])) {
+        if (all[letter][name]) localStorage.setItem(storageName(type, name), JSON.stringify(all[letter][name]));
+        else localStorage.removeItem(storageName(type, name));
+      }
+    }
+    for (const currency of ["CAD", "USD"]) {
+      if (all.g[currency]) localStorage.setItem("gic-list-" + currency, JSON.stringify(all.g[currency]));
+      else localStorage.removeItem("gic-list-" + currency);
+    }
+    localStorage.setItem("names", JSON.stringify({ ...loadNames(), ...all.n }));
+    const others = JSON.parse(localStorage.getItem("other-versions")) || {};
+    localStorage.setItem("other-versions", JSON.stringify({ ...others, ...all.o }));
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
+// "2 Stocks lists, 1 ETFs list and 1 GICs list"
+function countLists(all) {
+  const parts = [["Stocks", all.s], ["ETFs", all.e], ["GICs", all.g]].map(function ([word, lists]) {
+    const count = Object.keys(lists).length;
+    return count === 0 ? "" : count + " " + word + (count === 1 ? " list" : " lists");
+  }).filter(Boolean);
+  return parts.length < 2 ? parts.join("") : parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1];
+}
+
+// A box in the middle of the window, with a title, lines of text and buttons. It stays until
+// you press a button or Escape. "extra" is placed between the text and the buttons.
+function showLinkBox(title, lines, buttons, extra) {
+  find("link-box")?.remove();
+  const cover = make("div");
+  cover.id = "link-box";
+  const box = make("div");
+  box.className = "glass";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-labelledby", "link-box-title");
+  const heading = make("h2", title);
+  heading.id = "link-box-title";
+  const row = make("div");
+  row.className = "link-buttons";
+  const close = function () { cover.remove(); };
+  for (const [text, whenClicked, main] of buttons) {
+    const button = make("button", text);
+    button.type = "button";
+    if (main) button.className = "main";
+    button.addEventListener("click", function () { whenClicked(close, button); });
+    row.append(button);
+  }
+  box.append(heading, ...lines.map(function (line) { return make("p", line); }), ...(extra ? [extra] : []), row);
+  cover.append(box);
+  cover.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") close();
+  });
+  document.body.append(cover);
+  row.lastChild.focus();
+}
+
+// The button "Save my lists as a link" in each Edit part.
+function saveAsLink() {
+  const all = listsToSave();
+  if (countLists(all) === "") {
+    showLinkBox("Nothing to save yet", ["You haven't changed a list in this browser. Add or remove something first, then save."],
+      [["Close", function (close) { close(); }, true]]);
+    return;
+  }
+  const field = make("input");
+  field.readOnly = true;
+  field.value = makeListLink();
+  field.setAttribute("aria-label", "The link with your lists");
+  field.addEventListener("focus", function () { field.select(); });
+  showLinkBox("Your lists as a link", [
+    "This link holds " + countLists(all) + ": every list you changed on Stocks, ETFs and GICs. Keep it in your notes or bookmarks. Opening it brings these lists back, on this device or another one.",
+    "Anyone who gets the link can see these lists. Make a new link after you change a list.",
+  ], [
+    ["Close", function (close) { close(); }],
+    ["Copy link", async function (close, button) {
+      try {
+        await navigator.clipboard.writeText(field.value);
+        button.textContent = "Copied";
+      } catch (error) {
+        field.focus(); // selects it, so you can copy it yourself
+        button.textContent = "Select and copy it above";
+      }
+    }, true],
+  ], field);
+}
+for (const button of document.querySelectorAll(".save-link")) button.addEventListener("click", saveAsLink);
+
+// Opening a link with lists: ask first, because it replaces the lists in this browser.
+// If they are the same already, there is nothing to ask.
+function offerListsFromLink() {
+  if (!listsInLink || pageKind === "details") return;
+  const all = readListLink(listsInLink);
+  const close = function (done) { done(); };
+  if (!all || countLists(all) === "") {
+    showLinkBox("This link has no lists", ["It may have been cut off when it was copied. Your lists in this browser are unchanged."], [["Close", close, true]]);
+    return;
+  }
+  const mine = listsToSave();
+  const same = ["s", "e", "g"].every(function (letter) { return JSON.stringify(mine[letter]) === JSON.stringify(all[letter]); });
+  if (same) return;
+  const hasOwn = countLists(mine) !== "";
+  showLinkBox("Use the lists from this link?", [
+    "The link holds " + countLists(all) + ".",
+    hasOwn ? "They would replace the lists you changed in this browser. That can't be undone." : "You haven't changed a list in this browser yet.",
+  ], [
+    [hasOwn ? "Keep my lists" : "No, thanks", close],
+    ["Use the link's lists", function () {
+      if (useListsFrom(all)) location.reload(); // the page starts again with the new lists
+      else showLinkBox("Not saved", ["Your browser does not allow this website to save your lists."], [["Close", close, true]]);
+    }, true],
+  ]);
+}
+offerListsFromLink();
+
+
+// ---------- 7. THE SMALL MESSAGE ----------
 // A small message at the bottom of the window. It goes away by itself.
 // other is for a list on the other page. Then there is a link to open it.
 // undo is a function that takes back what you just did. Then there is an Undo button,
