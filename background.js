@@ -1280,4 +1280,160 @@ const companyBackground = {
     ],
     checked: "2027-01-01",
   },
+  "TSX:DOL": {
+    about: [
+      "Dollarama is a Canadian chain of stores that sell everyday items at low fixed prices, such as cleaning products, personal care items, food and drinks.",
+      "It had 1,691 stores in Canada in February 2026. It also owns The Reject Shop, with about 400 stores in Australia, and most of Dollarcity, which has more than 700 stores in Latin America.",
+    ],
+    started: "1992",
+    office: "Montreal, Quebec, Canada",
+    employees: "Over 43,000 people, across seven countries",
+    ceo: ["Neil Rossy", "President and Chief Executive Officer", ""],
+    leaders: [
+      ["Patrick Bui", "Chief Financial Officer"],
+    ],
+    sources: [
+      ["Yearly information form", "https://www.dollarama.com/en-CA/corp/wp-content/uploads/2026/04/2026-Annual-Information-Form-EN.pdf", "2026-04-14"],
+    ],
+    checked: "2027-01-01",
+  },
+  "TSX:ATZ": {
+    about: [
+      "Aritzia designs and sells clothes, which it calls everyday luxury.",
+      "It has more than 145 shops, which it calls boutiques, across North America, and also sells online.",
+    ],
+    started: "1984",
+    office: "Vancouver, British Columbia, Canada",
+    ceo: ["Jennifer Wong", "Chief Executive Officer", ""],
+    chair: "Brian Hill, Founder and Executive Chair",
+    leaders: [
+      ["Todd Ingledew", "Chief Financial Officer"],
+      ["Pippa Morgan", "Chief Retail Officer"],
+      ["Margot Johnson", "Chief Digital Officer"],
+      ["Karen Kwan", "Chief People and Culture Officer"],
+      ["Christopher Conrad", "Chief Technology and Information Officer"],
+    ],
+    sources: [
+      ["Managers page", "https://investors.aritzia.com/company-information/executive-team", "2027-01-01"],
+      ["Investor page", "https://investors.aritzia.com/", "2027-01-01"],
+    ],
+    checked: "2027-01-01",
+  },
+  "TSX:CTC.A": {
+    about: [
+      "Canadian Tire Corporation runs the Canadian Tire stores and other store chains in Canada.",
+      "It also controls Canadian Tire Bank.",
+    ],
+    ceo: ["Greg Hicks", "President and Chief Executive Officer", ""],
+    chair: "J. Michael Owens",
+    leaders: [
+    ],
+    sources: [
+      ["Shareholder meeting report", "https://s201.q4cdn.com/326551073/files/doc_financials/2025/ar/2026-Management-Information-Circular-ENG.pdf", "2026-03-12"],
+    ],
+    checked: "2027-01-01",
+  },
+  "TSX:CSU": {
+    about: [
+      "Constellation Software buys, manages and builds software businesses. Each one makes software for a single kind of industry.",
+      "Its founder, Mark Leonard, said in March 2026 that he would leave the board after the May 2026 meeting and stay on as an advisor.",
+    ],
+    office: "Toronto, Ontario, Canada",
+    ceo: ["Mark Miller", "President and Chief Operating Officer", "The company's managers page names no one with the title CEO"],
+    chair: "John Billowits",
+    leaders: [
+      ["Jamal Baksh", "Chief Financial Officer"],
+      ["Bernard Anzarouth", "Chief Investment Officer"],
+      ["Farley Noble", "Senior Vice President, Large Investments and Strategy"],
+      ["Daan Dijkhuizen", "Chief AI Officer"],
+      ["Mark Dennison", "General Counsel"],
+    ],
+    sources: [
+      ["Managers page", "https://www.csisoftware.com/leadership-team", "2027-01-01"],
+      ["Announcement about the founder", "https://www.mfn.se/one/a/constellation-software/constellation-software-inc-announces-mark-leonards-decision-to-not-stand-for-re-election-to-board-of-directors-0e5b4f52", "2026-03-27"],
+    ],
+    checked: "2027-01-01",
+  },
+  "TSX:MRU": {
+    about: [
+      "Metro is a food and pharmacy company in Quebec and Ontario, with yearly sales of more than $22 billion.",
+      "It runs or supplies about 1,000 food stores, with names such as Metro, Super C, Food Basics and Adonis, and 640 pharmacies, mostly under names such as Jean Coutu and Brunet.",
+    ],
+    office: "Montreal, Quebec, Canada",
+    employees: "More than 100,000",
+    ceo: ["Marc Giroux", "President and Chief Executive Officer", "September 27, 2026"],
+    leaders: [
+      ["Nicolas Amyot", "Executive Vice President, Chief Financial Officer and Treasurer"],
+      ["Jean-Michel Coutu", "President, The Pharmacy Division of Metro"],
+      ["John Bayliss", "Executive Vice President, National Supply Chain and Procurement"],
+      ["Paul Bravi", "Executive Vice President, Ontario"],
+      ["Richard Pruneau", "Executive Vice President, Quebec"],
+    ],
+    sources: [
+      ["Managers page", "https://corpo.metro.ca/en/governance/management-team.html", "2026-09-28"],
+      ["About Metro", "https://www.corpo.metro.ca/en/media/about-metro.html", "2027-01-01"],
+      ["CEO announcement", "https://corpo.metro.ca/en/media/newsroom/2026/Eric-La-Fleche-to-Retire-President-CEO-METRO-End-Fiscal-METRO-Names-Marc-Giroux-next-president-CEO.html", "2026-06-02"],
+    ],
+    checked: "2027-01-01",
+  },
+  "TSX:L": {
+    about: [
+      "Loblaw runs food stores under names that include No Frills, Maxi and T&T.",
+      "It also runs pharmacies, including Shoppers Drug Mart. At its May 2026 meeting it said it is selling its PC Financial business to EQ Bank.",
+    ],
+    employees: "More than 220,000",
+    ceo: ["Per Bank", "President and Chief Executive Officer", ""],
+    chair: "Galen G. Weston",
+    leaders: [
+      ["Richard Dufresne", "Chief Financial Officer"],
+      ["Andrew Bunston", "Chief Legal Officer and Secretary"],
+    ],
+    sources: [
+      ["Yearly shareholder meeting, what was said", "https://dis-prod.assetful.loblaw.ca/content/dam/loblaw-companies-limited/creative-assets/loblaw-ca/investor-relations-reports/annual/2026/GWL%20and%20%20LCL%20AGMs%202026%20-%20%20English%20Transcript.pdf", "2026-05-12"],
+    ],
+    checked: "2027-01-01",
+  },
+  "TSX:H": {
+    about: [
+      "Hydro One carries electricity across Ontario on its power lines and delivers it to homes and businesses.",
+      "It calls itself Ontario's largest electricity transmission and distribution provider, with 1.5 million customers.",
+    ],
+    employees: "About 9,600",
+    ceo: ["Megan Telford", "President and Chief Executive Officer", "June 9, 2026"],
+    chair: "Melissa Sonberg",
+    leaders: [
+      ["Harry Taylor", "Chief Financial and Regulatory Officer"],
+      ["Teri French", "Executive Vice President, Safety, Operations and Customer Experience"],
+      ["Ryan Docherty", "Executive Vice President, Capital Portfolio Delivery"],
+      ["Renée McKenzie", "Executive Vice President, Digital and Technology Solutions"],
+      ["Cassidy McFarlane", "General Counsel"],
+      ["Lisa Pearson", "Executive Vice President, Corporate Affairs"],
+    ],
+    sources: [
+      ["Managers page", "https://www.hydroone.com/about/corporate-information/senior-leadership-and-board", "2027-01-01"],
+      ["CEO announcement", "https://hydroone.mediaroom.com/2026-02-26-Hydro-One-Limited-appoints-Megan-Telford-as-President-and-CEO-following-David-Lebeters-retirement-on-June-9,-2026", "2026-02-26"],
+    ],
+    checked: "2027-01-01",
+  },
+  "TSX:ATD": {
+    about: [
+      "Alimentation Couche-Tard is one of the world's largest owners of convenience stores. Its store names include Circle K, Ingo and Żabka.",
+      "It counts about 17,200 stores in 27 countries and territories, including about 2,000 in Canada and 7,200 in the United States.",
+    ],
+    employees: "About 145,000",
+    ceo: ["Alex Miller", "President and Chief Executive Officer", ""],
+    leaders: [
+      ["Filipe Da Silva", "Chief Financial Officer"],
+      ["Louise Warner", "Executive Vice President, North America Operations"],
+      ["Jørn Madsen", "Executive Vice President, Europe and Asia Operations"],
+      ["Tomasz Blicharski", "Chief Executive Officer, Żabka Group"],
+      ["Ed Dzadovsky", "Chief Technology Officer"],
+      ["Ina Strand", "Chief People Officer"],
+    ],
+    sources: [
+      ["Managers page", "https://corporate.couche-tard.com/executive-management", "2027-01-01"],
+      ["Company home page", "https://corporate.couche-tard.com/", "2027-01-01"],
+    ],
+    checked: "2027-01-01",
+  },
 };
