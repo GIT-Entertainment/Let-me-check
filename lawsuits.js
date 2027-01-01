@@ -2443,4 +2443,30 @@ const officialLawsuits = {
         "Canada's federal police (RCMP) are looking into the sale and lease of Bombardier planes to the Indonesian airline Garuda in 2011 and 2012. An Indonesian court convicted Garuda's former head of corruption in 2020. Bombardier was not charged there, and says it is cooperating."],
     ],
   },
+  "NYSE:NIO": {
+    filed: "2026-04-10", through: "2025-12-31",
+    yearly: true,
+    report: "https://www.sec.gov/Archives/edgar/data/1736541/000110465926041765/nio-20251231x20f.htm",
+    cases: [
+      ["Investors and the 2018 stock market launch", "Agreement being finalized, needs court approval",
+        "Investors sued in 2019. They say NIO misled them around its stock market launch in 2018, among other things about its own factory in Shanghai. In December 2026 NIO said it had set aside about 269 million yuan for this case. The settlement papers still have to be finished and signed, and the court has to approve."],
+      ["Investors and a short seller's report", "Open",
+        "Two lawsuits from 2022, now one case, say NIO made false statements or left things out between August 2020 and July 2022. They rely on a report by a short seller, someone who earns money when a share price falls. NIO asked the court to dismiss the case. In April 2026 NIO said the judge had not decided yet."],
+      ["Related lawsuit from 2025", "On hold",
+        "Another lawsuit against NIO and two of its current and former leaders was filed in August 2025. The court paused it until it decides whether the case above is dismissed."],
+    ],
+  },
+  "NYSE:TM": {
+    filed: "2026-11-27", through: "2026-09-30",
+    yearly: true,
+    report: "https://www.sec.gov/Archives/edgar/data/1094517/000119312526479077/d85142dex991.htm",
+    cases: [
+      ["Diesel filters in Australia", "Settled, waiting for the court's approval",
+        "A class action says the diesel filters in some Toyota models are defective, which made the vehicles worth less. Toyota lost in 2022 and again on appeal in 2023. In November 2024 Australia's highest court sent the case back to work out the damages again. Toyota has since agreed to settle."],
+      ["Takata airbags", "Open",
+        "Toyota and other car makers were sued in several class actions over airbags made by Takata. Toyota says cases in Brazil and Argentina are still going on."],
+      ["Injuries and patents", "Open",
+        "Toyota says it also faces other claims, such as lawsuits in the US over injuries and deaths, and cases about patents and similar rights. It can't say how much more these could cost than the money it already set aside."],
+    ],
+  },
 };
