@@ -18,13 +18,13 @@
   <link rel="canonical" href="https://letmecheck.ca/about.html">
   <link rel="icon" href="logo.svg">
   <link rel="apple-touch-icon" href="phone-icon.png">
-  <link rel="stylesheet" href="style.css?v=ad957916">
-  <script src="lists.js?v=ad957916" defer></script>
-  <script src="shared.js?v=ad957916" defer></script>
-  <script src="sky.js?v=ad957916" defer></script>
-  <script src="cities.js?v=ad957916" defer></script>
+  <link rel="stylesheet" href="style.css?v=b3177756">
+  <script src="lists.js?v=b3177756" defer></script>
+  <script src="shared.js?v=b3177756" defer></script>
+  <script src="sky.js?v=b3177756" defer></script>
+  <script src="cities.js?v=b3177756" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="weather.js?v=ad957916" defer blocking="render"></script>
+  <script src="weather.js?v=b3177756" defer blocking="render"></script>
 </head>
 
 <body>
@@ -65,7 +65,7 @@
     <h1>About Let Me Check</h1>
 
     <div class="about-parts">
-    <!-- On a computer: these two beside each other, privacy under them in two columns -->
+    <!-- On a computer: these two beside each other, the two long ones under them in two columns -->
     <section>
       <h2>About</h2>
       <p><strong>No ads. No broker links. Just information.</strong></p>
@@ -80,14 +80,33 @@
       <p>We can't give advice about your own investments. Please never send passwords, account numbers or other private details.</p>
     </section>
 
-    <section id="privacy">
+    <section id="how" class="wide">
+      <h2>How this website works</h2>
+      <h3 id="lists">How the first lists are chosen</h3>
+      <p>The first time you visit, you see lists that we chose. They are not a recommendation to buy. Once you edit a list, you see your own version.</p>
+      <ul>
+        <li><strong>Stocks:</strong> each topic shows 24 of its most active stocks. Most active means the most money changing hands per day, averaged over 30 days, from TradingView's figures. Where a topic has large Canadian companies, up to 12 are from Toronto and the rest from the US. We choose which topic a company fits, and each company is in one topic only. We rank them again every week.</li>
+        <li><strong>ETFs:</strong> chosen the same way. Most topics have up to 12 funds from Toronto and the rest from the US. We leave out funds that multiply the daily moves, funds built to pay extra income, and funds that work like savings accounts.</li>
+        <li><strong>GICs:</strong> the 3 highest 1-year rates in each country, among the banks we check. We read the rates on the banks' own pages every Monday and Thursday. A rate we could not confirm in the last 5 days is never counted. Banks with the same rate are in alphabetical order. Other banks may pay more.</li>
+      </ul>
+      <h3 id="prices">Canadian and US versions</h3>
+      <p>A US stock sold in Toronto is usually a CDR: a Canadian-dollar version that stands for a small part of one share. That is why its price is much lower. Some funds are sold only in Toronto and some only in the United States. A similar fund may exist in the other currency under another name.</p>
+      <h3 id="sums" class="next-column">What a GIC would pay</h3>
+      <p>"Worth at the end" is your amount plus all its interest, before tax. It assumes the bank counts interest once a year. If you choose "Paid out yearly", the interest is sent to you, so it earns nothing more in the GIC. For part of a year we count the days, out of 365. Your bank's terms may differ.</p>
+      <h3 id="news">News and facts</h3>
+      <p>The headlines belong to the news companies. We link to their stories, and we don't write or change them. The summaries are the short descriptions that the news companies publish with their stories. A story without one has a link to the source instead. The time is when a story was found, which can be a little after it came out.</p>
+      <p>The US market number is SPY, a fund, so it can move a little differently from the S&amp;P 500 itself.</p>
+      <p>Company facts marked official come from the companies' own reports and announcements. Lawsuit summaries marked official do too, and most of those reports are filed with the <a href="https://www.sec.gov/">SEC</a>, the US regulator. The other facts come from Wikipedia, and can be incomplete or out of date.</p>
+    </section>
+
+    <section id="privacy" class="wide">
       <h2>Privacy</h2>
       <p>There are no accounts, and we don't ask for your name or email.</p>
       <h3>What stays in your browser</h3>
-      <p>Your lists, your settings and the place you choose for the weather. Other visitors can't see them. To delete them, clear the data of this website in your browser's settings.</p>
+      <p>Your lists, your settings and the place you choose for the weather. Other visitors can't see them, and they don't follow you to another device. What you search for on the News page stays in your browser too. To delete them, clear the data of this website in your browser's settings.</p>
       <h3>What we count</h3>
-      <p>Visits, without cookies: which pages are opened, from which country and on what kind of device. We also count which stocks and ETFs are added to lists. We only see totals, not who you are. <a href="https://www.cloudflare.com/web-analytics/">Cloudflare</a> does this counting for us.</p>
-      <h3 id="contacts">Who else your browser contacts</h3>
+      <p>Visits, without cookies: which pages are opened, from which country and on what kind of device. We also count which stocks and ETFs are added to lists. We only see totals, not who you are. Your browser remembers when you were last here and that your device was counted, so neither is counted twice. <a href="https://www.cloudflare.com/web-analytics/">Cloudflare</a> does this counting for us.</p>
+      <h3 class="next-column">Who else your browser contacts</h3>
       <p>Like on any website, the services that send parts of a page can see your internet address (IP address) and what was asked for:</p>
       <ul>
         <li><strong>GitHub</strong> sends you this website and the headlines.</li>
@@ -103,10 +122,9 @@
   </main>
 
   <footer>
-    <p>This site is for information only. It is not financial advice.</p>
-    <p>The background follows the weather in the place you choose. That place is saved only in your browser and sent to
-      <a href="https://open-meteo.com/">Open-Meteo</a>, which provides the weather. City names come from <a href="https://www.geonames.org/">GeoNames</a>.</p>
-    <p>© 2026 Let Me Check. All rights reserved.</p>
+    <p>For information only. Not financial advice.</p>
+    <p>Weather: <a href="https://open-meteo.com/">Open-Meteo</a>. City names: <a href="https://www.geonames.org/">GeoNames</a>.</p>
+    <p class="last-line"><span>© 2026 Let Me Check. All rights reserved.</span></p>
   </footer>
 
   </div>
