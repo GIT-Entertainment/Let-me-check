@@ -864,4 +864,210 @@ const companyBackground = {
     ],
     checked: "2027-01-01",
   },
+  "NYSE:BA": {
+    about: [
+      "Boeing builds passenger jets, including the 737, 767, 777 and 787, for airlines around the world.",
+      "It also makes military aircraft and space equipment, and sells parts, repairs and other services.",
+    ],
+    started: "1916",
+    office: "Arlington, Virginia, US",
+    employees: "About 182,000 (December 2025)",
+    ceo: ["Robert K. Ortberg", "President and Chief Executive Officer", "August 8, 2024"],
+    chair: "Steven M. Mollenkopf",
+    leaders: [
+      ["Jesus Malave, Jr.", "Chief Financial Officer"],
+      ["Stephanie F. Pope", "President and CEO, Boeing Commercial Airplanes"],
+      ["Stephen K. Parker", "President and CEO, Boeing Defense, Space and Security"],
+      ["D. Christopher Raymond", "President and CEO, Boeing Global Services"],
+      ["Howard E. McKenzie", "Chief Engineer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm", "2026-01-30"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NYSE:LLY": {
+    about: [
+      "Eli Lilly discovers, makes and sells medicines for people, such as Mounjaro and Trulicity for type 2 diabetes.",
+      "Its products are sold in about 90 countries.",
+    ],
+    started: "1876",
+    office: "Indianapolis, Indiana, US",
+    employees: "About 50,000 (December 2025)",
+    ceo: ["David Ricks", "Chair, President and Chief Executive Officer", "CEO since 2017"],
+    leaders: [
+      ["Lucas Montarce", "Chief Financial Officer"],
+      ["Daniel Skovronsky", "Chief Scientific and Product Officer"],
+      ["Kenneth Custer", "President, Lilly Cardiometabolic Health"],
+      ["Adrienne Brown", "President, Lilly Immunology"],
+      ["Eric Dozier", "Chief People Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm", "2026-02-12"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NASDAQ:CRWD": {
+    about: [
+      "CrowdStrike sells security software that protects companies' computers and online systems from attackers.",
+      "Its main product is called Falcon and runs over the internet.",
+    ],
+    started: "2011",
+    office: "Austin, Texas, US",
+    employees: "About 10,700 full-time (January 2026)",
+    ceo: ["George Kurtz", "Chief Executive Officer", "Co-founder, CEO since November 2011"],
+    chair: "Gerhard Watzinger",
+    leaders: [
+      ["Michael Sentonas", "President"],
+      ["Burt W. Podbere", "Chief Financial Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1535527/000153552726000010/crwd-20260131.htm", "2026-03-05"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NYSE:PFE": {
+    about: [
+      "Pfizer discovers, makes and sells medicines and vaccines.",
+      "Most of its money comes from making and selling these products around the world.",
+    ],
+    office: "New York, New York, US",
+    employees: "About 75,000 (December 2025)",
+    ceo: ["Albert Bourla", "Chairman and Chief Executive Officer", "CEO since January 2019 and chairman since January 2020"],
+    leaders: [
+      ["Cecile Guegan", "Chief Financial Officer"],
+      ["Chris Boshoff", "Chief Scientific Officer and President, Research and Development"],
+      ["Andrew Baum", "Chief Strategy and Innovation Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/78003/000007800326000026/pfe-20251231.htm", "2026-02-26"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/78003/000007800326000132/pfe-20261030.htm", "2026-11-03"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NASDAQ:SBUX": {
+    about: [
+      "Starbucks roasts coffee and sells drinks and food in its coffeehouses. It works in 91 markets.",
+      "It also sells packaged coffee and tea through other shops.",
+    ],
+    started: "1985",
+    office: "Seattle, Washington, US",
+    employees: "About 306,000 (September 2026)",
+    ceo: ["Brian Niccol", "Chairman and Chief Executive Officer", "September 2024"],
+    leaders: [
+      ["Cathy R. Smith", "Chief Financial Officer"],
+      ["Mike Grams", "Chief Operating Officer"],
+      ["Brady Brewer", "Chief Executive Officer, Starbucks International"],
+      ["Sara Kelly", "Chief Partner Officer, who leads staff matters"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm", "2026-11-12"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NYSE:KO": {
+    about: [
+      "Coca-Cola owns drink brands such as Coca-Cola, Sprite and Fanta. It also sells water, sports drinks, coffee, tea, juice and dairy drinks.",
+      "Its drinks are sold in more than 200 countries and territories.",
+    ],
+    started: "1892",
+    office: "Atlanta, Georgia, US",
+    employees: "About 65,900 (December 2025)",
+    ceo: ["Henrique Braun", "Chief Executive Officer", "March 31, 2026"],
+    chair: "James Quincey",
+    leaders: [
+      ["John Murphy", "President and Chief Financial Officer. David V. Elkins becomes Chief Financial Officer on April 2, 2027"],
+      ["Lisa Chang", "Global Chief People Officer"],
+      ["Monica Howard Douglas", "Global General Counsel"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm", "2026-02-20"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/21344/000162828026010052/ko-20260219.htm", "2026-02-20"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/21344/000155278126000567/e26458_ko-8k.htm", "2026-11-23"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NASDAQ:PANW": {
+    about: [
+      "Palo Alto Networks sells security products that protect companies' networks, cloud systems, computers and AI apps from attacks.",
+      "It uses artificial intelligence to find and stop threats.",
+    ],
+    started: "2005",
+    office: "Santa Clara, California, US",
+    employees: "About 21,900 (July 2026)",
+    ceo: ["Nikesh Arora", "Chairman and Chief Executive Officer", ""],
+    leaders: [
+      ["William \"BJ\" Jenkins", "President"],
+      ["Dipak Golechha", "Chief Financial Officer"],
+      ["Lee Klarich", "Chief Product and Technology Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm", "2026-09-10"],
+      ["Shareholder meeting report", "https://www.sec.gov/Archives/edgar/data/1327567/000130817926000432/panw-20261027.htm", "2026-10-27"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NYSE:LMT": {
+    about: [
+      "Lockheed Martin makes military aircraft, missiles, helicopters and defence systems, and spacecraft.",
+      "Its main customers are the US government and its allies.",
+    ],
+    started: "1995, when Lockheed and Martin Marietta joined",
+    office: "Bethesda, Maryland, US",
+    employees: "About 123,000 (December 2025)",
+    ceo: ["James D. Taiclet", "Chairman, President and Chief Executive Officer", "CEO since June 2020 and chairman since March 2021"],
+    leaders: [
+      ["Evan T. Scott", "Chief Financial Officer"],
+      ["Gregory M. Ulmer", "President, Aeronautics"],
+      ["Timothy S. Cahill", "President, Missiles and Fire Control"],
+      ["Stephanie C. Hill", "President, Rotary and Mission Systems"],
+      ["Robert M. Lightfoot, Jr.", "President, Space"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm", "2026-01-29"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NYSE:MCD": {
+    about: [
+      "McDonald's has about 45,400 restaurants in more than 100 countries.",
+      "About 95% are run by other business owners, who pay McDonald's to use its name and system.",
+    ],
+    office: "Chicago, Illinois, US",
+    ceo: ["Christopher Kempczinski", "Chairman, President and Chief Executive Officer", "CEO since November 2019 and chairman since May 2024"],
+    leaders: [
+      ["Skye Anderson", "President, McDonald's USA"],
+      ["Jill McDonald", "Chief Restaurant Experience Officer"],
+      ["Morgan Flatley", "Global Chief Marketing Officer"],
+      ["Brian Rice", "Global Chief Information Officer"],
+      ["Tiffanie Boyd", "Global Chief People Officer"],
+      ["Desiree Ralls-Morrison", "Global Chief Legal Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm", "2026-02-24"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/63908/000006390826000069/mcd-20260803.htm", "2026-08-04"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NYSE:NET": {
+    about: [
+      "Cloudflare runs a worldwide network that makes websites and apps faster and protects them from attacks.",
+      "Businesses of all sizes use it in place of their own network equipment.",
+    ],
+    started: "2009",
+    office: "San Francisco, California, US",
+    employees: "About 5,200 full-time (December 2025)",
+    ceo: ["Matthew Prince", "Chief Executive Officer and Co-Chair of the board", ""],
+    chair: "Matthew Prince and Michelle Zatlyn",
+    leaders: [
+      ["Michelle Zatlyn", "President and Co-Chair of the board"],
+      ["Thomas Seifert", "Chief Financial Officer"],
+      ["Alissa Starzak", "Chief Legal Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/cloud-20251231.htm", "2026-02-26"],
+      ["Shareholder meeting report", "https://www.sec.gov/Archives/edgar/data/1477333/000119312526263809/d160227ddef14a.htm", "2026-06-09"],
+    ],
+    checked: "2027-01-01",
+  },
 };
