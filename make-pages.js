@@ -58,7 +58,7 @@ const code = [
   read("fund.js").match(/^const daysTrusted.*$/m)[0],
   ...["niceName", "companyName", "niceDate", "isFresh"].map(function (name) { return take("shared.js", name); }),
   ...["outsideLink", "makeTable"].map(function (name) { return take("info.js", name); }),
-  take("facts.js", "lawsuitParts"), take("facts.js", "aboutParts"), take("facts.js", "leaderParts"), take("facts.js", "sourceParts"), take("facts.js", "factsFile"), take("money.js", "historyParts"),
+  take("facts.js", "whoRuns"), take("facts.js", "lawsuitParts"), take("facts.js", "aboutParts"), take("facts.js", "leaderParts"), take("facts.js", "sourceParts"), take("facts.js", "factsFile"), take("money.js", "historyParts"),
   ...["shortDay", "bigMoney", "trustedNumbers", "fundTables", "fundTable"].map(function (name) { return take("fund.js", name); }),
   "const isFund = type === 'etf'; const listed = null;",
 ].join("\n");
@@ -76,12 +76,23 @@ function factsOf(type, id) {
   const make = function (tag, text) { return new Part(tag, text); };
   const room = vm.createContext({ type: type, id: id, make: make, searchName: searchName(type, id), sizeButton: function () { return ""; }, console: console });
   return vm.runInContext(code + `
-    const background = companyBackground[id] || companyBackground[otherVersions[id]];
+    // Some fund companies and banks borrow the facts of a company, or of another name of the same company.
+    const filled = function (list) {
+      return Object.fromEntries(Object.entries(list).map(function ([name, one]) {
+        if (one.same) one = list[one.same];
+        if (!one.of) return [name, one];
+        const { about, started, office, employees, sources, checked } = companyBackground[one.of];
+        return [name, { about: one.about ? [...one.about, about[0]] : about, started, office, employees, sources, checked }];
+      }));
+    };
+    const fundCompanyList = filled(fundCompanyFacts), bankList = filled(bankFacts);
+    const background = type === "etf" ? whoRuns(fundCompanyList, fundNames[id] || searchName) : type === "gic" ? whoRuns(bankList, id) :
+      companyBackground[id] || companyBackground[otherVersions[id]];
     ;({ about: () => background ? [...aboutParts(background).story, ...aboutParts(background).quickFacts] : [], leaders: () => background ? leaderParts(background) : [],
       lawsuits: () => lawsuitParts(officialLawsuits[id]), dividends: () => historyParts(dividendHistory[id]), fund: () => fundTables(id),
       hasLawsuits: Object.hasOwn(officialLawsuits, id), hasDividends: Object.hasOwn(dividendHistory, id),
       hasFund: Boolean(trustedNumbers(id)), name: fundNames[id] || companyName(id) || searchName, note: shortNotes[id] || "",
-      niceName, niceDate, isFresh, gic: bankGics.find((one) => one.bank === id) })`, room);
+      fundCompanyList, bankList, niceName, niceDate, isFresh, gic: bankGics.find((one) => one.bank === id) })`, room);
 }
 
 
@@ -117,6 +128,7 @@ function makePage(id, place, isNew) {
     written = [new Part("h2", "Rate for 1 year at " + id), new Part("p", facts.isFresh(facts.gic) ?
       rate.toFixed(2) + "% a year, in " + currency + ". Checked on the bank's page on " + facts.niceDate(new Date(checked + "T12:00")) + ". A bank can change its rate at any time." :
       "We could not confirm the rate at our last check. Please see it on the bank's own page."), new Part("p", note)];
+    if (facts.about().length > 0) written.push(new Part("h2", "About the bank"), ...facts.about());
   } else {
     if (!name) throw new Error(id + " has no name in lists.js, companies.json or funds.json");
     if (!facts.hasDividends) throw new Error(id + " has no checked dividends");
@@ -136,6 +148,7 @@ function makePage(id, place, isNew) {
       title = symbol + " ETF: fee, holdings, dividends and news | Let Me Check";
       description = "See the price, yearly fee, biggest holdings and past payments of " + name + " (" + symbol + ") in plain words, before you invest.";
       written = [new Part("h2", "Fund numbers of " + name), section("Fund", facts.fund()), ...dividends];
+      if (facts.about().length > 0) written.push(new Part("h2", "Who runs this fund"), ...facts.about());
     }
   }
 
@@ -284,6 +297,12 @@ for (const id of withFacts) {
   if (factFiles.has(file)) throw new Error("Two symbols want the file " + file);
   factFiles.add(file);
   save(file, JSON.stringify({ dividends: source.dividendHistory[id], lawsuits: shared(source.officialLawsuits), background: shared(source.companyBackground) }) + "\n");
+}
+// Who runs each fund, and what each bank is. These are short lists, so each is one file.
+for (const [name, list] of [["fund-companies", "fundCompanyList"], ["banks", "bankList"]]) {
+  const file = source.factsFile(name);
+  factFiles.add(file);
+  save(file, JSON.stringify(factsOf("stock", "NASDAQ:NVDA")[list]) + "\n");
 }
 for (const name of fs.readdirSync("facts")) if (!factFiles.has("facts/" + name)) fs.unlinkSync("facts/" + name);
 

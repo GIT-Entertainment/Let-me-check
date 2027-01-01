@@ -46,7 +46,7 @@ The pages load files with a code at the end, such as `style.css?v=1a2b3c4d`. Cha
 
 This site is for information only. It is not financial advice.
 
-Prices and charts: TradingView. Headlines: found by the GDELT Project. Background: official company reports, or Wikipedia (CC BY-SA). Rates: Bank of Canada. Weather: Open-Meteo.
+Prices and charts: TradingView. Headlines: found by the GDELT Project. Background: official company reports and websites, or Wikipedia (CC BY-SA). Rates: Bank of Canada. Weather: Open-Meteo.
 
 ## Copyright
 © 2026 Let Me Check. All rights reserved. Everyone is welcome to use the website at https://letmecheck.ca. The code is here to be read, not to be copied or reused. The heading font has its own licence, in heading-font-license.txt.

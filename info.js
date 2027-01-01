@@ -296,7 +296,8 @@ function showShareAddress() {
 }
 // The official background, if we have it (background.js). Otherwise null, and the page asks Wikipedia.
 const backgroundPromise = listedPromise.then(async function () {
-  if (type !== "stock") return null;
+  if (isFund) return whoRuns(await loadFacts("fund-companies"), knownName());
+  if (gic) return whoRuns(await loadFacts("banks"), shortBankName(gic.bank) || gic.bank);
   const facts = await loadFacts(exactSymbol());
   return facts.background || null;
 }).catch(function () { return null; });
@@ -368,7 +369,7 @@ async function showTopic(name) {
   }
   const background = await backgroundPromise;
   if (openTopic !== name) return; // you clicked another button while waiting
-  if (name === "CEO" && background) {
+  if (name === "CEO" && background && background.ceo) {
     const news = function (person) { return newsLink("News about " + person, '"' + person + '" ' + knownName()); };
     box.replaceChildren(make("h2", topic.title), news(background.ceo[0].replace(/ \([^)]*\)/, "")), ...leaderParts(background), closeButton());
     return;
@@ -772,9 +773,10 @@ function tidyFact(lines, places) {
   })).replace(/ ([,;])/g, "$1");
 }
 
+const backgroundTitle = isFund ? "Who runs this fund" : gic ? "About the bank" : "What this company does";
+
 // The start of the Wikipedia page, and a few quick facts from its fact box.
 function showBackground(company) {
-  const title = isFund ? "Who runs this fund" : gic ? "About the bank" : "What this company does";
   const story = make("div");
   const quickFacts = make("div");
 
@@ -801,17 +803,17 @@ function showBackground(company) {
   }
   if (list.hasChildNodes()) quickFacts.append(list);
   quickFacts.append(outsideLink("Read more on Wikipedia", company.link));
-  placeBackground(title, story, quickFacts);
+  placeBackground(backgroundTitle, story, quickFacts);
 }
 
-// The same, from the company's official reports. See aboutParts in facts.js.
+// The same, from official reports and the company's own pages. See aboutParts in facts.js.
 function showOfficialBackground(background) {
   const parts = aboutParts(background);
   const story = make("div");
   const quickFacts = make("div");
   story.append(...parts.story);
   quickFacts.append(...parts.quickFacts);
-  placeBackground("What this company does", story, quickFacts);
+  placeBackground(backgroundTitle, story, quickFacts);
 }
 
 function placeBackground(title, story, quickFacts) {
