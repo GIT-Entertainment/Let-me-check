@@ -29,12 +29,7 @@ function startCategory() {
 // Reading and saving the lists is in my-lists.js, because the search box needs it too.
 // Saves the open list, tells you what happened, and draws the page again.
 function finishChange(text) {
-  try {
-    localStorage.setItem(storageName(), JSON.stringify(stocks));
-    localStorage.setItem("names", JSON.stringify(names));
-  } catch (error) {
-    text += "Your browser could not save this change.";
-  }
+  if (!keepSaved(storageName(), stocks) || !keepSaved("names", names)) text += "Your browser could not save this change.";
   showEverything();
   find("message").textContent = text;
 }
@@ -267,7 +262,7 @@ find("remove-all").addEventListener("click", function () {
   stocks = [];
   finishChange("");
   showPopup("Removed all from " + name, before.length + (before.length === 1 ? " item." : " items.") + " Your other lists are the same as before.", null, function () {
-    saveList(storageName(pageKind, name), before);
+    keepSaved(storageName(pageKind, name), before);
     chooseCategory(name);
   });
 });
@@ -386,16 +381,16 @@ async function tidyLists() {
       const targetList = loadList(item.type, target);
       if (!isOnList(goodId, targetList)) {
         if (targetList.length >= maximum) continue; // no room, so leave it where it is
-        saveList(storageName(item.type, target), [...targetList, goodId]);
+        keepSaved(storageName(item.type, target), [...targetList, goodId]);
       }
       moved.push({ item: item, stock: goodId, category: target });
     }
-    saveList(storageName(type, name), list);
+    keepSaved(storageName(type, name), list);
     if (!Object.hasOwn(shortNotes, goodId)) names[goodId] = item.name;
     const other = goodId.startsWith("TSX") ? item.us : item.toronto;
     if (other) saveOtherVersion(goodId, other);
   }
-  saveList("names", names);
+  keepSaved("names", names);
   stocks = loadList();
   showEverything();
   if (moved.length === 0) return;

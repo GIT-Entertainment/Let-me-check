@@ -139,11 +139,7 @@ function currencyOf(stock) {
 // The other version of a stock, from lists.js or saved when you searched for it.
 function otherVersion(stock) {
   if (Object.hasOwn(otherVersions, stock)) return otherVersions[stock];
-  try {
-    return (JSON.parse(localStorage.getItem("other-versions")) || {})[stock] || "";
-  } catch (error) {
-    return "";
-  }
+  return (readSaved("other-versions") || {})[stock] || "";
 }
 
 // The version that matches the market you chose, or "" if there is none.
@@ -329,13 +325,8 @@ function isFresh(gic) {
 
 // The browser keeps your GICs in its own storage, on this computer only.
 function loadGics() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("my-gics"));
-    if (Array.isArray(saved)) return saved;
-  } catch (error) {
-    // Nothing usable was saved, so start with an empty list.
-  }
-  return [];
+  const saved = readSaved("my-gics");
+  return Array.isArray(saved) ? saved : []; // nothing usable was saved, so start with an empty list
 }
 
 // How long a GIC is, such as 18 and "months". GICs saved before you could choose have only years.

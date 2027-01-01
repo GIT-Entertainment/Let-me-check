@@ -17,6 +17,7 @@ Visit it at https://letmecheck.ca
 - `lists.js`: the starting lists. This is the easiest file to edit.
 - `companies.json` and `funds.json`: what the search box can find. Names people use come from Wikidata, and every symbol was checked against TradingView on December 26, 2026.
 - `search.js` and `search-box.js`: the searching, and the search box on the three main pages
+- `saved.js`: the one place where a visitor's lists are read and saved. It keeps them in their browser today, and is the file to change when people can sign in
 - `my-lists.js`: a visitor's own lists of stocks, ETFs and GICs: reading, saving and adding, and the plus button
 - `wrangler.jsonc`, `_headers`, `_redirects` and `.assetsignore`: settings for running the website on Cloudflare. GitHub Pages doesn't use them. Cloudflare keeps a test copy at https://letmecheck-website.letmecheck.workers.dev, and updates it after every change here.
 - `checks/check.js`: the safety check. GitHub runs it on every change and on every proposed change, and it fails with a list when something would break a page (a writing mistake in a file, a page without its safety rule, a missing file, an own page that can't be made). Run it yourself with `node checks/check.js`
