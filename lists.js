@@ -1924,4 +1924,7 @@ const ownPages = {
   "TSX:XUS": "etfs/xus",
   "TSX:CASH": "etfs/cash",
   "NASDAQ:CIBR": "etfs/cibr",
+  "TSX:HHIS": "etfs/hhis",
+  "NYSE:NIO": "stocks/nio",
+  "NYSE:TM": "stocks/toyota-motor",
 };
