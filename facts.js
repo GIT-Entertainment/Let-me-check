@@ -67,3 +67,57 @@ function lawsuitParts(official) {
   parts.push(outsideLink("Read the official report (look for “Legal Proceedings” or “Contingencies”)", official.report));
   return parts;
 }
+
+
+// ---------- BACKGROUND ----------
+// "background" is this company's part of background.js.
+
+// What the company does: the story, and the quick facts that go beside it.
+function aboutParts(background) {
+  const story = background.about.map(function (text) { return make("p", text); });
+  const list = make("ul");
+  for (const [label, text] of [["Started", background.started], ["Head office", background.office], ["People working there", background.employees]]) {
+    if (!text) continue;
+    const item = make("li");
+    item.append(make("strong", label + ": "), text);
+    list.append(item);
+  }
+  return { story: story, quickFacts: [list, ...sourceParts(background)] };
+}
+
+// Who leads the company, for the CEO button.
+function leaderParts(background) {
+  const [name, title, since] = background.ceo;
+  const first = make("p");
+  // A longer note, such as "Resigned on…", is a sentence of its own.
+  first.append(make("strong", name), ", " + title + (!since ? "." : /^(January|February|March|April|May|June|July|August|September|October|November|December) /.test(since) ? ", since " + since + "." : ". " + since + "."));
+  const parts = [make("h3", "CEO, from the company's official reports"), first];
+  // Not said twice when the CEO also leads the board.
+  if (background.chair && !/^Chair/.test(title)) {
+    const chair = make("p");
+    chair.append(make("strong", "Chair of the board: "), background.chair + (background.chair.endsWith(".") ? "" : "."));
+    parts.push(chair);
+  }
+  if (background.leaders.length > 0) {
+    const list = make("ul");
+    for (const [who, job] of background.leaders) {
+      const item = make("li");
+      item.append(make("strong", who), ", " + job);
+      list.append(item);
+    }
+    parts.push(make("h3", "Other top managers"), list);
+  }
+  return [...parts, ...sourceParts(background)];
+}
+
+// Where it comes from, and when we last looked.
+function sourceParts(background) {
+  const line = make("p", "Official sources: ");
+  background.sources.forEach(function ([name, link, date], place) {
+    const source = outsideLink(name + ", " + niceDate(new Date(date + "T12:00")), link).children[0];
+    line.append(place > 0 ? "; " : "", source);
+  });
+  line.append(". Checked on " + niceDate(new Date(background.checked + "T12:00")) + ".");
+  line.className = "hint";
+  return [line];
+}
