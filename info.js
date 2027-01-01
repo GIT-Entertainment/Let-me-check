@@ -237,7 +237,7 @@ const topics = {
     words: /lawsuit|litigation|legal|antitrust|controvers|criticism|settlement|fraud/i,
     mentions: /\b(lawsuits?|sued|class action|antitrust|fined)\b/i,
     news: "lawsuit",
-    file: type === "stock" ? "lawsuits.js" : "", // the official summaries, only for stocks
+    factsOf: function () { return type === "stock" ? exactSymbol() : ""; }, // the official summaries, only for stocks
   },
   Investments: {
     title: "Where the company is investing",
@@ -264,7 +264,7 @@ const topics = {
   Earnings: { title: "Earnings reports", parts: earningsParts },
   // A GIC pays interest, not dividends.
   ...(gic ? { Interest: { title: "Interest", parts: interestParts } } :
-    { Dividends: { title: isFund ? "Dividends and distributions" : "Dividends", parts: dividendParts, file: "dividends.js" } }),
+    { Dividends: { title: isFund ? "Dividends and distributions" : "Dividends", parts: dividendParts, factsOf: function () { return isFund ? exactSymbol() : companyBehind().stock; } } }),
 };
 
 // Companies and funds that are not in lists.js are looked up in our search lists,
@@ -321,25 +321,6 @@ function yahooLink(text, part) {
   return outsideLink(text, "https://finance.yahoo.com/quote/" + encodeURIComponent(yahooSymbol) + "/" + part + "/");
 }
 
-// The long lists in dividends.js and lawsuits.js load the first time you open that section, so
-// the page itself opens quicker. Says true when the file is there, and false when it can't load.
-const laterFiles = {};
-
-function loadLater(file) {
-  if (laterFiles[file]) return laterFiles[file];
-  laterFiles[file] = new Promise(function (ready) {
-    const script = make("script");
-    script.src = find("later").content.querySelector('[src^="' + file + '"]').getAttribute("src");
-    script.onload = function () { ready(true); };
-    script.onerror = function () {
-      delete laterFiles[file]; // so that opening the section again tries again
-      ready(false);
-    };
-    document.head.append(script);
-  });
-  return laterFiles[file];
-}
-
 let openTopic = "";
 
 async function showTopic(name) {
@@ -353,25 +334,26 @@ async function showTopic(name) {
   // On its own page, the official lawsuit summary is already in the page, so it shows right away.
   const written = name === "Lawsuits" ? document.querySelector("#written [data-topic=Lawsuits]") : null;
   box.replaceChildren(make("h2", topic.title), ...(written ? written.cloneNode(true).children : []), make("p", "Loading…"));
-  if (topic.file && !(await loadLater(topic.file))) {
-    if (openTopic !== name) return;
+  let facts = {};
+  if (topic.factsOf) {
+    await listedPromise; // for the company's exact symbol
+    facts = await loadFacts(topic.factsOf()); // see facts.js
+  }
+  if (openTopic !== name) return;
+  if (facts === "problem") {
     box.replaceChildren(make("h2", topic.title), make("p", "This part could not load. Check your internet connection, then open it again."), closeButton());
     return;
   }
-  if (openTopic !== name) return;
   if (topic.parts) {
     await listedPromise; // for the company's name
     if (openTopic !== name) return;
-    box.replaceChildren(make("h2", topic.title), ...topic.parts(), closeButton());
+    box.replaceChildren(make("h2", topic.title), ...topic.parts(facts), closeButton());
     return;
   }
-  // The official summaries are part of this site, so they show before Wikipedia answers. See lawsuits.js.
-  let official = [];
-  if (topic.file) {
-    await listedPromise; // for the company's other symbol
-    if (openTopic !== name) return;
-    official = lawsuitParts();
-    if (official.length > 0) box.replaceChildren(make("h2", topic.title), ...official, make("p", "Loading more…"));
+  // The official summaries are part of this site, so they show before Wikipedia answers.
+  const official = name === "Lawsuits" ? lawsuitParts(facts.lawsuits) : [];
+  if (official.length > 0) {
+    box.replaceChildren(make("h2", topic.title), ...official, make("p", "Loading more…"));
   }
   const company = await companyPromise;
   if (openTopic !== name) return; // you clicked another button while waiting

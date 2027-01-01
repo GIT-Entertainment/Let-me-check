@@ -1,7 +1,8 @@
 // Makes the pages that search engines can find by name, such as stocks/nvidia.html, and the list of
 // all pages for them (sitemap.xml). Which ones: ownPages in lists.js. Run it with: node make-pages.js
 // GitHub also runs it after every change and once a day (.github/workflows/pages.yml), so the
-// pages always follow info.html, lawsuits.js, dividends.js, fund-numbers.js and lists.js.
+// pages always follow info.html, lawsuits.js, dividends.js, background.js, fund-numbers.js and lists.js.
+// It also puts the checked facts of each company and fund in a small file of its own (the folder facts).
 //
 // "node make-pages.js --next" first gives twenty more their own page (newPagesADay below): the next ones in
 // next-pages.json, which has the names people in Canada search for most at the top. GitHub does that once a day.
@@ -51,12 +52,13 @@ function take(file, name) {
 }
 
 const code = [
-  read("lists.js"), read("lawsuits.js"), read("dividends.js"), read("fund-numbers.js"),
+  read("lists.js"), read("lawsuits.js"), read("dividends.js"), read("background.js"), read("fund-numbers.js"),
+  read("facts.js").match(/^const (?:yearlyR|r)eportIsOldAfter.*$/mg).join("\n"),
   read("shared.js").match(/^const places = \{[^]*?^\};$/m)[0],
   read("fund.js").match(/^const daysTrusted.*$/m)[0],
   ...["niceName", "companyName", "niceDate", "isFresh"].map(function (name) { return take("shared.js", name); }),
   ...["outsideLink", "makeTable"].map(function (name) { return take("info.js", name); }),
-  take("money.js", "historyParts"),
+  take("facts.js", "lawsuitParts"), take("facts.js", "factsFile"), take("money.js", "historyParts"),
   ...["shortDay", "bigMoney", "trustedNumbers", "fundTables", "fundTable"].map(function (name) { return take("fund.js", name); }),
   "const isFund = type === 'etf'; const listed = null;",
 ].join("\n");
@@ -74,7 +76,7 @@ function factsOf(type, id) {
   const make = function (tag, text) { return new Part(tag, text); };
   const room = vm.createContext({ type: type, id: id, make: make, searchName: searchName(type, id), sizeButton: function () { return ""; }, console: console });
   return vm.runInContext(code + `
-    ;({ lawsuits: lawsuitParts, dividends: () => historyParts(id), fund: () => fundTables(id),
+    ;({ lawsuits: () => lawsuitParts(officialLawsuits[id]), dividends: () => historyParts(dividendHistory[id]), fund: () => fundTables(id),
       hasLawsuits: Object.hasOwn(officialLawsuits, id), hasDividends: Object.hasOwn(dividendHistory, id),
       hasFund: Boolean(trustedNumbers(id)), name: fundNames[id] || companyName(id) || searchName, note: shortNotes[id] || "",
       niceName, niceDate, isFresh, gic: bankGics.find((one) => one.bank === id) })`, room);
@@ -256,6 +258,30 @@ for (const id in ownPages) {
     console.log("::error::" + ownPages[id] + " was not remade: " + error.message);
   }
 }
+
+// The checked facts, one small file for each company and fund (see facts.js). Both versions of a company
+// get its lawsuits and background, but each only gets its own payments, because those differ.
+const source = vm.runInNewContext(code.replace(/^const isFund.*$/m, "") + ";({ dividendHistory, officialLawsuits, companyBackground, otherVersions, factsFile })");
+const versions = {}; // the same company under its other symbol
+const sameCompany = function (one, other) {
+  (versions[one] ||= new Set([one])).add(other);
+  (versions[other] ||= new Set([other])).add(one);
+};
+for (const one in source.otherVersions) sameCompany(one, source.otherVersions[one]);
+for (const [, us, toronto] of JSON.parse(read("companies.json"))) if (us && toronto) sameCompany(us, "TSX:" + toronto);
+const withFacts = new Set();
+for (const list of [source.officialLawsuits, source.companyBackground]) for (const id in list) for (const one of versions[id] || [id]) withFacts.add(one);
+for (const id in source.dividendHistory) withFacts.add(id);
+fs.mkdirSync("facts", { recursive: true });
+const factFiles = new Set();
+for (const id of withFacts) {
+  const shared = function (list) { return list[[...(versions[id] || [id])].find(function (one) { return Object.hasOwn(list, one); })]; };
+  const file = source.factsFile(id);
+  if (factFiles.has(file)) throw new Error("Two symbols want the file " + file);
+  factFiles.add(file);
+  save(file, JSON.stringify({ dividends: source.dividendHistory[id], lawsuits: shared(source.officialLawsuits), background: shared(source.companyBackground) }) + "\n");
+}
+for (const name of fs.readdirSync("facts")) if (!factFiles.has("facts/" + name)) fs.unlinkSync("facts/" + name);
 
 // The small pages for sharing, in the folder "go": one for every company, fund and bank of the search box.
 // Most names have no page of their own. Their address in the browser is go/nyse-nio, so that an app such

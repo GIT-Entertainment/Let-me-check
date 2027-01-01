@@ -12,6 +12,8 @@
 //
 // Companies report every three months. When a new report comes out, read it and update
 // everything here. The page warns visitors by itself when a report is getting old.
+//
+// Visitors never load this whole file: make-pages.js puts each company's part in its own small file, in the folder facts.
 const officialLawsuits = {
   "NASDAQ:NVDA": {
     filed: "2026-12-09", through: "2026-10-25",
@@ -2442,41 +2444,3 @@ const officialLawsuits = {
     ],
   },
 };
-
-// After this many days the page says how old the report is. Yearly reports can take longer than
-// quarterly ones, so an old report can still be the newest. We look for new ones every day.
-const reportIsOldAfter = 100;
-const yearlyReportIsOldAfter = 400;
-
-// The official part of the Lawsuits section, or an empty list if we have no summary yet.
-function lawsuitParts() {
-  // The same company can be opened by its US or its Toronto symbol.
-  const key = [id, otherVersions[id], listed && listed.us].find(function (one) {
-    return one && Object.hasOwn(officialLawsuits, one);
-  });
-  if (type !== "stock" || !key) return [];
-  const official = officialLawsuits[key];
-  const filed = new Date(official.filed + "T12:00");
-
-  const parts = [make("h3", "From the company's official report")];
-  parts.push(make("p", "Report from " + niceDate(filed) + ", for the period that ended on " +
-    niceDate(new Date(official.through + "T12:00")) + ". Claims in a lawsuit are not proven facts."));
-  const oldAfter = official.yearly ? yearlyReportIsOldAfter : reportIsOldAfter;
-  if (new Date() - filed > oldAfter * 24 * 60 * 60 * 1000) {
-    parts.push(make("p", "This report is more than " + (official.yearly ? "a year" : "3 months") + " old, so some of this may have changed."));
-  }
-  if (official.opening) parts.push(make("p", official.opening));
-  if (official.cases.length > 0) {
-    const list = make("ul");
-    for (const [title, status, about] of official.cases) {
-      const item = make("li");
-      item.append(make("strong", title + ": "), make("strong", status + "."), " " + about);
-      item.children[1].className = "status";
-      list.append(item);
-    }
-    parts.push(list);
-  }
-  parts.push(make("p", "Companies can leave out smaller cases, and a report gives the company's own side."));
-  parts.push(outsideLink("Read the official report (look for “Legal Proceedings” or “Contingencies”)", official.report));
-  return parts;
-}

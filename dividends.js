@@ -7,6 +7,8 @@
 // source:   whose announcements these are, and a page where anyone can check them
 // checked:  the day we last looked
 // payments: the day the money was paid and the amount, newest first
+//
+// Visitors never load this whole file: make-pages.js puts each company's part in its own small file, in the folder facts.
 const dividendHistory = {
   "TSX:TEC": {
     pays: true, money: "CAD", checked: "2026-12-26",

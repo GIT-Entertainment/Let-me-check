@@ -257,7 +257,7 @@ function earningsParts() {
   return parts;
 }
 
-function dividendParts() {
+function dividendParts(facts) {
   const company = isFund ? { name: knownName() || symbol + " ETF", stock: exactSymbol() } : companyBehind();
   const who = company.name;
   const parts = [make("p", isFund ?
@@ -266,7 +266,7 @@ function dividendParts() {
   if (!company.stock) return [...parts, ...noStock(who, "dividend")];
 
   const numbers = dividendTable(company.stock);
-  const payments = historyParts(company.stock);
+  const payments = historyParts(facts.dividends);
   requestAnimationFrame(function () {
     endLevel(numbers[0], payments[1]); // [1] is the box, after its title
   });
@@ -287,9 +287,8 @@ function dividendParts() {
 }
 
 // YES or NO, and under it a list of past payments that scrolls inside its own box.
-// The payments are in dividends.js.
-function historyParts(stock) {
-  const known = Object.hasOwn(dividendHistory, stock) ? dividendHistory[stock] : null;
+// "known" is this one's part of dividends.js, or nothing if we have not checked it yet.
+function historyParts(known) {
   const title = make("h3", "Dividends: ");
   const answer = make("span", !known ? "not confirmed yet" : known.pays ? "YES" : "NO");
   if (known) answer.className = known.pays ? "yes" : "no";
