@@ -751,11 +751,7 @@ function knownName() {
 
 // The name saved when you added this one by searching.
 function savedName() {
-  try {
-    return (JSON.parse(localStorage.getItem("names")) || {})[id];
-  } catch (error) {
-    return "";
-  }
+  return (readSaved("names") || {})[id];
 }
 
 // Takes out the "how to say it" part, such as (/ɛn.ˈvɪd.i.ə/, en-VID-ee-ə).

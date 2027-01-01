@@ -78,6 +78,13 @@ if (starRules > 100) wrong("_redirects has " + starRules + " rules from its firs
 if (plainRules > 2000) wrong("_redirects has " + plainRules + " plain rules, and Cloudflare allows 2,000");
 
 
+// Visitors' lists are read and saved in saved.js only, so sign-in later has to change one file.
+for (const file of programs) {
+  if (file === "saved.js") continue;
+  if (/localStorage\.\w+\(\s*(?:"(?:list-|gic-list-|my-gics|names"|other-versions)|storageName\()/.test(read(file))) wrong(file + " reads or saves a visitor's lists by itself. That belongs in saved.js");
+}
+
+
 // ---------- 4. THE LISTS AND FACTS FIT TOGETHER ----------
 // The fact files are loaded the way a page loads them: one after the other, sharing their names.
 const shared = vm.createContext({});

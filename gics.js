@@ -29,11 +29,7 @@ async function showRates() {
 let gics = loadGics();
 
 function finishChange(text) {
-  try {
-    localStorage.setItem("my-gics", JSON.stringify(gics));
-  } catch (error) {
-    text += " Your browser could not save this change.";
-  }
+  if (!keepSaved("my-gics", gics)) text += " Your browser could not save this change.";
   showGics();
   find("message").textContent = text;
 }
@@ -406,7 +402,7 @@ function showGicEditor(group, currency, list) {
 }
 
 function saveGicList(group, currency, list, text) {
-  const saved = saveList("gic-list-" + currency, list);
+  const saved = keepSaved("gic-list-" + currency, list);
   group.querySelector(".edit-message").textContent = saved ? text : "Your browser could not save this change.";
   showStarters();
 }
@@ -456,12 +452,9 @@ function startGicEditor(currency) {
   });
 
   group.querySelector(".reset").addEventListener("click", function () {
-    try {
-      localStorage.removeItem("gic-list-" + currency); // so the highest rates show again
-      group.querySelector(".edit-message").textContent = "The starting list is back.";
-    } catch (error) {
-      group.querySelector(".edit-message").textContent = "Your browser could not save this change.";
-    }
+    // Without a saved list, the highest rates show again.
+    group.querySelector(".edit-message").textContent = forgetSaved("gic-list-" + currency) ?
+      "The starting list is back." : "Your browser could not save this change.";
     showStarters();
   });
 }

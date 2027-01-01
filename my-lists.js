@@ -18,7 +18,7 @@ function categoryStorageName(type = pageKind) {
 
 
 // ---------- 2. REMEMBERING YOUR LISTS ----------
-// The browser keeps your edits in its own storage, on this computer only.
+// The reading and saving itself is in saved.js. This says under which name each list is kept.
 // Both pages have a "Technology" list, so the ETF ones get a different name.
 // "list-ETFs" is from before ETFs had categories, and the "Most active" list still uses it
 // (it was called "Popular" until December 2026), so older edits are kept.
@@ -29,32 +29,14 @@ function storageName(type = pageKind, name = category) {
 
 // With nothing in the brackets, this is the list that is open now.
 function loadList(type = pageKind, name = category) {
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageName(type, name)));
-    if (Array.isArray(saved)) return saved; // it can be empty, after Remove all
-  } catch (error) {
-    // Nothing usable was saved, so carry on with the starting list.
-  }
+  const saved = readSaved(storageName(type, name));
+  if (Array.isArray(saved)) return saved; // it can be empty, after Remove all
   return [...startingListsOf[type][name]];
 }
 
 // Names of companies you added by searching, such as "TSX:SHOP": "Shopify".
 function loadNames() {
-  try {
-    return JSON.parse(localStorage.getItem("names")) || {};
-  } catch (error) {
-    return {};
-  }
-}
-
-// Gives back false if the browser doesn't allow saving.
-function saveList(place, list) {
-  try {
-    localStorage.setItem(place, JSON.stringify(list));
-    return true;
-  } catch (error) {
-    return false;
-  }
+  return readSaved("names") || {};
 }
 
 const names = loadNames();
@@ -63,13 +45,8 @@ const names = loadNames();
 // ---------- 3. ADDING TO A LIST ----------
 // Remembers that "US:SHOP" and "TSX:SHOP" are the same company.
 function saveOtherVersion(stock, other) {
-  try {
-    const saved = JSON.parse(localStorage.getItem("other-versions")) || {};
-    saved[stock] = other;
-    localStorage.setItem("other-versions", JSON.stringify(saved));
-  } catch (error) {
-    // Then only one version is shown.
-  }
+  // If the browser doesn't allow saving, only one version is shown.
+  keepSaved("other-versions", { ...readSaved("other-versions"), [stock]: other });
 }
 
 // "US:MSFT" and "NASDAQ:MSFT" are the same stock.
@@ -137,7 +114,7 @@ function addItem(item, stock) {
     finishChange(""); // tracker.js saves the open list and draws the page again
     showNewest();
   } else if (result.answer === "added") {
-    const saved = saveList("names", names) && saveList(storageName(item.type, result.category), result.list);
+    const saved = keepSaved("names", names) && keepSaved(storageName(item.type, result.category), result.list);
     if (!saved) {
       title = "Not added";
       text = "Your browser does not allow this website to save your list.";
@@ -197,15 +174,11 @@ function startingGicList(currency) {
 }
 
 function loadGicList(currency) {
-  try {
-    const saved = JSON.parse(localStorage.getItem("gic-list-" + currency));
-    if (Array.isArray(saved)) {
-      // Leave out a bank that is no longer in lists.js.
-      const known = saved.filter(function (bank) { return gicOf(bank)?.currency === currency; });
-      if (known.length > 0 || saved.length === 0) return known; // it can be empty, after Remove all
-    }
-  } catch (error) {
-    // Nothing usable was saved, so carry on with the starting list.
+  const saved = readSaved("gic-list-" + currency);
+  if (Array.isArray(saved)) {
+    // Leave out a bank that is no longer in lists.js.
+    const known = saved.filter(function (bank) { return gicOf(bank)?.currency === currency; });
+    if (known.length > 0 || saved.length === 0) return known; // it can be empty, after Remove all
   }
   return startingGicList(currency);
 }
@@ -224,7 +197,7 @@ function addGic(bank) {
   else if (list.length >= maximum) {
     title = gicListNames[gic.currency] + " is full";
     text = "It has " + maximum + " already. Remove one there first.";
-  } else if (!saveList("gic-list-" + gic.currency, [...list, bank])) {
+  } else if (!keepSaved("gic-list-" + gic.currency, [...list, bank])) {
     title = "Not added";
     text = "Your browser does not allow this website to save your list.";
   }
@@ -325,24 +298,19 @@ function whenListsChange(then) {
 // A list you never changed is left out, so the link stays short.
 function listsToSave() {
   const all = { s: {}, e: {}, g: {}, n: {}, o: {} };
-  let others = {};
-  try {
-    others = JSON.parse(localStorage.getItem("other-versions")) || {};
-    for (const [letter, type] of [["s", "stock"], ["e", "etf"]]) {
-      for (const name of Object.keys(startingListsOf[type])) {
-        if (localStorage.getItem(storageName(type, name)) === null) continue;
-        all[letter][name] = loadList(type, name);
-        for (const stock of all[letter][name]) {
-          if (names[stock]) all.n[stock] = names[stock];
-          if (others[stock]) all.o[stock] = others[stock];
-        }
+  const others = readSaved("other-versions") || {};
+  for (const [letter, type] of [["s", "stock"], ["e", "etf"]]) {
+    for (const name of Object.keys(startingListsOf[type])) {
+      if (!wasSaved(storageName(type, name))) continue;
+      all[letter][name] = loadList(type, name);
+      for (const stock of all[letter][name]) {
+        if (names[stock]) all.n[stock] = names[stock];
+        if (others[stock]) all.o[stock] = others[stock];
       }
     }
-    for (const currency of ["CAD", "USD"]) {
-      if (localStorage.getItem("gic-list-" + currency) !== null) all.g[currency] = loadGicList(currency);
-    }
-  } catch (error) {
-    // The browser keeps nothing, so there is nothing to save.
+  }
+  for (const currency of ["CAD", "USD"]) {
+    if (wasSaved("gic-list-" + currency)) all.g[currency] = loadGicList(currency);
   }
   return all;
 }
@@ -400,24 +368,17 @@ function readListLink(text) {
 // Makes the lists in this browser the same as the ones in the link. A list that is not in the
 // link goes back to its starting list. Gives back false if the browser doesn't allow saving.
 function useListsFrom(all) {
-  try {
-    for (const [letter, type] of [["s", "stock"], ["e", "etf"]]) {
-      for (const name of Object.keys(startingListsOf[type])) {
-        if (all[letter][name]) localStorage.setItem(storageName(type, name), JSON.stringify(all[letter][name]));
-        else localStorage.removeItem(storageName(type, name));
-      }
+  const put = function (place, list) { return list ? keepSaved(place, list) : forgetSaved(place); };
+  for (const [letter, type] of [["s", "stock"], ["e", "etf"]]) {
+    for (const name of Object.keys(startingListsOf[type])) {
+      if (!put(storageName(type, name), all[letter][name])) return false;
     }
-    for (const currency of ["CAD", "USD"]) {
-      if (all.g[currency]) localStorage.setItem("gic-list-" + currency, JSON.stringify(all.g[currency]));
-      else localStorage.removeItem("gic-list-" + currency);
-    }
-    localStorage.setItem("names", JSON.stringify({ ...loadNames(), ...all.n }));
-    const others = JSON.parse(localStorage.getItem("other-versions")) || {};
-    localStorage.setItem("other-versions", JSON.stringify({ ...others, ...all.o }));
-    return true;
-  } catch (error) {
-    return false;
   }
+  for (const currency of ["CAD", "USD"]) {
+    if (!put("gic-list-" + currency, all.g[currency])) return false;
+  }
+  return keepSaved("names", { ...loadNames(), ...all.n }) &&
+    keepSaved("other-versions", { ...readSaved("other-versions"), ...all.o });
 }
 
 // "2 Stocks lists, 1 ETFs list and 1 GICs list"
