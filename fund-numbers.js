@@ -384,4 +384,10 @@ const fundNumbers = {
     holdings: [["Cisco", 9.09], ["Palo Alto Networks", 8.41], ["Cloudflare", 8.16], ["Broadcom", 7.88], ["CrowdStrike", 7.51]], held: "2026-12-30",
     source: ["First Trust", "https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=CIBR"], checked: "2026-12-31",
   },
+  "TSX:HHIS": {
+    money: "CAD", fee: 1.72, size: [2399190000, "2026-12-30"], pace: [31.61, "2026-12-30"], count: 20,
+    holdings: [["Harvest Amazon Enhanced High Income Shares ETF", 7.3], ["Harvest Eli Lilly Enhanced High Income Shares ETF", 7.24], ["Harvest Apple Enhanced High Income Shares ETF", 7.03], ["Harvest Microsoft Enhanced High Income Shares ETF", 6.92], ["Harvest Tesla Enhanced High Income Shares ETF", 6.77]], held: "2026-11-30",
+    note: "This fund owns other Harvest funds, and the yearly fee includes what those cost (June 30, 2026). Those funds use borrowed money to invest about 25% more than they have, so gains and losses can both be bigger.",
+    source: ["Harvest ETFs", "https://harvestportfolios.com/etf/hhis/"], checked: "2026-12-31",
+  },
 };
