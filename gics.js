@@ -93,10 +93,12 @@ function rateCell(gic) {
   return cell;
 }
 
-// What you have at the end. The small line says when the bank already sent you the interest.
+// What you have at the end. The small line is the interest in it, and says when the bank pays it out to you every year.
+// Its currency is on the line above.
 function worthCell(gic, currency) {
-  const cell = make("td", showMoney(worthAtEnd(gic), currency));
-  if (gic.interest === "paid") cell.append(make("small", "With the interest paid to you"));
+  const worth = worthAtEnd(gic);
+  const cell = make("td", showMoney(worth, currency));
+  cell.append(make("small", "Earned " + showMoney(worth - gic.amount, currency).split(" ")[0] + (gic.interest === "paid" ? ", paid out" : "")));
   return cell;
 }
 

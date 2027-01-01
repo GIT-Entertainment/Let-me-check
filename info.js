@@ -908,6 +908,7 @@ async function showGic() {
     ["Ends on", niceDate(end)],
     ["Days left", String(daysLeft(end) || "Finished")],
     ["Worth at the end", showMoney(worth, currency)],
+    ["Earned", showMoney(worth - gic.amount, currency)],
   ]));
   growthBox.after(make("p", (paid ? "This counts the interest that the bank pays out to you every year. It is not added to the GIC." :
     "This assumes interest is added once a year and stays in the GIC.") + " Your bank's terms may differ."));
