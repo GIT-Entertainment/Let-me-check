@@ -364,7 +364,7 @@ for (const [id, [type, name]] of shared) {
 if (madeToShare) console.log("made " + madeToShare + " small pages for sharing");
 
 // The list of pages for search engines
-const places = ["", "etfs.html", "gics.html", "news.html", ...Object.values(markets).map(function (one) { return one.page; }), ...Object.values(ownPages)];
+const places = ["", "etfs.html", "gics.html", "news.html", "about.html", ...Object.values(markets).map(function (one) { return one.page; }), ...Object.values(ownPages)];
 save("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   places.map(function (place) { return "  <url><loc>" + website + place + "</loc></url>\n"; }).join("") + "</urlset>\n");
 
