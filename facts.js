@@ -85,6 +85,15 @@ function aboutParts(background) {
   return { story: story, quickFacts: [list, ...sourceParts(background)] };
 }
 
+// Who runs a fund, or what a bank is, from the lists at the end of background.js. "all" is the whole
+// list and "name" the full name of the fund, or the short name of the bank. Null when it isn't in there.
+function whoRuns(all, name) {
+  const key = Object.keys(all).sort(function (a, b) { return b.length - a.length; }).find(function (start) {
+    return name === start || name.startsWith(start + " ");
+  });
+  return key ? all[key] : null;
+}
+
 // Who leads the company, for the CEO button.
 function leaderParts(background) {
   const [name, title, since] = background.ceo;
