@@ -3791,6 +3791,10 @@ footer .last-line {
   padding: 8px 16px;
 }
 
+.box.facts td:last-child {
+  white-space: normal; /* a long value takes two lines and is never cut off */
+}
+
 .box.fit tr:last-child td {
   border-bottom: 0;
 }

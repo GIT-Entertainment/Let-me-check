@@ -79,7 +79,7 @@ function gicsByBank() {
 }
 
 // The rate, and where it comes from: a green tag for the bank's rate that we filled in, with the
-// day we checked it, and a grey one for a rate that you typed.
+// day it is from (it never changes, because a GIC keeps its rate), and a grey one for a rate that you typed.
 function rateCell(gic) {
   const cell = make("td");
   const number = make("span", gic.rate.toFixed(2) + "%");
@@ -89,7 +89,7 @@ function rateCell(gic) {
   tag.className = "rate-tag";
   tag.classList.toggle("from-bank", gic.rateFrom === "bank");
   cell.append(tag);
-  if (gic.rateFrom === "bank") cell.append(make("small", "Checked " + niceDate(new Date(gic.rateChecked + "T12:00"))));
+  if (gic.rateFrom === "bank") cell.append(make("small", "Rate from " + niceDate(new Date(gic.rateChecked + "T12:00"))));
   return cell;
 }
 

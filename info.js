@@ -876,6 +876,10 @@ async function showGic() {
   const worth = worthAtEnd(gic);
   const paid = gic.interest === "paid";
 
+  // What the bank offers today, if we filled in its rate and it has changed since. Your GIC keeps its own rate.
+  const today = gic.rateFrom === "bank" ? gicOf(shortBankName(gic.bank) || gic.bank) : null;
+  const offer = today && isFresh(today) && today.currency === gicCurrency(gic) && today.rate !== gic.rate ? today : null;
+
   const growth = [["After", "Worth", "Interest so far"]];
   const { years, days } = gicYears(gic);
   for (let year = 1; year <= years; year++) {
@@ -886,15 +890,17 @@ async function showGic() {
   if (days > 0) growth.push([lengthText(gic), showMoney(worth, currency), showMoney(worth - gic.amount, currency)]);
   const growthBox = addBox("How it grows");
   const factsBox = addBox("The details");
-  growthBox.className = factsBox.className = "box fit";
+  growthBox.className = "box fit";
+  factsBox.className = "box fit facts";
   growthBox.append(makeTable(growth));
   factsBox.append(makeTable([
     ["What", "Yours"],
     ["This bank offers", gicBuyIn(gic)],
     ["Amount", showMoney(gic.amount, currency)],
     ["Rate", gic.rate.toFixed(2) + "% a year"],
-    ...(gic.rateFrom === "bank" ? [["Where the rate is from", "The bank, checked " + niceDate(new Date(gic.rateChecked + "T12:00"))]] :
-      gic.rateFrom === "typed" ? [["Where the rate is from", "Typed by you"]] : []),
+    ...(gic.rateFrom === "bank" ? [["Rate from", "The bank, " + niceDate(new Date(gic.rateChecked + "T12:00"))]] :
+      gic.rateFrom === "typed" ? [["Rate from", "Typed by you"]] : []),
+    ...(offer ? [["Bank's rate now", offer.rate.toFixed(2) + "%, " + niceDate(new Date(offer.checked + "T12:00"))]] : []),
     ["Length", lengthText(gic)],
     ["Interest", paid ? "Paid out yearly" : "Stays in the GIC"],
     ...(gic.added ? [["Added on", niceDate(new Date(gic.added + "T12:00"))]] : []),
