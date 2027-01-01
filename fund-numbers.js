@@ -742,4 +742,198 @@ const fundNumbers = {
     holds: "Gold bars",
     source: ["BMO", "https://df.bmogam.com/assets/static/etf-profiles-pdfs/BMO-Gold-Bullion-Hedged-to-CAD-ETF-Factsheet-ZGLH.pdf"], checked: "2027-01-01",
   },
+  "AMEX:SPYD": {
+    money: "USD", fee: 0.07, size: [7458890000, "2026-12-30"], paid: [4.52, "2026-12-29"], count: 74,
+    holdings: [["Accenture", 2.29], ["HP", 1.77], ["American Tower", 1.64], ["Hasbro", 1.62], ["Comcast", 1.62]], held: "2026-12-30",
+    source: ["State Street", "https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-portfolio-sp-500-high-dividend-etf-spyd"], checked: "2027-01-01",
+  },
+  "AMEX:RWR": {
+    money: "USD", fee: 0.25, size: [1863830000, "2026-12-30"], paid: [3.46, "2026-12-30"], count: 94,
+    holdings: [["Welltower", 10.27], ["Prologis", 10.09], ["Equinix", 4.68], ["Vivmark Residential", 4.56], ["Ventas", 4.56]], held: "2026-12-30",
+    source: ["State Street", "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-dow-jones-reit-etf-rwr"], checked: "2027-01-01",
+  },
+  "AMEX:RWO": {
+    money: "USD", fee: 0.5, size: [1279150000, "2026-12-30"], paid: [3.25, "2026-12-29"], count: 220,
+    holdings: [["Welltower", 11.3], ["Prologis", 7.25], ["Equinix", 6.21], ["Simon Property Group", 4.22], ["Digital Realty", 3.6]], held: "2026-12-30",
+    source: ["State Street", "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-dow-jones-global-real-estate-etf-rwo"], checked: "2027-01-01",
+  },
+  "AMEX:XME": {
+    money: "USD", fee: 0.35, size: [3227100000, "2026-12-30"], paid: [0.48, "2026-12-30"], count: 34,
+    holdings: [["Cleveland-Cliffs", 5.83], ["MP Materials", 5.3], ["Nucor", 5.09], ["Warrior Met Coal", 5.03], ["Reliance", 4.91]], held: "2026-12-30",
+    source: ["State Street", "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-metals-mining-etf-xme"], checked: "2027-01-01",
+  },
+  "AMEX:GLDM": {
+    money: "USD", fee: 0.1, size: [27445650000, "2026-12-31"],
+    holds: "Gold bars",
+    source: ["State Street", "https://www.ssga.com/us/en/intermediary/etfs/spdr-gold-minishares-trust-gldm"], checked: "2027-01-01",
+  },
+  "AMEX:SCHF": {
+    money: "USD", fee: 0.03, size: [66954408033, "2026-12-30"], paid: [3.24, "2026-11-30"], count: 1438,
+    holdings: [["Samsung Electronics", 2.21], ["ASML", 1.92], ["SK Hynix", 1.7], ["Roche", 1.2], ["Shell", 1.02]], held: "2026-12-30",
+    source: ["Schwab Asset Management", "https://www.schwabassetmanagement.com/products/schf"], checked: "2027-01-01",
+  },
+  "AMEX:SCHH": {
+    money: "USD", fee: 0.07, size: [12556548898, "2026-12-31"], paid: [2.91, "2026-11-30"], count: 119,
+    holdings: [["Welltower", 10.53], ["Prologis", 8.24], ["American Tower", 4.84], ["Equinix", 4.7], ["Digital Realty", 4.34]], held: "2026-12-31",
+    source: ["Schwab Asset Management", "https://www.schwabassetmanagement.com/products/schh"], checked: "2027-01-01",
+  },
+  "TSX:HXCN": {
+    money: "CAD", fee: 0.05, size: [2872410022, "2026-12-31"],
+    holdings: [["Royal Bank of Canada", 7.49], ["Toronto-Dominion Bank", 5.48], ["Shopify", 4.76], ["Bank of Montreal", 3.2], ["Enbridge", 3.04]], held: "2026-11-30",
+    note: "This fund follows its index through contracts with banks. The contracts can cost up to 0.20% a year on top of the fee.",
+    source: ["Global X", "https://www.globalx.ca/product/hxcn"], checked: "2027-01-01",
+  },
+  "TSX:CNDX": {
+    money: "CAD", fee: 0.1, size: [1098978523, "2026-12-31"], paid: [2.2, "2026-09-30"],
+    holdings: [["Royal Bank of Canada", 8.82], ["Shopify", 7.39], ["Toronto-Dominion Bank", 6.27], ["Enbridge", 3.84], ["Bank of Montreal", 3.59]], held: "2026-12-31",
+    note: "The yearly fee includes a discount that can end. Without it, the fee would be higher.",
+    source: ["Global X", "https://www.globalx.ca/product/cndx"], checked: "2027-01-01",
+  },
+  "TSX:HXS": {
+    money: "CAD", fee: 0.11, size: [7401258418, "2026-12-30"],
+    holdings: [["Apple", 8.16], ["Nvidia", 5.83], ["Microsoft", 5.72], ["Alphabet (Google)", 4.93], ["Amazon", 4.01]], held: "2026-11-30",
+    note: "This fund follows its index through contracts with banks. The contracts can cost up to 0.50% a year on top of the fee.",
+    source: ["Global X", "https://www.globalx.ca/product/hxs"], checked: "2027-01-01",
+  },
+  "TSX:HULC": {
+    money: "CAD", fee: 0.09, size: [827312324, "2026-12-31"],
+    holdings: [["Apple", 7.67], ["Microsoft", 5.3], ["Nvidia", 4.94], ["Alphabet (Google)", 4.85], ["Amazon", 4.12]], held: "2026-12-31",
+    source: ["Global X", "https://www.globalx.ca/product/hulc"], checked: "2027-01-01",
+  },
+  "TSX:HBB": {
+    money: "CAD", fee: 0.1, size: [3419426943, "2026-12-30"],
+    holdings: [["Government of Canada bond, due Sep 2030", 1.54], ["Government of Canada bond, due Dec 2035", 1.54], ["Government of Canada bond, due Mar 2031", 1.53], ["Government of Canada bond, due Jun 2030", 1.53], ["Government of Canada bond, due Jun 2036", 1.48]], held: "2026-11-30",
+    note: "This fund follows its index through contracts with banks. The contracts can cost up to 0.30% a year on top of the fee.",
+    source: ["Global X", "https://www.globalx.ca/product/hbb"], checked: "2027-01-01",
+  },
+  "TSX:HUZ": {
+    money: "CAD", fee: 0.85, size: [34396161, "2026-12-31"],
+    holds: "Contracts on the price of silver",
+    source: ["Global X", "https://www.globalx.ca/product/huz"], checked: "2027-01-01",
+  },
+  "AMEX:GDXJ": {
+    money: "USD", fee: 0.52, size: [6700000000, "2026-12-31"], paid: [0.04, "2026-12-31"], count: 159,
+    holdings: [["Alamos Gold", 6.54], ["Coeur Mining", 6.49], ["Equinox Gold", 5.83], ["Endeavour Mining", 5.71], ["IAMGOLD", 4.92]], held: "2026-12-30",
+    source: ["VanEck", "https://www.vaneck.com/us/en/investments/junior-gold-miners-etf-gdxj/"], checked: "2027-01-01",
+  },
+  "NASDAQ:RDVY": {
+    money: "USD", fee: 0.47, size: [24311085860, "2026-12-31"], paid: [1.01, "2026-12-31"], count: 71,
+    holdings: [["Regeneron", 2.78], ["Automatic Data Processing", 2.61], ["Visa", 2.52], ["Veralto", 2.48], ["Accenture", 2.4]], held: "2026-12-31",
+    source: ["First Trust", "https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=RDVY"], checked: "2027-01-01",
+  },
+  "NASDAQ:QTEC": {
+    money: "USD", fee: 0.55, size: [3646129142, "2026-12-24"], count: 46,
+    holdings: [["Anthropic", 3.12], ["Fortinet", 2.96], ["Shopify", 2.78], ["Palo Alto Networks", 2.62], ["AppLovin", 2.61]], held: "2026-12-24",
+    source: ["First Trust", "https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=QTEC"], checked: "2026-12-28",
+  },
+  "AMEX:FRI": {
+    money: "USD", fee: 0.5, size: [238274870, "2026-12-31"], paid: [2.46, "2026-12-31"], count: 125,
+    holdings: [["Welltower", 13.86], ["Prologis", 8.93], ["Equinix", 4.76], ["Simon Property Group", 4.6], ["Digital Realty", 4.43]], held: "2026-12-31",
+    source: ["First Trust", "https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Ticker=FRI"], checked: "2027-01-01",
+  },
+  "CBOE:NOBL": {
+    money: "USD", fee: 0.35, size: [11931780239, null], paid: [1.94, "2026-11-30"], count: 70,
+    holdings: [["Pentair", 1.77], ["Clorox", 1.75], ["McDonald's", 1.69], ["Roper Technologies", 1.65], ["IBM", 1.64]], held: "2026-12-30",
+    source: ["ProShares", "https://www.proshares.com/our-etfs/strategic/nobl"], checked: "2027-01-01",
+  },
+  "AMEX:HACK": {
+    money: "USD", fee: 0.6, size: [5363012994, "2026-12-31"], count: 24,
+    holdings: [["Broadcom", 7.57], ["Cisco", 6.96], ["Palo Alto Networks", 6.34], ["Fortinet", 5.96], ["CrowdStrike", 5.43]], held: null,
+    source: ["Amplify ETFs", "https://amplifyetfs.com/hack/"], checked: "2027-01-01",
+  },
+  "TSX:KILO": {
+    money: "CAD", fee: 0.23,
+    holds: "Gold bars",
+    source: ["Purpose Investments", "https://www.purposeinvest.com/funds/purpose-gold-bullion-fund"], checked: "2027-01-01",
+  },
+  "TSX:MNT": {
+    money: "CAD", fee: 0.35, size: [999259051, "2026-12-31"],
+    holds: "Gold kept by the Royal Canadian Mint",
+    source: ["Royal Canadian Mint", "https://www.reserves.mint.ca/tsx_gold/investors/net-asset-value/"], checked: "2027-01-01",
+  },
+  "CBOE:LVHI": {
+    money: "USD", fee: 0.4, size: [5890000000, "2026-09-30"], count: 198,
+    holdings: [["Shell", 2.62], ["Suncor Energy", 2.4], ["Canadian Natural Resources", 2.37], ["Bank of Nova Scotia", 2.29], ["BHP", 2.27]], held: "2026-09-30",
+    source: ["Franklin Templeton", "https://www.franklintempleton.com/forms-literature/download/91481-FF"], checked: "2027-01-01",
+  },
+  "AMEX:FLCA": {
+    money: "USD", fee: 0.09, size: [824930000, "2026-09-30"], count: 94,
+    holdings: [["Royal Bank of Canada", 8.93], ["Toronto-Dominion Bank", 6.28], ["Shopify", 5.89], ["Bank of Montreal", 3.83], ["Bank of Nova Scotia", 3.64]], held: "2026-09-30",
+    source: ["Franklin Templeton", "https://www.franklintempleton.com/forms-literature/download/FLCA-FF"], checked: "2027-01-01",
+  },
+  "TSX:TTP": {
+    money: "CAD", fee: 0.05, size: [6702880000, null], count: 332,
+    holdings: [["Royal Bank of Canada", 7.19], ["Shopify", 5.77], ["Toronto-Dominion Bank", 5.14], ["Enbridge", 3.12], ["Bank of Montreal", 2.93]], held: null,
+    source: ["TD", "https://www.td.com/ca/en/asset-management/funds/solutions/etfs/fundcard?fundId=6901&fundname=TD-Canadian-Equity-Index-ETF"], checked: "2027-01-01",
+  },
+  "TSX:TQCD": {
+    money: "CAD", fee: 0.39, size: [3865610000, null], count: 91,
+    holdings: [["Royal Bank of Canada", 4.9], ["Manulife Financial", 4.71], ["National Bank of Canada", 3.87], ["Bank of Montreal", 3.81], ["Canadian Imperial Bank of Commerce", 3.64]], held: null,
+    source: ["TD", "https://www.td.com/ca/en/asset-management/funds/solutions/etfs/fundcard?fundId=7130"], checked: "2027-01-01",
+  },
+  "TSX:TQGD": {
+    money: "CAD", fee: 0.44, size: [1125550000, null], count: 222,
+    holdings: [["Apple", 5.31], ["Nvidia", 4.61], ["Microsoft", 2.93], ["HP", 2.1], ["Altria", 2.06]], held: null,
+    source: ["TD", "https://www.td.com/ca/en/asset-management/funds/solutions/etfs/fundcard?fundId=7131&fundname=TD-Q-Global-Dividend-ETF"], checked: "2027-01-01",
+  },
+  "TSX:TDB": {
+    money: "CAD", fee: 0.08, size: [4541670000, null], count: 1620,
+    holdings: [["Government of Canada bond (no date given)", 1.62], ["Government of Canada bond, due Sep 2030", 1.54], ["Government of Canada bond, due Dec 2036", 1.37], ["Government of Canada bond, due Jun 2031", 1.35], ["Government of Canada bond, due Dec 2031", 1.34]], held: null,
+    source: ["TD", "https://www.td.com/ca/en/asset-management/funds/solutions/etfs/fundcard?fundId=6900&fundname=TD-Canadian-Aggregate-Bond-Index-ETF"], checked: "2027-01-01",
+  },
+  "TSX:WXM": {
+    money: "CAD", fee: 0.65, size: [1000000000, "2026-12-31"],
+    holdings: [["Kinaxis", 4.87], ["Aritzia", 4.64], ["Bird Construction", 4.07], ["CES Energy Solutions", 4.03], ["CCL Industries", 3.99]], held: "2026-11-30",
+    source: ["CI Global Asset Management", "https://funds.cifinancial.com/en/create-html-for-pdf.html?series_id=14128"], checked: "2027-01-01",
+  },
+  "TSX:FXM": {
+    money: "CAD", fee: 0.64, size: [530700000, "2026-12-31"],
+    holdings: [["ATCO", 4.14], ["Fairfax Financial", 4.09], ["Canadian Tire", 4.07], ["CGI", 3.96], ["Methanex", 3.84]], held: "2026-11-30",
+    source: ["CI Global Asset Management", "https://funds.cifinancial.com/en/create-html-for-pdf.html?series_id=14127"], checked: "2027-01-01",
+  },
+  "TSX:CIAI": {
+    money: "CAD", fee: 0.76, size: [951700000, "2026-12-31"],
+    holdings: [["Meta", 10.03], ["Amazon", 8.31], ["Broadcom", 7.76], ["Nvidia", 7.55], ["Microsoft", 6.41]], held: "2026-11-30",
+    source: ["CI Global Asset Management", "https://funds.cifinancial.com/en/create-html-for-pdf.html?series_id=40725"], checked: "2027-01-01",
+  },
+  "TSX:QQC": {
+    money: "CAD", fee: 0.21, size: [4200000000, "2026-11-30"], count: 1, through: 101,
+    holdings: [["Invesco NASDAQ 100 ETF", 99.96]], held: "2026-11-30",
+    source: ["CI Global Asset Management", "https://funds.cifinancial.com/en/create-html-for-pdf.html?series_id=49756"], checked: "2027-01-01",
+  },
+  "TSX:VALT": {
+    money: "CAD", fee: 0.18, size: [240700000, "2026-12-31"],
+    holds: "Gold bars",
+    source: ["CI Global Asset Management", "https://funds.cifinancial.com/en/create-html-for-pdf.html?series_id=14187"], checked: "2027-01-01",
+  },
+  "TSX:FCCV": {
+    money: "CAD", fee: 0.38, size: [1432000000, "2026-12-31"], count: 66,
+    note: "The yearly fee includes a discount that can end. Without it, the fee would be higher.",
+    source: ["Fidelity Canada", "https://www.fidelity.ca/en/products/etfs/fccv/"], checked: "2027-01-01",
+  },
+  "TSX:CDIV": {
+    money: "CAD", fee: 0.28, size: [2160000000, null], paid: [2.48, null], count: 54,
+    holdings: [["Toronto-Dominion Bank", 5.25], ["Canadian National Railway", 4.21], ["Enbridge", 4.05], ["Manulife Financial", 3.95], ["Canadian Imperial Bank of Commerce", 3.8]], held: "2026-11-30",
+    source: ["Manulife", "https://funds.manulife.ca/assets/static/etf-profiles-kyp/CDIV-a-en-US.pdf"], checked: "2027-01-01",
+  },
+  "TSX:DMEC": {
+    money: "CAD", fee: 0.06, size: [2680918097, "2026-11-30"], count: 342,
+    holdings: [["Royal Bank of Canada", 7.5], ["Toronto-Dominion Bank", 5.51], ["Shopify", 4.75], ["Bank of Montreal", 3.16], ["Enbridge", 3.0]], held: "2026-11-30",
+    source: ["Desjardins (in French)", "https://www.fondsdesjardins.com/information/DMEC_rapport_mensuel_fr.pdf"], checked: "2027-01-01",
+  },
+  "TSX:RCD": {
+    money: "CAD", fee: 0.43, size: [430600000, null], paid: [2.79, "2026-11-30"],
+    holdings: [["Royal Bank of Canada", 7.8], ["Canadian Natural Resources", 6.0], ["Bank of Nova Scotia", 5.9], ["TC Energy", 4.8], ["Constellation Software", 4.7]], held: "2026-11-30",
+    source: ["RBC", "https://www.rbcgam.com/documents/fund-pages/monthly/rcd_e.pdf"], checked: "2027-01-01",
+  },
+  "CBOE:DRAM": {
+    money: "USD", fee: 0.65, count: 21,
+    holdings: [["Micron Technology", 26.45], ["Samsung Electronics", 24.8], ["SK Hynix", 22.5], ["CXMT", 5.06], ["Seagate Technology", 4.76]], held: "2026-09-30",
+    source: ["Roundhill Investments", "https://www.roundhillinvestments.com/assets/pdfs/dram_factsheet.pdf"], checked: "2027-01-01",
+  },
+  "TSX:QCN": {
+    money: "CAD", fee: 0.04, size: [6330000000, "2026-09-30"], count: 329,
+    holdings: [["Royal Bank of Canada", 7.3], ["Shopify", 5.9], ["Toronto-Dominion Bank", 5.2], ["Enbridge", 3.2], ["Bank of Montreal", 3.0]], held: "2026-12-31",
+    source: ["Mackenzie Investments", "https://www.mackenzieinvestments.com/content/dam/mackenzie/en/mackenzie-fundprofiles/fundprofile-qcn-en.pdf"], checked: "2027-01-01",
+  },
 };
