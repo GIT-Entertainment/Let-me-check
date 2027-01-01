@@ -1300,7 +1300,7 @@ const companyBackground = {
   "TSX:ATZ": {
     about: [
       "Aritzia designs and sells clothes, which it calls everyday luxury.",
-      "It has more than 145 shops, which it calls boutiques, across North America, and also sells online.",
+      "It has more than 145 shops, which it calls boutiques, across North America.",
     ],
     started: "1984",
     office: "Vancouver, British Columbia, Canada",
@@ -1433,6 +1433,181 @@ const companyBackground = {
     sources: [
       ["Managers page", "https://corporate.couche-tard.com/executive-management", "2027-01-01"],
       ["Company home page", "https://corporate.couche-tard.com/", "2027-01-01"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NASDAQ:CRWV": {
+    about: [
+      "CoreWeave rents out computing power built for artificial intelligence (AI). Customers use it to train and run AI models.",
+      "It started its cloud service in 2020.",
+    ],
+    started: "2017",
+    office: "Livingston, New Jersey, US",
+    employees: "2,189 (December 2025)",
+    ceo: ["Michael Intrator", "Chief Executive Officer, President and Chairman", ""],
+    leaders: [
+      ["Nitin Agrawal", "Chief Financial Officer"],
+      ["Brian Venturo", "Chief Strategy Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm", "2026-03-02"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NASDAQ:FTNT": {
+    about: [
+      "Fortinet makes cybersecurity products that protect the networks, devices and data of companies and governments.",
+      "Its customers are in more than 100 countries. Its research is centred in the United States and Canada.",
+    ],
+    started: "2000",
+    office: "Sunnyvale, California, US",
+    employees: "15,109 (December 2025)",
+    ceo: ["Ken Xie", "Chief Executive Officer and Chairman", ""],
+    leaders: [
+      ["Michael Xie", "President and Chief Technology Officer"],
+      ["Christiane Ohlgart", "Chief Financial Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000007/ftnt-20251231.htm", "2026-02-25"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NYSE:ABBV": {
+    about: [
+      "AbbVie researches, makes and sells medicines. Its main areas are the immune system, the brain and nerves, cancer, and aesthetics.",
+      "It became its own company in January 2013, when Abbott Laboratories handed its shares to Abbott's shareholders.",
+    ],
+    started: "2013, when it separated from Abbott",
+    office: "North Chicago, Illinois, US",
+    employees: "About 57,000, in over 70 countries (December 2025)",
+    ceo: ["Robert A. Michael", "Chairman and Chief Executive Officer", "CEO since 2024 and chairman since July 2025"],
+    leaders: [
+      ["Scott T. Reents", "Chief Financial Officer"],
+      ["Jeffrey R. Stewart", "Chief Commercial Officer"],
+      ["Roopal Thakkar", "Research and Development, and Chief Scientific Officer"],
+      ["Azita Saleki-Gerhardt", "Chief Operations Officer"],
+      ["Nicholas J. Donoghoe", "Chief Business and Strategy Officer"],
+      ["Perry C. Siatis", "General Counsel and Secretary"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm", "2026-02-20"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NYSE:NOC": {
+    about: [
+      "Northrop Grumman makes aerospace and defence technology, mainly for the US military and intelligence agencies.",
+      "This includes space systems, military aircraft, missile defence and weapons.",
+    ],
+    started: "1939, as Northrop Aircraft",
+    office: "Falls Church, Virginia, US",
+    employees: "About 95,000 (December 2025)",
+    ceo: ["Kathy J. Warden", "Chair, Chief Executive Officer and President", "In this role since 2019"],
+    leaders: [
+      ["John T. Greene", "Chief Financial Officer"],
+      ["Robert J. Fleming", "President, Space Systems"],
+      ["Roshan S. Roeder", "President, Mission Systems"],
+      ["Thomas H. Jones", "President, Aeronautics Systems. He retires on February 19, 2027"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm", "2026-01-27"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/1133421/000162828026076247/noc-20261123.htm", "2026-11-30"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NASDAQ:TMUS": {
+    about: [
+      "T-Mobile US provides mobile phone and internet service in the United States.",
+      "It had 142.4 million customers at the end of 2025.",
+    ],
+    office: "Bellevue, Washington, US",
+    employees: "About 75,000, full-time and part-time (December 2025)",
+    ceo: ["Srinivasan Gopalan", "President and Chief Executive Officer", ""],
+    chair: "Timotheus Höttges",
+    leaders: [
+      ["Peter Osvaldik", "Chief Financial Officer. He retires from this role in February 2027"],
+      ["Chris Sambar", "Chief Enterprise Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1283699/000128369926000010/tmus-20251231.htm", "2026-02-11"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/1283699/000119312526297534/d170112d8k.htm", "2026-07-07"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/1283699/000119312526381901/d155079d8k.htm", "2026-09-03"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NYSE:MRK": {
+    about: [
+      "Merck makes prescription medicines, vaccines and animal health products.",
+      "It has two parts: medicines and vaccines for people, and animal health.",
+    ],
+    office: "Rahway, New Jersey, US",
+    employees: "About 75,000 (December 2025)",
+    ceo: ["Robert M. Davis", "Chairman, Chief Executive Officer and President", "CEO since July 2021 and chairman since December 2022"],
+    leaders: [
+      ["Caroline Litchfield", "Chief Financial Officer"],
+      ["Dean Li", "President, Merck Research Laboratories"],
+      ["Sanat Chattopadhyay", "President, Merck Manufacturing Division"],
+      ["Richard R. DeLuca, Jr.", "President, Merck Animal Health"],
+      ["Betty D. Larson", "Chief Human Resources Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm", "2026-02-24"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NASDAQ:ZS": {
+    about: [
+      "Zscaler sells a cybersecurity service that runs over the internet. It connects a company's people and devices safely to the apps and data they use.",
+      "It says it supports more than 4,600 large organizations.",
+    ],
+    started: "2007",
+    office: "San Jose, California, US",
+    ceo: ["Jagtar Chaudhry", "Chief Executive Officer and Chairman", ""],
+    leaders: [
+      ["Kevin Rubin", "Chief Financial Officer"],
+      ["Ross Tackett", "Chief Revenue Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000157/zs-20260731.htm", "2026-09-03"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/1713683/000171368326000193/zs-20260924.htm", "2026-09-24"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NASDAQ:AMGN": {
+    about: [
+      "Amgen discovers, makes and sells medicines for people.",
+      "It is present in about 100 countries.",
+    ],
+    started: "1980",
+    office: "Thousand Oaks, California, US",
+    employees: "About 31,500, in over 50 countries (December 2025)",
+    ceo: ["Robert A. Bradway", "Chairman and Chief Executive Officer", "CEO since 2012 and chairman since 2013"],
+    leaders: [
+      ["James E. Bradner", "Executive Vice President, Research and Development, Artificial Intelligence and Data"],
+      ["Murdo Gordon", "Executive Vice President, Global Markets and Policy"],
+      ["Jonathan P. Graham", "General Counsel and Secretary"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/318154/000031815426000010/amgn-20251231.htm", "2026-02-13"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/318154/000031815426000048/amgn-20260422.htm", "2026-04-22"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/318154/000031815426000097/amgn-20260519.htm", "2026-05-19"],
+    ],
+    checked: "2027-01-01",
+  },
+  "NASDAQ:OKTA": {
+    about: [
+      "Okta sells software that checks who people are when they sign in, so the right people reach the right apps and services.",
+      "Its two products are the Okta Platform and the Auth0 Platform.",
+    ],
+    started: "2009",
+    office: "San Francisco, California, US",
+    employees: "6,366 (January 2026)",
+    ceo: ["Todd McKinnon", "Chief Executive Officer", ""],
+    leaders: [
+      ["Brett Tighe", "Chief Financial Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000020/okta-20260131.htm", "2026-03-05"],
     ],
     checked: "2027-01-01",
   },
