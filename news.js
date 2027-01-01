@@ -96,6 +96,27 @@ async function askBankOfCanada() {
 }
 
 
+// News reports come first. Sites marked "(opinion)" in news-rules.js mostly publish one writer's
+// view, and their headlines can read like tips, so they always come after the reports. Inside each
+// group the order stays as it was: newest first.
+function reportsFirst(stories) {
+  const isOpinion = function (story) { return /\(opinion\)/.test(story.from); };
+  return [...stories.filter(function (story) { return !isOpinion(story); }), ...stories.filter(isOpinion)];
+}
+
+// A headline without capitals, marks or the site's name at its end, to see if two are the same story.
+function headlineKey(story) {
+  return story.title.toLowerCase().replace(/\s+[|–—-]\s+[^|–—-]{0,40}$/, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+// Leaves out the stories that "shown" has already, so no headline is on the page twice.
+function withoutRepeats(stories, shown) {
+  const links = new Set(shown.map(function (story) { return story.link; }));
+  const titles = new Set(shown.map(headlineKey));
+  return stories.filter(function (story) { return !links.has(story.link) && !titles.has(headlineKey(story)); });
+}
+
+
 // ---------- 3. SHOWING THE NEWS ----------
 function storyList(stories) {
   const list = make("ul");
@@ -182,10 +203,13 @@ async function showNews() {
   const get = function (search) {
     return search ? getStories(search).catch(function () { failed = true; return []; }) : [];
   };
-  const [own, sector, updated, bank] = await Promise.all([
+  const [ownFound, sectorFound, updated, bank] = await Promise.all([
     get(plan.own), get(plan.sector), getSaved("updated").catch(function () { return null; }),
     gic && !plan.american ? askBankOfCanada().catch(function () { return []; }) : [],
   ]);
+
+  const own = reportsFirst(ownFound);
+  const sector = reportsFirst(withoutRepeats(sectorFound, own));
 
   // Beside the chart: news about this one, or else news about its sector.
   const first = own.length > 0 ? own : sector;
