@@ -389,4 +389,195 @@ const fundNumbers = {
     note: "This fund owns other Harvest funds, and the yearly fee includes what those cost (June 30, 2026). Those funds use borrowed money to invest about 25% more than they have, so gains and losses can both be bigger.",
     source: ["Harvest ETFs", "https://harvestportfolios.com/etf/hhis/"], checked: "2026-12-31",
   },
+  "TSX:XUT": {
+    money: "CAD", fee: 0.61, size: [850325056, "2026-12-31"], paid: [3.04, "2026-12-30"], count: 12,
+    holdings: [["Fortis", 20.55], ["Brookfield Infrastructure Partners", 20.06], ["Emera", 10.75], ["Brookfield Renewable Partners", 9.51], ["Hydro One", 8.7]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/239844/ishares-sptsx-capped-utilities-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:XCSR": {
+    money: "CAD", fee: 0.17, size: [584446270, "2026-12-31"], paid: [2.12, "2026-12-30"], count: 131,
+    holdings: [["Shopify", 11.84], ["Royal Bank of Canada", 9.44], ["Toronto-Dominion Bank", 9.36], ["Bank of Montreal", 5.64], ["Bank of Nova Scotia", 5.51]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/313580/ishares-esg-advanced-msci-canada-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:XCV": {
+    money: "CAD", fee: 0.55, size: [350127527, "2026-12-31"], paid: [2.93, "2026-12-30"], count: 38,
+    holdings: [["Royal Bank of Canada", 9.85], ["Toronto-Dominion Bank", 9.55], ["Enbridge", 6.15], ["Bank of Montreal", 5.74], ["Bank of Nova Scotia", 5.49]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/239498/ishares-canadian-value-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:XCS": {
+    money: "CAD", fee: 0.6, size: [251248757, "2026-12-31"], paid: [2.21, "2026-12-30"], count: 232,
+    holdings: [["Kinaxis", 2.58], ["Bird Construction", 1.9], ["CES Energy Solutions", 1.56], ["Aecon", 1.54], ["Enerflex", 1.54]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/239852/ishares-sptsx-small-cap-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:XESG": {
+    money: "CAD", fee: 0.17, size: [627542433, "2026-12-31"], paid: [2.46, "2026-12-30"], count: 117,
+    holdings: [["Royal Bank of Canada", 7.73], ["Shopify", 6.12], ["Toronto-Dominion Bank", 5.75], ["Enbridge", 3.97], ["Bank of Nova Scotia", 3.59]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/307298/ishares-esg-aware-msci-canada-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:XEM": {
+    money: "CAD", fee: 0.8, size: [561840329, "2026-12-31"], paid: [2.91, "2026-12-30"], count: 1, through: 1128,
+    holdings: [["iShares MSCI Emerging Markets ETF", 99.9]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/239636/ishares-msci-emerging-markets-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:XAW": {
+    money: "CAD", fee: 0.22, size: [4866443329, "2026-12-31"], paid: [1.92, "2026-12-30"], count: 6, through: 7899,
+    holdings: [["iShares Core S&P 500 ETF", 52.05], ["iShares Core MSCI EAFE IMI Index ETF", 22.54], ["iShares Core MSCI Emerging Markets IMI Index ETF", 11.34], ["iShares Core S&P Total U.S. Stock Market ETF", 8.71], ["iShares Core S&P Mid-Cap ETF", 3.23]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/272108/ishares-core-sp-us-total-market-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:XWD": {
+    money: "CAD", fee: 0.48, size: [1866772937, "2026-12-31"], paid: [1.63, "2026-12-30"], count: 4, through: 1205,
+    holdings: [["iShares Core S&P 500 ETF", 72.61], ["iShares MSCI EAFE ETF", 23.84], ["iShares S&P/TSX 60 Index ETF", 3.4], ["Space Exploration Technologies (SpaceX)", 0.11]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/239697/ishares-msci-world-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:XEC": {
+    money: "CAD", fee: 0.28, size: [5003736646, "2026-12-31"], paid: [2.78, "2026-12-30"], count: 2798,
+    holdings: [["Taiwan Semiconductor Manufacturing", 13.12], ["Samsung Electronics", 5.08], ["SK Hynix", 3.92], ["Tencent", 2.25], ["Alibaba", 1.48]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/251423/ishares-msci-emerging-markets-imi-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:XDV": {
+    money: "CAD", fee: 0.55, size: [2573535426, "2026-12-31"], paid: [3.67, "2026-12-30"], count: 29,
+    holdings: [["Canadian Tire", 8.68], ["Royal Bank of Canada", 8.3], ["Bank of Montreal", 7.82], ["Toronto-Dominion Bank", 5.55], ["Bank of Nova Scotia", 5.5]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/239496/ishares-canadian-select-dividend-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:XTLH": {
+    money: "CAD", fee: 0.18, size: [290537945, "2026-12-31"], paid: [5.78, "2026-12-30"], count: 1, through: 41,
+    holdings: [["iShares 20+ Year Treasury Bond ETF", 99.84]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/330870/ishares-20%20-year-u-s-treasury-bond-index-etf-cad-hedged"], checked: "2027-01-01",
+  },
+  "TSX:XCB": {
+    money: "CAD", fee: 0.17, size: [3799101914, "2026-12-31"], paid: [4.63, "2026-12-30"], count: 1379,
+    holdings: [["Amazon bond, due Jun 2056", 0.59], ["Royal Bank of Canada bond, due Dec 2031", 0.49], ["Bank of Nova Scotia bond, due Jan 2032", 0.48], ["Amazon bond, due Jun 2036", 0.48], ["Toronto-Dominion Bank bond, due Dec 2032", 0.45]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/239485/ishares-canadian-corporate-bond-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:XSB": {
+    money: "CAD", fee: 0.1, size: [4479575488, "2026-12-31"], paid: [3.36, "2026-12-30"], count: 798,
+    holdings: [["Government of Canada bond, due Sep 2030", 3.41], ["Government of Canada bond, due Mar 2031", 3.4], ["Government of Canada bond, due Sep 2031", 3.3], ["Government of Canada bond, due Mar 2030", 2.61], ["Government of Canada bond, due Mar 2029", 2.5]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/239491/ishares-canadian-short-term-bond-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:XSH": {
+    money: "CAD", fee: 0.1, size: [3291669322, "2026-12-31"], paid: [4.34, "2026-12-30"], count: 674,
+    holdings: [["Toronto-Dominion Bank bond, due Dec 2032", 0.88], ["Bank of Nova Scotia bond, due Jan 2032", 0.85], ["Royal Bank of Canada bond, due Dec 2031", 0.83], ["Canadian Imperial Bank of Commerce bond, due Jan 2032", 0.74], ["Toronto-Dominion Bank bond, due Jan 2032", 0.72]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/239492/ishares-canadian-short-term-corporate-maple-bond-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:XIT": {
+    money: "CAD", fee: 0.61, size: [781750726, "2026-12-31"], paid: [0, "2026-12-30"], count: 17,
+    holdings: [["Constellation Software", 25.0], ["Shopify", 24.56], ["Celestica", 18.33], ["CGI", 10.16], ["BlackBerry", 5.44]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/239841/ishares-sptsx-capped-information-technology-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:XBM": {
+    money: "CAD", fee: 0.6, size: [457817736, "2026-12-31"], paid: [1.53, "2026-12-30"], count: 53,
+    holdings: [["Freeport-McMoRan", 10.62], ["BHP", 9.95], ["Rio Tinto", 9.7], ["Teck Resources", 9.03], ["First Quantum Minerals", 7.42]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/239847/ishares-sptsx-global-base-metals-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:SVR": {
+    money: "CAD", fee: 0.66, size: [323691053, "2026-12-31"],
+    holds: "Silver bars",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/272952/ishares-silver-bullion-etf"], checked: "2027-01-01",
+  },
+  "TSX:XHAK": {
+    money: "CAD", fee: 0.43, size: [63735810, "2026-12-31"], paid: [0.03, "2026-12-30"], count: 39,
+    holdings: [["Rubrik", 4.93], ["BlackBerry", 4.81], ["SentinelOne", 4.43], ["Fortinet", 4.29], ["Netskope", 4.25]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/327371/ishares-cybersecurity-and-tech-index-etf"], checked: "2027-01-01",
+  },
+  "AMEX:IWF": {
+    money: "USD", fee: 0.18, size: [117754000000, "2026-12-31"], paid: [0.97, "2026-11-30"], count: 380,
+    holdings: [["Nvidia", 10.24], ["Apple", 8.56], ["Broadcom", 5.88], ["Microsoft", 5.52], ["Alphabet (Google), class A", 5.28]], held: "2026-12-30",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239706/ishares-russell-1000-growth-etf"], checked: "2027-01-01",
+  },
+  "AMEX:IEMG": {
+    money: "USD", fee: 0.09, size: [139932000000, "2026-12-31"], paid: [2.46, "2026-11-30"], count: 2782,
+    holdings: [["Taiwan Semiconductor Manufacturing", 13.41], ["Samsung Electronics", 5.12], ["SK Hynix", 3.96], ["Tencent", 2.29], ["Alibaba", 1.5]], held: "2026-12-30",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/244050/ishares-core-msci-emerging-markets-etf"], checked: "2027-01-01",
+  },
+  "NASDAQ:ACWI": {
+    money: "USD", fee: 0.3, size: [34475000000, "2026-12-31"], paid: [1.48, "2026-11-30"], count: 2126,
+    holdings: [["Apple", 5.09], ["Microsoft", 3.34], ["Nvidia", 3.2], ["Amazon", 2.71], ["Broadcom", 1.82]], held: "2026-12-31",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf"], checked: "2027-01-01",
+  },
+  "AMEX:IDEV": {
+    money: "USD", fee: 0.04, size: [34859000000, "2026-12-31"], paid: [3.29, "2026-11-30"], count: 2258,
+    holdings: [["ASML", 1.93], ["Roche", 1.2], ["Shell", 1.03], ["Novartis", 1.0], ["AstraZeneca", 0.97]], held: "2026-12-31",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/286762/ishares-core-msci-international-developed-markets-etf"], checked: "2027-01-01",
+  },
+  "NASDAQ:IXUS": {
+    money: "USD", fee: 0.07, size: [57385000000, "2026-12-31"], paid: [3.1, "2026-11-30"], count: 4529,
+    holdings: [["Taiwan Semiconductor Manufacturing", 4.06], ["Samsung Electronics", 1.58], ["ASML", 1.35], ["SK Hynix", 1.22], ["Roche", 0.84]], held: "2026-12-31",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/244048/ishares-core-msci-total-international-stock-etf"], checked: "2027-01-01",
+  },
+  "AMEX:HDV": {
+    money: "USD", fee: 0.08, size: [16877000000, "2026-12-31"], paid: [3.36, "2026-11-30"], count: 75,
+    holdings: [["ExxonMobil", 9.3], ["Chevron", 7.11], ["AbbVie", 6.49], ["Procter & Gamble", 5.2], ["Philip Morris International", 5.11]], held: "2026-12-31",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239563/ishares-core-high-dividend-etf"], checked: "2027-01-01",
+  },
+  "AMEX:DGRO": {
+    money: "USD", fee: 0.08, size: [44559000000, "2026-12-31"], paid: [1.87, "2026-11-30"], count: 406,
+    holdings: [["Broadcom", 3.2], ["Microsoft", 3.02], ["ExxonMobil", 2.88], ["Chevron", 2.84], ["JPMorgan Chase", 2.77]], held: "2026-12-31",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/264623/ishares-core-dividend-growth-etf"], checked: "2027-01-01",
+  },
+  "NASDAQ:DVY": {
+    money: "USD", fee: 0.38, size: [22255000000, "2026-12-31"], paid: [3.32, "2026-11-30"], count: 98,
+    holdings: [["HP", 2.53], ["Altria", 2.5], ["Pfizer", 2.26], ["Prudential Financial", 2.14], ["Verizon", 2.02]], held: "2026-12-30",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239500/ishares-select-dividend-etf"], checked: "2027-01-01",
+  },
+  "AMEX:MUB": {
+    money: "USD", fee: 0.05, size: [55988000000, "2026-12-31"], paid: [3.39, "2026-12-30"], count: 8098,
+    holdings: [["University of California bond, due May 2036", 0.16], ["University of Texas bond, due Aug 2036", 0.15], ["Northwest School District, Texas, bond, due Feb 2055", 0.12], ["New York State Thruway bond, due Mar 2048", 0.12], ["Oklahoma toll road bond, due Jan 2053", 0.12]], held: "2026-12-31",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239766/ishares-national-muni-bond-etf"], checked: "2027-01-01",
+  },
+  "NASDAQ:IEF": {
+    money: "USD", fee: 0.15, size: [44278000000, "2026-12-31"], paid: [4.15, "2026-12-30"], count: 14,
+    holdings: [["US government bond, due May 2036", 9.25], ["US government bond, due Nov 2035", 9.19], ["US government bond, due Aug 2036", 9.17], ["US government bond, due Feb 2036", 9.16], ["US government bond, due Feb 2035", 8.92]], held: "2026-12-30",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239456/ishares-7-10-year-treasury-bond-etf"], checked: "2027-01-01",
+  },
+  "CBOE:USHY": {
+    money: "USD", fee: 0.08, size: [28526000000, "2026-12-31"], paid: [7.27, "2026-12-30"], count: 1880,
+    holdings: [["1261229 BC Ltd. bond, due Apr 2032", 0.5], ["Skydance Corporation bond, due Oct 2031", 0.4], ["EchoStar bond, due Nov 2029", 0.36], ["Meridian Arc Holdco bond, due Apr 2031", 0.35], ["Quikrete Holdings bond, due Mar 2032", 0.3]], held: "2026-12-30",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/291299/ishares-broad-usd-high-yield-corporate-bond-etf"], checked: "2027-01-01",
+  },
+  "NASDAQ:EMB": {
+    money: "USD", fee: 0.39, size: [11385000000, "2026-12-31"], paid: [5.66, "2026-12-30"], count: 609,
+    holdings: [["Argentina government bond, due Jul 2035", 1.08], ["Ecuador government bond, due Jul 2035", 0.8], ["Argentina government bond, due Jul 2030", 0.65], ["Argentina government bond, due Jan 2038", 0.65], ["Ghana government bond, due Jul 2035", 0.58]], held: "2026-12-31",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239572/ishares-j-p-morgan-usd-emerging-markets-bond-etf"], checked: "2027-01-01",
+  },
+  "CBOE:IGV": {
+    money: "USD", fee: 0.38, size: [12955000000, "2026-12-31"], paid: [0.02, "2026-11-30"], count: 108,
+    holdings: [["Palo Alto Networks", 9.4], ["Palantir", 9.26], ["CrowdStrike", 9.05], ["Microsoft", 8.27], ["Oracle", 8.17]], held: "2026-12-30",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239771/ishares-expanded-tech-software-sector-etf"], checked: "2027-01-01",
+  },
+  "AMEX:IYW": {
+    money: "USD", fee: 0.37, size: [22188000000, "2026-12-31"], paid: [0.11, "2026-11-30"], count: 153,
+    holdings: [["Apple", 18.19], ["Microsoft", 12.73], ["Nvidia", 11.82], ["Broadcom", 3.98], ["Meta", 3.63]], held: "2026-12-30",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239522/ishares-u-s-technology-etf"], checked: "2027-01-01",
+  },
+  "AMEX:BAI": {
+    money: "USD", fee: 0.55, size: [11582000000, "2026-12-31"], paid: [1.68, "2026-11-30"], count: 65,
+    holdings: [["Anthropic", 7.4], ["Broadcom", 6.95], ["Advanced Micro Devices", 5.56], ["Space Exploration Technologies (SpaceX)", 4.22], ["Micron Technology", 4.14]], held: "2026-12-30",
+    note: "The yearly fee includes a discount that can end. Without it, the fee is 0.65%.",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/339081/ishares-a-i-innovation-and-tech-active-etf"], checked: "2027-01-01",
+  },
+  "AMEX:REET": {
+    money: "USD", fee: 0.14, size: [4834000000, "2026-12-31"], paid: [3.49, "2026-11-30"], count: 310,
+    holdings: [["Welltower", 10.54], ["Prologis", 6.75], ["Equinix", 5.76], ["Simon Property Group", 3.89], ["Digital Realty", 3.54]], held: "2026-12-31",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/268752/ishares-global-reit-etf"], checked: "2027-01-01",
+  },
+  "AMEX:USRT": {
+    money: "USD", fee: 0.08, size: [4317000000, "2026-12-31"], paid: [2.71, "2026-11-30"], count: 121,
+    holdings: [["Welltower", 13.95], ["Prologis", 8.91], ["Equinix", 4.75], ["Digital Realty", 4.07], ["Simon Property Group", 3.95]], held: "2026-12-30",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239544/ishares-core-u-s-reit-etf"], checked: "2027-01-01",
+  },
+  "CBOE:ICF": {
+    money: "USD", fee: 0.32, size: [2025000000, "2026-12-31"], paid: [2.6, "2026-11-30"], count: 30,
+    holdings: [["Welltower", 8.34], ["Equinix", 8.24], ["Prologis", 8.01], ["American Tower", 7.86], ["Simon Property Group", 6.09]], held: "2026-12-31",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239482/ishares-select-u-s-reit-etf"], checked: "2027-01-01",
+  },
+  "AMEX:REZ": {
+    money: "USD", fee: 0.48, size: [880000000, "2026-12-31"], paid: [2.06, "2026-11-30"], count: 37,
+    holdings: [["Welltower", 23.05], ["Public Storage", 7.76], ["Vivmark Residential", 7.42], ["Ventas", 6.9], ["Extra Space Storage", 4.34]], held: "2026-12-30",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239545/ishares-residential-and-multisector-real-estate-etf"], checked: "2027-01-01",
+  },
+  "AMEX:IAU": {
+    money: "USD", fee: 0.25, size: [52167000000, "2026-12-31"],
+    holds: "Gold bars",
+    source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239561/ishares-gold-trust"], checked: "2027-01-01",
+  },
 };
