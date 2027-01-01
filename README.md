@@ -23,6 +23,8 @@ Visit it at https://letmecheck.ca
 - `suggest.js`: the list of matches under a box while someone types, in the Edit part and for bank names
 - `market-hours.js`: the line that says if the stock markets are open, with their holidays. The cards also use it for their night look and after-hours prices. Add Toronto's new holidays every December.
 - `money.js`: the Earnings, Dividends and Interest buttons on the details pages
+- `facts.js` and `facts/`: one small file for each company and fund with its checked dividends, lawsuits and background, so a visitor only loads the one they look at. `make-pages.js` makes the files from the three lists below. Never edit them by hand
+- `background.js`: what a company does and who leads it, from official reports
 - `dividends.js`: past dividend payments, from official announcements
 - `trader.js`: the full screen graph, with candle sizes, averages, comparing and other tools for people who trade a lot. It only loads TradingView's bigger chart when someone opens the full screen
 - `ratios.js`: "Key ratios and risk", the part under the graph that you open with an arrow
