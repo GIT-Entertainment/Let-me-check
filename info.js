@@ -294,9 +294,20 @@ function showShareAddress() {
   const place = "/go/" + ((isBank ? "gic-" : "") + real).toLowerCase().replace(/[^a-z0-9]+/g, "-");
   if (location.protocol === "https:" || location.hostname === "localhost") history.replaceState(history.state, "", place);
 }
-const companyPromise = listedPromise.then(getCompany).catch(function () {
-  return "problem";
-});
+// The official background, if we have it (background.js). Otherwise null, and the page asks Wikipedia.
+const backgroundPromise = listedPromise.then(async function () {
+  if (type !== "stock") return null;
+  const facts = await loadFacts(exactSymbol());
+  return facts.background || null;
+}).catch(function () { return null; });
+
+// Asks Wikipedia the first time something needs it. With an official background, that is only
+// when you open Investments, Investors or Lawsuits.
+let companyPromise = null;
+function askForCompany() {
+  companyPromise = companyPromise || listedPromise.then(getCompany).catch(function () { return "problem"; });
+  return companyPromise;
+}
 
 // A link that opens in a new tab.
 function outsideLink(text, href) {
@@ -355,8 +366,15 @@ async function showTopic(name) {
   if (official.length > 0) {
     box.replaceChildren(make("h2", topic.title), ...official, make("p", "Loading more…"));
   }
-  const company = await companyPromise;
+  const background = await backgroundPromise;
   if (openTopic !== name) return; // you clicked another button while waiting
+  if (name === "CEO" && background) {
+    const news = function (person) { return newsLink("News about " + person, '"' + person + '" ' + knownName()); };
+    box.replaceChildren(make("h2", topic.title), news(background.ceo[0].replace(/ \([^)]*\)/, "")), ...leaderParts(background), closeButton());
+    return;
+  }
+  const company = await askForCompany();
+  if (openTopic !== name) return;
 
   const found = company && company !== "problem" ? company : null;
   const who = found ? found.name : gic ? gic.bank : knownName() || symbol + (isFund ? " ETF" : " stock");
@@ -760,7 +778,6 @@ function tidyFact(lines, places) {
 
 // The start of the Wikipedia page, and a few quick facts from its fact box.
 function showBackground(company) {
-  const box = find("background");
   const title = isFund ? "Who runs this fund" : gic ? "About the bank" : "What this company does";
   const story = make("div");
   const quickFacts = make("div");
@@ -788,6 +805,21 @@ function showBackground(company) {
   }
   if (list.hasChildNodes()) quickFacts.append(list);
   quickFacts.append(outsideLink("Read more on Wikipedia", company.link));
+  placeBackground(title, story, quickFacts);
+}
+
+// The same, from the company's official reports. See aboutParts in facts.js.
+function showOfficialBackground(background) {
+  const parts = aboutParts(background);
+  const story = make("div");
+  const quickFacts = make("div");
+  story.append(...parts.story);
+  quickFacts.append(...parts.quickFacts);
+  placeBackground("What this company does", story, quickFacts);
+}
+
+function placeBackground(title, story, quickFacts) {
+  const box = find("background");
   // On a computer the facts sit beside the text, like the two parts of an opened section.
   // A bank's text is already beside its rate, so there they stay under each other.
   const both = make("div");
@@ -989,12 +1021,14 @@ if (type === "market") {
   };
   setTimeout(showBoxes, 3000);
 
-  companyPromise.then(function (company) {
-    if (company && company !== "problem") {
+  backgroundPromise.then(async function (background) {
+    const company = background ? null : await askForCompany();
+    if (background || (company && company !== "problem")) {
       const ratios = boxes.querySelector(".ratios");
       if (priceFirst && ratios && early()) ratios.nextElementSibling.after(find("background")); // after the first news
       else if (priceFirst || !early()) (isBank ? boxes : boxes.parentElement).append(find("background"));
-      showBackground(company);
+      if (background) showOfficialBackground(background);
+      else showBackground(company);
     }
     // No Wikipedia page? TradingView has a short description too.
     else if (!gic) {

@@ -58,7 +58,7 @@ const code = [
   read("fund.js").match(/^const daysTrusted.*$/m)[0],
   ...["niceName", "companyName", "niceDate", "isFresh"].map(function (name) { return take("shared.js", name); }),
   ...["outsideLink", "makeTable"].map(function (name) { return take("info.js", name); }),
-  take("facts.js", "lawsuitParts"), take("facts.js", "factsFile"), take("money.js", "historyParts"),
+  take("facts.js", "lawsuitParts"), take("facts.js", "aboutParts"), take("facts.js", "leaderParts"), take("facts.js", "sourceParts"), take("facts.js", "factsFile"), take("money.js", "historyParts"),
   ...["shortDay", "bigMoney", "trustedNumbers", "fundTables", "fundTable"].map(function (name) { return take("fund.js", name); }),
   "const isFund = type === 'etf'; const listed = null;",
 ].join("\n");
@@ -76,7 +76,9 @@ function factsOf(type, id) {
   const make = function (tag, text) { return new Part(tag, text); };
   const room = vm.createContext({ type: type, id: id, make: make, searchName: searchName(type, id), sizeButton: function () { return ""; }, console: console });
   return vm.runInContext(code + `
-    ;({ lawsuits: () => lawsuitParts(officialLawsuits[id]), dividends: () => historyParts(dividendHistory[id]), fund: () => fundTables(id),
+    const background = companyBackground[id] || companyBackground[otherVersions[id]];
+    ;({ about: () => background ? [...aboutParts(background).story, ...aboutParts(background).quickFacts] : [], leaders: () => background ? leaderParts(background) : [],
+      lawsuits: () => lawsuitParts(officialLawsuits[id]), dividends: () => historyParts(dividendHistory[id]), fund: () => fundTables(id),
       hasLawsuits: Object.hasOwn(officialLawsuits, id), hasDividends: Object.hasOwn(dividendHistory, id),
       hasFund: Boolean(trustedNumbers(id)), name: fundNames[id] || companyName(id) || searchName, note: shortNotes[id] || "",
       niceName, niceDate, isFresh, gic: bankGics.find((one) => one.bank === id) })`, room);
@@ -125,7 +127,9 @@ function makePage(id, place, isNew) {
       const called = id === "NASDAQ:GOOGL" ? "Google" : name; // the name people search for
       title = called + " (" + symbol + ") stock: lawsuits, dividends and news | Let Me Check";
       description = "See " + called + "'s price, dividend history, earnings and lawsuits in plain words, before you invest.";
+      const about = facts.about();
       written = [new Part("h2", name + " lawsuits and investigations"), section("Lawsuits", facts.lawsuits()), ...dividends];
+      if (about.length > 0) written.unshift(new Part("h2", "What " + name + " does"), section("About", about), new Part("h2", "Who leads " + name), section("CEO", facts.leaders()));
     } else {
       // Later, numbers that got too old are left out, and the page says so, like info.html does.
       if (isNew && !facts.hasFund) throw new Error(id + " has no fund numbers checked in the last 30 days");
