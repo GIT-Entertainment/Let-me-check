@@ -1073,7 +1073,7 @@ const companyBackground = {
   "NYSE:XOM": {
     about: [
       "ExxonMobil finds and produces crude oil and natural gas, and makes and sells fuels, chemicals and other products from them.",
-      "It works in the United States and most other countries. Since July 2026 its shares belong to ExxonMobil Holdings Corporation, based in Texas.",
+      "Since July 2026 its shares belong to ExxonMobil Holdings Corporation, based in Texas.",
     ],
     started: "1882",
     office: "Spring, Texas, US",
@@ -1105,7 +1105,6 @@ const companyBackground = {
       ["Eugene Willemsen", "Chief Executive Officer, International Beverages"],
       ["Silviu Popovici", "Chief Executive Officer, Europe, Middle East and Africa"],
       ["Athina Kanioura", "Chief Executive Officer, PepsiCo Latin America Foods"],
-      ["Becky Schmitt", "Chief People Officer"],
     ],
     sources: [
       ["Yearly report", "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm", "2026-02-03"],
@@ -1126,7 +1125,6 @@ const companyBackground = {
       ["Jeremy Barnum", "Chief Financial Officer. Bregje de Best is to take over in 2027"],
       ["Jennifer A. Piepszak", "Chief Operating Officer"],
       ["Mary Callahan Erdoes", "CEO of Asset and Wealth Management"],
-      ["Ashley Bacon", "Chief Risk Officer"],
     ],
     sources: [
       ["Yearly report", "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm", "2026-02-13"],
@@ -1160,7 +1158,7 @@ const companyBackground = {
   },
   "NYSE:VZ": {
     about: [
-      "Verizon provides mobile phone, internet, TV and phone services to people, businesses and governments.",
+      "Verizon provides mobile phone and internet services to people and businesses.",
       "It has two main parts: one for consumers and one for businesses.",
     ],
     office: "New York, New York, US",
@@ -1171,7 +1169,6 @@ const companyBackground = {
       ["Kyle Malady", "Group CEO, Verizon Business"],
       ["Joseph Russo", "President, Global Networks and Technology"],
       ["Vandana Venkatesh", "Chief Legal Officer"],
-      ["Samantha Hammock", "Chief Human Resources Officer"],
     ],
     sources: [
       ["Yearly report", "https://www.sec.gov/Archives/edgar/data/732712/000073271226000007/vz-20251231.htm", "2026-02-17"],
@@ -1182,7 +1179,7 @@ const companyBackground = {
   "NYSE:T": {
     about: [
       "AT&T provides mobile phone service across the United States, and internet service to homes and businesses, including over fibre lines.",
-      "It also has a mobile phone business in Mexico, which it agreed to sell in October 2026.",
+      "It also has a mobile phone business in Mexico.",
     ],
     started: "1983",
     office: "Dallas, Texas, US",
@@ -1197,7 +1194,7 @@ const companyBackground = {
     ],
     sources: [
       ["Yearly report", "https://www.sec.gov/Archives/edgar/data/732717/000073271726000120/t-20251231.htm", "2026-02-09"],
-      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/732717/000119312526424057/d905556d8k.htm", "2026-10-16"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/732717/000119312526272580/d151168d8k.htm", "2026-06-16"],
       ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/732717/000119312526492125/d94739d8k.htm", "2026-12-09"],
     ],
     checked: "2027-01-01",
@@ -1226,7 +1223,7 @@ const companyBackground = {
   "TSX:CP": {
     about: [
       "CPKC owns and runs the only freight railway that reaches across Canada, the United States and Mexico.",
-      "Its network is about 20,000 miles long. It carries bulk goods such as grain, other freight, and shipping containers.",
+      "Its network is about 20,000 miles long.",
     ],
     started: "1881, as Canadian Pacific Railway",
     office: "Calgary, Alberta, Canada",
@@ -1265,7 +1262,7 @@ const companyBackground = {
   "NASDAQ:ASTS": {
     about: [
       "AST SpaceMobile is building a mobile phone network in space. Its satellites are meant to connect straight to ordinary smartphones.",
-      "The aim is to give service where there are no cell towers.",
+      "It is based in Midland, Texas.",
     ],
     started: "2017",
     office: "Midland, Texas, US",
