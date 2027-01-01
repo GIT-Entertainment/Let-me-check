@@ -8,5 +8,6 @@ CNAME
 README.md
 counter
 news-timer
+checks
 node_modules
 wrangler.jsonc
