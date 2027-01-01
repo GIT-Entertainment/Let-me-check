@@ -370,6 +370,9 @@ save("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http
 
 // Cloudflare needs to be told that stocks/nvidia is the file stocks/nvidia.html. GitHub knows it.
 save("_redirects", read("_redirects").split("# Pages made by make-pages.js")[0] + "# Pages made by make-pages.js\n" +
-  [...Object.values(markets).map(function (one) { return one.page; }), ...Object.values(ownPages)].map(function (place) { return "/" + place + " /" + place + ".html 200\n"; }).join(""));
+  [...Object.values(markets).map(function (one) { return one.page; }), ...Object.values(ownPages)].map(function (place) { return "/" + place + " /" + place + ".html 200\n"; }).join("") +
+  // This rule has a star, and Cloudflare counts every rule after the first one with a star as a "dynamic" rule,
+  // of which it allows only 100. So it must stay the last line, or Cloudflare refuses the whole website.
+  "# The small pages for sharing. Keep this rule last.\n/go/* /go/:splat.html 200\n");
 
 if (failed) process.exitCode = 1;

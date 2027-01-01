@@ -66,6 +66,18 @@ for (const [file, words, times] of mustStay) {
 }
 
 
+// Cloudflare's limits for the address rules (_redirects): 2,000 plain rules and 100 with a star or a colon.
+// Every rule after the first one with a star counts as one with a star, so those must come last.
+let plainRules = 0, starRules = 0;
+for (const line of read("_redirects").split("\n")) {
+  if (!line.trim() || line.startsWith("#")) continue;
+  if (starRules > 0 || /[*:]/.test(line.split(/\s+/)[0])) starRules++;
+  else plainRules++;
+}
+if (starRules > 100) wrong("_redirects has " + starRules + " rules from its first rule with a star on, and Cloudflare allows 100. Rules with a star must be the last lines");
+if (plainRules > 2000) wrong("_redirects has " + plainRules + " plain rules, and Cloudflare allows 2,000");
+
+
 // ---------- 4. THE LISTS AND FACTS FIT TOGETHER ----------
 // The fact files are loaded the way a page loads them: one after the other, sharing their names.
 const shared = vm.createContext({});
