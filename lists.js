@@ -572,6 +572,8 @@ const banks = {
   "BMO": "Bank of Montreal",
   "CIBC": "Canadian Imperial Bank of Commerce",
   "EQ Bank": "Equitable Bank",
+  "Manulife Bank": "Manulife",
+  "Meridian": "Meridian Credit Union",
   "National Bank": "National Bank of Canada",
   "Oaken": "Home Capital Group",
   "RBC": "Royal Bank of Canada",
@@ -579,6 +581,8 @@ const banks = {
   "Simplii": "Simplii Financial",
   "Tangerine": "Tangerine Bank",
   "TD": "Toronto-Dominion Bank",
+  "Vancity": "Vancity",
+  "Alliant": "Alliant Credit Union",
   "Ally Bank": "Ally Financial",
   "Capital One": "Capital One",
   "Citi": "Citigroup",
@@ -603,6 +607,7 @@ const companyStocks = {
   "Bank of Montreal": { name: "Bank of Montreal", stock: "TSX:BMO" },
   "Canadian Imperial Bank of Commerce": { name: "CIBC", stock: "TSX:CM" },
   "Equitable Bank": { name: "EQB Inc.", stock: "TSX:EQB", owns: "EQ Bank belongs to EQB Inc." },
+  "Manulife": { name: "Manulife", stock: "TSX:MFC", owns: "Manulife Bank belongs to Manulife." },
   "National Bank of Canada": { name: "National Bank of Canada", stock: "TSX:NA" },
   "Royal Bank of Canada": { name: "Royal Bank of Canada", stock: "TSX:RY" },
   "Scotiabank": { name: "Scotiabank", stock: "TSX:BNS" },
@@ -1513,6 +1518,8 @@ const otherVersions = {
 // null means we can't read that bank's rate. It shows "rate not checked", and is always
 // last in the lists, because we never guess a rate.
 // page: where the bank shows its rate. buy: its own page about the product, if that is another one.
+// "unread: true" is a bank whose website does not let us read its rate. We don't offer it in the
+// lists anymore. Saved lists, old links and a search for its name still work, without a rate.
 const bankGics = [
   {
     bank: "RBC", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-31",
@@ -1569,19 +1576,19 @@ const bankGics = [
     buy: "https://www.oaken.com/personal/",
   },
   {
-    bank: "BMO", currency: "CAD", rate: null, years: 1, checked: "",
+    bank: "BMO", currency: "CAD", rate: null, years: 1, checked: "", unread: true,
     note: "Canada's oldest bank.",
     page: "https://www.bmo.com/main/personal/investments/gic/gic-rates/",
     buy: "https://www.bmo.com/en-ca/main/personal/investments/gic/",
   },
   {
-    bank: "CIBC", currency: "CAD", rate: null, years: 1, checked: "",
+    bank: "CIBC", currency: "CAD", rate: null, years: 1, checked: "", unread: true,
     note: "A large bank with many branches.",
     page: "https://www.cibc.com/en/interest-rates/gic-rates.html",
     buy: "https://www.cibc.com/en/personal-banking/investments/gics.html",
   },
   {
-    bank: "Simplii", currency: "CAD", rate: null, years: 1, checked: "",
+    bank: "Simplii", currency: "CAD", rate: null, years: 1, checked: "", unread: true,
     note: "The online bank of CIBC.",
     page: "https://www.simplii.com/en/rates/gic-rates.html",
     buy: "https://www.simplii.com/en/investments/gic.html",
@@ -1598,9 +1605,31 @@ const bankGics = [
     page: "https://www.salliemae.com/savings/certificates-of-deposit/",
   },
   {
-    bank: "Synchrony", currency: "USD", rate: null, years: 1, checked: "",
+    bank: "Synchrony", currency: "USD", rate: null, years: 1, checked: "", unread: true,
     note: "An online bank.",
     page: "https://www.synchrony.com/banking/products/cd",
+  },
+  {
+    bank: "Meridian", currency: "CAD", rate: 3.35, years: 1, checked: "2027-01-01",
+    note: "A credit union in Ontario. From $100.",
+    page: "https://www.meridiancu.ca/personal/rates-and-fees/gic-interest-rates",
+    buy: "https://www.meridiancu.ca/personal/investing/fixed-rate-gics",
+  },
+  {
+    bank: "Manulife Bank", currency: "CAD", rate: 3.30, years: 1, checked: "2026-12-31",
+    note: "The bank of the insurer Manulife. From $2,500.",
+    page: "https://www.manulifebank.ca/personal-banking/investments/guaranteed-investment-certificate.html",
+  },
+  {
+    bank: "Vancity", currency: "CAD", rate: 3.10, years: 1, checked: "2026-12-31",
+    note: "A credit union in British Columbia.",
+    page: "https://www.vancity.com/rates/term-deposit-gic",
+    buy: "https://www.vancity.com/invest/term-deposit-gic",
+  },
+  {
+    bank: "Alliant", currency: "USD", rate: 4.45, years: 1, checked: "2027-01-01",
+    note: "An American credit union. From $1,000.",
+    page: "https://www.alliantcreditunion.org/bank/credit-union-certificate",
   },
 ];
 
@@ -1608,8 +1637,15 @@ const bankGics = [
 // country, with the highest rates confirmed today or yesterday. my-lists.js picks them.
 const startingGicCount = 3;
 
+// Credit unions are not protected by CDIC or the FDIC, but by these. news.js links to them.
+const creditUnionProtection = {
+  "Meridian": ["FSRA", "How savings in Ontario credit unions are protected", "https://www.fsrao.ca/consumers/credit-unions-and-deposit-insurance"],
+  "Vancity": ["CUDIC", "How savings in BC credit unions are protected", "https://cudicbc.ca/"],
+  "Alliant": ["NCUA", "How savings in US credit unions are protected", "https://ncua.gov/consumers/share-insurance-coverage"],
+};
+
 // Banks that offer GICs or term deposits in US dollars as well as Canadian.
-const usDollarBanks = ["BMO", "CIBC", "National Bank", "RBC", "Scotiabank", "Tangerine", "TD"];
+const usDollarBanks = ["BMO", "CIBC", "Meridian", "National Bank", "RBC", "Scotiabank", "Tangerine", "TD", "Vancity"];
 
 
 // COMPANIES, FUNDS AND BANKS WITH THEIR OWN PAGE
@@ -1664,6 +1700,10 @@ const ownPages = {
   "TSX:CLS": "stocks/celestica",
   "TSX:CCO": "stocks/cameco",
   "RBC": "gics/rbc",
+  "Manulife Bank": "gics/manulife-bank",
+  "Meridian": "gics/meridian",
+  "Vancity": "gics/vancity",
+  "Alliant": "gics/alliant",
   "TD": "gics/td",
   "TSX:XDIV": "etfs/xdiv",
   "TSX:ATZ": "stocks/aritzia",

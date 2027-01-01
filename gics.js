@@ -377,7 +377,7 @@ for (const box of document.querySelectorAll(".gic-lists .cards")) {
 
 // The part that opens with the Edit button: each bank with a Remove button.
 function showGicEditor(group, currency, list) {
-  const all = bankGics.filter(function (gic) { return gic.currency === currency; });
+  const all = bankGics.filter(function (gic) { return gic.currency === currency && (!gic.unread || list.includes(gic)); });
   group.querySelector(".count").textContent = list.length + " of " + all.length + " GICs on your list.";
   group.querySelector(".remove-all").disabled = list.length === 0;
   const rows = list.map(function (gic) {

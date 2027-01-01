@@ -120,10 +120,10 @@ function moreSources(plan) {
       ["Google News", "Headlines about this bank and its rates", google],
       ...(plan.american ? [
         ["Federal Reserve", "Decisions about US interest rates", "https://www.federalreserve.gov/newsevents/pressreleases.htm"],
-        ["FDIC", "How savings in US banks are protected", "https://www.fdic.gov/resources/deposit-insurance/"],
+        creditUnionProtection[gic.bank] || ["FDIC", "How savings in US banks are protected", "https://www.fdic.gov/resources/deposit-insurance/"],
       ] : [
         ["Bank of Canada", "Decisions about interest rates", "https://www.bankofcanada.ca/press/press-releases/"],
-        ["CDIC", "How savings in Canadian banks are protected", "https://www.cdic.ca/"],
+        creditUnionProtection[gic.bank] || ["CDIC", "How savings in Canadian banks are protected", "https://www.cdic.ca/"],
       ]),
     ];
   }

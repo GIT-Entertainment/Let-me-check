@@ -207,7 +207,9 @@ function groupSearch(group) {
 
 function bankSearch(bank) {
   const name = plainName(banks[bank]);
-  const words = bank === "Marcus" ? ["Goldman Sachs"] : [bank, ...(newsNames[name] || [name])];
+  const words = bank === "Marcus" ? ["Goldman Sachs"] :
+    ["Meridian", "Alliant"].includes(bank) ? [name] : // the short names are common words
+    [bank, ...(newsNames[name] || [name])];
   return { file: fileName("bank", bank), words: bank === "TD" ? ["TD Bank", "Toronto-Dominion"] : words, symbols: [], company: true };
 }
 

@@ -192,7 +192,7 @@ function highestFirst(list) {
 // The banks with the highest rates right now. They change by themselves when the rates do.
 // If fewer than 3 rates are confirmed, the other places show "rate not checked".
 function startingGicList(currency) {
-  return highestFirst(bankGics.filter(function (gic) { return gic.currency === currency; }))
+  return highestFirst(bankGics.filter(function (gic) { return gic.currency === currency && !gic.unread; }))
     .slice(0, startingGicCount).map(function (gic) { return gic.bank; });
 }
 
@@ -246,13 +246,14 @@ function addRate(line, text) {
 
 // The GICs that match what someone typed, highest rate first. An empty box gives them all.
 // "GIC" and "CD" are in every name, so those words don't count.
+// A bank whose rate we can't read shows up only when you type its name.
 function matchingGics(text, currency = "") {
   const words = plain(text).split(" ").filter(function (word) {
     return word && !["gi", "gic", "gics", "cd", "cds"].includes(word);
   });
   return highestFirst(bankGics.filter(function (gic) {
     const name = " " + plain(gic.bank + " " + banks[gic.bank]);
-    return (currency === "" || gic.currency === currency) &&
+    return (currency === "" || gic.currency === currency) && (!gic.unread || words.length > 0) &&
       words.every(function (word) { return name.includes(" " + word); });
   }));
 }

@@ -854,7 +854,8 @@ function showBank() {
     box.append(rate, make("p", "Checked on the bank's page on " + niceDate(new Date(example.checked + "T12:00")) + ". A bank can change its rate at any time."),
       make("p", "A year, in " + example.currency + ". " + example.note));
   } else {
-    box.append(make("p", example ? "We could not confirm the rate at our last check. Please see it on the bank's own page." :
+    box.append(make("p", example?.unread ? "We can't check this rate, because the bank's website does not let our checks read it. Please see it on the bank's own page." :
+      example ? "We could not confirm the rate at our last check. Please see it on the bank's own page." :
       "We don't check this bank's rates yet. Please look them up on the bank's own website."));
   }
   box.append(example ? outsideLink("See today's rate at " + id, example.page) :

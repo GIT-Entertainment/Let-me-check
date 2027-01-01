@@ -461,6 +461,7 @@ const logos = {
   "bank Capital One": 2.8,
   "bank Citi": 1.7,
   "bank Marcus": 2.4,
+  "bank Manulife Bank": 5.4,
   "bank Sallie Mae": 6.6,
   "bank Synchrony": 4.6,
   "TSX:ATD": 1,
