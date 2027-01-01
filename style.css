@@ -3497,20 +3497,19 @@ footer {
 }
 
 footer p {
-  margin: 0 0 12px;
-  break-inside: avoid;
+  margin: 0 0 6px;
 }
 
 footer a {
   white-space: nowrap;
 }
 
-/* On a computer the small print is in two columns, under the two halves of the page. */
-@media (min-width: 1001px) {
-  footer {
-    columns: 2;
-    column-gap: 32px;
-  }
+/* The last line: the link at the left edge, the copyright at the right edge */
+footer .last-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
 }
 
 /* On small screens, such as phones, use one column. */
@@ -3841,6 +3840,11 @@ footer a {
 @media (max-width: 439px) {
   .top nav {
     right: calc((var(--corner-width, 120px) - 32px) * var(--q));
+  }
+
+  /* Pages without the question mark: the corner is only the weather, so it needs all its room. */
+  .top:not(:has(.intro)) nav {
+    right: calc((var(--corner-width, 76px) + 8px) * var(--q));
   }
 
   .corner .intro:not([open]) {
@@ -5409,26 +5413,30 @@ html:has(body:not(.no-top) .tools) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
-  #privacy {
+  .about-parts .wide {
     grid-column: 1 / -1;
     columns: 2;
     column-gap: 48px;
   }
 
-  #privacy h2 {
+  .about-parts .wide h2 {
     column-span: all;
   }
 
-  #privacy h2 + p {
+  .about-parts .wide h2 + :is(p, h3) {
     margin-top: 0;
   }
 
-  #privacy :is(p, li) {
+  .about-parts .wide :is(p, li) {
     break-inside: avoid;
   }
 
-  #privacy #contacts {
+  .about-parts .next-column {
     margin-top: 0;
     break-before: column;
   }
+}
+
+.about-parts [id] {
+  scroll-margin-top: 130px;
 }
