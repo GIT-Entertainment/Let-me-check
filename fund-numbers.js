@@ -132,23 +132,23 @@ const fundNumbers = {
     source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239855/ishares-silver-trust"], checked: "2027-01-01",
   },
   "TSX:VFV": {
-    money: "CAD", fee: 0.08, size: [36520000000, "2026-11-30"], paid: [0.87, "2026-11-30"], count: 506,
+    money: "CAD", fee: 0.08, size: [37025710920, "2026-12-31"], paid: [0.87, "2026-11-30"], count: 506,
     holdings: [["Apple", 8.15], ["Nvidia", 5.82], ["Microsoft", 5.7], ["Amazon", 4.0], ["Alphabet (Google), class A", 2.73]], held: "2026-11-30",
     source: ["Vanguard Canada", "https://www.vanguard.ca/en/product/etf/equity/9563/vanguard-sp-500-index-etf"], checked: "2027-01-01",
   },
   "TSX:VEQT": {
-    money: "CAD", fee: 0.19, size: [18170000000, "2026-11-30"], paid: [1.26, "2026-11-30"],
+    money: "CAD", fee: 0.19, size: [18421023366, "2026-12-31"], paid: [1.26, "2026-11-30"],
     holdings: [["Apple", 3.32], ["Microsoft", 2.32], ["Royal Bank of Canada", 2.32], ["Nvidia", 2.24], ["Toronto-Dominion Bank", 1.68]], held: "2026-11-30",
     note: "This fund owns other Vanguard funds. The biggest holdings are the companies inside those funds.",
     source: ["Vanguard Canada", "https://www.vanguard.ca/en/product/etf/asset-allocation/9692/vanguard-all-equity-etf-portfolio"], checked: "2027-01-01",
   },
   "TSX:VDY": {
-    money: "CAD", fee: 0.22, size: [9100000000, "2026-11-30"], paid: [3.21, "2026-11-30"], count: 59,
+    money: "CAD", fee: 0.22, size: [9090183125, "2026-12-31"], paid: [3.21, "2026-11-30"], count: 59,
     holdings: [["Royal Bank of Canada", 15.26], ["Toronto-Dominion Bank", 11.07], ["Bank of Montreal", 6.51], ["Enbridge", 6.13], ["Bank of Nova Scotia", 6.05]], held: "2026-11-30",
     source: ["Vanguard Canada", "https://www.vanguard.ca/en/product/etf/equity/9560/vanguard-ftse-canadian-high-dividend-yield-index-etf"], checked: "2027-01-01",
   },
   "TSX:VAB": {
-    money: "CAD", fee: 0.08, size: [7960000000, "2026-11-30"], paid: [3.42, "2026-11-30"],
+    money: "CAD", fee: 0.08, size: [8056561260, "2026-12-31"], paid: [3.42, "2026-11-30"],
     source: ["Vanguard Canada", "https://www.vanguard.ca/en/product/etf/bond/9552/vanguard-canadian-aggregate-bond-index-etf"], checked: "2027-01-01",
   },
   "AMEX:VOO": {
@@ -579,5 +579,167 @@ const fundNumbers = {
     money: "USD", fee: 0.25, size: [52167000000, "2026-12-31"],
     holds: "Gold bars",
     source: ["iShares by BlackRock", "https://www.ishares.com/us/products/239561/ishares-gold-trust"], checked: "2027-01-01",
+  },
+  "TSX:VCN": {
+    money: "CAD", fee: 0.05, size: [18565716523, "2026-12-31"], paid: [2.07, "2026-11-30"], count: 223,
+    holdings: [["Royal Bank of Canada", 7.65], ["Toronto-Dominion Bank", 5.55], ["Shopify", 4.88], ["Bank of Montreal", 3.26], ["Enbridge", 3.07]], held: "2026-11-30",
+    source: ["Vanguard Canada", "https://www.vanguard.ca/en/product/etf/equity/9561/vanguard-ftse-canada-all-cap-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:VCE": {
+    money: "CAD", fee: 0.05, size: [3943915287, "2026-12-31"], paid: [2.14, "2026-11-30"], count: 88,
+    holdings: [["Royal Bank of Canada", 8.53], ["Toronto-Dominion Bank", 6.19], ["Shopify", 5.45], ["Bank of Montreal", 3.64], ["Enbridge", 3.43]], held: "2026-11-30",
+    source: ["Vanguard Canada", "https://www.vanguard.ca/en/product/etf/equity/9554/vanguard-ftse-canada-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:VSP": {
+    money: "CAD", fee: 0.08, size: [6331610990, "2026-12-31"], paid: [0.91, "2026-11-30"], count: 506,
+    holdings: [["Apple", 8.34], ["Nvidia", 5.96], ["Microsoft", 5.84], ["Amazon", 4.1], ["Alphabet (Google), class A", 2.8]], held: "2026-11-30",
+    source: ["Vanguard Canada", "https://www.vanguard.ca/en/product/etf/equity/9562/vanguard-sp-500-index-etf-cad-hedged"], checked: "2027-01-01",
+  },
+  "TSX:VUN": {
+    money: "CAD", fee: 0.16, size: [20761432889, "2026-12-31"], paid: [0.79, "2026-11-30"], count: 3486,
+    holdings: [["Apple", 7.3], ["Microsoft", 5.11], ["Nvidia", 4.93], ["Amazon", 3.55], ["Alphabet (Google), class A", 2.45]], held: "2026-11-30",
+    source: ["Vanguard Canada", "https://www.vanguard.ca/en/product/etf/equity/9557/vanguard-us-total-market-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:VIU": {
+    money: "CAD", fee: 0.21, size: [11866918716, "2026-12-31"], paid: [2.32, "2026-11-30"], count: 3660,
+    holdings: [["Samsung Electronics", 2.47], ["SK Hynix", 1.98], ["ASML", 1.89], ["Roche", 1.24], ["HSBC", 1.04]], held: "2026-11-30",
+    source: ["Vanguard Canada", "https://www.vanguard.ca/en/product/etf/equity/9569/vanguard-ftse-developed-all-cap-ex-north-america-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:VXC": {
+    money: "CAD", fee: 0.21, size: [3638969263, "2026-12-31"], paid: [1.2, "2026-11-30"], count: 11827,
+    holdings: [["Apple", 4.82], ["Microsoft", 3.37], ["Nvidia", 3.26], ["Amazon", 2.34], ["Alphabet (Google), class A", 1.61]], held: "2026-11-30",
+    source: ["Vanguard Canada", "https://www.vanguard.ca/en/product/etf/equity/9548/vanguard-ftse-global-all-cap-ex-canada-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:VEE": {
+    money: "CAD", fee: 0.24, size: [4370891740, "2026-12-31"], paid: [1.66, "2026-11-30"], count: 6482,
+    holdings: [["Taiwan Semiconductor Manufacturing", 14.88], ["Tencent", 2.5], ["Alibaba", 1.85], ["MediaTek", 1.58], ["China Construction Bank", 1.01]], held: "2026-11-30",
+    source: ["Vanguard Canada", "https://www.vanguard.ca/en/product/etf/equity/9556/vanguard-ftse-emerging-markets-all-cap-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:VIDY": {
+    money: "CAD", fee: 0.31, size: [2361071386, "2026-12-31"], paid: [2.93, "2026-11-30"], count: 594,
+    holdings: [["Roche", 2.76], ["HSBC", 2.3], ["Shell", 2.3], ["Novartis", 2.28], ["Nestlé", 2.17]], held: "2026-11-30",
+    source: ["Vanguard Canada", "https://www.vanguard.ca/en/product/etf/equity/9742/vanguard-ftse-developed-ex-north-america-high-dividend-yield-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:VGG": {
+    money: "CAD", fee: 0.29, size: [2731735794, "2026-12-31"], paid: [1.01, "2026-11-30"], count: 333,
+    holdings: [["Apple", 4.94], ["Eli Lilly", 4.7], ["Microsoft", 4.43], ["Broadcom", 3.78], ["JPMorgan Chase", 3.61]], held: "2026-11-30",
+    source: ["Vanguard Canada", "https://www.vanguard.ca/en/product/etf/equity/9566/vanguard-us-dividend-appreciation-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:VSC": {
+    money: "CAD", fee: 0.1, size: [1751091200, "2026-12-31"], paid: [3.79, "2026-11-30"],
+    source: ["Vanguard Canada", "https://www.vanguard.ca/en/product/etf/bond/9565/vanguard-canadian-short-term-corporate-bond-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:VSB": {
+    money: "CAD", fee: 0.1, size: [1982143020, "2026-12-31"], paid: [2.99, "2026-11-30"],
+    source: ["Vanguard Canada", "https://www.vanguard.ca/en/product/etf/bond/9553/vanguard-canadian-short-term-bond-index-etf"], checked: "2027-01-01",
+  },
+  "TSX:VRE": {
+    money: "CAD", fee: 0.32, size: [258027000, "2026-12-31"], paid: [2.99, "2026-11-30"], count: 18,
+    holdings: [["FirstService", 13.3], ["Chartwell Retirement Residences", 9.82], ["RioCan", 8.98], ["Colliers", 8.45], ["Granite", 7.67]], held: "2026-11-30",
+    source: ["Vanguard Canada", "https://www.vanguard.ca/en/product/etf/equity/9559/vanguard-ftse-canadian-capped-reit-index-etf"], checked: "2027-01-01",
+  },
+  "AMEX:VUG": {
+    money: "USD", fee: 0.03, size: [215100000000, "2026-11-30"], count: 135,
+    holdings: [["Nvidia", 13.5], ["Apple", 12.5], ["Microsoft", 9.7], ["Alphabet (Google)", 9.2], ["Broadcom", 4.3]], held: "2026-09-30",
+    source: ["Vanguard", "https://investor.vanguard.com/investment-products/etfs/profile/vug"], checked: "2027-01-01",
+  },
+  "AMEX:VEA": {
+    money: "USD", fee: 0.03, size: [223500000000, "2026-11-30"], count: 3903,
+    holdings: [["Samsung Electronics", 3.2], ["SK Hynix", 2.3], ["ASML", 2.2], ["HSBC", 1.1], ["Roche", 0.9]], held: "2026-09-30",
+    source: ["Vanguard", "https://investor.vanguard.com/investment-products/etfs/profile/vea"], checked: "2027-01-01",
+  },
+  "AMEX:VWO": {
+    money: "USD", fee: 0.06, size: [117300000000, "2026-11-30"], count: 6507,
+    holdings: [["Taiwan Semiconductor Manufacturing", 16.4], ["Tencent", 2.9], ["Alibaba", 2.2], ["MediaTek", 1.9], ["Delta Electronics", 1.0]], held: "2026-09-30",
+    source: ["Vanguard", "https://investor.vanguard.com/investment-products/etfs/profile/vwo"], checked: "2027-01-01",
+  },
+  "NASDAQ:VXUS": {
+    money: "USD", fee: 0.05, size: [159400000000, "2026-11-30"], count: 8901,
+    holdings: [["Taiwan Semiconductor Manufacturing", 4.3], ["Samsung Electronics", 2.3], ["SK Hynix", 1.7], ["ASML", 1.6], ["Tencent", 0.8]], held: "2026-09-30",
+    source: ["Vanguard", "https://investor.vanguard.com/investment-products/etfs/profile/vxus"], checked: "2027-01-01",
+  },
+  "AMEX:VT": {
+    money: "USD", fee: 0.06, size: [82600000000, "2026-11-30"], count: 10185,
+    holdings: [["Nvidia", 4.6], ["Apple", 4.1], ["Microsoft", 3.3], ["Alphabet (Google)", 3.1], ["Amazon", 2.1]], held: "2026-09-30",
+    source: ["Vanguard", "https://investor.vanguard.com/investment-products/etfs/profile/vt"], checked: "2027-01-01",
+  },
+  "NASDAQ:VYMI": {
+    money: "USD", fee: 0.07, size: [21600000000, "2026-11-30"], count: 1502,
+    holdings: [["HSBC", 1.8], ["Roche", 1.6], ["Shell", 1.5], ["Royal Bank of Canada", 1.5], ["Novartis", 1.4]], held: "2026-09-30",
+    source: ["Vanguard", "https://investor.vanguard.com/investment-products/etfs/profile/vymi"], checked: "2027-01-01",
+  },
+  "AMEX:VGT": {
+    money: "USD", fee: 0.09, size: [133000000000, "2026-11-30"], count: 318,
+    holdings: [["Nvidia", 17.6], ["Apple", 15.9], ["Microsoft", 11.2], ["Micron Technology", 4.5], ["Broadcom", 4.1]], held: "2026-09-30",
+    source: ["Vanguard", "https://investor.vanguard.com/investment-products/etfs/profile/vgt"], checked: "2027-01-01",
+  },
+  "NASDAQ:VNQI": {
+    money: "USD", fee: 0.12, size: [3300000000, "2026-11-30"], count: 729,
+    holdings: [["Goodman Group", 3.9], ["Mitsubishi Estate", 2.8], ["Mitsui Fudosan", 2.6], ["Sun Hung Kai Properties", 2.1], ["Emaar Properties", 2.0]], held: "2026-09-30",
+    source: ["Vanguard", "https://investor.vanguard.com/investment-products/etfs/profile/vnqi"], checked: "2027-01-01",
+  },
+  "AMEX:VTEB": {
+    money: "USD", fee: 0.03, size: [53700000000, "2026-11-30"], count: 11154,
+    source: ["Vanguard", "https://investor.vanguard.com/investment-products/etfs/profile/vteb"], checked: "2027-01-01",
+  },
+  "NASDAQ:VCIT": {
+    money: "USD", fee: 0.03, size: [68900000000, "2026-11-30"], count: 2342,
+    source: ["Vanguard", "https://investor.vanguard.com/investment-products/etfs/profile/vcit"], checked: "2027-01-01",
+  },
+  "NASDAQ:VCSH": {
+    money: "USD", fee: 0.03, size: [46200000000, "2026-11-30"], count: 3065,
+    source: ["Vanguard", "https://investor.vanguard.com/investment-products/etfs/profile/vcsh"], checked: "2027-01-01",
+  },
+  "TSX:ZLB": {
+    money: "CAD", fee: 0.39, size: [6286400000, "2026-11-30"], pace: [1.77, "2026-11-30"], count: 49,
+    holdings: [["Fortis", 4.43], ["Great-West Lifeco", 4.31], ["Loblaw", 4.3], ["Emera", 3.86], ["Empire", 3.68]], held: "2026-11-30",
+    source: ["BMO", "https://df.bmogam.com/assets/static/etf-profiles-pdfs/BMO-Low-Volatility-Canadian-Equity-ETF-Factsheet-ZLB.pdf"], checked: "2027-01-01",
+  },
+  "TSX:ZIU": {
+    money: "CAD", fee: 0.14, size: [295120000, "2026-11-30"], pace: [2.11, "2026-11-30"], count: 60,
+    holdings: [["Royal Bank of Canada", 9.22], ["Toronto-Dominion Bank", 6.75], ["Shopify", 5.86], ["Bank of Montreal", 3.94], ["Enbridge", 3.74]], held: "2026-11-30",
+    source: ["BMO", "https://df.bmogam.com/assets/static/etf-profiles-pdfs/BMO%20S&PTSX_60_Index%20ETF_Factsheet_EN_ZIU.pdf"], checked: "2027-01-01",
+  },
+  "TSX:ZNQ": {
+    money: "CAD", fee: 0.39, size: [2453790000, "2026-11-30"], pace: [0.22, "2026-11-30"], count: 101,
+    holdings: [["Apple", 8.83], ["Nvidia", 6.28], ["Microsoft", 6.18], ["Amazon", 4.77], ["Tesla", 3.71]], held: "2026-11-30",
+    source: ["BMO", "https://df.bmogam.com/assets/static/etf-profiles-pdfs/BMO%20NASDAQ%20100%20Equity%20Index%20ETF_Factsheet_EN_ZNQ.pdf"], checked: "2027-01-01",
+  },
+  "TSX:ZEQT": {
+    money: "CAD", fee: 0.18, size: [1209340000, "2026-11-30"], pace: [1.32, "2026-11-30"], count: 6,
+    holdings: [["BMO S&P 500 Index ETF", 46.3], ["BMO S&P/TSX Capped Composite Index ETF", 24.9], ["BMO MSCI EAFE Index ETF", 16.36], ["BMO MSCI Emerging Markets Index ETF", 8.71], ["BMO S&P US Mid Cap Index ETF", 2.52]], held: "2026-11-30",
+    note: "This fund owns other BMO funds, and each of those owns many companies.",
+    source: ["BMO", "https://df.bmogam.com/assets/static/etf-profiles-pdfs/BMO%20All-Equity%20ETF_Factsheet_EN_ZEQT.pdf"], checked: "2027-01-01",
+  },
+  "TSX:ZDV": {
+    money: "CAD", fee: 0.39, size: [1907720000, "2026-11-30"], pace: [2.74, "2026-11-30"], count: 63,
+    holdings: [["Royal Bank of Canada", 8.24], ["Toronto-Dominion Bank", 7.0], ["Bank of Nova Scotia", 4.73], ["Canadian Natural Resources", 4.42], ["Enbridge", 4.18]], held: "2026-11-30",
+    source: ["BMO", "https://df.bmogam.com/assets/static/etf-profiles-pdfs/BMO%20Canadian%20Dividend%20ETF_Factsheet_EN_ZDV.pdf"], checked: "2027-01-01",
+  },
+  "TSX:ZCS": {
+    money: "CAD", fee: 0.11, size: [5002480000, "2026-11-30"], pace: [4.1, "2026-11-30"], count: 657,
+    holdings: [["Bank of Nova Scotia bond, due Jan 2031", 0.97], ["Royal Bank of Canada bond, due Dec 2030", 0.95], ["Toronto-Dominion Bank bond, due Sep 2031", 0.87], ["Toronto-Dominion Bank bond, due Jan 2031", 0.79], ["Bank of Nova Scotia bond, due Jun 2030", 0.77]], held: "2026-11-30",
+    source: ["BMO", "https://df.bmogam.com/assets/static/etf-profiles-pdfs/BMO%20Short%20Corporate%20Bond%20Index%20ETF_Factsheet_EN_ZCS.pdf"], checked: "2027-01-01",
+  },
+  "TSX:ZGD": {
+    money: "CAD", fee: 0.6, size: [288560000, "2026-11-30"], pace: [0.23, "2026-11-30"], count: 52,
+    holdings: [["Franco-Nevada", 2.51], ["Royal Gold", 2.48], ["Torex Resources", 2.46], ["OR Royalties", 2.4], ["Lundin Gold", 2.34]], held: "2026-11-30",
+    source: ["BMO", "https://df.bmogam.com/assets/static/etf-profiles-pdfs/BMO%20Equal%20Weight%20Global%20Gold%20Index%20ETF_Factsheet_EN_ZGD.pdf"], checked: "2027-01-01",
+  },
+  "TSX:ZMT": {
+    money: "CAD", fee: 0.61, size: [56570000, "2026-11-30"], pace: [0.25, "2026-11-30"], count: 43,
+    holdings: [["ATI", 3.31], ["Compass Minerals", 3.29], ["Amerigo Resources", 3.24], ["Mueller Industries", 3.18], ["BHP", 3.03]], held: "2026-11-30",
+    source: ["BMO", "https://df.bmogam.com/assets/static/etf-profiles-pdfs/BMO%20Equal%20Weight%20Global%20Base%20Metals%20Hedged%20to%20CAD%20Index%20ETF_Factsheet_EN_ZMT.pdf"], checked: "2027-01-01",
+  },
+  "TSX:ZXLK": {
+    money: "CAD", fee: 0.21, size: [36710000, "2026-11-30"], pace: [0.26, "2026-11-30"], count: 1, through: 76,
+    holdings: [["State Street Technology Select Sector SPDR ETF", 100.73]], held: "2026-11-30",
+    note: "A fund can show slightly more than 100% when it owes a little cash for a short time.",
+    source: ["BMO", "https://df.bmogam.com/assets/static/etf-profiles-pdfs/BMO-SPDR-Technology-Select-Sector-Index-ETF-Factsheet-ZXLK.pdf"], checked: "2027-01-01",
+  },
+  "TSX:ZGLH": {
+    money: "CAD", fee: 0.23, size: [126520000, "2026-11-30"],
+    holds: "Gold bars",
+    source: ["BMO", "https://df.bmogam.com/assets/static/etf-profiles-pdfs/BMO-Gold-Bullion-Hedged-to-CAD-ETF-Factsheet-ZGLH.pdf"], checked: "2027-01-01",
   },
 };
