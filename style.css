@@ -1924,6 +1924,11 @@ html:has(.trading) {
   background-color: #10182b; /* so no star shows through */
 }
 
+/* Without a price line there is no time to show, and the words that say so need the room */
+.card:has(.problem) .period {
+  display: none;
+}
+
 .card > a {
   font-weight: 600;
   color: var(--text);
