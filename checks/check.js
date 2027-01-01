@@ -117,7 +117,7 @@ try {
   fs.cpSync(".", copy, { recursive: true, filter: function (from) { return !/(^|\/)(\.git|node_modules)$/.test(from); } });
   execFileSync("node", ["make-pages.js"], { cwd: copy, stdio: "pipe" });
 } catch (error) {
-  wrong("make-pages.js could not make the own pages: " + String(error.stderr || error.stdout || error.message).trim().slice(0, 600));
+  wrong("make-pages.js could not make the own pages: " + (String(error.stderr || "") + String(error.stdout || "") || error.message).trim().slice(-600));
 } finally {
   fs.rmSync(copy, { recursive: true, force: true });
 }
