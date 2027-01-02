@@ -264,6 +264,22 @@ const officialOwners = {
       ["Estate of Warren E. Buffett", "29.6% of the votes", "2026-12-21", "1067983/000119312526505717/xslSCHEDULE_13D_X02/primary_doc.xml"],
       ["Vanguard", "9.65% of the Class B shares", "2026-04-29", "1067983/000210011926000227/xslSCHEDULE_13G_X02/primary_doc.xml"],
     ],
+    stakes: [
+      ["Kraft Heinz", "27.5% of the shares", "2026-11-09", "1067983/000119312526452412/brka-20260930.htm"],
+      ["Occidental Petroleum", "26.5% of the shares", "2026-11-09", "1067983/000119312526452412/brka-20260930.htm"],
+      ["American Express", "22.6% of the shares", "2026-11-09", "1067983/000119312526452412/brka-20260930.htm"],
+      ["Sirius XM", "37.1% of the shares", "2025-11-14", "1067983/000119312525283617/xslSCHEDULE_13G_X01/primary_doc.xml"],
+      ["Liberty Live", "19.5% of the Series A shares", "2026-02-17", "1067983/000119312526054685/xslSCHEDULE_13G_X01/primary_doc.xml"],
+      ["Lennar", "12.5% of the Class A shares", "2026-10-07", "1067983/000119312526417254/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Delta Air Lines", "9.8% of the shares", "2026-11-16", "1067983/000119312526464189/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["New York Times", "9.4% of the Class A shares", "2026-05-15", "1067983/000119312526227126/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Coca-Cola", "9.29% of the shares", "2026-03-16", "21344/000110465926028215/ko-20260429xdef14a.htm"],
+      ["Chubb", "8.0% of the shares", "2025-11-14", "1067983/000119312525283631/xslSCHEDULE_13G_X01/primary_doc.xml"],
+      ["Bank of America", "6.6% of the shares", "2026-11-16", "1067983/000119312526464211/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["VeriSign", "6.6% of the shares", "2026-11-16", "1067983/000119312526464219/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Bending Spoons", "6.4% of the shares", "2026-11-16", "1067983/000119312526464218/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Kroger", "5.9% of the shares", "2026-11-16", "1067983/000119312526464214/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
     checked: "2027-01-02",
   },
   "NASDAQ:MRNA": {
@@ -1651,6 +1667,15 @@ const officialOwners = {
     owners: [
       ["BlackRock", "8.0% of the shares", "2026-10-27", "1127248/000201238326003721/xslSCHEDULE_13G_X02/primary_doc.xml"],
       ["BMO", "5.27% of the shares", "2025-08-06", "1127248/000108514625004574/xslSCHEDULE_13G_X01/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:BN": {
+    stakes: [
+      ["Brookfield Asset Management", "72.8% of the Class A shares", "2026-04-06", "1001085/000110465926040030/xslSCHEDULE_13D_X02/primary_doc.xml"],
+      ["Brookfield Business Corporation", "69.0% of the Class A shares", "2026-04-08", "1001085/000110465926041056/xslSCHEDULE_13D_X02/primary_doc.xml"],
+      ["Brookfield Renewable", "47.1% of the Class A shares", "2026-12-23", "2161815/000110465926140593/xslSCHEDULE_13D_X02/primary_doc.xml"],
+      ["Brookfield Infrastructure", "26.4% of the Class A shares", "2026-11-23", "1001085/000110465926131062/xslSCHEDULE_13D_X02/primary_doc.xml"],
     ],
     checked: "2027-01-02",
   },
