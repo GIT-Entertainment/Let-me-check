@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<!-- Notes like this one are for you. Visitors never see them on the page. -->
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <!-- make-pages.js made this page from about.html. Don't edit it here. -->
+  <!-- A safety rule: the browser only runs code from this site, and
+       only talks to the services listed here. Using a new service? Add it here first. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://letmecheck-counter.letmecheck.workers.dev https://cloudflareinsights.com; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- This website has its own light and dark look. These lines ask phones and dark mode tools to
+       leave its colors alone, and theme.js picks the look before anything is drawn. It must stay
+       above style.css, and it must not get "defer". -->
+  <meta name="color-scheme" content="dark">
+  <meta name="darkreader-lock">
+  <script src="theme.js?v=e683a8ea"></script>
+  <title>All companies, funds and banks | Let Me Check</title>
+  <!-- The line search engines show under the page's name -->
+  <meta name="description" content="Every company, ETF and bank with its own page on Let Me Check, from A to Z: lawsuits, dividends, fees, rates and news in plain words.">
+  <!-- The main address of this page, for search engines -->
+  <link rel="canonical" href="https://letmecheck.ca/all.html">
+  <link rel="icon" href="logo.svg">
+  <link rel="apple-touch-icon" href="phone-icon.png">
+  <link rel="stylesheet" href="style.css?v=e683a8ea">
+  <script src="lists.js?v=e683a8ea" defer></script>
+  <script src="saved.js?v=e683a8ea" defer></script>
+  <script src="shared.js?v=e683a8ea" defer></script>
+  <script src="sky.js?v=e683a8ea" defer></script>
+  <script src="cities.js?v=e683a8ea" defer></script>
+  <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
+  <script src="weather.js?v=e683a8ea" defer blocking="render"></script>
+</head>
+
+<body>
+
+  <!-- The top of every page. sky.js draws the sky behind it. -->
+  <div class="top">
+    <div class="top-row">
+
+      <!-- The name of your website. Clicking it opens the first page. -->
+      <a class="site-name" href="index.html">
+        <!-- The logo: a check mark that turns into a rising arrow -->
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 26l12 13L40 9M26 8h15v15"/></svg>
+        <span>
+          Let Me <b>Check</b>
+          <small>Pre-investment reports</small>
+        </span>
+      </a>
+
+      <!-- The weather. weather.js fills it in. -->
+      <div class="corner">
+        <section id="weather" aria-label="Weather"></section>
+      </div>
+    </div>
+
+    <!-- The menu. Each link opens another page of your website. -->
+    <nav>
+      <a href="news.html">News</a>
+      <a href="index.html">Stocks</a>
+      <a href="etfs.html">ETFs</a>
+      <a href="gics.html">GICs</a>
+    </nav>
+  </div>
+
+  <!-- Everything below sits on a dark glass panel, so it is easy to read. -->
+  <div class="page glass">
+
+  <main>
+    <h1>All companies, funds and banks</h1>
+
+    <div class="about-parts">
+    <section class="wide">
+      <h2>Stocks (235)</h2>
+      <p>Companies with their own page, from A to Z. The search box on <a href="index.html">Stocks</a> finds thousands more.</p>
+      <ul class="all-names">
+        <li><a href="stocks/abbott-laboratories">Abbott Laboratories</a> <span>ABT</span></li>
+        <li><a href="stocks/abbvie">AbbVie</a> <span>ABBV</span></li>
+        <li><a href="stocks/accenture">Accenture Plc</a> <span>ACN</span></li>
+        <li><a href="stocks/adobe">Adobe Inc.</a> <span>ADBE</span></li>
+        <li><a href="stocks/agnico-eagle-mines">Agnico Eagle</a> <span>AEM</span></li>
+        <li><a href="stocks/air-canada">Air Canada</a> <span>AC</span></li>
+        <li><a href="stocks/airbnb">Airbnb, Inc.</a> <span>ABNB</span></li>
+        <li><a href="stocks/alibaba">Alibaba Group</a> <span>BABA</span></li>
+        <li><a href="stocks/couche-tard">Alimentation Couche-Tard</a> <span>ATD</span></li>
+        <li><a href="stocks/google">Alphabet Inc.</a> <span>GOOGL</span></li>
+        <li><a href="stocks/amazon">Amazon</a> <span>AMZN</span></li>
+        <li><a href="stocks/amd">AMD</a> <span>AMD</span></li>
+        <li><a href="stocks/american-airlines">American Airlines Group</a> <span>AAL</span></li>
+        <li><a href="stocks/american-express">American Express Company</a> <span>AXP</span></li>
+        <li><a href="stocks/american-tower">American Tower</a> <span>AMT</span></li>
+        <li><a href="stocks/amgen">Amgen</a> <span>AMGN</span></li>
+        <li><a href="stocks/amphenol">Amphenol Corporation</a> <span>APH</span></li>
+        <li><a href="stocks/analog-devices">Analog Devices, Inc.</a> <span>ADI</span></li>
+        <li><a href="stocks/apple">Apple Inc.</a> <span>AAPL</span></li>
+        <li><a href="stocks/applied-digital">Applied Digital</a> <span>APLD</span></li>
+        <li><a href="stocks/applied-materials">Applied Materials, Inc.</a> <span>AMAT</span></li>
+        <li><a href="stocks/applovin">AppLovin</a> <span>APP</span></li>
+        <li><a href="stocks/arista-networks">Arista Networks Inc</a> <span>ANET</span></li>
+        <li><a href="stocks/aritzia">Aritzia</a> <span>ATZ</span></li>
+        <li><a href="stocks/arm">ARM Holdings PLC</a> <span>ARM</span></li>
+        <li><a href="stocks/asml">ASML Holding NV</a> <span>ASML</span></li>
+        <li><a href="stocks/ast-spacemobile">AST SpaceMobile</a> <span>ASTS</span></li>
+        <li><a href="stocks/astera-labs">Astera Labs</a> <span>ALAB</span></li>
+        <li><a href="stocks/att">AT&amp;T</a> <span>T</span></li>
+        <li><a href="stocks/bank-of-america">Bank of America</a> <span>BAC</span></li>
+        <li><a href="stocks/bmo">Bank of Montreal</a> <span>BMO</span></li>
+        <li><a href="stocks/barrick">Barrick Mining</a> <span>ABX</span></li>
+        <li><a href="stocks/bce">BCE Inc.</a> <span>BCE</span></li>
+        <li><a href="stocks/berkshire-hathaway">Berkshire Hathaway</a> <span>BRK.B</span></li>
+        <li><a href="stocks/blackrock">BlackRock, Inc.</a> <span>BLK</span></li>
+        <li><a href="stocks/bloom-energy">Bloom Energy Corporation</a> <span>BE</span></li>
+        <li><a href="stocks/boeing">Boeing</a> <span>BA</span></li>
+        <li><a href="stocks/bombardier">Bombardier Inc.</a> <span>BBD.B</span></li>
+        <li><a href="stocks/booking">Booking Holdings Inc.</a> <span>BKNG</span></li>
+        <li><a href="stocks/bristol-myers-squibb">Bristol Myers Squibb</a> <span>BMY</span></li>
+        <li><a href="stocks/broadcom">Broadcom</a> <span>AVGO</span></li>
+        <li><a href="stocks/brookfield">Brookfield Corporation</a> <span>BN</span></li>
+        <li><a href="stocks/cameco">Cameco</a> <span>CCO</span></li>
+        <li><a href="stocks/cibc">Canadian Imperial Bank of Commerce</a> <span>CM</span></li>
+        <li><a href="stocks/cn-rail">Canadian National Railway</a> <span>CNR</span></li>
+        <li><a href="stocks/cnq">Canadian Natural Resources</a> <span>CNQ</span></li>
+        <li><a href="stocks/cp-rail">Canadian Pacific Kansas City</a> <span>CP</span></li>
+        <li><a href="stocks/canadian-tire">Canadian Tire</a> <span>CTC.A</span></li>
+        <li><a href="stocks/capital-one-financial">Capital One Financial Corp</a> <span>COF</span></li>
+        <li><a href="stocks/capreit">CAPREIT</a> <span>CAR.UN</span></li>
+        <li><a href="stocks/caterpillar">Caterpillar Inc.</a> <span>CAT</span></li>
+        <li><a href="stocks/celestica">Celestica</a> <span>CLS</span></li>
+        <li><a href="stocks/cenovus-energy">Cenovus Energy</a> <span>CVE</span></li>
+        <li><a href="stocks/cerebras-systems">Cerebras Systems</a> <span>CBRS</span></li>
+        <li><a href="stocks/charles-schwab">Charles Schwab Corporation</a> <span>SCHW</span></li>
+        <li><a href="stocks/cheniere-energy">Cheniere Energy</a> <span>LNG</span></li>
+        <li><a href="stocks/chevron">Chevron Corporation</a> <span>CVX</span></li>
+        <li><a href="stocks/chipotle-mexican-grill">Chipotle Mexican Grill</a> <span>CMG</span></li>
+        <li><a href="stocks/ciena">Ciena Corporation</a> <span>CIEN</span></li>
+        <li><a href="stocks/cisco-systems">Cisco</a> <span>CSCO</span></li>
+        <li><a href="stocks/citigroup">Citigroup</a> <span>C</span></li>
+        <li><a href="stocks/cloudflare">Cloudflare</a> <span>NET</span></li>
+        <li><a href="stocks/coherent">Coherent Corp.</a> <span>COHR</span></li>
+        <li><a href="stocks/coinbase-global">Coinbase</a> <span>COIN</span></li>
+        <li><a href="stocks/comcast">Comcast</a> <span>CMCSA</span></li>
+        <li><a href="stocks/conocophillips">ConocoPhillips</a> <span>COP</span></li>
+        <li><a href="stocks/constellation-energy">Constellation Energy</a> <span>CEG</span></li>
+        <li><a href="stocks/constellation-software">Constellation Software</a> <span>CSU</span></li>
+        <li><a href="stocks/coreweave">CoreWeave</a> <span>CRWV</span></li>
+        <li><a href="stocks/corning">Corning Inc</a> <span>GLW</span></li>
+        <li><a href="stocks/costco">Costco</a> <span>COST</span></li>
+        <li><a href="stocks/crowdstrike">CrowdStrike</a> <span>CRWD</span></li>
+        <li><a href="stocks/cvs-health">CVS Health</a> <span>CVS</span></li>
+        <li><a href="stocks/datadog">Datadog, Inc.</a> <span>DDOG</span></li>
+        <li><a href="stocks/john-deere">Deere &amp; Company</a> <span>DE</span></li>
+        <li><a href="stocks/dell-technologies">Dell Technologies</a> <span>DELL</span></li>
+        <li><a href="stocks/dollarama">Dollarama</a> <span>DOL</span></li>
+        <li><a href="stocks/doordash">DoorDash</a> <span>DASH</span></li>
+        <li><a href="stocks/duke-energy">Duke Energy</a> <span>DUK</span></li>
+        <li><a href="stocks/eaton">Eaton Corp. Plc</a> <span>ETN</span></li>
+        <li><a href="stocks/eli-lilly">Eli Lilly and Company</a> <span>LLY</span></li>
+        <li><a href="stocks/emera">Emera</a> <span>EMA</span></li>
+        <li><a href="stocks/enbridge">Enbridge</a> <span>ENB</span></li>
+        <li><a href="stocks/equinix">Equinix</a> <span>EQIX</span></li>
+        <li><a href="stocks/exxon">ExxonMobil</a> <span>XOM</span></li>
+        <li><a href="stocks/fastenal">Fastenal Company</a> <span>FAST</span></li>
+        <li><a href="stocks/fedex">FedEx</a> <span>FDX</span></li>
+        <li><a href="stocks/firstservice">FirstService</a> <span>FSV</span></li>
+        <li><a href="stocks/ford">Ford Motor Company</a> <span>F</span></li>
+        <li><a href="stocks/fortinet">Fortinet</a> <span>FTNT</span></li>
+        <li><a href="stocks/fortis">Fortis Inc.</a> <span>FTS</span></li>
+        <li><a href="stocks/franco-nevada">Franco-Nevada</a> <span>FNV</span></li>
+        <li><a href="stocks/freeport-mcmoran">Freeport-McMoRan</a> <span>FCX</span></li>
+        <li><a href="stocks/ge-aerospace">GE Aerospace</a> <span>GE</span></li>
+        <li><a href="stocks/ge-vernova">GE Vernova Inc.</a> <span>GEV</span></li>
+        <li><a href="stocks/general-motors">General Motors</a> <span>GM</span></li>
+        <li><a href="stocks/genpact">Genpact Limited</a> <span>G</span></li>
+        <li><a href="stocks/gilead-sciences">Gilead Sciences</a> <span>GILD</span></li>
+        <li><a href="stocks/goldman-sachs">Goldman Sachs</a> <span>GS</span></li>
+        <li><a href="stocks/hewlett-packard-enterprise">Hewlett Packard Enterprise Co.</a> <span>HPE</span></li>
+        <li><a href="stocks/hilton">Hilton Worldwide Holdings Inc.</a> <span>HLT</span></li>
+        <li><a href="stocks/hive-digital-technologies">HIVE Digital Technologies Ltd</a> <span>HIVE</span></li>
+        <li><a href="stocks/home-depot">Home Depot</a> <span>HD</span></li>
+        <li><a href="stocks/hsbc">HSBC Holdings PLC</a> <span>HSBC</span></li>
+        <li><a href="stocks/hyatt-hotels">Hyatt Hotels Corporation</a> <span>H</span></li>
+        <li><a href="stocks/hydro-one">Hydro One</a> <span>H</span></li>
+        <li><a href="stocks/ibm">IBM</a> <span>IBM</span></li>
+        <li><a href="stocks/insmed">Insmed</a> <span>INSM</span></li>
+        <li><a href="stocks/intel">Intel</a> <span>INTC</span></li>
+        <li><a href="stocks/intuit">Intuit Inc.</a> <span>INTU</span></li>
+        <li><a href="stocks/intuitive-surgical">Intuitive Surgical</a> <span>ISRG</span></li>
+        <li><a href="stocks/ionq">IonQ, Inc.</a> <span>IONQ</span></li>
+        <li><a href="stocks/iren">IREN</a> <span>IREN</span></li>
+        <li><a href="stocks/johnson-and-johnson">Johnson &amp; Johnson</a> <span>JNJ</span></li>
+        <li><a href="stocks/jp-morgan">JPMorgan Chase</a> <span>JPM</span></li>
+        <li><a href="stocks/kimberly-clark">Kimberly-Clark</a> <span>KMB</span></li>
+        <li><a href="stocks/kla">KLA Corporation</a> <span>KLAC</span></li>
+        <li><a href="stocks/kratos-defense-and-security-solutions">Kratos Defense &amp; Security Solutions</a> <span>KTOS</span></li>
+        <li><a href="stocks/lam-research">Lam Research Corporation</a> <span>LRCX</span></li>
+        <li><a href="stocks/lattice-semiconductor">Lattice Semiconductor Corporation</a> <span>LSCC</span></li>
+        <li><a href="stocks/linde">Linde plc</a> <span>LIN</span></li>
+        <li><a href="stocks/loblaw">Loblaw Companies</a> <span>L</span></li>
+        <li><a href="stocks/lockheed-martin">Lockheed Martin</a> <span>LMT</span></li>
+        <li><a href="stocks/lowes">Lowe's Companies, Inc.</a> <span>LOW</span></li>
+        <li><a href="stocks/lululemon-athletica">lululemon athletica inc.</a> <span>LULU</span></li>
+        <li><a href="stocks/lumentum">Lumentum Holdings, Inc.</a> <span>LITE</span></li>
+        <li><a href="stocks/magna">Magna International</a> <span>MG</span></li>
+        <li><a href="stocks/manulife">Manulife</a> <span>MFC</span></li>
+        <li><a href="stocks/marathon-petroleum">Marathon Petroleum</a> <span>MPC</span></li>
+        <li><a href="stocks/marvell-technology">Marvell Technology</a> <span>MRVL</span></li>
+        <li><a href="stocks/mastercard">Mastercard</a> <span>MA</span></li>
+        <li><a href="stocks/mcdonalds">McDonald's</a> <span>MCD</span></li>
+        <li><a href="stocks/mckesson">McKesson Corporation</a> <span>MCK</span></li>
+        <li><a href="stocks/medtronic">Medtronic</a> <span>MDT</span></li>
+        <li><a href="stocks/mercadolibre">MercadoLibre</a> <span>MELI</span></li>
+        <li><a href="stocks/merck">Merck &amp; Co.</a> <span>MRK</span></li>
+        <li><a href="stocks/meta">Meta Platforms</a> <span>META</span></li>
+        <li><a href="stocks/metro">Metro Inc.</a> <span>MRU</span></li>
+        <li><a href="stocks/microchip-technology">Microchip Technology Incorporated</a> <span>MCHP</span></li>
+        <li><a href="stocks/micron">Micron Technology</a> <span>MU</span></li>
+        <li><a href="stocks/microsoft">Microsoft</a> <span>MSFT</span></li>
+        <li><a href="stocks/moderna">Moderna</a> <span>MRNA</span></li>
+        <li><a href="stocks/modexus-solutions">Modexus Solutions, Inc.</a> <span>MOD</span></li>
+        <li><a href="stocks/monolithic-power-systems">Monolithic Power Systems, Inc.</a> <span>MPWR</span></li>
+        <li><a href="stocks/morgan-stanley">Morgan Stanley</a> <span>MS</span></li>
+        <li><a href="stocks/national-bank">National Bank of Canada</a> <span>NA</span></li>
+        <li><a href="stocks/nebius">Nebius Group</a> <span>NBIS</span></li>
+        <li><a href="stocks/netflix">Netflix, Inc.</a> <span>NFLX</span></li>
+        <li><a href="stocks/newmont">Newmont</a> <span>NEM</span></li>
+        <li><a href="stocks/nextera-energy">NextEra Energy</a> <span>NEE</span></li>
+        <li><a href="stocks/nike">Nike, Inc.</a> <span>NKE</span></li>
+        <li><a href="stocks/nio">NIO Inc.</a> <span>NIO</span></li>
+        <li><a href="stocks/northrop-grumman">Northrop Grumman</a> <span>NOC</span></li>
+        <li><a href="stocks/nu">Nu Holdings Ltd.</a> <span>NU</span></li>
+        <li><a href="stocks/nutrien">Nutrien</a> <span>NTR</span></li>
+        <li><a href="stocks/nvidia">Nvidia</a> <span>NVDA</span></li>
+        <li><a href="stocks/nxp-semiconductors">NXP Semiconductors NV</a> <span>NXPI</span></li>
+        <li><a href="stocks/okta">Okta, Inc.</a> <span>OKTA</span></li>
+        <li><a href="stocks/oracle">Oracle Corporation</a> <span>ORCL</span></li>
+        <li><a href="stocks/palantir">Palantir Technologies</a> <span>PLTR</span></li>
+        <li><a href="stocks/palo-alto">Palo Alto Networks</a> <span>PANW</span></li>
+        <li><a href="stocks/pembina-pipeline">Pembina Pipeline</a> <span>PPL</span></li>
+        <li><a href="stocks/pepsi">PepsiCo</a> <span>PEP</span></li>
+        <li><a href="stocks/pfizer">Pfizer</a> <span>PFE</span></li>
+        <li><a href="stocks/philip-morris-international">Philip Morris International</a> <span>PM</span></li>
+        <li><a href="stocks/phillips-66">Phillips 66</a> <span>PSX</span></li>
+        <li><a href="stocks/pdd">Pinduoduo</a> <span>PDD</span></li>
+        <li><a href="stocks/procter-and-gamble">Procter &amp; Gamble</a> <span>PG</span></li>
+        <li><a href="stocks/prologis">Prologis</a> <span>PLD</span></li>
+        <li><a href="stocks/qualcomm">QUALCOMM Incorporated</a> <span>QCOM</span></li>
+        <li><a href="stocks/quanta-services">Quanta Services, Inc.</a> <span>PWR</span></li>
+        <li><a href="stocks/realty-income">Realty Income</a> <span>O</span></li>
+        <li><a href="stocks/regeneron-pharmaceuticals">Regeneron Pharmaceuticals</a> <span>REGN</span></li>
+        <li><a href="stocks/restaurant-brands-tim-hortons">Restaurant Brands International</a> <span>QSR</span></li>
+        <li><a href="stocks/riocan">RioCan Real Estate Investment Trust</a> <span>REI.UN</span></li>
+        <li><a href="stocks/rivian-automotive">Rivian</a> <span>RIVN</span></li>
+        <li><a href="stocks/robinhood-markets">Robinhood</a> <span>HOOD</span></li>
+        <li><a href="stocks/roblox">Roblox Corp.</a> <span>RBLX</span></li>
+        <li><a href="stocks/rocket-lab">Rocket Lab</a> <span>RKLB</span></li>
+        <li><a href="stocks/rogers">Rogers Communications</a> <span>RCI.B</span></li>
+        <li><a href="stocks/royal-bank">Royal Bank of Canada</a> <span>RY</span></li>
+        <li><a href="stocks/rtx">RTX (Raytheon)</a> <span>RTX</span></li>
+        <li><a href="stocks/salesforce">Salesforce</a> <span>CRM</span></li>
+        <li><a href="stocks/sandisk">Sandisk</a> <span>SNDK</span></li>
+        <li><a href="stocks/scotiabank">Scotiabank</a> <span>BNS</span></li>
+        <li><a href="stocks/seagate-technology">Seagate Technology</a> <span>STX</span></li>
+        <li><a href="stocks/sentinelone">SentinelOne</a> <span>S</span></li>
+        <li><a href="stocks/servicenow">ServiceNow, Inc.</a> <span>NOW</span></li>
+        <li><a href="stocks/shopify">Shopify</a> <span>SHOP</span></li>
+        <li><a href="stocks/simon-property">Simon Property Group</a> <span>SPG</span></li>
+        <li><a href="stocks/snowflake">Snowflake, Inc.</a> <span>SNOW</span></li>
+        <li><a href="stocks/sofi-technologies">SoFi Technologies Inc</a> <span>SOFI</span></li>
+        <li><a href="stocks/southern">Southern Company</a> <span>SO</span></li>
+        <li><a href="stocks/spacex">SpaceX</a> <span>SPCX</span></li>
+        <li><a href="stocks/spotify-technology">Spotify Technology SA</a> <span>SPOT</span></li>
+        <li><a href="stocks/starbucks">Starbucks</a> <span>SBUX</span></li>
+        <li><a href="stocks/strategy-microstrategy">Strategy Inc</a> <span>MSTR</span></li>
+        <li><a href="stocks/stryker">Stryker Corporation</a> <span>SYK</span></li>
+        <li><a href="stocks/sun-life-financial">Sun Life Financial</a> <span>SLF</span></li>
+        <li><a href="stocks/suncor">Suncor Energy</a> <span>SU</span></li>
+        <li><a href="stocks/super-micro-computer">Supermicro</a> <span>SMCI</span></li>
+        <li><a href="stocks/synopsys">Synopsys, Inc.</a> <span>SNPS</span></li>
+        <li><a href="stocks/t-mobile-us">T-Mobile US</a> <span>TMUS</span></li>
+        <li><a href="stocks/take-two-interactive-software">Take-Two Interactive Software, Inc.</a> <span>TTWO</span></li>
+        <li><a href="stocks/target">Target Corporation</a> <span>TGT</span></li>
+        <li><a href="stocks/tc-energy">TC Energy</a> <span>TRP</span></li>
+        <li><a href="stocks/telus">Telus Corporation</a> <span>T</span></li>
+        <li><a href="stocks/tempus-ai">Tempus AI</a> <span>TEM</span></li>
+        <li><a href="stocks/terawulf">TeraWulf</a> <span>WULF</span></li>
+        <li><a href="stocks/tesla">Tesla, Inc.</a> <span>TSLA</span></li>
+        <li><a href="stocks/texas-instruments">Texas Instruments Incorporated</a> <span>TXN</span></li>
+        <li><a href="stocks/coca-cola">The Coca-Cola Company</a> <span>KO</span></li>
+        <li><a href="stocks/disney">The Walt Disney Company</a> <span>DIS</span></li>
+        <li><a href="stocks/thermo-fisher-scientific">Thermo Fisher Scientific</a> <span>TMO</span></li>
+        <li><a href="stocks/tjx">TJX</a> <span>TJX</span></li>
+        <li><a href="stocks/td-bank">Toronto-Dominion Bank</a> <span>TD</span></li>
+        <li><a href="stocks/toyota-motor">Toyota Motor Corp.</a> <span>TM</span></li>
+        <li><a href="stocks/tsmc">TSMC</a> <span>TSM</span></li>
+        <li><a href="stocks/uber">Uber</a> <span>UBER</span></li>
+        <li><a href="stocks/union-pacific">Union Pacific Corporation</a> <span>UNP</span></li>
+        <li><a href="stocks/united-parcel-service">United Parcel Service</a> <span>UPS</span></li>
+        <li><a href="stocks/unitedhealth">UnitedHealth Group</a> <span>UNH</span></li>
+        <li><a href="stocks/valero-energy">Valero Energy</a> <span>VLO</span></li>
+        <li><a href="stocks/verizon">Verizon</a> <span>VZ</span></li>
+        <li><a href="stocks/vertex-pharmaceuticals">Vertex Pharmaceuticals</a> <span>VRTX</span></li>
+        <li><a href="stocks/vertiv">Vertiv Holdings Co.</a> <span>VRT</span></li>
+        <li><a href="stocks/visa">Visa Inc.</a> <span>V</span></li>
+        <li><a href="stocks/vistra">Vistra Corp.</a> <span>VST</span></li>
+        <li><a href="stocks/walmart">Walmart</a> <span>WMT</span></li>
+        <li><a href="stocks/wells-fargo">Wells Fargo</a> <span>WFC</span></li>
+        <li><a href="stocks/welltower">Welltower</a> <span>WELL</span></li>
+        <li><a href="stocks/western-digital">Western Digital</a> <span>WDC</span></li>
+        <li><a href="stocks/wheaton-precious-metals">Wheaton Precious Metals</a> <span>WPM</span></li>
+        <li><a href="stocks/xcel-energy">Xcel Energy</a> <span>XEL</span></li>
+        <li><a href="stocks/zscaler">Zscaler</a> <span>ZS</span></li>
+      </ul>
+    </section>
+    <section class="wide">
+      <h2>ETFs (83)</h2>
+      <p>Funds with their own page, from A to Z. The search box on <a href="etfs.html">ETFs</a> finds many more.</p>
+      <ul class="all-names">
+        <li><a href="etfs/zag">BMO Aggregate Bond Index ETF</a> <span>ZAG</span></li>
+        <li><a href="etfs/zeb">BMO Equal Weight Banks Index ETF</a> <span>ZEB</span></li>
+        <li><a href="etfs/zre">BMO Equal Weight REITs Index ETF</a> <span>ZRE</span></li>
+        <li><a href="etfs/zgld">BMO Gold Bullion ETF</a> <span>ZGLD</span></li>
+        <li><a href="etfs/zqq">BMO Nasdaq 100 Equity Hedged to CAD Index ETF</a> <span>ZQQ</span></li>
+        <li><a href="etfs/zsp">BMO S&amp;P 500 Index ETF</a> <span>ZSP</span></li>
+        <li><a href="etfs/zcn">BMO S&amp;P/TSX Capped Composite Index ETF</a> <span>ZCN</span></li>
+        <li><a href="etfs/zxlr">BMO SPDR Real Estate Select Sector Index ETF</a> <span>ZXLR</span></li>
+        <li><a href="etfs/soxl">Direxion Daily Semiconductor Bull 3X ETF</a> <span>SOXL</span></li>
+        <li><a href="etfs/cibr">First Trust NASDAQ Cybersecurity ETF</a> <span>CIBR</span></li>
+        <li><a href="etfs/chps">Global X Artificial Intelligence Semiconductor Index ETF</a> <span>CHPS</span></li>
+        <li><a href="etfs/cash">Global X High Interest Savings ETF</a> <span>CASH</span></li>
+        <li><a href="etfs/hxs">Global X S&amp;P 500 Index Corporate Class ETF</a> <span>HXS</span></li>
+        <li><a href="etfs/hxt">Global X S&amp;P/TSX 60 Index Corporate Class ETF</a> <span>HXT</span></li>
+        <li><a href="etfs/hhis">Harvest Diversified High Income Shares ETF</a> <span>HHIS</span></li>
+        <li><a href="etfs/qqqm">Invesco NASDAQ 100 ETF</a> <span>QQQM</span></li>
+        <li><a href="etfs/qqq">Invesco QQQ Trust</a> <span>QQQ</span></li>
+        <li><a href="etfs/rsp">Invesco S&amp;P 500 Equal Weight ETF</a> <span>RSP</span></li>
+        <li><a href="etfs/sgov">iShares 0-3 Month Treasury Bond ETF</a> <span>SGOV</span></li>
+        <li><a href="etfs/tlt">iShares 20+ Year Treasury Bond ETF</a> <span>TLT</span></li>
+        <li><a href="etfs/ibit">iShares Bitcoin Trust ETF</a> <span>IBIT</span></li>
+        <li><a href="etfs/xbb">iShares Core Canadian Universe Bond Index ETF</a> <span>XBB</span></li>
+        <li><a href="etfs/xeqt">iShares Core Equity ETF Portfolio</a> <span>XEQT</span></li>
+        <li><a href="etfs/xgro">iShares Core Growth ETF Portfolio</a> <span>XGRO</span></li>
+        <li><a href="etfs/xaw">iShares Core MSCI All Country World Ex Canada Index ETF</a> <span>XAW</span></li>
+        <li><a href="etfs/xdiv">iShares Core MSCI Canadian Quality Dividend Index ETF</a> <span>XDIV</span></li>
+        <li><a href="etfs/iefa">iShares Core MSCI EAFE ETF</a> <span>IEFA</span></li>
+        <li><a href="etfs/xef">iShares Core MSCI EAFE IMI Index ETF</a> <span>XEF</span></li>
+        <li><a href="etfs/ivv">iShares Core S&amp;P 500 ETF</a> <span>IVV</span></li>
+        <li><a href="etfs/xus">iShares Core S&amp;P 500 Index ETF</a> <span>XUS</span></li>
+        <li><a href="etfs/xsp">iShares Core S&amp;P 500 Index ETF (CAD-Hedged)</a> <span>XSP</span></li>
+        <li><a href="etfs/xuu">iShares Core S&amp;P U.S. Total Market Index ETF</a> <span>XUU</span></li>
+        <li><a href="etfs/xic">iShares Core S&amp;P/TSX Capped Composite Index ETF</a> <span>XIC</span></li>
+        <li><a href="etfs/agg">iShares Core U.S. Aggregate Bond ETF</a> <span>AGG</span></li>
+        <li><a href="etfs/cgl">iShares Gold Bullion ETF (CAD-Hedged)</a> <span>CGL</span></li>
+        <li><a href="etfs/hyg">iShares iBoxx $ High Yield Corporate Bond ETF</a> <span>HYG</span></li>
+        <li><a href="etfs/lqd">iShares iBoxx $ Investment Grade Corporate Bond ETF</a> <span>LQD</span></li>
+        <li><a href="etfs/ewc">iShares MSCI Canada ETF</a> <span>EWC</span></li>
+        <li><a href="etfs/efa">iShares MSCI EAFE ETF</a> <span>EFA</span></li>
+        <li><a href="etfs/eem">iShares MSCI Emerging Markets ETF</a> <span>EEM</span></li>
+        <li><a href="etfs/xqq">iShares NASDAQ 100 Index ETF (CAD-Hedged)</a> <span>XQQ</span></li>
+        <li><a href="etfs/iwm">iShares Russell 2000 ETF</a> <span>IWM</span></li>
+        <li><a href="etfs/xiu">iShares S&amp;P/TSX 60 Index ETF</a> <span>XIU</span></li>
+        <li><a href="etfs/xeg">iShares S&amp;P/TSX Capped Energy Index ETF</a> <span>XEG</span></li>
+        <li><a href="etfs/xre">iShares S&amp;P/TSX Capped REIT Index ETF</a> <span>XRE</span></li>
+        <li><a href="etfs/xmd">iShares S&amp;P/TSX Completion Index ETF</a> <span>XMD</span></li>
+        <li><a href="etfs/xei">iShares S&amp;P/TSX Composite High Dividend Index ETF</a> <span>XEI</span></li>
+        <li><a href="etfs/xgd">iShares S&amp;P/TSX Global Gold Index ETF</a> <span>XGD</span></li>
+        <li><a href="etfs/soxx">iShares Semiconductor ETF</a> <span>SOXX</span></li>
+        <li><a href="etfs/xchp">iShares Semiconductor Index ETF</a> <span>XCHP</span></li>
+        <li><a href="etfs/slv">iShares Silver Trust</a> <span>SLV</span></li>
+        <li><a href="etfs/iyr">iShares U.S. Real Estate ETF</a> <span>IYR</span></li>
+        <li><a href="etfs/schd">Schwab US Dividend Equity ETF</a> <span>SCHD</span></li>
+        <li><a href="etfs/gld">SPDR Gold Shares</a> <span>GLD</span></li>
+        <li><a href="etfs/xlp">State Street Consumer Staples Select Sector SPDR ETF</a> <span>XLP</span></li>
+        <li><a href="etfs/xle">State Street Energy Select Sector SPDR ETF</a> <span>XLE</span></li>
+        <li><a href="etfs/xlf">State Street Financial Select Sector SPDR ETF</a> <span>XLF</span></li>
+        <li><a href="etfs/xlv">State Street Health Care Select Sector SPDR ETF</a> <span>XLV</span></li>
+        <li><a href="etfs/xlre">State Street Real Estate Select Sector SPDR ETF</a> <span>XLRE</span></li>
+        <li><a href="etfs/dia">State Street SPDR Dow Jones Industrial Average ETF Trust</a> <span>DIA</span></li>
+        <li><a href="etfs/spym">State Street SPDR Portfolio S&amp;P 500 ETF</a> <span>SPYM</span></li>
+        <li><a href="etfs/spy">State Street SPDR S&amp;P 500 ETF Trust</a> <span>SPY</span></li>
+        <li><a href="etfs/xlk">State Street Technology Select Sector SPDR ETF</a> <span>XLK</span></li>
+        <li><a href="etfs/tec">TD Global Technology Leaders Index ETF</a> <span>TEC</span></li>
+        <li><a href="etfs/gdx">VanEck Gold Miners ETF</a> <span>GDX</span></li>
+        <li><a href="etfs/smh">VanEck Semiconductor ETF</a> <span>SMH</span></li>
+        <li><a href="etfs/veqt">Vanguard All-Equity ETF Portfolio</a> <span>VEQT</span></li>
+        <li><a href="etfs/vab">Vanguard Canadian Aggregate Bond Index ETF</a> <span>VAB</span></li>
+        <li><a href="etfs/vig">Vanguard Dividend Appreciation ETF</a> <span>VIG</span></li>
+        <li><a href="etfs/vcn">Vanguard FTSE Canada All Cap Index ETF</a> <span>VCN</span></li>
+        <li><a href="etfs/vce">Vanguard FTSE Canada Index ETF</a> <span>VCE</span></li>
+        <li><a href="etfs/vdy">Vanguard FTSE Canadian High Dividend Yield Index ETF</a> <span>VDY</span></li>
+        <li><a href="etfs/vgro">Vanguard Growth ETF Portfolio</a> <span>VGRO</span></li>
+        <li><a href="etfs/vym">Vanguard High Dividend Yield Index ETF</a> <span>VYM</span></li>
+        <li><a href="etfs/vgt">Vanguard Information Technology ETF</a> <span>VGT</span></li>
+        <li><a href="etfs/vug">Vanguard Morningstar Growth ETF</a> <span>VUG</span></li>
+        <li><a href="etfs/vti">Vanguard Morningstar Total Stock Market ETF</a> <span>VTI</span></li>
+        <li><a href="etfs/vun">Vanguard Morningstar U.S. Total Market Index ETF</a> <span>VUN</span></li>
+        <li><a href="etfs/vnq">Vanguard Real Estate ETF</a> <span>VNQ</span></li>
+        <li><a href="etfs/voo">Vanguard S&amp;P 500 ETF</a> <span>VOO</span></li>
+        <li><a href="etfs/vfv">Vanguard S&amp;P 500 Index ETF</a> <span>VFV</span></li>
+        <li><a href="etfs/bnd">Vanguard Total Bond Market ETF</a> <span>BND</span></li>
+        <li><a href="etfs/vt">Vanguard Total World Stock ETF</a> <span>VT</span></li>
+      </ul>
+    </section>
+    <section class="wide">
+      <h2>GICs (16)</h2>
+      <p>Banks whose GIC or CD rates we check. <a href="gics.html">GICs</a> compares them.</p>
+      <ul class="all-names">
+        <li><a href="gics/alliant">Alliant GICs</a></li>
+        <li><a href="gics/ally-bank">Ally Bank GICs</a></li>
+        <li><a href="gics/capital-one">Capital One GICs</a></li>
+        <li><a href="gics/citi">Citi GICs</a></li>
+        <li><a href="gics/eq-bank">EQ Bank GICs</a></li>
+        <li><a href="gics/manulife-bank">Manulife Bank GICs</a></li>
+        <li><a href="gics/marcus">Marcus GICs</a></li>
+        <li><a href="gics/meridian">Meridian GICs</a></li>
+        <li><a href="gics/national-bank">National Bank GICs</a></li>
+        <li><a href="gics/oaken">Oaken GICs</a></li>
+        <li><a href="gics/rbc">RBC GICs</a></li>
+        <li><a href="gics/sallie-mae">Sallie Mae GICs</a></li>
+        <li><a href="gics/scotiabank">Scotiabank GICs</a></li>
+        <li><a href="gics/tangerine">Tangerine GICs</a></li>
+        <li><a href="gics/td">TD GICs</a></li>
+        <li><a href="gics/vancity">Vancity GICs</a></li>
+      </ul>
+    </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>For information only. Not financial advice.</p>
+    <p>Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. City names: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>.</p>
+    <p class="last-line"><a href="all.html">All companies, funds and banks</a> <span>© 2026 Let Me Check. All rights reserved.</span></p>
+  </footer>
+
+  </div>
+
+</body>
+</html>

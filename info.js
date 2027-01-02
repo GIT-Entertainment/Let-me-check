@@ -1018,6 +1018,120 @@ function setBackButton() {
 }
 
 
+// ---------- THE REPORT AT A GLANCE ----------
+// Four short answers under the name, from the facts we have checked: each with its date, and a click
+// opens the full section. Nothing is shown for a fact we have not checked, and the row stays away
+// when fewer than two answers are known. It sits under the graph on every device, so the price,
+// the graph and the first news keep their room.
+function glanceDay(date) {
+  return niceDate(new Date(date + "T12:00"));
+}
+
+// Each answer is [label, answer, small line, the button it opens].
+function stockGlance(facts) {
+  const tiles = [];
+  const paid = facts.dividends;
+  if (paid) {
+    const today = new Date().toLocaleDateString("en-CA");
+    const one = paid.pays && paid.payments[0];
+    const amount = one && (paid.money === "JPY" ? "¥" + one[1] :
+      "$" + one[1].toFixed(Math.max(2, String(one[1]).split(".")[1]?.length || 0))) + " " + paid.money;
+    tiles.push(["Dividends", paid.pays ? "Pays one" : "Pays none",
+      one ? (one[0] > today ? "Next " : "Last ") + amount + ", " + glanceDay(one[0]) : "Checked " + glanceDay(paid.checked), "Dividends"]);
+  }
+  const legal = facts.lawsuits;
+  if (legal) {
+    const count = legal.cases.length;
+    tiles.push(["Lawsuits", count > 0 ? count + " in its report" : "None named",
+      "Report of " + glanceDay(legal.filed), "Lawsuits"]);
+  }
+  const about = facts.background;
+  if (about && about.ceo) {
+    tiles.push(["CEO", about.ceo[0].replace(/ \([^)]*\)/, ""), "Checked " + glanceDay(about.checked), "CEO"]);
+  }
+  const owners = facts.owners && facts.owners.owners;
+  if (owners && owners.length > 0) {
+    const [name, share, date] = owners[0];
+    // "Biggest" only when every line is a plain share of the company and the first is the largest.
+    const parts = owners.map(function (one) { return /^([\d.]+)% of the shares$/.exec(one[1]); });
+    const biggest = parts.every(Boolean) && parts.every(function (part) { return Number(part[1]) <= Number(parts[0][1]); });
+    tiles.push([biggest ? "Biggest owner listed" : "A main owner", name, share + ", " + glanceDay(date), "Investors"]);
+  }
+  return tiles;
+}
+
+function fundGlance(facts) {
+  const tiles = [];
+  const known = trustedNumbers(exactSymbol()); // see fund.js: nothing older than 30 days
+  const percent = function (number) { return number.toFixed(Math.max(2, String(number).split(".")[1]?.length || 0)) + "%"; };
+  if (known) {
+    tiles.push(["Yearly fee", percent(known.fee), "$" + (known.fee * 10).toFixed(2) + " a year on $1,000", ""]);
+    if (known.size) tiles.push(["Fund size", bigMoney(known.size[0], known.money), "" + glanceDay(known.size[1]), ""]);
+    if (known.holdings) tiles.push(["Biggest holding", known.holdings[0][0], known.holdings[0][1].toFixed(1) + "% of the fund" + (known.held ? ", " + glanceDay(known.held) : ""), ""]);
+  }
+  const paid = facts.dividends;
+  if (paid) {
+    const today = new Date().toLocaleDateString("en-CA");
+    const one = paid.pays && paid.payments[0];
+    tiles.push(["Payments", paid.pays ? "Pays them" : "Pays none",
+      one ? (one[0] > today ? "Next $" : "Last $") + one[1].toFixed(Math.max(2, String(one[1]).split(".")[1]?.length || 0)) + " " + paid.money + ", " + glanceDay(one[0]) : "Checked " + glanceDay(paid.checked), "Dividends"]);
+  }
+  return tiles.slice(0, 4);
+}
+
+async function showGlance() {
+  if (gic || type === "market") return;
+  const facts = await loadFacts(exactSymbol());
+  if (facts === "problem") return;
+  const tiles = isFund ? fundGlance(facts) : stockGlance(facts);
+  if (tiles.length < 2) return;
+  const row = find("glance");
+  if (!row) return; // an own page made before this row existed
+  row.replaceChildren(...tiles.map(function ([label, answer, line, opens]) {
+    const tile = make(opens ? "button" : "div");
+    tile.className = "glance-tile";
+    if (opens) {
+      tile.type = "button";
+      tile.addEventListener("click", function () {
+        showTopic(opens);
+        window.scrollTo(0, 0);
+      });
+    } else {
+      // The fund numbers have no button at the top: this opens them where they are.
+      tile.tabIndex = 0;
+      tile.setAttribute("role", "button");
+      const open = function () {
+        const numbers = document.querySelector("#boxes ~ details");
+        if (!numbers) return;
+        numbers.open = true;
+        numbers.scrollIntoView({ block: "center" });
+      };
+      tile.addEventListener("click", open);
+      tile.addEventListener("keydown", function (event) { if (event.key === "Enter") open(); });
+    }
+    const small = make("span", label);
+    small.className = "glance-label";
+    const big = make("strong", answer);
+    big.title = answer; // a long name is cut short, so pointing at it shows all of it
+    const under = make("span", line);
+    under.className = "glance-line";
+    // The answer and its date share one line on a computer, so the row stays slim.
+    const main = make("span");
+    main.className = "glance-main";
+    main.append(big, under);
+    tile.append(small, main);
+    return tile;
+  }));
+  row.dataset.count = tiles.length;
+  // Under the graph, above "Key ratios and risk", on every device: the first screen keeps the
+  // price, the graph and the news, and this row takes no room from them.
+  const ratios = document.querySelector("#boxes .ratios");
+  if (ratios) ratios.before(row);
+  else find("boxes").append(row);
+  row.hidden = false;
+}
+
+
 // ---------- 6. START ----------
 setBackButton();
 if (type === "market") {
@@ -1039,6 +1153,7 @@ if (type === "market") {
   } else {
     listedPromise.then(function () {
       showStockOrFund();
+      showGlance();
       if (!onOwnPage) document.title = find("name").textContent + " | Let Me Check";
       showShareAddress();
     });
