@@ -1077,4 +1077,172 @@ const officialPurchases = {
     ],
     checked: "2027-01-02",
   },
+  "TSX:T": {
+    bought: [
+      ["TELUS Digital", "its customer service and technology company. Bought the part it did not own yet in October 2025 for about $539 million USD."],
+    ],
+    sources: [
+      ["News release", "https://www.sec.gov/Archives/edgar/data/868675/000094787125000940/ss5528748_ex9901.htm", "2025-10-31"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:BMO": {
+    bought: [
+      ["Euroz Hartleys' capital markets business", "an Australian adviser for mining companies. Bought in November 2026 for $142 million CAD."],
+      ["Burgundy Asset Management", "a Canadian investment manager. Bought in November 2025 for $654 million CAD, mostly in shares."],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/927971/000119312526485117/d12340dex993.htm", "2026-12-02"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:BCE": {
+    bought: [
+      ["SDK Tek Services", "a data company from Calgary. Bought in December 2025 through its company Ateko."],
+      ["Ziply Fiber", "an internet provider in the northwestern US. Bought in August 2025 for $5.01 billion CAD, and took over about $2.6 billion CAD of debt."],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/718940/000119312526095004/d86374dex991.htm", "2026-03-06"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:CNQ": {
+    bought: [
+      ["Palliser Block", "oil and gas land in southern Alberta. Bought in 2025."],
+      ["AOSP oil sands mines", "got the last 10% in 2025, in trade for 10% of the Scotford Upgrader and the Quest project."],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1017413/000101741326000018/cnq-20251231.htm", "2026-03-26"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:RY": {
+    bought: [
+      ["Yarra Capital Management", "an Australian investment manager. Agreed in November 2026 to buy it. Expected to finish between January and March 2027."],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1000275/000119312526485878/d103274dex2.htm", "2026-12-03"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:RCI.B": {
+    bought: [
+      ["Maple Leaf Sports & Entertainment", "the owner of the Toronto Maple Leafs and Raptors. Bought Bell's 37.5% in July 2025 for $4.7 billion CAD. Rogers now owns 75%."],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/733099/000073309926000009/rci-20251231_d2.htm", "2026-03-06"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:MFC": {
+    bought: [
+      ["Schroders Indonesia", "an investment manager. Bought in March 2026."],
+    ],
+    sources: [
+      ["Quarterly report", "https://www.sec.gov/Archives/edgar/data/1086888/000108688826000105/q32026reporttoshareholderl.htm", "2026-11-04"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:CNR": {
+    bought: [
+      ["Iowa Northern Railway", "a railway in Iowa. Took control of it in March 2025."],
+    ],
+    sources: [
+      ["Quarterly report", "https://www.sec.gov/Archives/edgar/data/16868/000001686826000041/a2026q3fsnotes.htm", "2026-10-30"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:CVE": {
+    bought: [
+      ["Athabasca Oil", "an oil company in Alberta. Bought in December 2026 for $4.3 billion CAD in cash and 31.7 million shares."],
+      ["MEG Energy", "an oil sands company. Bought in November 2025 for $7.1 billion CAD in cash and shares."],
+    ],
+    sources: [
+      ["News release", "https://www.sec.gov/Archives/edgar/data/1475260/000147526026000047/cve-athclosingnrel.htm", "2026-12-03"],
+      ["Quarterly report", "https://www.sec.gov/Archives/edgar/data/1475260/000147526026000041/cve-20260930.htm", "2026-11-04"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:SLF": {
+    bought: [
+      ["Bell Partners", "a US manager of rental homes. Bought in July 2026 for $522 million CAD, mostly in shares."],
+      ["BentallGreenOak", "a real estate investor. Bought the last 44% between January and March 2026 for $1.59 billion CAD."],
+      ["Crescent Capital", "a lender to companies. Bought the last 49% between January and March 2026 for $829 million CAD."],
+    ],
+    sources: [
+      ["Quarterly report", "https://www.sec.gov/Archives/edgar/data/1097362/000109736226000034/q32026shareholdersreport.htm", "2026-11-05"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:FNV": {
+    bought: [
+      ["Six royalties of Victoria Gold", "rights to a share of what mines in Canada and the US earn. Bought in April 2026 for $40 million USD."],
+      ["Minerals 260", "a part of this Australian gold company. Bought shares in February 2026 for $35.3 million USD."],
+    ],
+    sources: [
+      ["Quarterly report", "https://www.sec.gov/Archives/edgar/data/1456346/000110465926125540/fnv-ex99d3.htm", "2026-11-12"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:AEM": {
+    bought: [
+      ["O3 Mining", "the owner of the Marban gold project in Quebec. Bought about 94% in January 2025 for $184.4 million CAD."],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/2809/000110465926032153/aem-20251231xex99d1.htm", "2026-03-19"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:BN": {
+    bought: [
+      ["Hotwire Communications", "a US provider of fibre internet. Bought with partners in September 2025 for $3.8 billion USD."],
+      ["Colonial", "the largest US pipeline system for fuels such as gasoline. Bought with partners in July 2025 for $6.2 billion USD."],
+      ["Chemelex", "a US maker of electric heating systems for pipes. Bought with partners in January 2025 for $1.7 billion USD."],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1001085/000100108526000006/bn-20251231_d2.htm", "2026-03-18"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:NA": {
+    bought: [
+      ["Embark", "a provider of education savings plans. Agreed in November 2026 to buy it for about $226 million CAD. Not finished yet when the report came out."],
+      ["G5", "the owner of GFI Investment Counsel, an investment manager from Toronto. Bought 80% in August 2026 for about $119 million CAD."],
+      ["Laurentian Bank's personal and small business customers", "bought in November 2026."],
+      ["Canadian Western Bank", "bought in February 2025. It is the largest purchase in the bank's history."],
+    ],
+    sources: [
+      ["Yearly report", "https://www.nbc.ca/content/dam/bnc/a-propos-de-nous/relations-investisseurs/assemblee-annuelle/2026/annual-report-2026.pdf", "2026-12-04"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:CAR.UN": {
+    bought: [
+      ["ERES", "an owner of rental homes in Europe. Bought the part it did not own yet in May 2026 for $98.7 million CAD."],
+    ],
+    sources: [
+      ["Quarterly report", "https://s206.q4cdn.com/217547279/files/content_files/Q3-2026-Full-Report-SEDAR_.pdf", "2026-11-04"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:DOL": {
+    bought: [
+      ["The Reject Shop", "a chain of more than 390 discount stores in Australia. Bought in July 2025."],
+    ],
+    sources: [
+      ["News release", "https://www.newswire.ca/news-releases/dollarama-completes-acquisition-of-australian-discount-retailer-the-reject-shop-858362555.html", "2025-07-21"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:ATD": {
+    bought: [
+      ["52 gas station sites of Irving Oil", "in Quebec and Ontario. Bought in December 2026."],
+      ["GetGo", "270 convenience stores and gas stations in the US. Bought in June 2025."],
+    ],
+    sources: [
+      ["News report", "https://www.bnnbloomberg.ca/business/company-news/2026/12/16/couche-tard-closes-deal-to-buy-fuel-retail-sites-from-irving-oil-in-quebec-ontario/", "2026-12-16"],
+      ["News release", "https://www.newswire.ca/news-releases/alimentation-couche-tard-announces-its-results-for-its-first-quarter-of-fiscal-year-2026-851340241.html", "2025-09-02"],
+    ],
+    checked: "2027-01-02",
+  },
 };

@@ -113,6 +113,8 @@ function stakeParts(owners) {
 // What it bought lately, for the Investments button. "purchases" is this company's part of purchases.js.
 function purchaseParts(purchases) {
   if (!purchases) return [];
+  const texts = purchases.bought.map(function ([, text]) { return text; }).join(" ");
+  const inUsDollars = texts.includes("$") && !/\b(CAD|USD)\b/.test(texts);
   const list = make("ul");
   for (const [name, text] of purchases.bought) {
     const item = make("li");
@@ -120,7 +122,7 @@ function purchaseParts(purchases) {
     list.append(item);
   }
   return [make("h3", "What it bought lately, from the company's official reports"), list,
-    make("p", "A company names only the purchases that matter most in its reports, so smaller ones can be missing."),
+    make("p", "A company names only the purchases that matter most in its reports, so smaller ones can be missing." + (inUsDollars ? " Amounts are in US dollars." : "")),
     ...sourceParts(purchases)];
 }
 
