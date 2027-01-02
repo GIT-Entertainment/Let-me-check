@@ -3059,6 +3059,118 @@ const companyBackground = {
     ],
     checked: "2027-01-02",
   },
+  "NASDAQ:MRVL": {
+    about: [
+      "Marvell designs computer chips that move and store data, mainly for data centres and communications.",
+      "It doesn't make the chips itself. Other companies make them.",
+    ],
+    office: "Wilmington, Delaware, US",
+    employees: "7,480 (January 2026)",
+    ceo: ["Matthew J. Murphy", "Chairman and Chief Executive Officer", ""],
+    leaders: [
+      ["Daniel Durn", "Chief Financial Officer, since June 2026"],
+      ["Chris Koopmans", "President and Chief Operating Officer"],
+      ["Sandeep Bharathi", "President, Data Center Group"],
+      ["Mark Casper", "Chief Legal Officer and Secretary"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/mrvl-20260131.htm", "2026-03-11"],
+      ["Shareholder meeting report", "https://www.sec.gov/Archives/edgar/data/1835632/000110465926060253/tm261486-1_def14a.htm", "2026-05-13"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/1835632/000119312526267688/d151562d8k.htm", "2026-06-11"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:DDOG": {
+    about: [
+      "Datadog makes software that watches over companies' online systems and apps. It shows when something is slow, broken or under attack.",
+      "It works in 35 countries.",
+    ],
+    started: "2010",
+    office: "New York, New York, US",
+    employees: "About 8,100 (December 2025)",
+    ceo: ["Olivier Pomel", "Chief Executive Officer and co-founder", "June 2010"],
+    leaders: [
+      ["David Obstler", "Chief Financial Officer"],
+      ["Alexis Lê-Quôc", "President, Chief Technology Officer and co-founder"],
+      ["Adam Blitzer", "Chief Operating Officer"],
+      ["Sean Walters", "Chief Revenue Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1561550/000162828026008819/ddog-20251231.htm", "2026-02-18"],
+      ["Shareholder meeting report", "https://www.sec.gov/Archives/edgar/data/1561550/000162828026028118/ddog-20260429.htm", "2026-04-29"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:ABT": {
+    about: [
+      "Abbott makes health products: medical devices, tests, nutrition products and medicines.",
+      "Its products include devices for people with diabetes.",
+    ],
+    started: "1900, when it was registered as a company",
+    office: "Abbott Park, Illinois, US",
+    employees: "About 115,000 (December 2025)",
+    ceo: ["Robert B. Ford", "Chairman and Chief Executive Officer", "2020"],
+    leaders: [
+      ["Philip P. Boudreau", "Chief Financial Officer"],
+      ["Lisa D. Earnhardt", "Group President, Medical Devices"],
+      ["Daniel Salvadori", "Group President, Established Pharmaceuticals and Nutritional Products"],
+      ["Louis H. Morrone", "Executive Vice President, Core Diagnostics"],
+      ["Christopher J. Scoggins", "Executive Vice President, Diabetes Care"],
+      ["Elizabeth C. Cushman", "General Counsel and Secretary"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1800/000162828026010185/abt-20251231.htm", "2026-02-20"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:NEM": {
+    about: [
+      "Newmont is mainly a gold mining company. It works in the United States, Canada, Mexico, Australia, Papua New Guinea, Ghana and countries in South America, among others.",
+      "It had 118.2 million ounces of gold reserves at the end of 2025.",
+    ],
+    started: "1921",
+    office: "Denver, Colorado, US",
+    employees: "About 17,500, plus about 26,600 contractors (December 2025)",
+    ceo: ["Natascha Viljoen", "President and Chief Executive Officer", "January 1, 2026"],
+    chair: "Gregory H. Boyce",
+    leaders: [
+      ["Mark Rodgers", "Chief Operating Officer, since July 2026"],
+      ["Peter Wexler", "Chief Legal Officer"],
+      ["Peter Toth", "Chief Sustainability and Development Officer"],
+      ["Jennifer Cmil", "Chief People Officer"],
+      ["David Thornton", "Managing Director, Americas"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1164727/000116472726000010/nem-20251231.htm", "2026-02-19"],
+      ["Shareholder meeting report", "https://www.sec.gov/Archives/edgar/data/1164727/000110465926035211/nem-20260512xdef14a.htm", "2026-03-26"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/1164727/000110465926074137/tm2617970d1_8k.htm", "2026-06-15"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:LOW": {
+    about: [
+      "Lowe's sells tools, building supplies and things for fixing up the home. It says it is the second largest home improvement seller in the world.",
+      "It had 1,759 stores in the United States in January 2026.",
+    ],
+    started: "1921",
+    office: "Mooresville, North Carolina, US",
+    employees: "About 167,000 full-time and 109,000 part-time (January 2026)",
+    ceo: ["Marvin R. Ellison", "Chairman, President and Chief Executive Officer", "July 2018"],
+    leaders: [
+      ["Brandon J. Sink", "Chief Financial Officer"],
+      ["Margi Vagell", "Executive Vice President, Merchandising, since November 2026"],
+      ["Quonta D. Vance", "Executive Vice President, Stores, since September 2026"],
+      ["Joseph M. McFarland III", "Executive Vice President, Pro and Home Services"],
+      ["Seemantini Godbole", "Chief Information and AI Officer"],
+      ["Juliette W. Pryor", "Chief Legal Officer and Corporate Secretary"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/60667/000006066726000029/low-20260130.htm", "2026-03-23"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/60667/000006066726000119/low-20260828.htm", "2026-09-02"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/60667/000006066726000122/low-20261113.htm", "2026-11-17"],
+    ],
+    checked: "2027-01-02",
+  },
 };
 
 
