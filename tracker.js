@@ -353,6 +353,7 @@ function showEverything() {
   showCategories();
   showCards();
   showEditor();
+  window.showWhatsNew?.(); // your lists may have changed. See whats-new.js
 }
 
 

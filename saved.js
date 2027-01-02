@@ -10,6 +10,7 @@
 //   "my-gics"            the GICs you typed in yourself
 //   "names"              such as "TSX:SHOP": "Shopify"
 //   "other-versions"     such as "US:SHOP": "TSX:SHOP"
+//   "whats-new"          the checked facts about your stocks on your last visits (see whats-new.js)
 // Choices about how the website looks, such as CAD or USD, are not here: see readSetting in shared.js.
 
 // Gives back null if nothing was saved, or if it can't be read.

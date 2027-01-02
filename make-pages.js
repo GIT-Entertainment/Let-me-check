@@ -308,6 +308,22 @@ for (const id of withFacts) {
   factFiles.add(file);
   save(file, JSON.stringify({ dividends: source.dividendHistory[id], lawsuits: shared(source.officialLawsuits), background: shared(source.companyBackground), owners: shared(source.officialOwners) }) + "\n");
 }
+// The newest facts of all of them in one small file, for "What's new" (see whats-new.js). Payments: the newest
+// one, and every one from the last month or still to come.
+const factsKey = vm.runInNewContext(take("whats-new.js", "factsKey") + ";factsKey");
+const newest = {};
+const monthAgo = new Date(Date.now() - 31 * 86400000).toLocaleDateString("en-CA");
+for (const id of [...withFacts].sort()) {
+  const shared = function (list) { return list[[...(versions[id] || [id])].find(function (one) { return Object.hasOwn(list, one); })]; };
+  const paid = source.dividendHistory[id], lawsuits = shared(source.officialLawsuits), background = shared(source.companyBackground);
+  const one = {};
+  if (paid) Object.assign(one, { money: paid.money, checked: paid.checked, paid: [...paid.payments].sort(function (a, b) { return b[0].localeCompare(a[0]); }).filter(function (payment, place) { return place === 0 || payment[0] >= monthAgo; }) });
+  if (lawsuits) one.filed = lawsuits.filed;
+  if (background && background.ceo) one.ceo = [background.ceo[0], background.sources.map(function (from) { return from[2]; }).sort().pop()];
+  if (Object.keys(one).length > 0) newest[factsKey(id)] = one;
+}
+save("whats-new.json", "{\n" + Object.keys(newest).map(function (key) { return JSON.stringify(key) + ":" + JSON.stringify(newest[key]); }).join(",\n") + "\n}\n");
+
 // Who runs each fund, and what each bank is. These are short lists, so each is one file.
 for (const [name, list] of [["fund-companies", "fundCompanyList"], ["banks", "bankList"]]) {
   const file = source.factsFile(name);
