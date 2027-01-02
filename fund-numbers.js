@@ -1035,8 +1035,7 @@ const fundNumbers = {
   "TSX:QQQT": {
     money: "CAD", fee: 0.45, size: [177190000, "2026-11-30"], count: 47,
     holdings: [["Apple", 12.76], ["Microsoft", 11.0], ["Broadcom", 9.74], ["Meta", 9.26], ["Nvidia", 7.85]], held: "2026-11-30",
-    note: "The yearly fee is from the fund's report for the first half of 2025, the newest one we could read. It may have changed a little since.",
-    source: ["Evolve", "https://evolveetfs.com/product/qqqt/"], checked: "2027-01-01",
+    source: ["Evolve", "https://evolveetfs.com/product/qqqt/"], checked: "2027-01-02",
   },
   "TSX:XGRO": {
     money: "CAD", fee: 0.19, size: [5388066648, "2026-12-31"], pace: [2.16, "2026-12-30"], count: 8, through: 21959,
