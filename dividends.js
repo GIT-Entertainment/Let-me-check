@@ -5035,4 +5035,230 @@ const dividendHistory = {
     note: "Lumen stopped paying dividends in November 2022. The last one was paid on September 9, 2022.",
     payments: [],
   },
+  "NASDAQ:CRDO": {
+    pays: false, checked: "2027-01-02",
+    source: ["Credo", "https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/crdo-20260502.htm"],
+    payments: [],
+  },
+  "NASDAQ:WULF": {
+    pays: false, checked: "2027-01-02",
+    source: ["TeraWulf", "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:APLD": {
+    pays: false, checked: "2027-01-02",
+    source: ["Applied Digital", "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000048/apld-20260531.htm"],
+    payments: [],
+  },
+  "NASDAQ:TEM": {
+    pays: false, checked: "2027-01-02",
+    source: ["Tempus AI", "https://www.sec.gov/Archives/edgar/data/1717115/000119312526066961/tem-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:CIFR": {
+    pays: false, checked: "2027-01-02",
+    source: ["Cipher Digital", "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000009/cifr-20251231.htm"],
+    payments: [],
+  },
+  "NYSE:PATH": {
+    pays: false, checked: "2027-01-02",
+    source: ["UiPath", "https://www.sec.gov/Archives/edgar/data/1734722/000173472226000012/path-20260131.htm"],
+    payments: [],
+  },
+  "NASDAQ:HUT": {
+    pays: false, checked: "2027-01-02",
+    source: ["Hut 8", "https://www.sec.gov/Archives/edgar/data/1964789/000110465926019392/hut-20251231x10k.htm"],
+    payments: [],
+  },
+  "NASDAQ:CORZ": {
+    pays: false, checked: "2027-01-02",
+    source: ["Core Scientific", "https://www.sec.gov/Archives/edgar/data/1839341/000162828026013305/core-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:SHAZ": {
+    pays: false, checked: "2027-01-02",
+    source: ["SharonAI", "https://www.sec.gov/Archives/edgar/data/2068385/000149315226014068/form10-k.htm"],
+    payments: [],
+  },
+  "NASDAQ:SOUN": {
+    pays: false, checked: "2027-01-02",
+    source: ["SoundHound AI", "https://www.sec.gov/Archives/edgar/data/1840856/000184085626000006/soun-20251231.htm"],
+    payments: [],
+  },
+  "NYSE:AI": {
+    pays: false, checked: "2027-01-02",
+    source: ["C3.ai", "https://www.sec.gov/Archives/edgar/data/1577526/000157752626000078/ai-20260430.htm"],
+    payments: [],
+  },
+  "NYSE:RBRK": {
+    pays: false, checked: "2027-01-02",
+    source: ["Rubrik", "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000013/rbrk-20260131.htm"],
+    payments: [],
+  },
+  "NASDAQ:FFIV": {
+    pays: false, checked: "2027-01-02",
+    source: ["F5", "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000077/ffiv-20260930.htm"],
+    payments: [],
+  },
+  "NYSE:S": {
+    pays: false, checked: "2027-01-02",
+    source: ["SentinelOne", "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000020/s-20260131.htm"],
+    payments: [],
+  },
+  "NASDAQ:NTSK": {
+    pays: false, checked: "2027-01-02",
+    source: ["Netskope", "https://www.sec.gov/Archives/edgar/data/2063196/000119312526135011/ck0002063196-20260131.htm"],
+    payments: [],
+  },
+  "NASDAQ:CHKP": {
+    pays: false, checked: "2027-01-02",
+    source: ["Check Point", "https://www.sec.gov/Archives/edgar/data/1015922/000117891326001932/zk2634942.htm"],
+    payments: [],
+  },
+  "NASDAQ:SAIL": {
+    pays: false, checked: "2027-01-02",
+    source: ["SailPoint", "https://www.sec.gov/Archives/edgar/data/2030781/000203078126000003/sail-20260131.htm"],
+    payments: [],
+  },
+  "NASDAQ:TENB": {
+    pays: false, checked: "2027-01-02",
+    source: ["Tenable", "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000005/tenb-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:QLYS": {
+    pays: false, checked: "2027-01-02",
+    source: ["Qualys", "https://www.sec.gov/Archives/edgar/data/1107843/000110784326000008/qlys-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:RPD": {
+    pays: false, checked: "2027-01-02",
+    source: ["Rapid7", "https://www.sec.gov/Archives/edgar/data/1560327/000156032726000008/rp-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:ARQQ": {
+    pays: false, checked: "2027-01-02",
+    source: ["Arqit", "https://www.sec.gov/Archives/edgar/data/1859690/000110465926138101/arqq-20260930x20f.htm"],
+    payments: [],
+  },
+  "NASDAQ:RDWR": {
+    pays: false, checked: "2027-01-02",
+    source: ["Radware", "https://www.sec.gov/Archives/edgar/data/1094366/000117891326001923/zk2634899.htm"],
+    payments: [],
+  },
+  "NASDAQ:TLS": {
+    pays: false, checked: "2027-01-02",
+    source: ["Telos", "https://www.sec.gov/Archives/edgar/data/320121/000032012126000010/tls-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:ALLT": {
+    pays: false, checked: "2027-01-02",
+    source: ["Allot", "https://www.sec.gov/Archives/edgar/data/1365767/000117891326001755/zk2634876.htm"],
+    payments: [],
+  },
+  "NYSE:PL": {
+    pays: false, checked: "2027-01-02",
+    source: ["Planet Labs", "https://www.sec.gov/Archives/edgar/data/1836833/000119312526119957/pl-20260131.htm"],
+    payments: [],
+  },
+  "NYSE:KRMN": {
+    pays: false, checked: "2027-01-02",
+    source: ["Karman", "https://www.sec.gov/Archives/edgar/data/2040127/000204012726000014/krmn-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:LUNR": {
+    pays: false, checked: "2027-01-02",
+    source: ["Intuitive Machines", "https://www.sec.gov/Archives/edgar/data/1844452/000162828026019865/lunr-20251231.htm"],
+    payments: [],
+  },
+  "NYSE:RDW": {
+    pays: false, checked: "2027-01-02",
+    source: ["Redwire", "https://www.sec.gov/Archives/edgar/data/1819810/000181981026000029/rdw-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:GSAT": {
+    pays: false, checked: "2027-01-02",
+    source: ["Globalstar", "https://www.sec.gov/Archives/edgar/data/1366868/000136686826000012/gsat-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:FLY": {
+    pays: false, checked: "2027-01-02",
+    source: ["Firefly Aerospace", "https://www.sec.gov/Archives/edgar/data/1860160/000119312526249159/d104612d424b4.htm"],
+    payments: [],
+  },
+  "NYSE:HAWK": {
+    pays: false, checked: "2027-01-02",
+    source: ["HawkEye 360", "https://www.sec.gov/Archives/edgar/data/1750704/000162828026032207/hawkeye360424b4.htm"],
+    payments: [],
+  },
+  "NYSE:VOYG": {
+    pays: false, checked: "2027-01-02",
+    source: ["Voyager", "https://www.sec.gov/Archives/edgar/data/1788060/000162828026016543/voyg-20251231.htm"],
+    payments: [],
+  },
+  "NYSE:BKSY": {
+    pays: false, checked: "2027-01-02",
+    source: ["BlackSky", "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000032/bksy-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:SATL": {
+    pays: false, checked: "2027-01-02",
+    source: ["Satellogic", "https://www.sec.gov/Archives/edgar/data/1874315/000187431526000013/satl-20251231.htm"],
+    payments: [],
+  },
+  "NYSE:YSS": {
+    pays: false, checked: "2027-01-02",
+    source: ["York Space Systems", "https://www.sec.gov/Archives/edgar/data/2086587/000162828026019923/yorkspacesystemsinc10-k.htm"],
+    payments: [],
+  },
+  "NYSE:SPCE": {
+    pays: false, checked: "2027-01-02",
+    source: ["Virgin Galactic", "https://www.sec.gov/Archives/edgar/data/1706946/000170694626000019/spce-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:SIDU": {
+    pays: false, checked: "2027-01-02",
+    source: ["Sidus Space", "https://www.sec.gov/Archives/edgar/data/1879726/000149315226014547/form10-k.htm"],
+    payments: [],
+  },
+  "NASDAQ:MNST": {
+    pays: false, checked: "2027-01-02",
+    source: ["Monster Beverage", "https://www.sec.gov/Archives/edgar/data/865752/000110465926020831/mnst-20251231x10k.htm"],
+    payments: [],
+  },
+  "NASDAQ:UAL": {
+    pays: false, checked: "2027-01-02",
+    source: ["United Airlines", "https://www.sec.gov/Archives/edgar/data/100517/000010051726000023/ual-20251231.htm"],
+    payments: [],
+  },
+  "NYSE:CBRE": {
+    pays: false, checked: "2027-01-02",
+    source: ["CBRE", "https://www.sec.gov/Archives/edgar/data/1138118/000113811826000005/cbre-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:CHTR": {
+    pays: false, checked: "2027-01-02",
+    source: ["Charter", "https://www.sec.gov/Archives/edgar/data/1091667/000109166726000017/chtr-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:ECHO": {
+    pays: false, checked: "2027-01-02",
+    source: ["EchoStar", "https://www.sec.gov/Archives/edgar/data/1415404/000110465926021817/tmb-20251231x10k.htm"],
+    payments: [],
+  },
+  "NASDAQ:LBTYA": {
+    pays: false, checked: "2027-01-02",
+    source: ["Liberty Global", "https://www.sec.gov/Archives/edgar/data/1570585/000157058526000014/lbtya-20251231.htm"],
+    payments: [],
+  },
+  "NASDAQ:UNIT": {
+    pays: false, checked: "2027-01-02",
+    source: ["Uniti", "https://www.sec.gov/Archives/edgar/data/2020795/000162828026013196/unit-20251231.htm"],
+    note: "Uniti does not expect to pay dividends on its common shares since it joined with Windstream in 2025. Before that, it did.",
+    payments: [],
+  },
+  "TSX:BB": {
+    pays: false, checked: "2027-01-02",
+    source: ["BlackBerry", "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000039/bbry-20260228.htm"],
+    payments: [],
+  },
 };
