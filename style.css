@@ -2597,24 +2597,27 @@ form button {
    for a third row) then starts a new row early, so all rows have about as many buttons and
    the last row is never one giant button. */
 @media (min-width: 1100px) and (max-width: 1699px) {
-  /* Stocks: 7 and 7 */
-  #category-buttons:has(> :nth-child(13)) button {
-    padding-inline: clamp(5px, calc(5px + (100vw - 1180px) / 10), 14px);
-    font-size: clamp(15px, calc(15px + (100vw - 1180px) / 60), 16px);
-  }
-
+  /* Stocks: 7 and 7, in even columns, so the two rows line up like a table. */
   #category-buttons:has(> :nth-child(13)) {
-    row-gap: 3px; /* counts twice, above and under the empty line: 6px like between the buttons */
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
   }
 
-  #category-buttons:has(> :nth-child(13))::before {
-    content: "";
-    order: 1;
-    flex-basis: 100%;
+  #category-buttons:has(> :nth-child(13)) button {
+    padding-inline: 4px;
+    font-size: clamp(14px, calc(14px + (100vw - 1100px) / 90), 16px);
+  }
+}
+
+@media (min-width: 1260px) {
+  /* ETFs: one row of even columns */
+  #category-buttons:not(:has(> :nth-child(13))):has(> :nth-child(9)) {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
   }
 
-  #category-buttons:has(> :nth-child(13)) > :nth-child(n + 8) {
-    order: 2;
+  #category-buttons:not(:has(> :nth-child(13))):has(> :nth-child(9)) button {
+    padding-inline: 4px;
   }
 }
 
