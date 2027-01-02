@@ -252,6 +252,15 @@ const lookTwins = [
 ];
 
 // The settings for one look. "text" is the settings as TradingView reads them.
+// A page kept by the browser from before the light look has no theme.js. It stays dark, and shows
+// no button for the look.
+const hasLooks = typeof lookNow === "function";
+if (!hasLooks) {
+  window.lookNow = function () { return "dark"; };
+  window.lookChoice = function () { return ""; };
+  window.chooseLook = function () {};
+}
+
 function inLook(text, look) {
   for (const [dark, light] of lookTwins) {
     text = look === "light" ? text.replaceAll(dark, light) : text.replaceAll(light, dark);
@@ -460,7 +469,7 @@ const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
 // in the light look and a moon in the dark one. A phone has no room for it in the corner: there the
 // same choice is in the weather menu (weather.js), where every device also has "Auto".
 const lookButton = make("button");
-if (corner) {
+if (corner && hasLooks) {
   lookButton.type = "button";
   lookButton.className = "look-button";
   const drawings = {

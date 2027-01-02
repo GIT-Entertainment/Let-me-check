@@ -312,7 +312,8 @@ function buildChooser() {
   document.addEventListener("lookchange", showLooks);
   showLooks();
 
-  menu.append(more, heading, form, message, extras, motionMessage, looks);
+  menu.append(more, heading, form, message, extras, motionMessage);
+  if (hasLooks) menu.append(looks);
   chooser.append(words, menu);
   find("weather").append(chooser);
   showMotion();

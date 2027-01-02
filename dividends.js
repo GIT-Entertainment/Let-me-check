@@ -4640,4 +4640,378 @@ const dividendHistory = {
     note: "HIVE says it does not plan to pay dividends in the foreseeable future.",
     payments: [],
   },
+  "NASDAQ:KTOS": {
+    pays: false, checked: "2027-01-01",
+    source: ["Kratos", "https://www.sec.gov/Archives/edgar/data/1069258/000162828026012874/kratos-final424b5.htm"],
+    payments: [],
+  },
+  "NASDAQ:CVLT": {
+    pays: false, checked: "2027-01-01",
+    source: ["Commvault", "https://ir.commvault.com/node/5941"],
+    payments: [],
+  },
+  "NYSE:CMG": {
+    pays: false, checked: "2027-01-01",
+    source: ["Chipotle", "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/cmg-20251231.htm"],
+    payments: [],
+  },
+  "TSX:FFH": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Fairfax", "https://www.fairfax.ca/press-releases/fairfax-declares-annual-dividend-01-05-2026/"],
+    note: "This company pays once a year.",
+    payments: [
+      ["2026-01-22", 15.0],
+    ],
+  },
+  "TSX:POW": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Power Corporation", "https://www.newswire.ca/news-releases/power-corporation-reports-second-quarter-2026-financial-results-841941971.html"],
+    payments: [
+      ["2026-10-30", 0.6675],
+    ],
+  },
+  "TSX:BAM": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Brookfield Asset Management", "https://bam.brookfield.com/sites/brookfield-bam-v2/files/BAM-IR-Master/Press-Releases/2026/2026-q3-press-release-bam.pdf"],
+    payments: [
+      ["2026-12-31", 0.5025],
+    ],
+  },
+  "TSX:GIB.A": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["CGI", "https://www.sec.gov/Archives/edgar/data/0001061574/000106157426000020/cgi-fy26_q4xpressrelease.htm"],
+    payments: [
+      ["2026-12-18", 0.185],
+    ],
+  },
+  "TSX:TRI": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Thomson Reuters", "https://ir.thomsonreuters.com/node/5931"],
+    payments: [
+      ["2026-12-10", 0.655],
+      ["2026-09-10", 0.655],
+      ["2026-06-10", 0.655],
+      ["2026-03-10", 0.655],
+    ],
+  },
+  "TSX:OTEX": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["OpenText", "https://www.sec.gov/Archives/edgar/data/0001002638/000100263826000097/q1-27pressreleaseexhibit991.htm"],
+    payments: [
+      ["2026-12-18", 0.28],
+    ],
+  },
+  "TSX:GIL": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Gildan", "https://finviz.com/news/416583/gildan-reports-third-quarter-results-and-updates-its-full-year-2026-guidance"],
+    payments: [
+      ["2026-12-21", 0.249],
+      ["2026-09-14", 0.249],
+    ],
+  },
+  "TSX:NWC": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["The North West Company", "https://www.northwest.ca/investors/dividends"],
+    payments: [
+      ["2026-10-15", 0.42],
+      ["2026-07-15", 0.41],
+      ["2026-04-24", 0.41],
+      ["2026-01-15", 0.41],
+      ["2025-10-15", 0.41],
+      ["2025-07-15", 0.4],
+      ["2025-04-24", 0.4],
+    ],
+  },
+  "TSX:PET": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Pet Valu", "https://menafn.com/1111940464/Pet-Valu-Reports-Third-Quarter-2026-Results"],
+    payments: [
+      ["2026-12-15", 0.13],
+    ],
+  },
+  "TSX:SAP": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Saputo", "https://saputo.com/en/investors/investor-toolkit/dividends"],
+    payments: [
+      ["2026-12-11", 0.21],
+      ["2026-09-25", 0.21],
+      ["2026-06-25", 0.2],
+      ["2026-03-13", 0.2],
+      ["2025-12-12", 0.2],
+      ["2025-09-12", 0.2],
+      ["2025-06-26", 0.19],
+      ["2025-03-14", 0.19],
+    ],
+  },
+  "TSX:WN": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["George Weston", "https://www.bnnbloomberg.ca/press-releases/2026/11/24/george-weston-limited-reports-adjusted-diluted-net-earnings-per-common-share-growth-of-83-in-the-third-quarter/"],
+    payments: [
+      ["2027-01-01", 0.321768],
+      ["2026-10-01", 0.321768],
+    ],
+  },
+  "TSX:EMP.A": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Empire Company", "https://www.empireco.ca/dividend-history"],
+    payments: [
+      ["2026-10-30", 0.2425],
+      ["2026-07-31", 0.2425],
+      ["2026-04-30", 0.22],
+      ["2026-01-31", 0.22],
+      ["2025-10-31", 0.22],
+      ["2025-07-31", 0.22],
+      ["2025-04-30", 0.2],
+      ["2025-01-31", 0.2],
+    ],
+  },
+  "TSX:PBH": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Premium Brands", "https://www.newswire.ca/news-releases/premium-brands-holdings-corporation-reports-record-second-quarter-sales-adjusted-ebitda-and-adjusted-earnings-and-declares-third-quarter-dividend-861750535.html"],
+    payments: [
+      ["2026-10-15", 0.85],
+    ],
+  },
+  "TSX:MFI": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Maple Leaf Foods", "https://www.newswire.ca/news-releases/maple-leaf-foods-reports-third-quarter-2026-financial-results-834355906.html"],
+    note: "The $0.80 of Dec 23, 2026 was a special dividend, on top of the usual ones.",
+    payments: [
+      ["2026-12-31", 0.21],
+      ["2026-12-23", 0.8],
+    ],
+  },
+  "TSX:TFII": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["TFI International", "https://www.sec.gov/Archives/edgar/data/0001588823/000119312526391894/tfii-ex99_1.htm"],
+    payments: [
+      ["2026-10-15", 0.47],
+    ],
+  },
+  "TSX:DOO": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["BRP", "https://www.sec.gov/Archives/edgar/data/0001748797/000119312526380894/d118875dex991.htm"],
+    payments: [
+      ["2026-10-13", 0.25],
+    ],
+  },
+  "TSX:EIF": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Exchange Income Corporation", "https://www.morningstar.com/news/business-wire/20261117418769/exchange-income-corporation-announces-november-2026-dividend"],
+    payments: [
+      ["2026-12-15", 0.24],
+      ["2026-11-13", 0.24],
+    ],
+  },
+  "TSX:LNR": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Linamar", "https://mfn.se/all/a/linamar-corporation/linamar-corporation-sales-and-earnings-growth-continue-in-tough-markets-record-new-business-wins-in-north-america-and-strong-free-cash-flow-signals-strong-future-20c8867a"],
+    payments: [
+      ["2026-12-02", 0.32],
+    ],
+  },
+  "TSX:CJT": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Cargojet", "https://cargojet.com/news/"],
+    payments: [
+      ["2026-10-05", 0.385],
+      ["2026-07-06", 0.385],
+      ["2026-04-02", 0.385],
+    ],
+  },
+  "TSX:MTL": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Mullen Group", "https://www.mullen-group.com/investors/dividends/"],
+    payments: [
+      ["2026-12-15", 0.07],
+      ["2026-11-16", 0.07],
+      ["2026-10-15", 0.07],
+      ["2026-09-15", 0.07],
+      ["2026-08-17", 0.07],
+      ["2026-07-15", 0.07],
+      ["2026-06-15", 0.07],
+      ["2026-05-15", 0.07],
+      ["2026-04-15", 0.07],
+      ["2026-03-16", 0.07],
+      ["2026-02-17", 0.07],
+      ["2026-01-15", 0.07],
+    ],
+  },
+  "TSX:CSH.UN": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Chartwell", "https://www.cantechletter.com/newswires/chartwell-announces-november-2026-distribution/"],
+    payments: [
+      ["2026-12-15", 0.052],
+    ],
+  },
+  "TSX:FCR.UN": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["First Capital REIT", "https://www.cantechletter.com/newswires/first-capital-reit-announces-november-2026-distribution/"],
+    payments: [
+      ["2026-12-15", 0.076],
+    ],
+  },
+  "TSX:PMZ.UN": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Primaris REIT", "https://s205.q4cdn.com/303814843/files/doc_news/2026/Nov/09/Primaris-REIT-Announces-Distribution-for-November-2026.pdf"],
+    payments: [
+      ["2026-12-15", 0.07333],
+    ],
+  },
+  "TSX:SRU.UN": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["SmartCentres", "https://smartcentres.com/2026/11/17/smartcentres-declares-distribution-for-november-2026/"],
+    payments: [
+      ["2026-12-15", 0.15417],
+    ],
+  },
+  "TSX:HR.UN": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["H&R REIT", "https://www.hr-reit.com/wp-content/uploads/2026/11/Special-Meeting-Results-Final.pdf"],
+    note: "It paid nothing for August, September and October 2026. The Dec 15, 2026 payment made up for those months.",
+    payments: [
+      ["2026-12-15", 0.2],
+    ],
+  },
+  "TSX:DIR.UN": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Dream Industrial REIT", "https://www.morningstar.com/news/business-wire/20261116147822/dream-industrial-reit-announces-november-2026-monthly-distribution"],
+    payments: [
+      ["2026-12-15", 0.05979],
+    ],
+  },
+  "TSX:AP.UN": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Allied", "https://alliedreit.com/investors/distribution-history-2026/"],
+    note: "Allied lowered its monthly payment by 90%, starting with the payment of Dec 15, 2026.",
+    payments: [
+      ["2026-12-15", 0.006],
+      ["2026-11-16", 0.06],
+      ["2026-10-15", 0.06],
+      ["2026-09-15", 0.06],
+      ["2026-08-17", 0.06],
+      ["2026-07-15", 0.06],
+      ["2026-06-15", 0.06],
+      ["2026-05-15", 0.06],
+      ["2026-04-15", 0.06],
+      ["2026-03-16", 0.06],
+      ["2026-02-17", 0.06],
+    ],
+  },
+  "TSX:QBR.B": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Quebecor", "https://www.newswire.ca/news-releases/quebecor-inc-reports-consolidated-results-for-third-quarter-2026-886819198.html"],
+    payments: [
+      ["2026-12-15", 0.45],
+    ],
+  },
+  "TSX:CPX": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Capital Power", "https://www.capitalpower.com/investors/shareholder-analyst-information/dividend-information/"],
+    payments: [
+      ["2026-10-30", 0.7048],
+      ["2026-07-31", 0.691],
+      ["2026-04-30", 0.691],
+      ["2026-01-30", 0.691],
+      ["2025-10-31", 0.691],
+      ["2025-07-31", 0.6519],
+      ["2025-04-30", 0.6519],
+    ],
+  },
+  "TSX:ALA": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["AltaGas", "https://boereport.com/2026/10/29/altagas-reports-record-third-quarter-results/"],
+    payments: [
+      ["2026-12-31", 0.334],
+    ],
+  },
+  "TSX:TA": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["TransAlta", "https://finviz.com/news/409561/transalta-declares-dividends"],
+    payments: [
+      ["2027-01-01", 0.07],
+      ["2026-10-01", 0.07],
+    ],
+  },
+  "TSX:NPI": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Northland Power", "https://www.northlandpower.com/en/investor-centre/dividend-and-distribution-dates.aspx"],
+    payments: [
+      ["2026-12-15", 0.06],
+      ["2026-11-16", 0.06],
+      ["2026-10-15", 0.06],
+      ["2026-09-15", 0.06],
+      ["2026-08-17", 0.06],
+      ["2026-07-15", 0.06],
+      ["2026-06-15", 0.06],
+      ["2026-05-15", 0.06],
+      ["2026-04-15", 0.06],
+      ["2026-03-16", 0.06],
+      ["2026-02-17", 0.06],
+      ["2026-01-15", 0.06],
+      ["2025-12-15", 0.1],
+      ["2025-11-17", 0.1],
+    ],
+  },
+  "TSX:AQN": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Algonquin", "https://www.sec.gov/Archives/edgar/data/0001174169/000117416926000031/a2026q3-ex996xcommonandpre.htm"],
+    payments: [
+      ["2026-10-15", 0.065],
+    ],
+  },
+  "TSX:ACO.X": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["ATCO", "https://www.miningstockeducation.com/2026/10/atco-ltd-eligible-dividends/"],
+    payments: [
+      ["2026-12-31", 0.5196],
+      ["2026-09-30", 0.5196],
+    ],
+  },
+  "TSX:CU": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Canadian Utilities", "https://www.newswire.ca/news-releases/canadian-utilities-limited-eligible-dividends-815105849.html"],
+    payments: [
+      ["2026-12-01", 0.4623],
+      ["2026-09-01", 0.4623],
+      ["2026-06-01", 0.4623],
+    ],
+  },
+  "TSX:GRGD": {
+    pays: true, money: "CAD", checked: "2027-01-01",
+    source: ["Groupe Dynamite", "https://investors.groupedynamite.com/2026-12-08-GROUPE-DYNAMITE-REPORTS-STRONG-THIRD-QUARTER-FISCAL-2026-RESULTS-AS-THE-ELEVATION-OF-ITS-BRANDS-AND-REAL-ESTATE-MODEL-CONTINUE-TO-FUEL-GROWTH"],
+    note: "This was a special dividend.",
+    payments: [
+      ["2026-12-29", 2.05],
+    ],
+  },
+  "TSX:MDA": {
+    pays: false, checked: "2027-01-01",
+    source: ["MDA Space", "https://mda-en.investorroom.com/faqs"],
+    payments: [],
+  },
+  "TSX:LSPD": {
+    pays: false, checked: "2027-01-01",
+    source: ["Lightspeed", "https://investors.lightspeedhq.com/English/resources/investor-faq/default.aspx"],
+    payments: [],
+  },
+  "TSX:CGX": {
+    pays: false, checked: "2027-01-01",
+    source: ["Cineplex", "https://ir.cineplex.com/Investors/FAQs"],
+    note: "Cineplex stopped paying dividends after February 28, 2020.",
+    payments: [],
+  },
+  "TSX:NFI": {
+    pays: false, checked: "2027-01-01",
+    source: ["NFI Group", "https://www.nfigroup.com/resources/investor-faqs"],
+    note: "NFI stopped paying dividends on December 23, 2022.",
+    payments: [],
+  },
+  "TSX:CIGI": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Colliers", "https://www.sec.gov/Archives/edgar/data/0000913353/000117184326003247/exh_991.htm"],
+    payments: [
+      ["2026-07-14", 0.15],
+    ],
+  },
 };
