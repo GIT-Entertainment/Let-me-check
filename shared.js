@@ -170,6 +170,10 @@ function needsConverting(currency) {
   return chosen.money !== "" && chosen.money !== currency;
 }
 
+// Whose rate that is, in the same words everywhere. TradingView doesn't tell our page how high the
+// rate is or from which moment, so we don't say that either. GICs use the Bank of Canada's rate.
+const convertedWith = "TradingView's exchange rate";
+
 // TradingView can do the sum itself: a price times, or divided by,
 // how many Canadian dollars one US dollar costs.
 function convertedSymbol(stock) {

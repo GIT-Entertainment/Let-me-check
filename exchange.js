@@ -5,6 +5,13 @@
 
 const exchangeArrows = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>';
 
+// Behind the "?" in the box. Only facts, no advice.
+const exchangeHelp = [
+  ["What you see:", "about how much an amount is in the other currency, at the rate of the day above."],
+  ["Why it matters:", "if a price is not in your own currency, your money usually has to be exchanged when you buy, and again when you sell. Banks and brokers usually charge extra for that."],
+  ["The rate moves too:", "so what you get back in your own currency can go up or down, even if the price stays the same."],
+];
+
 // Makes the button with its box. "priced" is the currency you need to have: on a page with a price in
 // USD, someone with Canadian dollars wants to go from CAD to USD.
 function makeExchange(priced) {
@@ -59,7 +66,36 @@ function makeExchange(priced) {
   rate.setAttribute("role", "status");
   const warning = make("p", "Banks and brokers set their own rate and usually charge extra, so the amount you get will differ.");
   warning.className = "quiet";
-  box.append(title, row, rate, warning);
+  // The "?" shows why this matters, in the place of the small print, so the box stays small.
+  const ask = make("button", "?");
+  ask.type = "button";
+  ask.className = "exchange-ask";
+  ask.title = "What is this, and why does it matter?";
+  ask.setAttribute("aria-label", ask.title);
+  ask.setAttribute("aria-controls", "exchange-help-text");
+  const help = make("div");
+  help.id = "exchange-help-text";
+  for (const [name, text] of exchangeHelp) {
+    const line = make("p");
+    line.append(make("strong", name + " "), text);
+    help.append(line);
+  }
+  const small = make("div");
+  small.append(warning);
+  const showHelp = function (yes) {
+    help.hidden = !yes;
+    small.hidden = yes;
+    ask.setAttribute("aria-expanded", yes);
+  };
+  ask.addEventListener("click", function () { showHelp(help.hidden); });
+  showHelp(false);
+  box.append(title, ask, row, rate, small, help);
+  // Then the price on this page is converted too, but with another rate (see convertedWith in shared.js).
+  if (type !== "gic" && needsConverting(priced)) {
+    const two = make("p", "The price on this page is converted with " + convertedWith + ", which can be slightly different.");
+    two.className = "quiet";
+    small.append(two);
+  }
   part.append(open, box);
 
   const show = function () {
@@ -90,6 +126,7 @@ function makeExchange(priced) {
   const setOpen = function (yes) {
     box.hidden = !yes;
     open.setAttribute("aria-expanded", yes);
+    showHelp(false); // it always starts without the help
     if (yes) load();
   };
   open.addEventListener("click", function () { setOpen(box.hidden); });

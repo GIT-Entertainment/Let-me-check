@@ -212,6 +212,9 @@ function showCards() {
   find("cards").replaceChildren(...cards);
   showMarketLine(versions);
   find("after-hours").hidden = !versions.some(hasAfterHours);
+  // Both notes never show together: a converted price has no after-hours line.
+  find("converted-line").textContent = "Converted prices use " + convertedWith + ".";
+  find("converted-line").hidden = !versions.some(function (version) { return needsConverting(currencyOf(version)); });
   seen.disconnect();
   farAway.disconnect();
   for (const price of priceLines.keys()) {
