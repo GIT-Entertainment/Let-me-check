@@ -4356,7 +4356,7 @@ const companyBackground = {
       ["Mercedes Glockseisen", "Senior Vice President, General Counsel and Corporate Secretary"],
     ],
     sources: [
-      ["Company news release", "https://www.bnnbloomberg.ca/press-releases/2026/07/30/bombardier-reports-significant-second-quarter-free-cash-flow-growth-and-strong-profitability-as-backlog-lengthens/", "2026-07-30"],
+      ["Company news release", "https://bombardier.com/en/media/news/bombardier-reports-significant-second-quarter-free-cash-flow-growth-and-strong", "2026-07-30"],
       ["Leadership notice", "https://investingnews.com/bombardier-announces-leadership-appointments-geared-toward-long-term-strategic-growth/", "2026-01-20"],
     ],
     checked: "2027-01-02",
@@ -4806,8 +4806,8 @@ const companyBackground = {
     ],
     sources: [
       ["Yearly information form", "https://www.otcmarkets.com/filing/552004/content", "2026-04-16"],
-      ["Company news release", "https://mfn.se/all/a/kraken-robotics/kraken-robotics-reports-first-combined-quarter-strong-order-activity-and-demand-across-defence-and-offshore-energy-b64a6200", "2026-11-24"],
-      ["Company news release", "https://www.bnnbloomberg.ca/press-releases/2026/08/27/kraken-robotics-reports-q2-2026-financial-results/", "2026-08-27"],
+      ["Company news release", "https://www.krakenrobotics.com/news-releases/kraken-robotics-q3-2026-financial-results/", "2026-11-24"],
+      ["Company news release", "https://www.krakenrobotics.com/news-releases/kraken-robotics-reports-q2-2026-financial-results/", "2026-08-27"],
       ["Report for the third quarter", "https://www.otcmarkets.com/filing/611682/content", "2026-11-24"],
     ],
     checked: "2027-01-02",
@@ -4850,7 +4850,7 @@ const companyBackground = {
       ["John Young", "Chief Operating Officer of QeM America, its US company"],
     ],
     sources: [
-      ["Company news release", "https://finviz.com/news/396942/quantum-emotion-appoints-bernard-crotty-to-its-board-of-directors", "2026-09-30"],
+      ["Company news release", "https://www.quantumemotion.com/press-release/142/quantum-emotion-appoints-bernard-crotty-to-its-board-of-directors", "2026-09-30"],
       ["Shareholder meeting results", "https://www.quantumemotion.com/press-release/134/quantum-emotion-reports-annual-general-meeting-results-and-highlights-strategic-progress", "2026-06-19"],
       ["Company website", "https://www.quantumemotion.com/about-us", "2027-01-02"],
       ["Yearly information form", "https://www.sec.gov/Archives/edgar/data/2106613/000110465926037931/tmb-20251231xex99d1.htm", "2026-03-26"],
@@ -4875,7 +4875,7 @@ const companyBackground = {
       ["John Young", "Chief Operating Officer of QeM America, its US company"],
     ],
     sources: [
-      ["Company news release", "https://finviz.com/news/396942/quantum-emotion-appoints-bernard-crotty-to-its-board-of-directors", "2026-09-30"],
+      ["Company news release", "https://www.quantumemotion.com/press-release/142/quantum-emotion-appoints-bernard-crotty-to-its-board-of-directors", "2026-09-30"],
       ["Shareholder meeting results", "https://www.quantumemotion.com/press-release/134/quantum-emotion-reports-annual-general-meeting-results-and-highlights-strategic-progress", "2026-06-19"],
       ["Company website", "https://www.quantumemotion.com/about-us", "2027-01-02"],
       ["Yearly information form", "https://www.sec.gov/Archives/edgar/data/2106613/000110465926037931/tmb-20251231xex99d1.htm", "2026-03-26"],
@@ -4897,9 +4897,9 @@ const companyBackground = {
       ["Jake Thomas", "Director, Government and Public Relations"],
     ],
     sources: [
-      ["Company news release", "https://www.stocktitan.net/news/OMGGF/omai-gold-intersects-2-29-g-t-au-over-58-0m-and-2-35-g-t-au-over-30-ycdr885aw0sn.html", "2026-12-22"],
+      ["Company news release", "https://omaigoldmines.com/site/assets/files/6253/2026-12-22_nr_omai_drill_results_210_to_229.pdf", "2026-12-22"],
       ["Interview with the CEO", "https://kaieteurnewsonline.com/2026/07/13/omai-gold-project-a-rare-gem-with-potential-to-exceed-300000-ounces-a-year-ceo/", "2026-07-13"],
-      ["Company news release", "https://www.stocktitan.net/news/OMGGF/omai-gold-appoints-petra-decher-as-chief-financial-officer-and-4o6rm0gqodps.html", "2025-05-01"],
+      ["Company news release", "https://omaigoldmines.com/site/assets/files/6023/2025-05-01_omg_omai_appoints_petra_decher_as_cfo_final.pdf", "2025-05-01"],
       ["Managers page", "https://omaigoldmines.com/about/management/", "2027-01-02"],
     ],
     checked: "2027-01-02",
@@ -4921,8 +4921,8 @@ const companyBackground = {
       ["Brian Ferrey", "Vice President, Corporate Development and Investor Relations"],
     ],
     sources: [
-      ["Company news release", "https://www.webull.com/news/16103196780381184", "2026-12-16"],
-      ["Company news release", "https://www.bnnbloomberg.ca/press-releases/2026/10/13/northisle-announces-exploration-and-geology-team-transition-plan/", "2026-10-13"],
+      ["Company news release", "https://northisle.ca/news/northisle-announces-expansion-of-executive-and-management-team/", "2026-12-16"],
+      ["Company news release", "https://www.northisle.ca/news/northisle-announces-exploration-and-geology-team-transition-plan/", "2026-10-13"],
       ["Managers page", "https://northisle.ca/management/", "2027-01-02"],
     ],
     checked: "2027-01-02",
@@ -4964,9 +4964,9 @@ const companyBackground = {
       ["Linda Brown", "Vice President, Finance"],
     ],
     sources: [
-      ["Notice about the sale to Ovintiv", "https://boereport.com/2026/10/26/logan-energy-corp-announces-agreement-to-be-acquired-by-ovintiv-inc-for-1-40-per-share-in-cash-and-the-spin-out-of-logan-oil-corp-a-new-growth-oriented-oil-company/", "2026-10-26"],
-      ["Notice about the vote", "https://6ix.com/news/logan-energy-corp-announces-filing-of-information-circular-and-additions-to-the-board-of-directors-and-management-team-of-logan-oil-corp", "2026-11-25"],
-      ["Company news release", "https://boereport.com/2026/11/10/logan-energy-corp-announces-third-quarter-2026-results/", "2026-11-10"],
+      ["Notice about the sale to Ovintiv", "https://www.loganenergycorp.com/wp-content/uploads/2026/10/2026-10-26-LGN-Press-Release.pdf", "2026-10-26"],
+      ["Notice about the vote", "https://www.loganenergycorp.com/wp-content/uploads/2026/11/2026-11-25-LGN-PR-Filing-of-Circular-and-Team-vf.pdf", "2026-11-25"],
+      ["Company news release", "https://www.loganenergycorp.com/wp-content/uploads/2026/11/2026-11-10-LGN-PR-Q3-2026-Results-vf.pdf", "2026-11-10"],
       ["Managers page", "https://www.loganenergycorp.com/about/", "2027-01-02"],
     ],
     checked: "2027-01-02",
@@ -5011,7 +5011,7 @@ const companyBackground = {
       ["Frank Powell", "Vice President, Exploration"],
     ],
     sources: [
-      ["Company news release", "https://finviz.com/news/422510/mako-mining-reports-q3-2026-financial-results-including-adjusted-ebitda1-of-us303-million-and-eps-of-us019share", "2026-11-13"],
+      ["Company news release", "https://makominingcorp.com/news-media/press-releases/index.php?content_id=1161", "2026-11-13"],
       ["Yearly information form", "https://www.sec.gov/Archives/edgar/data/1784930/000106299326002209/exhibit99-1.htm", "2026-04-28"],
       ["Managers page", "https://makominingcorp.com/about-us/management/", "2027-01-02"],
     ],
@@ -5034,7 +5034,7 @@ const companyBackground = {
       ["Frank Powell", "Vice President, Exploration"],
     ],
     sources: [
-      ["Company news release", "https://finviz.com/news/422510/mako-mining-reports-q3-2026-financial-results-including-adjusted-ebitda1-of-us303-million-and-eps-of-us019share", "2026-11-13"],
+      ["Company news release", "https://makominingcorp.com/news-media/press-releases/index.php?content_id=1161", "2026-11-13"],
       ["Yearly information form", "https://www.sec.gov/Archives/edgar/data/1784930/000106299326002209/exhibit99-1.htm", "2026-04-28"],
       ["Managers page", "https://makominingcorp.com/about-us/management/", "2027-01-02"],
     ],
@@ -5076,7 +5076,7 @@ const companyBackground = {
       ["Carl Calandra", "Vice President, General Counsel and Corporate Secretary"],
     ],
     sources: [
-      ["Company news release", "https://investingnews.com/cerrado-gold-announces-third-quarter-2026-financial-results/", "2026-11-19"],
+      ["Company news release", "https://cerradogold.com/news-media/news-2026/cerrado-gold-announces-third-quarter-2026-financial-results2026-11-19-151003", "2026-11-19"],
       ["Shareholder meeting results", "https://www.finanznachrichten.de/nachrichten-2026-06/68804107-cerrado-gold-inc-cerrado-gold-announces-successful-results-of-annual-meeting-of-shareholders-399.htm", "2026-06-18"],
       ["Managers page", "https://cerradogold.com/company/management", "2027-01-02"],
     ],
@@ -5119,7 +5119,7 @@ const companyBackground = {
       ["Sean Deissner", "Vice President, Finance"],
     ],
     sources: [
-      ["Company news release", "https://www.trivano.com/persbericht/775464-775464.html", "2026-11-11"],
+      ["Company news release", "https://integraresources.com/news/integra-reports-third-quarter-2026-results-from-florida-canyon-increase-in-quarterly-gold-production-and-strengthened-financial-position-provides-operational-update/", "2026-11-11"],
       ["Shareholder meeting results", "https://finviz.com/news/364416/integra-reports-voting-results-of-annual-general-meeting-of-shareholders", "2026-06-26"],
       ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1722387/000172238726000004/annualinformationform-q425.htm", "2026-03-26"],
       ["Managers page", "https://integraresources.com/corporate/management/", "2027-01-02"],
@@ -5144,7 +5144,7 @@ const companyBackground = {
       ["Sean Deissner", "Vice President, Finance"],
     ],
     sources: [
-      ["Company news release", "https://www.trivano.com/persbericht/775464-775464.html", "2026-11-11"],
+      ["Company news release", "https://integraresources.com/news/integra-reports-third-quarter-2026-results-from-florida-canyon-increase-in-quarterly-gold-production-and-strengthened-financial-position-provides-operational-update/", "2026-11-11"],
       ["Shareholder meeting results", "https://finviz.com/news/364416/integra-reports-voting-results-of-annual-general-meeting-of-shareholders", "2026-06-26"],
       ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1722387/000172238726000004/annualinformationform-q425.htm", "2026-03-26"],
       ["Managers page", "https://integraresources.com/corporate/management/", "2027-01-02"],
@@ -5341,7 +5341,7 @@ const companyBackground = {
       ["Taylor Law", "Vice President, Exploration"],
     ],
     sources: [
-      ["Company news release", "https://boereport.com/2026/11/10/lycos-energy-inc-announces-q3-2026-results-operations-and-guidance-update/", "2026-11-10"],
+      ["Company news release", "https://lycosenergy.com/press-release/lycos-energy-inc-announces-q3-2026-results-operations-and-guidance-update/", "2026-11-10"],
       ["Yearly information form", "https://lycosenergy.com/wp-content/uploads/2026/04/Lycos-Annual-Information-Form-YE-2025-SEDAR.pdf", "2026-04-08"],
       ["Company website", "https://lycosenergy.com/about-lycos/", "2027-01-02"],
     ],
@@ -5360,7 +5360,7 @@ const companyBackground = {
       ["Andrew Bishop", "Chief Financial Officer"],
     ],
     sources: [
-      ["Company news release", "https://investingnews.com/golconda-gold-releases-financial-and-operating-results-for-q3-2026/", "2026-11-19"],
+      ["Company news release", "https://golcondagold.com/news/english/golconda-gold-releases-financial-and-operating-results-for-q3-2026", "2026-11-19"],
       ["Managers page", "https://golcondagold.com/corporate/management/", "2027-01-02"],
     ],
     checked: "2027-01-02",
@@ -5383,7 +5383,7 @@ const companyBackground = {
       ["Boi Linh Doig", "Vice President, Mining"],
     ],
     sources: [
-      ["Company news release", "https://finviz.com/news/428959/blue-moon-completes-sale-of-blue-moon-norway-to-acg-metals-limited-and-sale-of-nye-sulitjelma-gruver-as-to-vms-explorations-as", "2026-12-02"],
+      ["Company news release", "https://bluemoonmetals.com/blue-moon-completes-sale-of-blue-moon-norway-to-acg-metals-limited-and-sale-of-nye-sulitjelma-gruver-as-to-vms-explorations-as/", "2026-12-02"],
       ["Yearly report (40-F)", "https://stocktitan.net/sec-filings/BMM/40-f-blue-moon-metals-inc-annual-report-canadian-issuer-dcbe60ca99f0.html", "2026-04-23"],
       ["Managers page", "https://bluemoonmetals.com/corporate/management/", "2027-01-02"],
     ],
@@ -5407,7 +5407,7 @@ const companyBackground = {
       ["Boi Linh Doig", "Vice President, Mining"],
     ],
     sources: [
-      ["Company news release", "https://finviz.com/news/428959/blue-moon-completes-sale-of-blue-moon-norway-to-acg-metals-limited-and-sale-of-nye-sulitjelma-gruver-as-to-vms-explorations-as", "2026-12-02"],
+      ["Company news release", "https://bluemoonmetals.com/blue-moon-completes-sale-of-blue-moon-norway-to-acg-metals-limited-and-sale-of-nye-sulitjelma-gruver-as-to-vms-explorations-as/", "2026-12-02"],
       ["Yearly report (40-F)", "https://stocktitan.net/sec-filings/BMM/40-f-blue-moon-metals-inc-annual-report-canadian-issuer-dcbe60ca99f0.html", "2026-04-23"],
       ["Managers page", "https://bluemoonmetals.com/corporate/management/", "2027-01-02"],
     ],
