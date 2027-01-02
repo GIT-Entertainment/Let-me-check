@@ -14,6 +14,17 @@
   --brand: #3ddc97; /* the green in your logo */
   --strawberry: #d3213f; /* the Edit and Close full screen buttons */
   --notice: #ffd45e; /* notes that must not be missed */
+  /* The colors below have a light twin at the end of this file (THE LIGHT LOOK). */
+  --panel: rgba(17, 32, 56, 0.88); /* big boxes that are not blurred */
+  --field: rgba(17, 32, 56, 0.76); /* the search box and filters on phones and tablets */
+  --solid: #14243e; /* the row that stays under the top while you scroll */
+  --menu: #0e1c32; /* menus and small windows that open over the page */
+  --tag: #10182b; /* small tags such as "1 day" */
+  --deep: #0b1930; /* behind the full screen graph */
+  --hover: rgba(165, 212, 255, 0.16); /* under the pointer in a menu */
+  --shadow: rgba(0, 0, 0, 0.5);
+  --brand-ink: var(--brand); /* the logo's green, where it is used for words and thin lines */
+  --ring: #ffffff; /* the edge of a colored button under the pointer */
   --top-height: 142px; /* how tall the top is before you scroll */
   --report-height: 0px; /* on the details pages: the row with the name. info.js measures it. */
 }
@@ -260,7 +271,7 @@ body:not(.ready) .page > * {
   max-height: calc(100vh - 100px);
   overflow-y: auto;
   padding: 16px;
-  background-color: #0e1c32;
+  background-color: var(--menu);
 }
 
 .intro .corner-menu {
@@ -615,8 +626,8 @@ nav a[aria-current="page"] {
   overscroll-behavior: contain;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background-color: #0e1c32;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  background-color: var(--menu);
+  box-shadow: 0 12px 32px var(--shadow);
 }
 
 .suggestions a,
@@ -651,7 +662,7 @@ nav a[aria-current="page"] {
 .suggestions a:focus,
 .suggestions button:hover,
 .suggestions button:focus {
-  background-color: rgba(165, 212, 255, 0.16);
+  background-color: var(--hover);
 }
 
 .suggestions p {
@@ -686,22 +697,22 @@ nav a[aria-current="page"] {
   min-height: 0;
   height: 32px;
   padding: 0;
-  border: 1px solid var(--brand);
+  border: 1px solid var(--brand-ink);
   border-radius: 8px;
   font-size: 18px;
   font-weight: 700;
   line-height: 1;
-  color: var(--brand);
+  color: var(--brand-ink);
 }
 
 .suggestions .plus {
   width: 32px;
   margin: 6px 14px 6px 8px;
   padding: 0;
-  border: 1px solid var(--brand);
+  border: 1px solid var(--brand-ink);
   border-radius: 8px;
   font-size: 18px;
-  color: var(--brand);
+  color: var(--brand-ink);
 }
 
 /* You can also press a little outside the button. That helps on a phone. */
@@ -714,7 +725,7 @@ nav a[aria-current="page"] {
 button.plus:hover,
 .suggestions .plus:hover,
 .suggestions .plus:focus {
-  border-color: var(--brand);
+  border-color: var(--brand-ink);
   background-color: rgba(61, 220, 151, 0.2);
 }
 
@@ -728,7 +739,7 @@ button.plus:hover,
   width: 75%;
   height: 75%;
   fill: none;
-  stroke: var(--brand);
+  stroke: var(--brand-ink);
   stroke-width: 7;
 }
 
@@ -748,8 +759,8 @@ button.plus:hover,
   border: 1px solid var(--line);
   border-radius: 8px;
   font-size: 14px;
-  background-color: #0e1c32;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  background-color: var(--menu);
+  box-shadow: 0 12px 32px var(--shadow);
 }
 
 #find-message:empty {
@@ -1043,7 +1054,7 @@ button.plus:hover,
 }
 
 button.full-screen:hover:enabled {
-  border-color: white;
+  border-color: var(--ring);
 }
 
 /* "CAD to USD" and its box (exchange.js). Everything starts with .exchange, because on a computer
@@ -1076,15 +1087,15 @@ button.full-screen:hover:enabled {
   gap: 7px;
   min-height: 34px;
   padding: 4px 12px;
-  border-color: var(--brand);
+  border-color: var(--brand-ink);
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
-  color: var(--brand);
+  color: var(--brand-ink);
 }
 
 .exchange .exchange-open:hover {
-  border-color: white;
+  border-color: var(--ring);
 }
 
 .exchange .exchange-open[aria-expanded="true"] {
@@ -1123,7 +1134,7 @@ button.full-screen:hover:enabled {
   border-radius: 20px;
   outline: none;
   color: var(--text);
-  background-color: #0e1c32;
+  background-color: var(--menu);
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
 }
 
@@ -1145,7 +1156,7 @@ button.full-screen:hover:enabled {
   top: 0;
   z-index: 1;
   padding: 14px 0 8px;
-  background-color: #0e1c32;
+  background-color: var(--menu);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1164,7 +1175,7 @@ button.full-screen:hover:enabled {
 }
 
 .exchange-box .exchange-done:hover {
-  border-color: white;
+  border-color: var(--ring);
 }
 
 .exchange-row {
@@ -1216,7 +1227,7 @@ button.full-screen:hover:enabled {
   overflow-x: auto;
   line-height: 28px;
   white-space: nowrap;
-  color: var(--brand);
+  color: var(--brand-ink);
   background-color: rgba(61, 220, 151, 0.13);
 }
 
@@ -1265,7 +1276,7 @@ html:has(.trading) {
   flex-direction: column;
   box-sizing: border-box;
   padding: 20px 16px 12px;
-  background-color: #0b1930;
+  background-color: var(--deep);
 }
 
 /* The page's own chart waits underneath, out of sight. */
@@ -1426,7 +1437,7 @@ html:has(.trading) {
   .trader-end {
     position: sticky;
     right: 0;
-    background-color: #0b1930;
+    background-color: var(--deep);
   }
 
   .trader .chart-buttons,
@@ -1711,7 +1722,7 @@ html:has(.trading) {
   height: 16px;
   margin-top: -16px;
   padding: 6px 12px;
-  background: linear-gradient(var(--line), var(--line)) 12px 6px / calc(100% - 24px) 4px no-repeat #0b1930;
+  background: linear-gradient(var(--line), var(--line)) 12px 6px / calc(100% - 24px) 4px no-repeat var(--deep);
   pointer-events: none; /* your finger slides the box itself */
 }
 
@@ -2128,7 +2139,7 @@ html:has(.trading) {
   font-size: 12px;
   font-weight: 600;
   color: var(--accent);
-  background-color: #10182b; /* so no star shows through */
+  background-color: var(--tag); /* so no star shows through */
 }
 
 /* Without a price line there is no time to show, and the words that say so need the room */
@@ -2571,7 +2582,7 @@ form button {
 
 .edit-button:hover,
 .trader .close-full:hover {
-  border-color: white;
+  border-color: var(--ring);
 }
 
 .editor {
@@ -2752,7 +2763,7 @@ form label {
   border-radius: 12px;
   color: #06251a;
   background-color: var(--brand);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 12px 32px var(--shadow);
   opacity: 0;
   visibility: hidden;
   transform: translateY(16px);
@@ -2825,7 +2836,7 @@ form label {
 
 /* Past dividend payments. The list scrolls inside its box. */
 .yes {
-  color: var(--brand);
+  color: var(--brand-ink);
 }
 
 .no {
@@ -3521,8 +3532,8 @@ button.row-circle:hover {
 }
 
 .rate-tag.from-bank {
-  border-color: var(--brand);
-  color: var(--brand);
+  border-color: var(--brand-ink);
+  color: var(--brand-ink);
 }
 
 .rate-tag.from-bank::before {
@@ -3822,7 +3833,7 @@ footer .last-line {
   .news-page .news-box,
   .news-screen ~ footer {
     isolation: isolate; /* what is inside a box stays in its own layer, as with the blur */
-    background-color: rgba(17, 32, 56, 0.88);
+    background-color: var(--panel);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -4239,7 +4250,7 @@ footer .last-line {
 #news-rule svg {
   width: 15px;
   fill: none;
-  stroke: var(--brand);
+  stroke: var(--brand-ink);
   stroke-width: 7;
 }
 
@@ -4344,7 +4355,7 @@ footer .last-line {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--brand);
+  background-color: var(--brand-ink);
 }
 
 .news-scroll .headlines .story {
@@ -4706,7 +4717,7 @@ html:has(.no-top) {
     grid-area: 1 / 2;
     align-self: start;
     margin-top: 0;
-    background-color: #10182b; /* so no star shows through */
+    background-color: var(--tag); /* so no star shows through */
   }
 }
 
@@ -4860,7 +4871,7 @@ html:has(.no-top) {
   font-weight: 600;
   line-height: 18px;
   color: var(--accent);
-  background-color: #10182b;
+  background-color: var(--tag);
 }
 
 #market-moves a {
@@ -5133,7 +5144,7 @@ html:has(.no-top) {
 @media (max-width: 1000px) {
   .page #find-box,
   .page .tools .choice button:not([aria-pressed="true"]) {
-    background-color: rgba(17, 32, 56, 0.76);
+    background-color: var(--field);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -5202,8 +5213,8 @@ html:has(.no-top) {
 }
 
 .news-page.numbers-stay .news-head {
-  background-color: #14243e; /* solid, so the news doesn't shine through */
-  box-shadow: 0 0 0 100vmax #14243e; /* and from one side of the window to the other */
+  background-color: var(--solid); /* solid, so the news doesn't shine through */
+  box-shadow: 0 0 0 100vmax var(--solid); /* and from one side of the window to the other */
   clip-path: inset(0 -100vmax);
 }
 
@@ -5276,7 +5287,7 @@ html:has(.no-top) {
 .gics main > .gic-lists,
 .news-page .news-box {
   isolation: isolate;
-  background-color: rgba(17, 32, 56, 0.88);
+  background-color: var(--panel);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -5302,7 +5313,7 @@ html:has(.no-top) {
   margin-top: 0;
   padding: 5px 0;
   border: 0;
-  border-image: linear-gradient(var(--line) 1px, #14243e 1px calc(100% - 1px), var(--line) calc(100% - 1px)) fill 0 / 0 / 0 100vmax;
+  border-image: linear-gradient(var(--line) 1px, var(--solid) 1px calc(100% - 1px), var(--line) calc(100% - 1px)) fill 0 / 0 / 0 100vmax;
 }
 
 .stays .list-title {
@@ -5687,7 +5698,7 @@ html:has(body:not(.no-top) .tools) {
 
 @media (max-width: 1000px) {
   .gliding .report > .back-box {
-    --fill: rgba(17, 32, 56, 0.88);
+    --fill: var(--panel);
   }
 }
 
@@ -5834,7 +5845,7 @@ html:has(body:not(.no-top) .tools) {
 }
 
 #coming-up b {
-  color: var(--brand);
+  color: var(--brand-ink);
 }
 
 #coming-up button b {
@@ -5999,4 +6010,322 @@ html:has(body:not(.no-top) .tools) {
   font-stretch: 100%;
   color: var(--quiet);
   clip-path: none;
+}
+
+/* ---------- THE LIGHT AND DARK BUTTON ---------- */
+/* The round button in the corner, in front of "New here?". It looks like the two buttons beside it
+   and gets smaller with them while you scroll. shared.js makes it. */
+.look-button {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(44px - 6px * var(--p, 0));
+  min-height: 0;
+  height: calc(44px - 6px * var(--p, 0));
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  --edge: var(--line);
+  --fill: var(--card);
+  color: var(--text);
+  background-color: var(--fill);
+}
+
+button.look-button:hover:enabled {
+  --edge: var(--accent);
+  border-color: var(--edge);
+}
+
+.look-button svg {
+  grid-area: 1 / 1;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The moon shows in the dark look, and the sun in the light one. */
+.look-button .sun,
+[data-look="light"] .look-button .moon {
+  display: none;
+}
+
+[data-look="light"] .look-button .sun {
+  display: block;
+}
+
+.gliding .look-button {
+  border-color: transparent;
+  background: none;
+}
+
+/* The button takes some room, so words like "Partly cloudy" need a wider window than before
+   (see max-width: 1200px above). Then the menu never runs into the corner in the small top. */
+@media (max-width: 1559px) {
+  #weather-words {
+    display: none;
+  }
+}
+
+/* A phone has no room for it beside the weather. The same choice is in the weather menu. */
+@media (max-width: 599px), (max-width: 1000px) and (max-height: 500px) {
+  .look-button {
+    display: none;
+  }
+}
+
+/* Auto, Light and Dark in the weather menu: three even buttons */
+#weather .look-choice {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.look-choice button {
+  flex: 1 1 0;
+  min-height: 40px;
+  padding: 5px 8px;
+  font-size: 14px;
+}
+
+/* ---------- THE LIGHT LOOK ---------- */
+/* theme.js writes data-look="light" on the page when someone picks the light look, or when their
+   phone or computer is set to light. Everything above this line is the dark look, and it is not
+   changed by anything below.
+
+   The weather sky is exactly the same in both looks. So is the strawberry red of the Edit button.
+   What changes is what lies on the sky: boxes, cards, menus, buttons and their words.
+
+   1. The colors. They have the same names as at the top of this file. */
+[data-look="light"],
+[data-look="light"] :is(.report, .corner-menu, .corner summary, .look-button, form.strip) {
+  color-scheme: light;
+  --glass: rgba(238, 240, 243, 0.95);
+  --card: #fafafb;
+  --text: #1f2328;
+  --quiet: #494e57;
+  --line: #d2d2d7;
+  --accent: #0b1d3d;
+  --on-accent: #ffffff;
+  --notice: #6d4a10;
+  --panel: rgba(238, 240, 243, 0.97);
+  --field: rgba(247, 248, 250, 0.96);
+  --solid: #eef0f3;
+  --menu: #fafafb;
+  --tag: #e8eaee;
+  --deep: #eef0f3;
+  --hover: rgba(11, 29, 61, 0.08);
+  --shadow: rgba(0, 0, 0, 0.18);
+  --brand-ink: #0b1d3d; /* thin lines and small marks of buttons: the dark blue, not the logo's green */
+  --ring: #1f2328;
+  color: var(--text);
+}
+
+/* 2. What lies straight on the sky keeps its white words: the website's name, the menu, and the
+   line about the market. A night or storm sky is dark in the light look too. */
+[data-look="light"] :is(.top, .sky-notes) {
+  color-scheme: dark;
+  --text: #ffffff;
+  --quiet: #d3ddeb;
+  --line: rgba(255, 255, 255, 0.2);
+  --accent: #a5d4ff;
+  --brand-ink: var(--brand);
+  color: var(--text);
+}
+
+/* The two buttons in the corner are light, like the search box under them. */
+[data-look="light"] :is(.corner summary, .look-button) {
+  --edge: rgba(255, 255, 255, 0.7);
+  --fill: #fafafb;
+}
+
+[data-look="light"] .corner summary:hover,
+[data-look="light"] .corner details[open] summary,
+[data-look="light"] button.look-button:hover:enabled {
+  --edge: var(--accent);
+}
+
+/* 3. Boxes: a soft shadow lifts them off the sky, where the dark look has a thin bright line. */
+[data-look="light"] :is(.glass, .report, .tools ~ footer, .categories, .categories + section, .news-box),
+[data-look="light"] .gics main > * {
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 1px 2px rgba(20, 35, 70, 0.08), 0 8px 28px rgba(20, 35, 70, 0.12);
+}
+
+[data-look="light"] .page:has(> .tools),
+[data-look="light"] .news-page .page,
+[data-look="light"] .page .tools {
+  box-shadow: none;
+}
+
+[data-look="light"] .card,
+[data-look="light"] .box,
+[data-look="light"] .ratios,
+[data-look="light"] .about-parts section {
+  box-shadow: 0 1px 2px rgba(20, 35, 70, 0.06);
+}
+
+/* 4. Buttons. The categories and the buttons such as Lawsuits are white with dark words. The open
+   one is dark blue with white words. */
+[data-look="light"] :is(#category-buttons, #topic-buttons) button {
+  --edge: #d2d2d7;
+  --fill: #fafafb;
+  color: var(--text);
+}
+
+[data-look="light"] :is(#category-buttons, #topic-buttons) button:hover {
+  --fill: #efeff2;
+}
+
+[data-look="light"] :is(#category-buttons, #topic-buttons) button[aria-pressed="true"] {
+  --edge: var(--accent);
+  --fill: var(--accent);
+  color: #ffffff;
+}
+
+/* The chosen filter beside the search box lies on the sky. A light edge keeps it in sight at night. */
+[data-look="light"] .tools button[aria-pressed="true"] {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+[data-look="light"] :is(.full-screen, .exchange .exchange-open[aria-expanded="true"], .exchange-box .exchange-done, .link-buttons .main) {
+  border-color: var(--accent);
+  color: #ffffff;
+  background-color: var(--accent);
+}
+
+[data-look="light"] .exchange-row output {
+  background-color: rgba(11, 29, 61, 0.08);
+}
+
+[data-look="light"] :is(button.plus:hover, .suggestions .plus:hover, .suggestions .plus:focus) {
+  background-color: rgba(11, 29, 61, 0.1);
+}
+
+/* Green keeps its meaning of "yes" and of a rising price. */
+[data-look="light"] .yes {
+  color: #11704a;
+}
+
+[data-look="light"] option {
+  color: #1d1d1f;
+  background-color: #ffffff;
+}
+
+/* The small arrow of a choice box, and the lens of a search box, in dark grey */
+[data-look="light"] select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231d1d1f' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+}
+
+[data-look="light"] :is(#find-box, #search-name, .search-bank, #place-name) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%234f5664' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='6.8' cy='6.8' r='5.6'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E");
+}
+
+[data-look="light"] ::placeholder {
+  opacity: 1;
+}
+
+/* 5. Cards. While a market is closed, its cards are near white with a faint grey at the bottom. */
+[data-look="light"] .card.night {
+  background: linear-gradient(180deg, #fafafb, #f1f2f5);
+}
+
+[data-look="light"] .card.night :is(.period, .label) {
+  background-color: #ececf0;
+}
+
+[data-look="light"] #after-hours::before {
+  box-shadow: inset -3px -2px 0 0 #5b68b8;
+}
+
+/* A logo's white tile needs an edge on a light box. */
+[data-look="light"] :is(#logo, .bank-logo) {
+  border: 1px solid var(--line);
+}
+
+/* 6. Words that have a color of their own */
+[data-look="light"] .no {
+  color: #b3261e;
+}
+
+[data-look="light"] .notice {
+  background-color: #fff6da;
+}
+
+[data-look="light"] .trader-note:not(.quiet) {
+  color: var(--notice);
+}
+
+[data-look="light"] .trader-words {
+  background-color: #ffffff;
+}
+
+[data-look="light"] :is(.scrolls, .history) th {
+  background-color: #eef1f6;
+}
+
+[data-look="light"] #summary-box {
+  color: var(--text);
+  background-color: #ffffff;
+  box-shadow: 0 10px 30px var(--shadow);
+}
+
+[data-look="light"] .exchange-box {
+  box-shadow: 0 14px 40px var(--shadow);
+}
+
+[data-look="light"] #link-box > div {
+  background-color: rgba(251, 252, 254, 0.98);
+}
+
+[data-look="light"] .typing-sideways :is(#weather form.strip, #find-form.strip, .suggest.strip) {
+  background-color: var(--solid);
+}
+
+/* Small drawings that are part of the colors: the arrow after "Source", the check of a bank's own
+   rate, and the circles that remove or edit a row */
+[data-look="light"] .headlines li a.visit::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%230b1d3d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E");
+}
+
+[data-look="light"] .rate-tag.from-bank::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%230b1d3d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 5.6l2.6 2.7 5-6.4'/%3E%3C/svg%3E");
+}
+
+[data-look="light"] .remove-circle {
+  --light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%231d1d1f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 5h7'/%3E%3C/svg%3E");
+  --dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 5h7'/%3E%3C/svg%3E");
+}
+
+[data-look="light"] .edit-circle {
+  --light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%231d1d1f' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 8.8l.5-2.2 5-5 1.7 1.7-5 5z'/%3E%3C/svg%3E");
+  --dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='white' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 8.8l.5-2.2 5-5 1.7 1.7-5 5z'/%3E%3C/svg%3E");
+}
+
+[data-look="light"] .row-circle::before {
+  opacity: 0.75;
+}
+
+/* TradingView colors its own credit line a pale grey, which is hard to read on a light box. */
+[data-look="light"] .tradingview-widget-copyright a,
+[data-look="light"] .tradingview-widget-copyright a:visited {
+  color: var(--quiet) !important;
+}
+
+/* Every chosen button, and the Add button, is dark blue with white words. Only the logo, the word
+   "Check" in the name, and the strawberry red keep their own colors in the light look. */
+[data-look="light"] :is(button[aria-pressed="true"], form button, #news-views button[aria-pressed="true"]) {
+  border-color: var(--accent);
+  color: #ffffff;
+  background-color: var(--accent);
+}
+
+[data-look="light"] .top :is(button[aria-pressed="true"], form button) {
+  border-color: var(--accent);
+  color: var(--on-accent);
+  background-color: var(--accent);
 }

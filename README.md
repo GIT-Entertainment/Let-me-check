@@ -36,7 +36,8 @@ Visit it at https://letmecheck.ca
 - `fund.js` and `fund-numbers.js`: the fee, size, payouts and biggest holdings on the ETF pages, from the fund companies' own pages
 - `lawsuits.js`: lawsuits and investigations, from the companies' official reports
 - `logos.js` and `logos/`: the logos in front of the names on the details pages. The drawings come from Wikimedia Commons (public domain) and Simple Icons (CC0). The logos are trademarks of their companies.
-- `style.css`: the colors and layout
+- `style.css`: the colors and layout. The dark look comes first; the light look is one block at its end (THE LIGHT LOOK)
+- `theme.js`: picks the light or the dark look before a page is drawn. It is the first file every page loads. The weather sky and the strawberry red are the same in both looks
 - `news.js` and `news-rules.js`: the news on the details pages, and which news sites we use
 - `collect-headlines.js`: collects new headlines. GitHub runs it several times an hour, and it saves them on the branch `headlines`
 - `summary.js`: the Summary button beside every headline, and "Source" for stories without a summary

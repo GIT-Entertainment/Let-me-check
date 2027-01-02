@@ -8,9 +8,12 @@
        only talks to the services listed here. Using a new service? Add it here first. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://www.bankofcanada.ca https://api.open-meteo.com https://geocoding-api.open-meteo.com https://letmecheck-counter.letmecheck.workers.dev https://cloudflareinsights.com; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- This website is already dark. These two lines ask phones and dark mode tools to leave its colors alone. -->
+  <!-- This website has its own light and dark look. These lines ask phones and dark mode tools to
+       leave its colors alone, and theme.js picks the look before anything is drawn. It must stay
+       above style.css, and it must not get "defer". -->
   <meta name="color-scheme" content="dark">
   <meta name="darkreader-lock">
+  <script src="theme.js?v=b7afb575"></script>
   <title>GICs | Let Me Check</title>
   <!-- The line search engines show under the page's name -->
   <meta name="description" content="Compare 1, 2, 3 and 5-year GIC rates from Canadian banks and CD rates from US banks, and see what your money would grow to.">
@@ -29,21 +32,21 @@
   <!-- The picture on an iPhone's home screen, when someone saves the website there -->
   <link rel="apple-touch-icon" href="phone-icon.png">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=36f229d4">
-  <script src="lists.js?v=36f229d4" defer></script>
-  <script src="logos.js?v=36f229d4" defer></script>
-  <script src="saved.js?v=36f229d4" defer></script>
-  <script src="shared.js?v=36f229d4" defer></script>
-  <script src="search.js?v=36f229d4" defer></script>
-  <script src="my-lists.js?v=36f229d4" defer></script>
-  <script src="search-box.js?v=36f229d4" defer></script>
-  <script src="suggest.js?v=36f229d4" defer></script>
-  <script src="sky.js?v=36f229d4" defer></script>
-  <script src="cities.js?v=36f229d4" defer></script>
-  <script src="weather.js?v=36f229d4" defer></script>
-  <script src="market-hours.js?v=36f229d4" defer></script>
+  <link rel="stylesheet" href="style.css?v=b7afb575">
+  <script src="lists.js?v=b7afb575" defer></script>
+  <script src="logos.js?v=b7afb575" defer></script>
+  <script src="saved.js?v=b7afb575" defer></script>
+  <script src="shared.js?v=b7afb575" defer></script>
+  <script src="search.js?v=b7afb575" defer></script>
+  <script src="my-lists.js?v=b7afb575" defer></script>
+  <script src="search-box.js?v=b7afb575" defer></script>
+  <script src="suggest.js?v=b7afb575" defer></script>
+  <script src="sky.js?v=b7afb575" defer></script>
+  <script src="cities.js?v=b7afb575" defer></script>
+  <script src="weather.js?v=b7afb575" defer></script>
+  <script src="market-hours.js?v=b7afb575" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="gics.js?v=36f229d4" defer blocking="render"></script>
+  <script src="gics.js?v=b7afb575" defer blocking="render"></script>
 </head>
 
 <body class="gics">

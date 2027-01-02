@@ -232,6 +232,58 @@ function scrollIfLong(box, howMany, label) {
   }
 }
 
+// ---------- LIGHT AND DARK ----------
+// theme.js picks the look before the page is drawn, and style.css has the colors of our own parts.
+// This part is about TradingView's boxes, which have a light and a dark look of their own.
+//
+// Every setting we give TradingView is written for the dark look. For the light look, each color is
+// swapped for its twin in this list. Giving TradingView a new color? Add a line here.
+const lookTwins = [
+  ['"colorTheme":"dark"', '"colorTheme":"light"'],
+  ['"theme":"dark"', '"theme":"light"'], // the full screen graph says it this way
+  ["#7cc0ff", "#1a73d6"], // the price line
+  ["rgba(124, 192, 255, 0.3)", "rgba(26, 115, 214, 0.2)"], // the soft color under it, at the top
+  ["rgba(124, 192, 255, 0)", "rgba(26, 115, 214, 0)"], // and at the bottom
+  ["rgba(165, 212, 255, 0.28)", "rgba(20, 40, 80, 0.2)"], // the dotted lines across the graph
+  ["#3ddc97", "#129c68"], // candles that went up
+  ["#ff6b7d", "#dc4257"], // candles that went down
+  ["#0b1930", "#f4f6fa"], // behind the full screen graph, the same as --deep in style.css
+  ["rgba(165, 212, 255, 0.12)", "rgba(20, 40, 80, 0.1)"], // its grid
+];
+
+// The settings for one look. "text" is the settings as TradingView reads them.
+// A page kept by the browser from before the light look has no theme.js. It stays dark, and shows
+// no button for the look.
+const hasLooks = typeof lookNow === "function";
+if (!hasLooks) {
+  window.lookNow = function () { return "dark"; };
+  window.lookChoice = function () { return "dark"; };
+  window.chooseLook = function () {};
+}
+
+function inLook(text, look) {
+  for (const [dark, light] of lookTwins) {
+    text = look === "light" ? text.replaceAll(dark, light) : text.replaceAll(light, dark);
+  }
+  return text;
+}
+
+// When the look changes, every box of TradingView on the page loads again in the new look. Its
+// settings are in its address, after the #. Nothing else on the page moves or loads again.
+document.addEventListener("lookchange", function () {
+  const look = lookNow();
+  for (const frame of document.querySelectorAll('iframe[src*="tradingview"]')) {
+    const at = frame.src.indexOf("#");
+    if (at < 0) continue;
+    const before = decodeURIComponent(frame.src.slice(at + 1));
+    const settings = inLook(before, look);
+    if (settings === before) continue; // it already has this look
+    // The extra word in the address makes the browser load the box again.
+    const start = frame.src.slice(0, at).replace(/[?&]look=\w+/, "");
+    frame.src = start + (start.includes("?") ? "&" : "?") + "look=" + look + "#" + encodeURIComponent(settings);
+  }
+});
+
 // One color for every price line. Up and down are already said by the green or red change.
 const lineColors = { lineColor: "#7cc0ff", topColor: "rgba(124, 192, 255, 0.3)", bottomColor: "rgba(124, 192, 255, 0)" };
 
@@ -249,14 +301,14 @@ function showWidget(box, widgetName, settings, loadingText) {
   const script = make("script");
   script.src = "https://s3.tradingview.com/external-embedding/embed-widget-" + widgetName + ".js";
   script.async = true;
-  script.textContent = JSON.stringify({
+  script.textContent = inLook(JSON.stringify({
     width: "100%",
     height: "100%",
     locale: "en",
     colorTheme: "dark",
     isTransparent: true,
     ...settings,
-  });
+  }), lookNow());
   script.onerror = function () {
     note?.remove();
     const problem = make("p", "This part could not load. Check your internet connection or ad blocker, then refresh.");
@@ -412,6 +464,40 @@ const pageTop = document.querySelector(".top");
 const report = pageTop.querySelector(".report"); // only on the details pages
 const corner = pageTop.querySelector(".corner");
 const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+// The round button in the corner that changes between the light and the dark look. It shows a sun
+// in the light look and a moon in the dark one. A phone has no room for it in the corner: there the
+// same choice is in the weather menu (weather.js), where every device also has "Auto".
+const lookButton = make("button");
+if (corner && hasLooks) {
+  lookButton.type = "button";
+  lookButton.className = "look-button";
+  const drawings = {
+    sun: "M12 7.6a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8zM12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M5.1 18.9l1.7-1.7M17.2 6.8l1.7-1.7",
+    moon: "M20.2 14.1A8.4 8.4 0 0 1 9.9 3.8a8.4 8.4 0 1 0 10.3 10.3z",
+  };
+  for (const name in drawings) {
+    const drawing = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    drawing.setAttribute("viewBox", "0 0 24 24");
+    drawing.setAttribute("aria-hidden", "true");
+    drawing.setAttribute("class", name);
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    line.setAttribute("d", drawings[name]);
+    drawing.append(line);
+    lookButton.append(drawing);
+  }
+  lookButton.addEventListener("click", function () {
+    chooseLook(lookNow() === "light" ? "dark" : "light");
+  });
+  const nameLookButton = function () {
+    const words = lookNow() === "light" ? "Switch to the dark look" : "Switch to the light look";
+    lookButton.setAttribute("aria-label", words);
+    lookButton.title = words;
+  };
+  document.addEventListener("lookchange", nameLookButton);
+  nameLookButton();
+  corner.prepend(lookButton);
+}
 // On the News page, in a low window, such as a phone held sideways, the top is always small.
 const lowNewsPage = matchMedia("(max-height: 560px)");
 let shrinkBy = 85; // how many pixels shorter the small top is
@@ -558,7 +644,7 @@ function findPieces() {
   const one = (selector) => pageTop.querySelector(selector);
   add(one(".site-name svg"), { size: "box" });
   add(one(".site-name span"), { size: "words" });
-  for (const button of pageTop.querySelectorAll(".corner summary")) add(button, { from: 0.5, back: true });
+  for (const button of pageTop.querySelectorAll(".corner summary, .look-button")) add(button, { from: 0.5, back: true });
   add(one("nav"), { onlyBack: true, back: true, lineOnly: true });
   for (const link of pageTop.querySelectorAll("nav a")) {
     const words = wordsOf(link);
