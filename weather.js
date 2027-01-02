@@ -297,16 +297,16 @@ function buildChooser() {
   motionMessage.id = "motion-message";
   motionMessage.setAttribute("role", "status");
 
-  // The dark or the light look. Dark is how everyone starts. "Auto" follows the phone or computer.
+  // The light or the dark look. "Auto" follows the phone or computer, and is how everyone starts.
   // theme.js remembers the choice.
   const looks = make("div");
   looks.className = "buttons look-choice";
   looks.setAttribute("role", "group");
   looks.setAttribute("aria-label", "Light or dark look");
-  for (const [look, word] of [["dark", "Dark"], ["light", "Light"], ["auto", "Auto"]]) {
+  for (const [look, word] of [["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]]) {
     addButton(looks, word, function () { chooseLook(look); }).dataset.look = look;
   }
-  looks.lastChild.title = "Follows your phone or computer";
+  looks.firstChild.title = "Follows your phone or computer";
   const showLooks = function () {
     for (const button of looks.children) button.setAttribute("aria-pressed", button.dataset.look === lookChoice());
   };

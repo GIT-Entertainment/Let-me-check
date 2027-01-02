@@ -3,7 +3,7 @@
 // Lines that start with // are notes for you. The browser skips them.
 //
 // The choice is kept in this browser under "look": "light", "dark" or "auto". "auto" follows the
-// phone or computer. With no choice yet, every visitor starts in the dark look.
+// phone or computer, and it is how every visitor starts.
 // The look is written on the page as <html data-look="light">, and style.css has the colors for
 // each look (see THE LIGHT LOOK at its end). The weather sky is the same in both.
 (function () {
@@ -15,9 +15,9 @@
     if (picked !== null) return picked;
     try {
       const saved = localStorage.getItem("look");
-      return saved === "light" || saved === "auto" ? saved : "dark";
+      return saved === "light" || saved === "dark" ? saved : "auto";
     } catch (error) {
-      return "dark";
+      return "auto";
     }
   }
 
