@@ -1,7 +1,7 @@
 // Makes the pages that search engines can find by name, such as stocks/nvidia.html, and the list of
 // all pages for them (sitemap.xml). Which ones: ownPages in lists.js. Run it with: node make-pages.js
 // GitHub also runs it after every change and once a day (.github/workflows/pages.yml), so the
-// pages always follow info.html, lawsuits.js, dividends.js, background.js, owners.js, fund-numbers.js and lists.js.
+// pages always follow info.html, lawsuits.js, dividends.js, background.js, owners.js, purchases.js, fund-numbers.js and lists.js.
 // It also puts the checked facts of each company and fund in a small file of its own (the folder facts).
 //
 // "node make-pages.js --next" first gives twenty more their own page (newPagesADay below): the next ones in
@@ -52,14 +52,14 @@ function take(file, name) {
 }
 
 const code = [
-  read("lists.js"), read("lawsuits.js"), read("dividends.js"), read("background.js"), read("owners.js"), read("fund-numbers.js"),
+  read("lists.js"), read("lawsuits.js"), read("dividends.js"), read("background.js"), read("owners.js"), read("purchases.js"), read("fund-numbers.js"),
   read("facts.js").match(/^const (?:yearlyR|r)eportIsOldAfter.*$/mg).join("\n"),
   read("shared.js").match(/^const places = \{[^]*?^\};$/m)[0],
   read("fund.js").match(/^const daysTrusted.*$/m)[0],
   ...["niceName", "companyName", "niceDate", "isFresh"].map(function (name) { return take("shared.js", name); }),
   ...["gicFor", "termText", "rateText"].map(function (name) { return take("my-lists.js", name); }),
   ...["outsideLink", "makeTable"].map(function (name) { return take("info.js", name); }),
-  take("facts.js", "whoRuns"), take("facts.js", "lawsuitParts"), take("facts.js", "aboutParts"), take("facts.js", "leaderParts"), ...["ownerParts", "stakeParts", "shareList", "checkedLine"].map(function (name) { return take("facts.js", name); }), take("facts.js", "sourceParts"), take("facts.js", "factsFile"), take("shared.js", "moneyAmount"), take("money.js", "historyParts"),
+  take("facts.js", "whoRuns"), take("facts.js", "lawsuitParts"), take("facts.js", "aboutParts"), take("facts.js", "leaderParts"), ...["ownerParts", "stakeParts", "purchaseParts", "shareList", "checkedLine"].map(function (name) { return take("facts.js", name); }), take("facts.js", "sourceParts"), take("facts.js", "factsFile"), take("shared.js", "moneyAmount"), take("money.js", "historyParts"),
   ...["shortDay", "bigMoney", "trustedNumbers", "fundTables", "fundTable"].map(function (name) { return take("fund.js", name); }),
   "const isFund = type === 'etf'; const listed = null;",
 ].join("\n");
@@ -93,6 +93,7 @@ function factsOf(type, id) {
       companyBackground[id] || companyBackground[otherVersions[id]];
     ;({ about: () => background ? [...aboutParts(background).story, ...aboutParts(background).quickFacts] : [], leaders: () => background ? leaderParts(background) : [],
       owners: () => ownerParts(officialOwners[id] || officialOwners[otherVersions[id]]), stakes: () => stakeParts(officialOwners[id] || officialOwners[otherVersions[id]]),
+      purchases: () => purchaseParts(officialPurchases[id] || officialPurchases[otherVersions[id]]),
       lawsuits: () => lawsuitParts(officialLawsuits[id]), dividends: () => historyParts(dividendHistory[id]), fund: () => fundTables(id),
       hasLawsuits: Object.hasOwn(officialLawsuits, id), hasDividends: Object.hasOwn(dividendHistory, id),
       hasFund: Boolean(trustedNumbers(id)), name: fundNames[id] || companyName(id) || searchName, note: shortNotes[id] || "",
@@ -150,6 +151,7 @@ function makePage(id, place, isNew) {
       written = [new Part("h2", name + " lawsuits and investigations"), section("Lawsuits", facts.lawsuits()), ...dividends];
       if (about.length > 0) written.unshift(new Part("h2", "What " + name + " does"), section("About", about), new Part("h2", "Who leads " + name), section("CEO", facts.leaders()));
       if (facts.owners().length > 0) written.push(new Part("h2", "Who owns big parts of " + name), section("Investors", facts.owners()));
+      if (facts.purchases().length > 0) written.push(new Part("h2", "Companies that " + name + " bought"), section("Investments", facts.purchases()));
       if (facts.stakes().length > 0) written.push(new Part("h2", "Companies that " + name + " owns parts of"), section("Investments", facts.stakes()));
     } else {
       // Later, numbers that got too old are left out, and the page says so, like info.html does.
@@ -290,7 +292,7 @@ for (const id in ownPages) {
 
 // The checked facts, one small file for each company and fund (see facts.js). Both versions of a company
 // get its lawsuits and background, but each only gets its own payments, because those differ.
-const source = vm.runInNewContext(code.replace(/^const isFund.*$/m, "") + ";({ dividendHistory, officialLawsuits, companyBackground, officialOwners, otherVersions, factsFile })");
+const source = vm.runInNewContext(code.replace(/^const isFund.*$/m, "") + ";({ dividendHistory, officialLawsuits, companyBackground, officialOwners, officialPurchases, otherVersions, factsFile })");
 const versions = {}; // the same company under its other symbol
 const sameCompany = function (one, other) {
   (versions[one] ||= new Set([one])).add(other);
@@ -299,7 +301,7 @@ const sameCompany = function (one, other) {
 for (const one in source.otherVersions) sameCompany(one, source.otherVersions[one]);
 for (const [, us, toronto] of JSON.parse(read("companies.json"))) if (us && toronto) sameCompany(us, torontoStock(toronto));
 const withFacts = new Set();
-for (const list of [source.officialLawsuits, source.companyBackground, source.officialOwners]) for (const id in list) for (const one of versions[id] || [id]) withFacts.add(one);
+for (const list of [source.officialLawsuits, source.companyBackground, source.officialOwners, source.officialPurchases]) for (const id in list) for (const one of versions[id] || [id]) withFacts.add(one);
 for (const id in source.dividendHistory) withFacts.add(id);
 fs.mkdirSync("facts", { recursive: true });
 const factFiles = new Set();
@@ -308,7 +310,7 @@ for (const id of withFacts) {
   const file = source.factsFile(id);
   if (factFiles.has(file)) throw new Error("Two symbols want the file " + file);
   factFiles.add(file);
-  save(file, JSON.stringify({ dividends: source.dividendHistory[id], lawsuits: shared(source.officialLawsuits), background: shared(source.companyBackground), owners: shared(source.officialOwners) }) + "\n");
+  save(file, JSON.stringify({ dividends: source.dividendHistory[id], lawsuits: shared(source.officialLawsuits), background: shared(source.companyBackground), owners: shared(source.officialOwners), purchases: shared(source.officialPurchases) }) + "\n");
 }
 // The newest facts of all of them in one small file, for "What's new" (see whats-new.js). Payments: the newest
 // one, and every one from the last month or still to come.
