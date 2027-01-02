@@ -64,10 +64,12 @@ const code = [
   "const isFund = type === 'etf'; const listed = null;",
 ].join("\n");
 
+const torontoStock = function (symbol) { return symbol && (symbol.includes(":") ? symbol : "TSX:" + symbol); }; // the same as in search.js
+
 // The name of one that is not on the starting lists, from the lists of the search box
 function searchName(type, id) {
   const found = JSON.parse(read(type === "etf" ? "funds.json" : "companies.json")).find(function (one) {
-    return one[1] === id || (type === "stock" && one[2] && "TSX:" + one[2] === id);
+    return one[1] === id || (type === "stock" && one[2] && torontoStock(one[2]) === id);
   });
   return found ? found[0] : "";
 }
@@ -295,7 +297,7 @@ const sameCompany = function (one, other) {
   (versions[other] ||= new Set([other])).add(one);
 };
 for (const one in source.otherVersions) sameCompany(one, source.otherVersions[one]);
-for (const [, us, toronto] of JSON.parse(read("companies.json"))) if (us && toronto) sameCompany(us, "TSX:" + toronto);
+for (const [, us, toronto] of JSON.parse(read("companies.json"))) if (us && toronto) sameCompany(us, torontoStock(toronto));
 const withFacts = new Set();
 for (const list of [source.officialLawsuits, source.companyBackground, source.officialOwners]) for (const id in list) for (const one of versions[id] || [id]) withFacts.add(one);
 for (const id in source.dividendHistory) withFacts.add(id);
@@ -388,7 +390,7 @@ const startingFunds = vm.runInNewContext(read("lists.js") + ";fundNames");
 const shared = new Map();
 for (const [name, us, toronto] of JSON.parse(read("companies.json"))) {
   if (us) shared.set(us, ["stock", name]);
-  if (toronto) shared.set("TSX:" + toronto, ["stock", name]);
+  if (toronto) shared.set(torontoStock(toronto), ["stock", name]);
 }
 for (const [name, id] of JSON.parse(read("funds.json"))) shared.set(id, ["etf", name]);
 for (const id in ownPages) if (!shared.has(id) && id.includes(":")) shared.set(id, [ownPages[id].startsWith("etfs/") ? "etf" : "stock", factsOf(ownPages[id].startsWith("etfs/") ? "etf" : "stock", id).name]);

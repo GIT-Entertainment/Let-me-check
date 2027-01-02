@@ -5261,4 +5261,25 @@ const dividendHistory = {
     source: ["BlackBerry", "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000039/bbry-20260228.htm"],
     payments: [],
   },
+  "TSXV:PNG": {
+    pays: false, checked: "2027-01-02",
+    source: ["Kraken Robotics", "https://krakenrobotics.com/wp-content/uploads/2026/04/Kraken-MDA-Q4-2025-FINAL.pdf"],
+    payments: [],
+  },
+  "TSXV:ZDC": {
+    pays: false, checked: "2027-01-02",
+    source: ["Zedcor", "https://zedcor.com/wp-content/uploads/2026/04/Zedcor-Annual-Information-Form-Final-2026.pdf"],
+    payments: [],
+  },
+  "TSXV:AFM": {
+    pays: true, money: "CAD", checked: "2027-01-02",
+    source: ["Alphamin", "https://www.alphaminresources.com/2026/10/06/alphamin-announces-cad0-13-per-share-interim-fy2026-dividend-q3-guidance-exploration-update/"],
+    note: "Alphamin also paid dividends before September 2025. We haven't confirmed those dates yet.",
+    payments: [
+      ["2026-11-06", 0.13],
+      ["2026-06-05", 0.13],
+      ["2025-12-08", 0.04],
+      ["2025-09-15", 0.07],
+    ],
+  },
 };

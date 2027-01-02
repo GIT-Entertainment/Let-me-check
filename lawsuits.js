@@ -3704,4 +3704,16 @@ const officialLawsuits = {
         "A New York regulator said NRG companies did not follow its rules. NRG set up a $50 million fund for former customers, and can go on serving customers there."],
     ],
   },
+  "TSXV:PNG": {
+    filed: "2026-04-16", through: "2025-12-31", yearly: true,
+    report: "https://www.otcmarkets.com/filing/552004/content",
+    opening: "Kraken Robotics reported that it knew of no major legal cases against it.",
+    cases: [],
+  },
+  "TSXV:ZDC": {
+    filed: "2026-04-07", through: "2025-12-31", yearly: true,
+    report: "https://zedcor.com/wp-content/uploads/2026/04/Zedcor-Annual-Information-Form-Final-2026.pdf",
+    opening: "Zedcor reported that it knew of no major legal cases.",
+    cases: [],
+  },
 };
