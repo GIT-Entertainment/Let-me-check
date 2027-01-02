@@ -7,9 +7,9 @@ const exchangeArrows = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 
 
 // Always in the box, under the amounts. Only facts, no advice.
 const exchangeHelp = [
-  ["What you see:", "about how much an amount is in the other currency, at the rate of the day above."],
-  ["Why it matters:", "if a price is not in your own currency, your money usually has to be exchanged when you buy, and again when you sell. Banks and brokers set their own rate and usually charge extra, so the amount you get will differ."],
-  ["The rate moves too:", "so what you get back in your own currency can go up or down, even if the price stays the same."],
+  ["This is an estimate.", "Your bank or broker sets its own rate and usually charges extra."],
+  ["You may pay to exchange twice.", "Once when you buy, and again when you sell."],
+  ["The rate keeps changing.", "You can gain or lose money from it, even if the price of your investment stays the same."],
 ];
 
 // Makes the button with its box. "priced" is the currency you need to have: on a page with a price in
