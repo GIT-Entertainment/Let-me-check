@@ -1235,6 +1235,20 @@ button.full-screen:hover:enabled {
   line-height: 20px;
 }
 
+/* Room for two lines from the start, so nothing moves when the rate arrives */
+.exchange-box p[role="status"] {
+  min-height: 40px;
+}
+
+/* Typing on a phone held sideways: only a strip as tall as one button is left above the keyboard. */
+.exchange-box.only-amount {
+  padding-top: 1px;
+}
+
+.exchange-box.only-amount :is(.exchange-top, .exchange-row span) {
+  display: none;
+}
+
 .exchange-box .quiet {
   color: var(--quiet);
 }

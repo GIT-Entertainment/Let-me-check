@@ -117,12 +117,31 @@ function makeExchange(priced) {
 
   // Under the button and level with its right side. No room there? Then higher, so all of it is in
   // view. In a very low window (a phone held sideways) you can slide the text inside the box.
+  // The place is chosen when it opens, and again only when the phone is turned. So it stays still
+  // when a phone's browser makes its bar smaller or bigger.
+  let start = 0;
+  let width = 0;
+  let pageAt = 0; // how far the page was scrolled
+  let typing = false; // a phone's keyboard is open
   const place = function () {
     if (!box.hasAttribute("open")) return;
-    const button = open.getBoundingClientRect();
-    const wide = document.documentElement.clientWidth;
-    box.style.left = Math.max(10, Math.min(button.right, wide - 10) - box.offsetWidth) + "px";
-    box.style.top = Math.max(10, Math.min(button.bottom + 8, innerHeight - box.offsetHeight - 10)) + "px";
+    if (innerWidth !== width) {
+      width = innerWidth;
+      const button = open.getBoundingClientRect();
+      const wide = document.documentElement.clientWidth;
+      start = Math.min(button.bottom + 8, innerHeight - box.offsetHeight - 10);
+      box.style.left = Math.max(10, Math.min(button.right, wide - 10) - box.offsetWidth) + "px";
+    }
+    box.classList.toggle("only-amount", typing && isSideways()); // see shared.js
+    let top = Math.max(10, Math.min(start, innerHeight - box.offsetHeight - 10));
+    if (typing) {
+      // The keyboard covers the lower half, so the amount and Done go to the upper part.
+      if (isSideways()) top = 0;
+      else if (top + row.offsetTop + row.offsetHeight > innerHeight * 0.45) top = 10;
+      const seen = window.visualViewport;
+      if (seen && seen.scale < 1.05) top += seen.offsetTop; // the phone slid the screen itself
+    }
+    box.style.top = top + "px";
   };
 
   // showModal makes a real window of it: until it is closed, a touch beside it does nothing at all,
@@ -132,11 +151,22 @@ function makeExchange(priced) {
     else box.setAttribute("open", ""); // Safari from before 2022
     open.setAttribute("aria-expanded", "true");
     box.scrollTop = 0;
+    pageAt = scrollY;
+    width = 0;
     place();
     box.focus({ preventScroll: true }); // not the amount, or a phone's keyboard would cover the text
     load().then(place); // the line with the rate can be longer now
   };
-  const closed = function () { open.setAttribute("aria-expanded", "false"); };
+  const stopTyping = function () {
+    if (!typing) return;
+    typing = false;
+    if (Math.abs(scrollY - pageAt) > 1) scrollTo({ top: pageAt, behavior: "instant" }); // some phones move the page
+    place();
+  };
+  const closed = function () {
+    open.setAttribute("aria-expanded", "false");
+    stopTyping();
+  };
   const closeBox = function () {
     if (box.close) box.close();
     else box.removeAttribute("open");
@@ -155,6 +185,45 @@ function makeExchange(priced) {
     if (event.clientX >= button.left && event.clientX <= button.right && event.clientY >= button.top && event.clientY <= button.bottom) closeBox();
   });
   window.addEventListener("resize", place); // such as a phone that is turned
+  window.visualViewport?.addEventListener("resize", place);
+  window.visualViewport?.addEventListener("scroll", place);
+
+  // While the box is open, the page behind it stays still: a finger or a mouse wheel only moves the
+  // text in the box, and only if it doesn't fit. Two fingers still make everything bigger.
+  const holdPage = function (event) {
+    if (!event.cancelable || event.touches?.length > 1 || event.ctrlKey) return;
+    const at = event.touches ? event.touches[0] : event;
+    const around = box.getBoundingClientRect();
+    const inside = event.target !== box || (at.clientX >= around.left && at.clientX <= around.right && at.clientY >= around.top && at.clientY <= around.bottom);
+    if (!inside || box.scrollHeight <= box.clientHeight) event.preventDefault();
+  };
+  box.addEventListener("touchmove", holdPage, { passive: false });
+  box.addEventListener("wheel", holdPage, { passive: false });
+  box.addEventListener("keydown", function (event) {
+    const moves = [" ", "PageUp", "PageDown", "Home", "End", "ArrowUp", "ArrowDown"];
+    if (event.target === box && moves.includes(event.key) && box.scrollHeight <= box.clientHeight) event.preventDefault();
+  });
+
+  // Typing on a phone: the box goes to its place above the keyboard first, and only then the
+  // keyboard opens. Otherwise the phone moves the page its own way.
+  if (matchMedia("(pointer: coarse)").matches) {
+    amount.addEventListener("touchend", function (event) {
+      if (document.activeElement === amount) return;
+      event.preventDefault();
+      typing = true;
+      place();
+      amount.focus({ preventScroll: true });
+    });
+    amount.addEventListener("focus", function () {
+      typing = true;
+      place();
+    });
+    amount.addEventListener("blur", function () {
+      setTimeout(function () { // first let the tap that closed the keyboard do its work
+        if (document.activeElement !== amount) stopTyping();
+      }, 200);
+    });
+  }
   amount.addEventListener("keydown", function (event) {
     if (event.key === "Enter") amount.blur(); // puts a phone's keyboard away
   });
