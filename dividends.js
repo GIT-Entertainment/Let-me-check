@@ -960,11 +960,11 @@ const dividendHistory = {
     ],
   },
   "NASDAQ:SMH": {
-    pays: true, money: "USD", checked: "2026-12-27",
+    pays: true, money: "USD", checked: "2027-01-02",
     source: ["VanEck", "https://www.vaneck.com/us/en/vaneck-etfs-yearend-dividend-distributions-2026.pdf"],
     note: "This fund pays once a year.",
     payments: [
-      ["2026-12-23", 1.2419],
+      ["2026-12-31", 0.1696],
     ],
   },
   "NASDAQ:FTNT": {

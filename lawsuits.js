@@ -3789,7 +3789,7 @@ const officialLawsuits = {
     cases: [],
   },
   "TSXV:MKO": {
-    filed: "2026-04-28", through: "2025-12-31", yearly: true,
+    filed: "2026-04-29", through: "2025-12-31", yearly: true,
     report: "https://www.sec.gov/Archives/edgar/data/1784930/000106299326002209/exhibit99-1.htm",
     opening: "Mako Mining reported that it knew of no major legal cases.",
     cases: [],
