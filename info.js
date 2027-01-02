@@ -520,7 +520,7 @@ function showPrice() {
     notes.push("This is the Toronto version, usually called a CDR. It stands for a small part of one share, so its price is lower.");
   }
   if (needsConverting(currency)) {
-    notes.push("It is converted from " + currency + " with " + convertedWith + ", because you chose " + chosen.money + " as your currency.");
+    notes.push("It is converted from " + currency + " with " + convertedWith + ", because you chose " + chosen.money + " as your currency. For converted prices, TradingView's month covers about 4 weeks.");
   }
   find("company").textContent = niceName(version) + (shortNotes[id] ? " · " + shortNotes[id] : "");
   find("currency-note").textContent = notes.join(" ");
@@ -545,6 +545,12 @@ const periods = {
   "All": "all|1M",
 };
 
+// False in the first days of January, until the market has opened in the new year.
+function tradedThisYear(version) {
+  const state = marketState(marketOf(version));
+  return !state || state.pricesFrom.slice(0, 4) === exchangeTime(new Date()).day.slice(0, 4);
+}
+
 let pickedPeriod = ""; // the time button the visitor pressed, for the full screen (see trader.js)
 
 // The buttons above the price line. They are our own, because TradingView's don't fit on a phone.
@@ -561,6 +567,11 @@ function showPeriods(version) {
       // A converted price has only one point a day, so one day would be empty.
       if (name === "1 day") continue;
       range = range.replace(/\|\d+$/, "|1D");
+    }
+    // Before the first trading day of a new year, TradingView shows the last day of the old year here.
+    if (name === "This year" && !tradedThisYear(version)) {
+      row.classList.add("eight");
+      continue;
     }
     const button = make("button", name);
     button.type = "button";

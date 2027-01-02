@@ -138,13 +138,17 @@ function showPriceLine(box, version) {
   // Inside its box, TradingView's logo gets wider under the mouse, and in Safari it then
   // sometimes stays wide. So the mouse doesn't reach the box (see style.css), and this link
   // on top of the logo opens the same website.
+  box.append(tradingViewLink());
+}
+
+function tradingViewLink() {
   const logoLink = make("a");
   logoLink.className = "logo-link";
   logoLink.href = "https://www.tradingview.com/";
   logoLink.target = "_blank";
   logoLink.rel = "noopener nofollow";
   logoLink.setAttribute("aria-label", "TradingView");
-  box.append(logoLink);
+  return logoLink;
 }
 
 // True for a US stock while the US market is closed: its line goes on into after-hours
@@ -167,11 +171,97 @@ function showStarterLine() {
   find("starter-line").hidden = JSON.stringify(stocks) !== JSON.stringify(startingLists[category]);
 }
 
-// One card for each stock. Click a card to open that stock's own page.
+// ---------- CARDS OR A LIST? ----------
+// The switch beside "My Watch List". The choice is remembered in this browser, for Stocks and ETFs.
+let asList = readSetting("view") === "list";
+
+const viewIcons = {
+  cards: "M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z",
+  list: "M2 3.5h12M2 8h12M2 12.5h12",
+};
+
+function addViewSwitch() {
+  const group = make("div");
+  group.className = "view-switch";
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", "Show as");
+  for (const view in viewIcons) {
+    const button = makeButton("", function () {
+      asList = view === "list";
+      saveSetting("view", asList ? "list" : "");
+      showPressed();
+      showCards();
+    });
+    button.title = view === "list" ? "Show as a list" : "Show as cards";
+    button.setAttribute("aria-label", button.title);
+    button.dataset.view = view;
+    button.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="' + viewIcons[view] + '"/></svg>';
+    group.append(button);
+  }
+  function showPressed() {
+    for (const button of group.children) {
+      button.setAttribute("aria-pressed", (button.dataset.view === "list") === asList);
+    }
+  }
+  showPressed();
+  find("edit-button").before(group);
+}
+
+// How many columns the list has: 1 on a phone, 2 on a tablet, 3 on a computer.
+const columnWidths = [matchMedia("(min-width: 700px)"), matchMedia("(min-width: 1200px)")];
+for (const width of columnWidths) {
+  width.addEventListener("change", function () {
+    if (asList) showCards();
+  });
+}
+
+// The list: one TradingView box for each column, so a long list loads much faster than cards.
+// Each row in that box is exactly 60px tall, also for a symbol that TradingView doesn't know, and
+// our links lie on top of the rows. If TradingView ever changes that, change rowTall too.
+const rowTall = 60;
+const roomForCredit = 52; // under the rows, where TradingView's logo is
+
+function makeColumns(rows) {
+  const howMany = 1 + columnWidths.filter(function (width) { return width.matches; }).length;
+  const perColumn = Math.ceil(rows.length / howMany);
+  const columns = [];
+  for (let first = 0; first < rows.length; first += perColumn) {
+    const part = rows.slice(first, first + perColumn);
+    const column = make("div");
+    column.className = "list-column";
+    const box = make("div");
+    box.className = "list-prices";
+    box.style.height = part.length * rowTall + roomForCredit + 32 + "px"; // 32: the line "Data by TradingView"
+    showWidget(box, "market-overview", {
+      showChart: false,
+      showSymbolLogo: true,
+      dateRange: "1D",
+      // The currency comes first, so a long name never pushes it out.
+      tabs: [{ title: "Prices", symbols: part.map(function (row) {
+        return { s: tradingViewSymbol(row.version), d: currencyOf(row.version) + " \u00b7 " + row.name };
+      }) }],
+    }, "Loading prices\u2026");
+    const links = make("ul");
+    for (const row of part) {
+      const line = make("li");
+      const link = make("a");
+      link.href = row.address;
+      link.setAttribute("aria-label", row.name);
+      line.append(link);
+      links.append(line);
+    }
+    column.append(box, links, tradingViewLink());
+    columns.push(column);
+  }
+  return columns;
+}
+
+// One card for each stock, or one row in the list. Click a card to open that stock's own page.
 function showCards() {
   find("list-name").textContent = ": " + category;
   if (find("editor").hidden) showStarterLine(); // not while you edit, or the page would jump
   const cards = [];
+  const rows = [];
   const missing = [];
   const versions = [];
   priceLines.clear();
@@ -190,6 +280,16 @@ function showCards() {
     }
 
     versions.push(version);
+
+    if (asList) {
+      // For a fund, the few words about it say more than its symbol, which is there already.
+      rows.push({
+        name: isStocksPage ? name : shortNotes[stock] || name,
+        version: version,
+        address: detailsAddress(isStocksPage ? "stock" : "etf", stock),
+      });
+      continue;
+    }
 
     const card = make("div");
     card.className = "card";
@@ -210,7 +310,9 @@ function showCards() {
     });
 
     // How much time the line shows. See showPriceLine above.
-    const period = make("span", chosen.money === "" ? "1 day" : "1 month");
+    // TradingView's month starts a few days later for a converted price (checked on January 2, 2027:
+    // on December 4, and on November 30 for the others), so those cards don't say "1 month".
+    const period = make("span", chosen.money === "" ? "1 day" : needsConverting(currencyOf(version)) ? "4 weeks" : "1 month");
     period.className = "label period";
 
     card.append(link, make("p", shortNotes[stock] || ""), label, price, period);
@@ -218,11 +320,17 @@ function showCards() {
   }
 
   if (stocks.length === 0) cards.push(emptyLine(isStocksPage ? "a company" : "an ETF"));
+  cards.push(...makeColumns(rows));
+  find("cards").classList.toggle("as-list", rows.length > 0);
   find("cards").replaceChildren(...cards);
   showMarketLine(versions);
-  find("after-hours").hidden = !versions.some(hasAfterHours);
+  find("after-hours").hidden = asList || !versions.some(hasAfterHours);
   // Both notes never show together: a converted price has no after-hours line.
-  find("converted-line").textContent = "Converted prices use " + convertedWith + ".";
+  // The list doesn't convert: TradingView's change of the day is wrong for a converted price when
+  // one of the two markets is closed, such as in the evening or on a weekend.
+  find("converted-line").textContent = asList ?
+    "The list shows each price in its own currency. Cards can show them all in " + chosen.money + "." :
+    "Converted prices use " + convertedWith + ", and cover about 4 weeks instead of 1 month.";
   find("converted-line").hidden = !versions.some(function (version) { return needsConverting(currencyOf(version)); });
   seen.disconnect();
   farAway.disconnect();
@@ -482,6 +590,7 @@ find("category-buttons").append(...Object.keys(startingLists).map(function (name
   });
 }));
 addSlideBar(find("category-buttons"), find("categories"));
+addViewSwitch();
 keepRowAtTop(find("list-title"), find("list-head").parentElement, find("list-head"));
 // The "New here?" panel on the ETFs page says what each category means.
 if (!isStocksPage) {
