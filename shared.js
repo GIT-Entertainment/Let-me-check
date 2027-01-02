@@ -411,6 +411,12 @@ function endDate(gic) {
   return new Date(year, month - 1, day + length);
 }
 
+// One payment with its currency, such as "$0.25 USD" or "461.11 KRW". Yen have no cents. The $ stands only for US and Canadian dollars.
+function moneyAmount(amount, money) {
+  if (money === "JPY") return "¥" + amount + " JPY";
+  return (["USD", "CAD"].includes(money) ? "$" : "") + amount.toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: amount < 1000 ? 8 : 2 }) + " " + money;
+}
+
 function niceDate(date) {
   return date.toLocaleDateString("en-CA", { year: "numeric", month: "short", day: "numeric" });
 }

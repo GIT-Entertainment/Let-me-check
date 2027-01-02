@@ -59,7 +59,7 @@ const code = [
   ...["niceName", "companyName", "niceDate", "isFresh"].map(function (name) { return take("shared.js", name); }),
   ...["gicFor", "termText", "rateText"].map(function (name) { return take("my-lists.js", name); }),
   ...["outsideLink", "makeTable"].map(function (name) { return take("info.js", name); }),
-  take("facts.js", "whoRuns"), take("facts.js", "lawsuitParts"), take("facts.js", "aboutParts"), take("facts.js", "leaderParts"), ...["ownerParts", "stakeParts", "shareList", "checkedLine"].map(function (name) { return take("facts.js", name); }), take("facts.js", "sourceParts"), take("facts.js", "factsFile"), take("money.js", "historyParts"),
+  take("facts.js", "whoRuns"), take("facts.js", "lawsuitParts"), take("facts.js", "aboutParts"), take("facts.js", "leaderParts"), ...["ownerParts", "stakeParts", "shareList", "checkedLine"].map(function (name) { return take("facts.js", name); }), take("facts.js", "sourceParts"), take("facts.js", "factsFile"), take("shared.js", "moneyAmount"), take("money.js", "historyParts"),
   ...["shortDay", "bigMoney", "trustedNumbers", "fundTables", "fundTable"].map(function (name) { return take("fund.js", name); }),
   "const isFund = type === 'etf'; const listed = null;",
 ].join("\n");

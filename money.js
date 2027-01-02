@@ -312,8 +312,7 @@ function historyParts(known) {
     for (const [date, amount] of known.payments) {
       const row = make("tr");
       row.append(make("td", day(date) + (date > today ? " (coming up)" : "")),
-        make("td", known.money === "JPY" ? "¥" + amount + " JPY" : // yen have no cents
-          "$" + amount.toFixed(Math.max(2, String(amount).split(".")[1]?.length || 0)) + " " + known.money));
+        make("td", moneyAmount(amount, known.money)));
       table.append(row);
     }
     box.append(table);
