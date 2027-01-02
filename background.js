@@ -4361,6 +4361,152 @@ const companyBackground = {
     ],
     checked: "2027-01-02",
   },
+  "NYSE:TSM": {
+    about: [
+      "TSMC makes computer chips that other companies design.",
+      "The chips go into powerful computers, phones, cars and home electronics.",
+    ],
+    started: "1987",
+    office: "Hsinchu, Taiwan",
+    ceo: ["C.C. Wei", "Chairman and Chief Executive Officer", ""],
+    leaders: [
+      ["Wendell Huang", "Senior Vice President, Finance, and Chief Financial Officer"],
+      ["Y.P. Chyn", "Executive Vice President and Co-Chief Operating Officer"],
+      ["Y.J. Mii", "Executive Vice President and Co-Chief Operating Officer"],
+      ["Cliff Hou", "Senior Vice President and Deputy Co-Chief Operating Officer"],
+      ["Kevin Zhang", "Senior Vice President, Business Development and Global Sales"],
+      ["Sylvia Fang", "Senior Vice President, Legal, and General Counsel"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm", "2026-04-16"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:BABA": {
+    about: [
+      "Alibaba runs online shopping sites and cloud computing services, mostly in China.",
+      "Its goal, in its own words, is to make it easy to do business anywhere.",
+    ],
+    started: "1999",
+    office: "Hangzhou, China",
+    employees: "131,462 full-time (March 2026)",
+    ceo: ["Eddie Yongming Wu", "Chief Executive Officer", ""],
+    chair: "Joseph C. Tsai",
+    leaders: [
+      ["J. Michael Evans", "President"],
+      ["Toby Hong Xu", "Chief Financial Officer"],
+      ["Fan Jiang", "Chief Executive Officer, Alibaba E-commerce Business Group"],
+      ["Jane Fang Jiang", "Chief People Officer"],
+      ["Sara Siying Yu", "General Counsel"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/baba-20260331.htm", "2026-05-20"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:ASML": {
+    about: [
+      "ASML makes the machines that chip makers use to print tiny patterns on computer chips with light.",
+      "It also sells software and services for them.",
+    ],
+    started: "1984",
+    office: "Veldhoven, the Netherlands",
+    employees: "More than 44,000, counted as full-time (2025)",
+    ceo: ["Christophe Fouquet", "President and Chief Executive Officer", ""],
+    chair: "Nils Andersen",
+    leaders: [
+      ["Roger Dassen", "Executive Vice President and Chief Financial Officer"],
+      ["Frédéric Schneider-Maunoury", "Executive Vice President and Chief Operations Officer"],
+      ["Marco Pieters", "Chief Technology Officer"],
+      ["Jim Koonmen", "Executive Vice President and Chief Customer Officer"],
+      ["Wayne Allan", "Executive Vice President and Chief Strategic Sourcing and Procurement Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm", "2026-02-25"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:ARM": {
+    about: [
+      "Arm designs the main parts of computer chips, and other companies pay to use its designs.",
+      "Its designs are used in phones, computers, cars and data centres.",
+    ],
+    started: "1990",
+    office: "Cambridge, United Kingdom",
+    ceo: ["Rene Haas", "Chief Executive Officer", ""],
+    chair: "Masayoshi Son",
+    leaders: [
+      ["Jason Child", "Chief Financial Officer"],
+      ["Will Abbey", "Chief Commercial Officer"],
+      ["Richard Grisenthwaite", "Chief Architect"],
+      ["Spencer Collins", "Chief Legal Officer"],
+      ["Charlotte Eaton", "Chief People Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/arm-20260331.htm", "2026-05-26"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:SPOT": {
+    about: [
+      "Spotify plays music, podcasts and other audio over the internet. People can pay each month or listen for free with ads.",
+      "In December 2025 it had 751 million users a month, and 290 million of them paid.",
+    ],
+    started: "2006, when it was registered as a company",
+    office: "Luxembourg",
+    employees: "7,287 full-time, on average (2025)",
+    ceo: ["Alex Norström and Gustav Söderström", "Co-Chief Executive Officers", ""],
+    chair: "Daniel Ek",
+    leaders: [
+      ["Daniel Ek", "Founder and Executive Chairman"],
+      ["Christian Luiga", "Chief Financial Officer"],
+      ["Anna Lundström", "Chief Human Resources Officer"],
+      ["Dustee Jenkins", "Chief Public Affairs Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm", "2026-02-10"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:PDD": {
+    about: [
+      "PDD owns online shopping businesses. Pinduoduo sells low-priced goods in China.",
+      "It started Temu, its shopping site for other countries, in September 2022.",
+    ],
+    started: "2015",
+    office: "Dublin, Ireland",
+    employees: "25,474 (December 2025)",
+    ceo: ["Lei Chen and Jiazhen Zhao", "Co-Chairmen and Co-Chief Executive Officers", ""],
+    leaders: [
+      ["Jiong Li", "Financial Director"],
+      ["Junyun Xiao", "Senior Vice President of Operation"],
+      ["Zhenwei Zheng", "Senior Vice President of Product Development"],
+      ["Mi Wang", "Senior Vice President of Engineering"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm", "2026-04-29"],
+      ["Leadership notice", "https://www.sec.gov/Archives/edgar/data/1737806/000110465926135944/tm2631562d1_6k.htm", "2026-12-09"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:FSV": {
+    about: [
+      "FirstService looks after homes and buildings for other people. It manages more than 9,500 communities, such as condominiums.",
+      "It also owns companies that repair, maintain and improve homes and buildings.",
+    ],
+    started: "1989",
+    office: "Toronto, Ontario",
+    employees: "About 31,000 (February 2026)",
+    ceo: ["D. Scott Patterson", "Chief Executive Officer", "June 2015"],
+    chair: "Jay S. Hennick",
+    leaders: [
+      ["Jeremy Rakusin", "Chief Financial Officer"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1637810/000117184326000985/ex_920194.htm", "2026-02-20"],
+    ],
+    checked: "2027-01-02",
+  },
 };
 
 
