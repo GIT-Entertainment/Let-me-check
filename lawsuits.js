@@ -2849,4 +2849,12 @@ const officialLawsuits = {
         "Rival coffee makers and large stores say Keurig blocked competition for single-cup brewers and pods. In September and October 2026 the court dismissed some of the claims and let others go on. Before that, five of the companies asked for more than $1.5 billion together. Keurig settled with one group of buyers for $31 million in 2020. It says it will keep defending itself, and has set no money aside."],
     ],
   },
+  "NASDAQ:HIVE": {
+    filed: "2026-11-09", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1720424/000106299326005842/form10q.htm",
+    cases: [
+      ["Sales tax (VAT) in Sweden", "Open, HIVE disputes the tax",
+        "Sweden's tax agency says HIVE's companies there can't claim back sales tax they paid, mostly on equipment. After appeal court rulings against it, HIVE set aside about $84.7 million (US) in the quarter that ended in June 2026. At the end of September 2026 it was about $84.5 million. HIVE still disputes the tax. It has also complained at European level that Swedish courts refuse to send questions about European law to the EU's top court, and in August 2026 it said it was preparing to sue a Swedish government agency for damages."],
+    ],
+  },
 };
