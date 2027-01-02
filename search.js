@@ -4,8 +4,9 @@
 //
 // It looks in two lists that are saved with the website, so the searching happens
 // on the visitor's own device and keeps working however many people use it:
-// - companies.json: about 4,300 companies. Each line is: name, US exchange and symbol,
-//   Toronto symbol, other names (if any), and the category that fits it best.
+// - companies.json: about 4,500 companies. Each line is: name, US exchange and symbol,
+//   Toronto symbol, other names (if any), and the category that fits it best. A small company of
+//   Toronto's TSX Venture market has its whole symbol there, such as "TSXV:PNG".
 // - funds.json: about 1,400 ETFs. Each line is: name, exchange and symbol.
 // The banks come from lists.js.
 // Both lists have the biggest ones first. Checked December 26, 2026.
@@ -41,13 +42,18 @@ function loadSearchLists() {
   return searchLists;
 }
 
+// "RY" in companies.json is "TSX:RY". Small companies have their market in front already: "TSXV:PNG".
+function torontoStock(symbol) {
+  return symbol && (symbol.includes(":") ? symbol : "TSX:" + symbol);
+}
+
 function listItem(type, name, us, toronto, otherNames) {
   return {
     type: type,
     name: name,
     us: us,
-    toronto: toronto && "TSX:" + toronto,
-    symbols: [us.split(":").pop(), toronto].filter(Boolean).map(plain),
+    toronto: torontoStock(toronto),
+    symbols: [us.split(":").pop(), toronto.split(":").pop()].filter(Boolean).map(plain),
     names: [name, ...(otherNames ? otherNames.split(", ") : [])].map(plain),
   };
 }
@@ -162,10 +168,9 @@ function idFromLists(stock, type) {
 // The line in the search lists for one stock or fund, or undefined.
 async function findListed(stock, type) {
   const [exchange, symbol] = stock.split(":");
-  if (exchange === "TSXV") return undefined;
   return (await loadSearchLists()).find(function (item) {
     return item.type === type && 
-      (exchange === "TSX" ? item.toronto === stock : item.us.split(":")[1] === symbol);
+      (exchange.startsWith("TSX") ? item.toronto === stock : item.us.split(":")[1] === symbol);
   });
 }
 

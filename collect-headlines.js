@@ -43,11 +43,13 @@ function allSearches() {
     add(site.companySearch((site.wikipediaPages[stock] || site.moreNames[stock]).replace(/ \(.*\)$/, ""), [stock.split(":")[1]], true), [stock]);
   }
   const started = { ...ids }; // the companies of the lists above
-  for (const [name, us, toronto] of JSON.parse(fs.readFileSync(path.join(__dirname, "companies.json"), "utf8"))) {
+  for (const [name, us, symbol] of JSON.parse(fs.readFileSync(path.join(__dirname, "companies.json"), "utf8"))) {
+    // "RY" means "TSX:RY". A small company has its market in front already, such as "TSXV:PNG".
+    const toronto = symbol && (symbol.includes(":") ? symbol : "TSX:" + symbol);
     // Alphabet is "Alphabet (Google)" here. It is the same company, so its Toronto symbol belongs to both.
-    const same = Object.keys(started).find(function (file) { return started[file].has(us) || started[file].has("TSX:" + toronto); });
-    if (same) for (const stock of [us, toronto && "TSX:" + toronto]) if (stock) ids[same].add(stock);
-    add(site.companySearch(name, [us && us.split(":")[1], toronto].filter(Boolean), false), [us, toronto && "TSX:" + toronto]);
+    const same = Object.keys(started).find(function (file) { return started[file].has(us) || started[file].has(toronto); });
+    if (same) for (const stock of [us, toronto]) if (stock) ids[same].add(stock);
+    add(site.companySearch(name, [us, toronto].filter(Boolean).map(function (stock) { return stock.split(":")[1]; }), false), [us, toronto]);
   }
   for (const [name, stock] of JSON.parse(fs.readFileSync(path.join(__dirname, "funds.json"), "utf8"))) {
     add(site.oneFundSearch(stock.split(":")[1], name), [stock]);

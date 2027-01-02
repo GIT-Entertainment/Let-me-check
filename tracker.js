@@ -158,7 +158,16 @@ function hasAfterHours(version) {
 }
 
 // Until you change a list, it holds our picks and not yours. This line says so.
+// The small companies always have a line about what they are, also in a list of your own.
 function showStarterLine() {
+  const isSmall = category === "Small companies" && isStocksPage;
+  document.body.classList.toggle("small-list", isSmall); // style.css keeps the line above the cards on phones
+  if (isSmall) {
+    find("starter-line").textContent = "Smaller and newer companies from Canada's TSX Venture market. Their prices often move more than those of large companies.";
+    find("starter-line").hidden = false;
+    return;
+  }
+  find("starter-line").textContent = "Most actively traded, until you edit the list.";
   find("starter-line").hidden = JSON.stringify(stocks) !== JSON.stringify(startingLists[category]);
 }
 
@@ -386,13 +395,13 @@ function showNewest() {
 // Finds a symbol in the search lists. It tries the country you chose first, and this
 // page's kind first. So XEQT is found in Toronto even if you left United States on.
 async function findSymbol(symbol, exchange) {
-  const wantsToronto = exchange === "TSX";
+  const wantsToronto = exchange.startsWith("TSX");
   const matches = [];
   for (const item of await loadSearchLists()) {
     if (item.type === "gic") continue;
     for (const stock of [item.us, item.toronto]) {
       if (!stock || stock.split(":")[1] !== symbol) continue;
-      const points = (stock.startsWith("TSX") === wantsToronto ? 2 : 0) + (item.type === pageKind ? 1 : 0);
+      const points = (stock.startsWith(exchange + ":") ? 4 : 0) + (stock.startsWith("TSX") === wantsToronto ? 2 : 0) + (item.type === pageKind ? 1 : 0);
       matches.push({ item: item, stock: stock, points: points });
     }
   }
@@ -411,10 +420,9 @@ find("add-form").addEventListener("submit", async function (event) {
     return;
   }
 
-  // Small Canadian companies (TSXV) are not in our lists, so there is nothing to look up.
   let match;
   try {
-    if (exchange !== "TSXV") match = await findSymbol(symbol, exchange);
+    match = await findSymbol(symbol, exchange);
   } catch (error) {
     message.textContent = "The lists could not load. Check your internet connection and try again.";
     return;
