@@ -1004,7 +1004,7 @@ const fundNumbers = {
     source: ["Dimensional", "https://www.sec.gov/Archives/edgar/data/1816125/000181612526000059/c497k.htm"], checked: "2027-01-01",
   },
   "AMEX:CSRE": {
-    money: "USD", fee: 0.7,
+    money: "USD", fee: 0.7, size: [920750000, "2026-12-30"], count: 43,
     note: "The yearly fee includes a discount promised until July 31, 2027. Without it, the fee is 0.80%.",
     source: ["Cohen & Steers", "https://www.sec.gov/Archives/edgar/data/1590402/000119312526321033/d149228d485bpos.htm"], checked: "2027-01-01",
   },
@@ -1042,5 +1042,17 @@ const fundNumbers = {
     money: "CAD", fee: 0.19, size: [5388066648, "2026-12-31"], pace: [2.16, "2026-12-30"], count: 8, through: 21959,
     holdings: [["iShares Core S&P Total U.S. Stock Market ETF (New York)", 36.12], ["iShares Core S&P/TSX Capped Composite Index ETF", 20.17], ["iShares Core MSCI EAFE IMI Index ETF", 19.77], ["iShares Core Canadian Universe Bond Index ETF", 12.81], ["iShares Core MSCI Emerging Markets IMI Index ETF", 3.89]], held: "2026-12-31",
     source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/239447/ishares-balanced-growth-coreportfoliotm-fund"], checked: "2027-01-01",
+  },
+  "AMEX:DFAR": {
+    money: "USD", fee: 0.18, size: [8400000000, "2026-12-31"],
+    holdings: [["Welltower", 7.91], ["Prologis", 6.0], ["Equinix", 5.15], ["American Tower", 4.82], ["Simon Property Group", 4.72]], held: "2026-12-30",
+    note: "The yearly fee includes a discount promised until February 28, 2027. Without it, the fee is 0.22%.",
+    source: ["Dimensional", "https://www.dimensional.com/us-en/funds/dfar/us-real-estate-etf"], checked: "2027-01-01",
+  },
+  "NASDAQ:PDBC": {
+    money: "USD", fee: 0.59, size: [4360000000, "2026-12-31"],
+    holds: "Contracts on the prices of oil, metals and crops",
+    note: "The yearly fee includes a discount. Without it, the fee is 0.74%.",
+    source: ["Invesco", "https://www.invesco.com/us/en/financial-products/etfs/invesco-optimum-yield-diversified-commodity-strategy-no-k-1-etf.html"], checked: "2027-01-01",
   },
 };
