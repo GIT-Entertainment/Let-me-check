@@ -441,8 +441,30 @@ function showLinkBox(title, lines, buttons, extra) {
   row.lastChild.focus();
 }
 
+// One reminder for life, when you press Done after changing a list: a list lives in this browser only.
+// Not for someone who already made a link. The Edit buttons call this (tracker.js and gics.js).
+let listsBefore = ""; // as they were when you pressed Edit
+function remindToSave(editorIsOpen) {
+  const now = JSON.stringify(listsToSave());
+  if (editorIsOpen) {
+    listsBefore = now;
+    return;
+  }
+  if (now === listsBefore || readSetting("link-reminder") || countLists(listsToSave()) === "") return;
+  saveSetting("link-reminder", "shown");
+  if (!readSetting("link-reminder")) return; // this browser remembers nothing, so it would ask every time
+  showLinkBox("Keep your list safe", [
+    "Your list is saved in this browser only. Some browsers, such as Safari, can erase it when you don't use this website for a week.",
+    "A link with your lists brings them back, on this device or another one. We only remind you once. The button is always under Edit.",
+  ], [
+    ["Not now", function (close) { close(); }],
+    ["Save my lists as a link", function () { saveAsLink(); }, true],
+  ]);
+}
+
 // The button "Save my lists as a link" in each Edit part.
 function saveAsLink() {
+  saveSetting("link-reminder", "shown"); // you know about it now
   const all = listsToSave();
   if (countLists(all) === "") {
     showLinkBox("Nothing to save yet", ["You haven't changed a list in this browser. Add or remove something first, then save."],

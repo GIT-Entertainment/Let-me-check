@@ -126,8 +126,6 @@ function storyList(stories) {
     const link = outsideLink(story.title, story.link).firstChild;
     const day = isNaN(story.date) ? "" : " · " + story.date.toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" });
     item.append(link, make("small", story.from + day));
-    // See story-box.js
-    if (story.about) opensHere(link, { title: story.title, address: story.link, from: story.from, day: day.slice(3), getText: function () { return story.about; } });
     item.className = "with-summary"; // see summary.js
     item.append(story.about ? summaryButton(story.title, story.from, function () { return story.about; }) : sourceLink(story.title, story.link));
     list.append(item);
@@ -136,11 +134,12 @@ function storyList(stories) {
 }
 
 // Other good places to look. These open the right page on each site.
-function moreSources(plan) {
+// "covered": our own headlines show and are fresh, so Google News and Yahoo are left out.
+function moreSources(plan, covered) {
   const google = "https://news.google.com/search?q=" + encodeURIComponent(plan.links + " when:30d");
   if (gic) {
     return [
-      ["Google News", "Headlines about this bank and its rates", google],
+      ...(covered ? [] : [["Google News", "Headlines about this bank and its rates", google]]),
       ...(plan.american ? [
         ["Federal Reserve", "Decisions about US interest rates", "https://www.federalreserve.gov/newsevents/pressreleases.htm"],
         creditUnionProtection[gic.bank] || ["FDIC", "How savings in US banks are protected", "https://www.fdic.gov/resources/deposit-insurance/"],
@@ -151,7 +150,7 @@ function moreSources(plan) {
     ];
   }
   const canadian = /^TSX/.test(id);
-  const sources = [
+  const sources = covered ? [] : [
     ["Google News", "Headlines from many news sites", google],
     ["Yahoo Finance", "News, numbers and discussion", yahooLink("", "news").firstChild.href],
   ];
@@ -235,7 +234,8 @@ async function showNews() {
   places.className = "box fit";
   const list = make("ul");
   list.className = "headlines";
-  for (const [name, about, address] of moreSources(plan)) {
+  const fresh = updated && Date.now() - new Date(updated.time) < 24 * 60 * 60 * 1000; // headlines are collected all day
+  for (const [name, about, address] of moreSources(plan, own.length > 0 && fresh)) {
     const item = make("li");
     item.append(outsideLink(name, address).firstChild, make("small", about));
     list.append(item);
