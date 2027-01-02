@@ -290,6 +290,26 @@ for (const id in ownPages) {
   }
 }
 
+// Pages that are off for now lead to the Stocks page (see smallCompaniesOn in lists.js)
+const restingPages = vm.runInNewContext(read("lists.js") + ";restingPages");
+for (const id in restingPages) {
+  save(restingPages[id] + ".html", `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- make-pages.js made this page. Don't edit it here. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <title>Stocks | Let Me Check</title>
+  <script src="/go.js" defer></script>
+</head>
+<body><a href="/index.html">Go to Stocks</a></body>
+</html>
+`);
+}
+
 // The checked facts, one small file for each company and fund (see facts.js). Both versions of a company
 // get its lawsuits and background, but each only gets its own payments, because those differ.
 const source = vm.runInNewContext(code.replace(/^const isFund.*$/m, "") + ";({ dividendHistory, officialLawsuits, companyBackground, officialOwners, officialPurchases, otherVersions, factsFile })");
@@ -460,7 +480,7 @@ save("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http
 
 // Cloudflare needs to be told that stocks/nvidia is the file stocks/nvidia.html. GitHub knows it.
 save("_redirects", read("_redirects").split("# Pages made by make-pages.js")[0] + "# Pages made by make-pages.js\n" +
-  [...Object.values(markets).map(function (one) { return one.page; }), ...Object.values(ownPages)].map(function (place) { return "/" + place + " /" + place + ".html 200\n"; }).join("") +
+  [...Object.values(markets).map(function (one) { return one.page; }), ...Object.values(ownPages), ...Object.values(restingPages)].map(function (place) { return "/" + place + " /" + place + ".html 200\n"; }).join("") +
   // This rule has a star, and Cloudflare counts every rule after the first one with a star as a "dynamic" rule,
   // of which it allows only 100. So it must stay the last line, or Cloudflare refuses the whole website.
   "# The small pages for sharing. Keep this rule last.\n/go/* /go/:splat.html 200\n");

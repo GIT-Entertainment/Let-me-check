@@ -10,6 +10,13 @@
 // If you edit a list on the page itself, that version is used instead,
 // until you press "Go back to the starting list".
 
+// SMALL COMPANIES: ON OR OFF
+// Off since January 2, 2027, until the questions about TradingView are answered. While it is off, the
+// button is hidden, the own pages of these companies lead to the Stocks page, and our regular checks
+// leave them out. Before it goes back on, check all their facts again. Then write true here, run
+// "node make-pages.js", and put the sentence about small companies back in about.html.
+const smallCompaniesOn = false;
+
 const maximum = 48; // the most a visitor can have in one list
 const scrollAfter = 6; // a list longer than this gets its own scroll bar
 
@@ -2126,3 +2133,17 @@ const ownPages = {
   "TSXV:ALV": "stocks/alvopetro-energy",
   "TSXV:QTWO": "stocks/q2-metals",
 };
+
+
+// WHILE THE SMALL COMPANIES ARE OFF (see smallCompaniesOn at the top)
+const restingCompanies = []; // these are not in our regular checks. Their pages say so (info.js).
+const restingPages = {}; // their own pages, which lead to the Stocks page for now (make-pages.js)
+if (!smallCompaniesOn) {
+  for (const id of stockLists["Small companies"]) {
+    restingCompanies.push(id);
+    if (Object.hasOwn(otherVersions, id)) restingCompanies.push(otherVersions[id]);
+    if (Object.hasOwn(ownPages, id)) restingPages[id] = ownPages[id];
+    delete ownPages[id];
+  }
+  delete stockLists["Small companies"];
+}
