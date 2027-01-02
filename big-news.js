@@ -58,6 +58,8 @@ const aboutBusiness = /\b(?:compan(?:y|ies)|ceo|business(?:es)?|banks?|banking|b
 const notBusiness = /\bschools?\b|presidential election/i;
 // A headline like this is a tip, not a report. Watch List news leaves it out.
 const isTip = /\b(?:stocks? (?:to|i|you|we)\b|(?:a|near|early) buy\b|buy (?:now|zone|range|area)|(?:is|are|should) .{1,60}\b(?:buy|sell|cheap|worth it)\b|stock picks?|top picks?|best .{0,30}stocks|hot stocks|large-cap leaders|watchlists?|price (?:target|prediction|forecast)s?|upgrad\w+|downgrad\w+|outperform|fund favou?rite|analysts'?|experts' views|vs\.?|setup|juicy|technical analysis|coiled spring|shorting|is trading it|trends to watch|stock of the day|stock market awaits|stock perps|buyback winners|rally as|base with|deal: save|save \$|inc analysis|earnings call transcript|data talk|up .{3,12} consecutive|down .{3,12} consecutive)\b|^[A-Z.]{1,6} - .* Analysis$|, (?!(?:media )?reports? )[^,]{3,40} says$/i;
+// No rumours: nobody has confirmed them.
+const isRumour = /\b(?:rumou?r\w*|speculat\w+|unconfirmed|whispers?|said to be (?:considering|weighing|exploring))\b/i;
 // Notices that companies send out by the hundred, which newspapers print without writing about them.
 const isNotice = /\b(?:cash distributions?|reinvested|distributions for|to speak at|to participate in|redemption notice|to present at|conference call|trading halt|voting rights|normal course issuer bid|to redeem|medium term notes|preferred shares?|announces (?:the )?(?:closing|completion|pricing|filing)|call for submissions)\b/i;
 
@@ -214,7 +216,7 @@ function bigNews(stories, ofWhom) {
     const about = function (pattern) { return same.filter(function (story) { return pattern.test(story.title); }).length >= same.length / 2; };
     if (!isMarket && (about(notHere) || notHere.test(lead.title))) continue;
     const needed = isMarket || about(aboutMoney) && aboutMoney.test(lead.title) ? 3 : about(aboutWorld) ? 4 : 8;
-    const fits = !isMarket && !isTip.test(lead.title) && !/\/stock-lists\//.test(lead.link) && !isNotice.test(lead.title) && (sites >= 3 || isEvent.test(lead.title) && !isLife.test(lead.title));
+    const fits = !isMarket && !isTip.test(lead.title) && !isRumour.test(lead.title) && !/\/stock-lists\//.test(lead.link) && !isNotice.test(lead.title) && (sites >= 3 || isEvent.test(lead.title) && !isLife.test(lead.title));
     const whom = fits ? ofWhom(lead.title) : [];
     if (sites < needed && whom.length === 0) continue;
     const others = [];
