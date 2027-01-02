@@ -72,9 +72,26 @@ function buttonGroup(label, buttons) {
   return group;
 }
 
+// A try for Safari on a Mac (January 2, 2027): there, sliding two fingers never reaches TradingView's
+// graph, but pinching does. Listening to the whole page may make Safari pass the slide on. It only
+// listens while the full screen is open. If it doesn't help, delete this and the line that calls it.
+function helpSafariSlide() {
+  if (!("GestureEvent" in window)) return; // only Safari has it
+  const places = [window, document, document.documentElement];
+  const nothing = () => {};
+  const how = { passive: false, capture: true };
+  for (const place of places) place.addEventListener("wheel", nothing, how);
+  document.addEventListener("fullscreenchange", function stop() {
+    if (document.fullscreenElement) return;
+    for (const place of places) place.removeEventListener("wheel", nothing, how);
+    document.removeEventListener("fullscreenchange", stop);
+  });
+}
+
 // Builds the full screen graph for one stock or fund. "period" is the time button that was
 // pressed on the page, and "closeButton" the button that ends the full screen.
 function showTraderChart(version, period, closeButton) {
+  helpSafariSlide(); // before the graph loads
   if (period) traderTime = { range: period };
   const remembered = readSetting("trader-candle");
   let time = traderTime || (candleTimes.some(([value]) => value === remembered) ? { candle: remembered } : { range: "1 year" });
