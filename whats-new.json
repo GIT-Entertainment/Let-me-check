@@ -629,7 +629,7 @@
 "TSX:POW":{"money":"CAD","checked":"2027-01-01","paid":[["2026-10-30",0.6675]],"filed":"2026-11-11"},
 "TSX:PPL":{"money":"CAD","checked":"2026-12-28","paid":[["2026-12-31",0.735]],"filed":"2026-11-05","ceo":["Scott Burrows","2027-01-01"]},
 "TSX:PWRS":{"filed":"2026-10-29","ceo":["Earl C. (Duke) Austin, Jr.","2026-04-10"]},
-"TSX:QBR.B":{"money":"CAD","checked":"2027-01-01","paid":[["2026-12-15",0.45]]},
+"TSX:QBR.B":{"money":"CAD","checked":"2027-01-01","paid":[["2026-12-15",0.45]],"filed":"2026-03-27","ceo":["Pierre Karl Péladeau","2026-11-05"]},
 "TSX:QCN":{"money":"CAD","checked":"2027-01-01","paid":[["2026-12-30",1.33556]]},
 "TSX:QCOM":{"filed":"2026-11-04","ceo":["Cristiano R. Amon","2026-11-04"]},
 "TSX:QMVP":{"money":"CAD","checked":"2027-01-01","paid":[["2027-01-08",0.01]]},

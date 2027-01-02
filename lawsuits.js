@@ -4091,4 +4091,11 @@ const officialLawsuits = {
     opening: "Tourmaline's yearly report says it had no big lawsuits in 2025 and knows of none that are planned. Big means a claim for more than 10% of its current assets (its cash and what it can soon turn into cash). It also reports no penalties from courts or regulators.",
     cases: [],
   },
+  "TSX:QBR.B": {
+    filed: "2026-03-27", through: "2025-12-31",
+    yearly: true,
+    report: "https://m1.quebecor.com/QI_Notice2025_EN_2d9662ae82.pdf",
+    opening: "Quebecor's yearly report says it and a competitor are in court against each other, with cases started by both sides. It does not name the competitor, and it does not expect the result to do serious harm. It also has a number of other open cases, and says it can't tell if or when money will be paid or received for them.",
+    cases: [],
+  },
 };

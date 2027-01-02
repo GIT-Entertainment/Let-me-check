@@ -5731,6 +5731,28 @@ const companyBackground = {
     ],
     checked: "2027-01-02",
   },
+  "TSX:QBR.B": {
+    about: [
+      "Quebecor is a Canadian phone, internet and media company. Its largest business, Videotron, sells mobile, internet and television services under the names Videotron, Freedom and Fizz.",
+      "It also makes and broadcasts television, publishes newspapers, and has a sports and entertainment business.",
+    ],
+    started: "1965",
+    office: "Montreal, Quebec, Canada",
+    employees: "10,397, some of them part-time (December 2025)",
+    ceo: ["Pierre Karl Péladeau", "President and Chief Executive Officer", ""],
+    chair: "Sylvie Lalande",
+    leaders: [
+      ["André P. Brosseau", "Vice Chair of the Board"],
+      ["Hugues Simard", "Chief Financial Officer"],
+      ["Marie-Pierre Simard", "Senior Vice-President and Corporate Secretary, Legal Affairs"],
+      ["Jean-François Parent", "Vice-President and Treasurer"],
+    ],
+    sources: [
+      ["Yearly information form", "https://m1.quebecor.com/QI_Notice2025_EN_2d9662ae82.pdf", "2026-03-27"],
+      ["Announcement", "https://www.morningstar.com/news/pr-newswire/20261105mo87878/quebecor-inc-reports-consolidated-results-for-third-quarter-2026", "2026-11-05"],
+    ],
+    checked: "2027-01-02",
+  },
 };
 
 
