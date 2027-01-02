@@ -5,10 +5,10 @@
 
 const exchangeArrows = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/></svg>';
 
-// Behind the "?" in the box. Only facts, no advice.
+// Always in the box, under the amounts. Only facts, no advice.
 const exchangeHelp = [
   ["What you see:", "about how much an amount is in the other currency, at the rate of the day above."],
-  ["Why it matters:", "if a price is not in your own currency, your money usually has to be exchanged when you buy, and again when you sell. Banks and brokers usually charge extra for that."],
+  ["Why it matters:", "if a price is not in your own currency, your money usually has to be exchanged when you buy, and again when you sell. Banks and brokers set their own rate and usually charge extra, so the amount you get will differ."],
   ["The rate moves too:", "so what you get back in your own currency can go up or down, even if the price stays the same."],
 ];
 
@@ -24,16 +24,15 @@ function makeExchange(priced) {
   open.type = "button";
   open.className = "exchange-open";
   open.setAttribute("aria-expanded", "false");
-  open.setAttribute("aria-controls", "exchange-box");
+  open.setAttribute("aria-haspopup", "dialog");
   const openText = make("span");
   open.innerHTML = exchangeArrows;
   open.append(openText);
 
-  const box = make("div");
+  const box = make("dialog");
   box.className = "exchange-box";
   box.id = "exchange-box";
-  box.hidden = true;
-  box.setAttribute("role", "group");
+  box.tabIndex = -1;
   const title = make("h4");
   title.id = "exchange-title";
   box.setAttribute("aria-labelledby", title.id);
@@ -45,6 +44,7 @@ function makeExchange(priced) {
   const amount = make("input");
   amount.type = "number";
   amount.inputMode = "decimal";
+  amount.enterKeyHint = "done";
   amount.min = "0";
   amount.max = "999999999";
   amount.step = "any";
@@ -64,39 +64,31 @@ function makeExchange(priced) {
 
   const rate = make("p");
   rate.setAttribute("role", "status");
-  const warning = make("p", "Banks and brokers set their own rate and usually charge extra, so the amount you get will differ.");
-  warning.className = "quiet";
-  // The "?" shows why this matters, in the place of the small print, so the box stays small.
-  const ask = make("button", "?");
-  ask.type = "button";
-  ask.className = "exchange-ask";
-  ask.title = "What is this, and why does it matter?";
-  ask.setAttribute("aria-label", ask.title);
-  ask.setAttribute("aria-controls", "exchange-help-text");
-  const help = make("div");
-  help.id = "exchange-help-text";
+  // The result changes while you type, so this button only closes the box.
+  const done = make("button");
+  done.type = "button";
+  done.className = "exchange-done";
+  done.setAttribute("aria-label", "Done, close this box");
+  done.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
+  done.append("Done");
+  const top = make("div");
+  top.className = "exchange-top";
+  top.append(title, done);
+  box.append(top, row, rate);
   for (const [name, text] of exchangeHelp) {
     const line = make("p");
+    line.className = "quiet";
     line.append(make("strong", name + " "), text);
-    help.append(line);
+    box.append(line);
   }
-  const small = make("div");
-  small.append(warning);
-  const showHelp = function (yes) {
-    help.hidden = !yes;
-    small.hidden = yes;
-    ask.setAttribute("aria-expanded", yes);
-  };
-  ask.addEventListener("click", function () { showHelp(help.hidden); });
-  showHelp(false);
-  box.append(title, ask, row, rate, small, help);
   // Then the price on this page is converted too, but with another rate (see convertedWith in shared.js).
   if (type !== "gic" && needsConverting(priced)) {
     const two = make("p", "The price on this page is converted with " + convertedWith + ", which can be slightly different.");
     two.className = "quiet";
-    small.append(two);
+    box.append(two);
   }
-  part.append(open, box);
+  part.append(open);
+  document.body.append(box); // not in the graph's box, which would cut it off
 
   const show = function () {
     openText.textContent = title.textContent = other() + " to " + to;
@@ -123,31 +115,53 @@ function makeExchange(priced) {
     show();
   };
 
-  const setOpen = function (yes) {
-    box.hidden = !yes;
-    open.setAttribute("aria-expanded", yes);
-    showHelp(false); // it always starts without the help
-    if (yes) load();
+  // Under the button and level with its right side. No room there? Then higher, so all of it is in
+  // view. In a very low window (a phone held sideways) you can slide the text inside the box.
+  const place = function () {
+    if (!box.hasAttribute("open")) return;
+    const button = open.getBoundingClientRect();
+    const wide = document.documentElement.clientWidth;
+    box.style.left = Math.max(10, Math.min(button.right, wide - 10) - box.offsetWidth) + "px";
+    box.style.top = Math.max(10, Math.min(button.bottom + 8, innerHeight - box.offsetHeight - 10)) + "px";
   };
-  open.addEventListener("click", function () { setOpen(box.hidden); });
+
+  // showModal makes a real window of it: until it is closed, a touch beside it does nothing at all,
+  // so nobody opens something by accident. Escape closes it, the browser does that.
+  const openBox = function () {
+    if (box.showModal) box.showModal();
+    else box.setAttribute("open", ""); // Safari from before 2022
+    open.setAttribute("aria-expanded", "true");
+    box.scrollTop = 0;
+    place();
+    box.focus({ preventScroll: true }); // not the amount, or a phone's keyboard would cover the text
+    load().then(place); // the line with the rate can be longer now
+  };
+  const closed = function () { open.setAttribute("aria-expanded", "false"); };
+  const closeBox = function () {
+    if (box.close) box.close();
+    else box.removeAttribute("open");
+    closed();
+  };
+  box.addEventListener("close", closed); // after Escape
+  done.addEventListener("click", closeBox);
+  open.addEventListener("click", function () {
+    if (box.hasAttribute("open")) closeBox();
+    else openBox();
+  });
+  // The button itself is under the window too. A press there still closes it.
+  box.addEventListener("click", function (event) {
+    if (event.target !== box) return;
+    const button = open.getBoundingClientRect();
+    if (event.clientX >= button.left && event.clientX <= button.right && event.clientY >= button.top && event.clientY <= button.bottom) closeBox();
+  });
+  window.addEventListener("resize", place); // such as a phone that is turned
+  amount.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") amount.blur(); // puts a phone's keyboard away
+  });
   amount.addEventListener("input", show);
   swap.addEventListener("click", function () {
     to = other();
     show();
-  });
-
-  // It closes like the panels at the top: with Escape, or a click somewhere else.
-  document.addEventListener("click", function (event) {
-    if (!box.hidden && !event.composedPath().includes(part)) setOpen(false);
-  });
-  document.addEventListener("keydown", function (event) {
-    if (event.key !== "Escape" || box.hidden) return;
-    setOpen(false);
-    open.focus();
-  });
-  // A click on TradingView's graph only tells us that the page lost its focus.
-  window.addEventListener("blur", function () {
-    if (!box.hidden && document.activeElement?.tagName === "IFRAME") setOpen(false);
   });
 
   show();
