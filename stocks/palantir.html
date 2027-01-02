@@ -17,7 +17,7 @@
        above style.css, and it must not get "defer". -->
   <meta name="color-scheme" content="dark">
   <meta name="darkreader-lock">
-  <script src="theme.js?v=3fcd17f5"></script>
+  <script src="theme.js?v=f0a1be79"></script>
   <title>Palantir Technologies (PLTR) stock: lawsuits, dividends and news | Let Me Check</title>
   <link rel="canonical" href="https://letmecheck.ca/stocks/palantir">
   <!-- The line search engines show under the page's name -->
@@ -39,30 +39,31 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all the pages look. -->
-  <link rel="stylesheet" href="style.css?v=3fcd17f5">
-  <script src="lists.js?v=3fcd17f5" defer></script>
-  <script src="saved.js?v=3fcd17f5" defer></script>
-  <script src="shared.js?v=3fcd17f5" defer></script>
-  <script src="search.js?v=3fcd17f5" defer></script>
-  <script src="my-lists.js?v=3fcd17f5" defer></script>
-  <script src="sky.js?v=3fcd17f5" defer></script>
-  <script src="cities.js?v=3fcd17f5" defer></script>
-  <script src="weather.js?v=3fcd17f5" defer></script>
-  <script src="news-rules.js?v=3fcd17f5" defer></script>
-  <script src="summary.js?v=3fcd17f5" defer></script>
-  <script src="news.js?v=3fcd17f5" defer></script>
-  <script src="regular-checks.js?v=3fcd17f5" defer></script>
-  <script src="facts.js?v=3fcd17f5" defer></script>
-  <script src="money.js?v=3fcd17f5" defer></script>
-  <script src="fund-numbers.js?v=3fcd17f5" defer></script>
-  <script src="fund.js?v=3fcd17f5" defer></script>
-  <script src="ratios.js?v=3fcd17f5" defer></script>
-  <script src="market-hours.js?v=3fcd17f5" defer></script>
-  <script src="trader.js?v=3fcd17f5" defer></script>
-  <script src="logos.js?v=3fcd17f5" defer></script>
-  <script src="exchange.js?v=3fcd17f5" defer></script>
+  <link rel="stylesheet" href="style.css?v=f0a1be79">
+  <script src="lists.js?v=f0a1be79" defer></script>
+  <script src="saved.js?v=f0a1be79" defer></script>
+  <script src="shared.js?v=f0a1be79" defer></script>
+  <script src="search.js?v=f0a1be79" defer></script>
+  <script src="my-lists.js?v=f0a1be79" defer></script>
+  <script src="sky.js?v=f0a1be79" defer></script>
+  <script src="cities.js?v=f0a1be79" defer></script>
+  <script src="weather.js?v=f0a1be79" defer></script>
+  <script src="news-rules.js?v=f0a1be79" defer></script>
+  <script src="summary.js?v=f0a1be79" defer></script>
+  <script src="story-box.js?v=f0a1be79" defer></script>
+  <script src="news.js?v=f0a1be79" defer></script>
+  <script src="regular-checks.js?v=f0a1be79" defer></script>
+  <script src="facts.js?v=f0a1be79" defer></script>
+  <script src="money.js?v=f0a1be79" defer></script>
+  <script src="fund-numbers.js?v=f0a1be79" defer></script>
+  <script src="fund.js?v=f0a1be79" defer></script>
+  <script src="ratios.js?v=f0a1be79" defer></script>
+  <script src="market-hours.js?v=f0a1be79" defer></script>
+  <script src="trader.js?v=f0a1be79" defer></script>
+  <script src="logos.js?v=f0a1be79" defer></script>
+  <script src="exchange.js?v=f0a1be79" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="info.js?v=3fcd17f5" defer blocking="render"></script>
+  <script src="info.js?v=f0a1be79" defer blocking="render"></script>
 </head>
 
 <body class="details" data-type="stock" data-id="NASDAQ:PLTR">
@@ -152,6 +153,10 @@
     <!-- What a button shows. It stays hidden until you click one. -->
     <section class="topic" id="topic" hidden></section>
 
+    <!-- The report at a glance: four checked answers, each with its date. info.js fills it in
+         and moves it under the graph. -->
+    <section class="glance" id="glance" aria-label="The report at a glance" hidden></section>
+
     <!-- The checked facts. The same text shows when someone opens these parts with the buttons. -->
     <div id="written" hidden>
       <h2>What Palantir Technologies does</h2>
@@ -179,7 +184,7 @@
   <footer>
     <p>For information only. Not financial advice. Prices can be delayed. <a href="about.html#news">Where the facts come from</a></p>
     <p>Prices and charts: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a>. Headlines: <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">GDELT Project</a>. They belong to the news site named under each one. Interest and exchange rates: <a href="https://www.bankofcanada.ca/" target="_blank" rel="noopener">Bank of Canada</a>. Facts not marked official: <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. City names: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>.</p>
-    <p class="last-line"><a href="about.html">About, contact and privacy</a> <span>© 2026 Let Me Check. All rights reserved.</span></p>
+    <p class="last-line"><span class="foot-links"><a href="about.html">About, contact and privacy</a> <a href="all.html">All companies, funds and banks</a></span> <span>© 2026 Let Me Check. All rights reserved.</span></p>
   </footer>
 
   </div>

@@ -1521,4 +1521,137 @@ const officialOwners = {
     ],
     checked: "2027-01-02",
   },
+  "NYSE:TSM": {
+    owners: [
+      ["National Development Fund (Taiwan's government)", "6.38% of the shares", "2026-04-16", "1046179/000162828026025362/tsm-20251231.htm"],
+      ["BlackRock", "5.1% of the shares", "2026-10-27", "1046179/000201238326003352/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:BABA": {
+    owners: [
+      ["Joseph Tsai", "1.5% of the shares", "2026-05-20", "1577552/000119312526231755/baba-20260331.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:ASML": {
+    owners: [
+      ["BlackRock", "6.83% of the shares", "2026-02-25", "937966/000162828026011378/asml-20251231.htm"],
+      ["Capital Research and Management", "5.09% of the shares", "2026-02-25", "937966/000162828026011378/asml-20251231.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:ARM": {
+    owners: [
+      ["SoftBank", "86.4% of the shares", "2026-05-26", "1973239/000197323926000097/arm-20260331.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:NU": {
+    owners: [
+      ["David Vélez", "74.4% of the votes", "2026-04-08", "1691493/000129281426002166/nuform20f_2025.htm"],
+      ["BlackRock", "8.4% of the Class A shares", "2026-04-24", "1691493/000201238326001425/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Baillie Gifford", "5.99% of the Class A shares", "2026-08-03", "1691493/000108887526000050/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:NBIS": {
+    owners: [
+      ["Arkady Volozh", "51.62% of the votes", "2026-04-30", "1513845/000110465926052948/nbis-20251231x20f.htm"],
+      ["Nvidia", "9.3% of the Class A shares", "2026-07-20", "1513845/000104581026000062/xslSCHEDULE_13G_X01/primary_doc.xml"],
+      ["Jane Street", "5.8% of the Class A shares", "2026-12-02", "1513845/000159588826000174/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Goldman Sachs", "5.1% of the Class A shares", "2026-10-07", "1513845/000088698226000526/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:SPOT": {
+    owners: [
+      ["Martin Lorentzon", "40.5% of the votes", "2026-02-10", "1639920/000162828026006874/ck0001639920-20251231.htm"],
+      ["Daniel Ek", "28.8% of the votes", "2026-02-10", "1639920/000162828026006874/ck0001639920-20251231.htm"],
+      ["Tencent", "8.1% of the shares", "2026-02-10", "1639920/000162828026006874/ck0001639920-20251231.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:PDD": {
+    owners: [
+      ["Zheng Huang", "24.8% of the shares", "2026-04-29", "1737806/000110465926050727/pdd-20251231x20f.htm"],
+      ["Tencent", "13.8% of the shares", "2026-04-29", "1737806/000110465926050727/pdd-20251231x20f.htm"],
+      ["PDD Partnership", "6.5% of the shares", "2026-04-29", "1737806/000110465926050727/pdd-20251231x20f.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:NIO": {
+    owners: [
+      ["Bin Li", "34.0% of the votes", "2026-04-10", "1736541/000110465926041765/nio-20251231x20f.htm"],
+      ["CYVN (Abu Dhabi)", "17.9% of the Class A shares", "2026-12-03", "1736541/000110465926134376/xslSCHEDULE_13D_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:H": {
+    owners: [
+      ["The Pritzker family", "89.0% of the votes", "2026-02-13", "1468174/000146817426000007/h-20251231.htm"],
+      ["Baron Capital", "17.74% of the Class A shares", "2026-08-14", "1468174/000101791826000059/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Principal", "9.4% of the Class A shares", "2026-10-29", "1468174/000076973426000054/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Wellington", "6.9% of the Class A shares", "2026-08-13", "1468174/000090221926000245/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Vanguard", "5.05% of the Class A shares", "2026-04-30", "1468174/000210011926000613/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:CBRS": {
+    owners: [
+      ["Fidelity (FMR)", "17.8% of the Class A shares", "2026-11-05", "2021728/000031506626002909/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Andrew Feldman", "9.2% of the Class A shares", "2026-08-14", "2021728/000149315226038435/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Atreides", "8.4% of the Class A shares", "2026-11-16", "2021728/000177781326000011/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Foundation Capital", "8.1% of the Class A shares", "2026-11-12", "2021728/000164507626000007/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:G": {
+    owners: [
+      ["BlackRock", "9.33% of the shares", "2026-03-11", "1398659/000114036126008973/ny20066229x771_def14a.htm"],
+      ["Nalanda India Equity Fund", "7.74% of the shares", "2026-03-11", "1398659/000114036126008973/ny20066229x771_def14a.htm"],
+      ["Vanguard Portfolio Management", "6.14% of the shares", "2026-07-31", "1398659/000210012126000878/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Fidelity (FMR)", "6.1% of the shares", "2026-07-08", "1398659/000031506626001458/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Vanguard", "5.10% of the shares", "2026-04-29", "1398659/000210011926000503/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:IREN": {
+    owners: [
+      ["Daniel Roberts", "19.76% of the votes", "2026-10-13", "1878848/000114036126039451/ny20078226x1_def14a.htm"],
+      ["William Roberts", "19.76% of the votes", "2026-10-13", "1878848/000114036126039451/ny20078226x1_def14a.htm"],
+      ["Goldman Sachs", "7.2% of the shares", "2026-11-10", "1878848/000088698226000620/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Jane Street", "6.5% of the shares", "2026-11-18", "1878848/000159588826000170/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Citadel Securities", "5.9% of the shares", "2026-11-19", "1878848/000110465926130230/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Susquehanna", "5.0% of the shares", "2026-11-16", "1878848/000144658026000110/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:FNV": {
+    owners: [
+      ["Fidelity (FMR)", "11.2% of the shares", "2026-05-06", "1456346/000031506626001194/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "6.2% of the shares", "2026-10-27", "1456346/000201238326003722/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:WPM": {
+    owners: [
+      ["BlackRock", "6.3% of the shares", "2025-04-23", "1323404/000205211325001416/xslSCHEDULE_13G_X01/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:FSV": {
+    owners: [
+      ["Orbis", "9.8% of the shares", "2026-11-16", "1637810/000094059426000081/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["1832 Asset Management (Scotiabank)", "5.01% of the shares", "2026-10-21", "1637810/000094438826000014/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:EMA": {
+    owners: [
+      ["BlackRock", "8.0% of the shares", "2026-10-27", "1127248/000201238326003721/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BMO", "5.27% of the shares", "2025-08-06", "1127248/000108514625004574/xslSCHEDULE_13G_X01/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
 };

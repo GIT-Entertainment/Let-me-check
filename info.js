@@ -365,7 +365,7 @@ async function showTopic(name) {
     return;
   }
   // The official summaries are part of this site, so they show before Wikipedia answers.
-  const official = name === "Lawsuits" ? lawsuitParts(facts.lawsuits) : name === "Investments" ? stakeParts(facts.owners) : [];
+  const official = name === "Lawsuits" ? lawsuitParts(facts.lawsuits) : name === "Investments" ? [...purchaseParts(facts.purchases), ...stakeParts(facts.owners)] : [];
   const owners = name === "Investors" ? ownerParts(facts.owners) : [];
   if (owners.length > 0) {
     await listedPromise; // for the company's name

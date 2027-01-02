@@ -68,10 +68,9 @@ function dayOfText(date) {
   return dayText(new Date(date + "T12:00"));
 }
 
-// 0.25 and "USD" is "$0.25 USD a share". Yen have no cents.
+// 0.25 and "USD" is "$0.25 USD a share".
 function paymentText(amount, money, type) {
-  const number = money === "JPY" ? "¥" + amount : "$" + amount.toFixed(Math.max(2, String(amount).split(".")[1]?.length || 0));
-  return number + " " + money + (type === "etf" ? " a unit" : " a share");
+  return moneyAmount(amount, money) + (type === "etf" ? " a unit" : " a share");
 }
 
 // "Jensen (Jen-Hsun) Huang" and "Jensen Huang" are the same person, so only the last name counts.
@@ -139,6 +138,9 @@ function newLine(item) {
     link.target = "_blank";
     link.rel = "noopener";
     about.append(link);
+    // See story-box.js
+    if (item.story.about) opensHere(link, { title: item.story.title, address: link.href, from: item.story.from, day: dayText(new Date(item.story.date)),
+      getText: function () { return item.story.about; }, pages: [[watchedName(item.one), name.href]] });
   } else about.append(item.text);
   about.append(make("small", item.from));
   line.append(name, about);

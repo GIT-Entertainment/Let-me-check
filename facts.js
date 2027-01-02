@@ -1,11 +1,11 @@
 // The checked facts of one company or fund: its past dividends, its lawsuits and its background.
-// They are kept in dividends.js, lawsuits.js, background.js and owners.js, and make-pages.js puts each
+// They are kept in dividends.js, lawsuits.js, background.js, owners.js and purchases.js, and make-pages.js puts each
 // company's part in its own small file, such as facts/nasdaq-nvda.json. So a visitor only loads
 // the company they look at, and the page stays as quick when there are thousands of them.
 
 const loadedFacts = {};
 
-// Gives { dividends, lawsuits, background, owners }, with only the parts we have checked. It is empty when we
+// Gives { dividends, lawsuits, background, owners, purchases }, with only the parts we have checked. It is empty when we
 // have checked nothing yet, and "problem" when the file could not load.
 function loadFacts(stock) {
   if (!stock) return Promise.resolve({});
@@ -110,6 +110,22 @@ function stakeParts(owners) {
     checkedLine(owners)];
 }
 
+// What it bought lately, for the Investments button. "purchases" is this company's part of purchases.js.
+function purchaseParts(purchases) {
+  if (!purchases) return [];
+  const texts = purchases.bought.map(function ([, text]) { return text; }).join(" ");
+  const inUsDollars = texts.includes("$") && !/\b(CAD|USD)\b/.test(texts);
+  const list = make("ul");
+  for (const [name, text] of purchases.bought) {
+    const item = make("li");
+    item.append(make("strong", name), ", " + text);
+    list.append(item);
+  }
+  return [make("h3", "What it bought lately, from the company's official reports"), list,
+    make("p", "A company names only the purchases that matter most in its reports, so smaller ones can be missing." + (inUsDollars ? " Amounts are in US dollars." : "")),
+    ...sourceParts(purchases)];
+}
+
 function shareList(rows) {
   const list = make("ul");
   for (const [name, share, date, place] of rows) {
@@ -154,7 +170,9 @@ function leaderParts(background) {
 
 // Where it comes from, and when we last looked.
 function sourceParts(background) {
-  const line = make("p", "Official sources: ");
+  // A news report is not an official document, so then the word "official" is left out.
+  const withNews = background.sources.some(function ([name]) { return name.startsWith("News report"); });
+  const line = make("p", withNews ? "Sources: " : "Official sources: ");
   background.sources.forEach(function ([name, link, date], place) {
     const source = outsideLink(name + ", " + niceDate(new Date(date + "T12:00")), link).children[0];
     line.append(place > 0 ? "; " : "", source);
