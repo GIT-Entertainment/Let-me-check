@@ -257,7 +257,7 @@ const lookTwins = [
 const hasLooks = typeof lookNow === "function";
 if (!hasLooks) {
   window.lookNow = function () { return "dark"; };
-  window.lookChoice = function () { return ""; };
+  window.lookChoice = function () { return "dark"; };
   window.chooseLook = function () {};
 }
 

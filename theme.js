@@ -2,8 +2,8 @@
 // flashes. It is the first file every page loads, and it is tiny.
 // Lines that start with // are notes for you. The browser skips them.
 //
-// The choice is kept in this browser under "look": "light", "dark", or nothing. Nothing means:
-// follow the phone or computer, which is how Apple's devices do it.
+// The choice is kept in this browser under "look": "light", "dark" or "auto". "auto" follows the
+// phone or computer. With no choice yet, every visitor starts in the dark look.
 // The look is written on the page as <html data-look="light">, and style.css has the colors for
 // each look (see THE LIGHT LOOK at its end). The weather sky is the same in both.
 (function () {
@@ -15,14 +15,15 @@
     if (picked !== null) return picked;
     try {
       const saved = localStorage.getItem("look");
-      return saved === "light" || saved === "dark" ? saved : "";
+      return saved === "light" || saved === "auto" ? saved : "dark";
     } catch (error) {
-      return "";
+      return "dark";
     }
   }
 
   function show(always) {
-    const look = choice() || (device.matches ? "light" : "dark");
+    let look = choice();
+    if (look === "auto") look = device.matches ? "light" : "dark";
     if (root.dataset.look === look && always !== true) return;
     root.dataset.look = look;
     // Tells the browser which look this is, so its own parts (scroll bars, date boxes) match.
@@ -33,12 +34,11 @@
 
   // Other files ask these.
   window.lookNow = function () { return root.dataset.look; }; // "light" or "dark"
-  window.lookChoice = choice; // "light", "dark" or "" (follow the device)
+  window.lookChoice = choice; // "light", "dark" or "auto" (follow the device)
   window.chooseLook = function (look) {
     picked = look;
     try {
-      if (look) localStorage.setItem("look", look);
-      else localStorage.removeItem("look");
+      localStorage.setItem("look", look);
       picked = null; // remembered, so the saved choice is used from here on
     } catch (error) {
       // The choice still works on this page. It just won't be remembered.
