@@ -1,5 +1,84 @@
 /* This file controls how the page looks. */
 
+
+/* ---------- THE REPORT AT A GLANCE ----------
+   Four checked answers under the name on a company or fund page. Equal boxes in one row on a
+   computer, two and two on a phone, where the row sits under the graph. */
+.glance {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  grid-column: 1 / -1;
+  margin: 0 0 18px;
+}
+
+.glance[hidden] {
+  display: none;
+}
+
+.glance[data-count="3"] {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.glance[data-count="2"] {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.glance-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-align: left;
+  font: inherit;
+  color: var(--text);
+  background-color: var(--card);
+  cursor: pointer;
+}
+
+.glance-tile:hover {
+  border-color: var(--accent);
+}
+
+.glance-label,
+.glance-line {
+  font-size: 13px;
+  color: var(--quiet);
+}
+
+.glance-tile strong {
+  overflow: hidden;
+  font-family: "Archivo", sans-serif;
+  font-size: 18px;
+  font-stretch: 112%;
+  /* A long name gets two lines, then three dots. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+@media (max-width: 800px), (max-width: 1000px) and (max-height: 500px) {
+  .glance,
+  .glance[data-count="3"] {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 0;
+  }
+
+  .glance-tile {
+    padding: 8px 10px;
+  }
+
+  .glance-tile strong {
+    font-size: 16px;
+  }
+}
+
 /* Your colors, in one place. Change one here and it changes everywhere. */
 :root {
   color-scheme: dark; /* tells browsers that this website is always dark */
