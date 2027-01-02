@@ -261,7 +261,7 @@ const officialOwners = {
   },
   "NYSE:BRK.B": {
     owners: [
-      ["Warren E. Buffett", "30.2% of the votes", "2026-03-13", "1067983/000119312526106253/d882687ddef14a.htm"],
+      ["Estate of Warren E. Buffett", "29.6% of the votes", "2026-12-21", "1067983/000119312526505717/xslSCHEDULE_13D_X02/primary_doc.xml"],
       ["Vanguard", "9.65% of the Class B shares", "2026-04-29", "1067983/000210011926000227/xslSCHEDULE_13G_X02/primary_doc.xml"],
     ],
     checked: "2027-01-02",
@@ -692,6 +692,420 @@ const officialOwners = {
   "TSX:ABX": {
     owners: [
       ["BlackRock", "5.0% of the shares", "2025-07-17", "756894/000205211325002955/xslSCHEDULE_13G_X01/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:DUK": {
+    owners: [
+      ["Vanguard", "7.54% of the shares", "2026-04-29", "1326160/000210011926000469/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "7.52% of the shares", "2026-03-20", "1326160/000110465926032443/tm261356-4_def14a.htm"],
+      ["State Street", "5.42% of the shares", "2026-03-20", "1326160/000110465926032443/tm261356-4_def14a.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:COF": {
+    owners: [
+      ["Vanguard", "7.51% of the shares", "2026-04-29", "927628/000210011926000222/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "7.1% of the shares", "2026-03-25", "927628/000119312526124131/d701179ddef14a.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:C": {
+    owners: [
+      ["Vanguard", "7.22% of the shares", "2026-04-29", "831001/000210011926000307/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "6.9% of the shares", "2026-04-02", "831001/000120677426000185/citi4583461-def14a.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:GS": {
+    owners: [
+      ["BlackRock", "7.80% of the shares", "2026-03-20", "886982/000119312526117433/gs-20260319.htm"],
+      ["Vanguard", "7.19% of the shares", "2026-04-30", "886982/000210011926000646/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["State Street", "6.65% of the shares", "2026-03-20", "886982/000119312526117433/gs-20260319.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:SCHW": {
+    owners: [
+      ["Vanguard", "7.18% of the shares", "2026-04-29", "316709/000210011926000308/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Charles R. Schwab", "5.9% of the shares", "2026-04-06", "316709/000119312526142826/d930509ddef14a.htm"],
+      ["BlackRock", "5.6% of the shares", "2026-04-06", "316709/000119312526142826/d930509ddef14a.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:LULU": {
+    owners: [
+      ["Dennis J. Wilson", "8.6% of the shares", "2026-09-03", "1397187/000119312526382473/xslSCHEDULE_13D_X02/primary_doc.xml"],
+      ["Vanguard", "7.22% of the shares", "2026-04-28", "1397187/000210011926000036/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "5.8% of the shares", "2026-10-27", "1397187/000201238326003920/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Capital World Investors", "5.7% of the shares", "2026-11-13", "1397187/000142284926000209/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:SO": {
+    owners: [
+      ["Vanguard", "7.42% of the shares", "2026-04-30", "92122/000210011926001157/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "6.9% of the shares", "2026-04-03", "92122/000009212226000028/so-20260402.htm"],
+      ["State Street", "5.7% of the shares", "2026-04-03", "92122/000009212226000028/so-20260402.htm"],
+      ["Capital World Investors", "5.6% of the shares", "2026-05-14", "92122/000142284926000100/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:NEE": {
+    owners: [
+      ["BlackRock", "8.5% of the shares", "2026-10-27", "753308/000201238326003821/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Vanguard", "7.55% of the shares", "2026-04-30", "753308/000210011926000865/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["State Street", "5.58% of the shares", "2026-04-01", "753308/000110465926038551/tm261592-1_def14a.htm"],
+      ["JPMorgan Chase", "5.2% of the shares", "2026-05-13", "753308/000001961726000223/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    stakes: [
+      ["OPAL Fuels", "7.4% of the Class A shares", "2026-03-10", "753308/000112329226000357/xslSCHEDULE_13D_X01/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:FCX": {
+    owners: [
+      ["Vanguard", "7.49% of the shares", "2026-04-29", "831259/000210011926000529/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "6.2% of the shares", "2026-04-23", "831259/000119312526173666/d30227ddef14a.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:UNP": {
+    owners: [
+      ["Vanguard", "7.55% of the shares", "2026-04-30", "100885/000210011926001198/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "7.08% of the shares", "2026-03-25", "100885/000010088526000098/unp-20260324.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:CAT": {
+    owners: [
+      ["Vanguard", "7.47% of the shares", "2026-04-29", "18230/000210011926000346/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["State Street", "7.4% of the shares", "2026-04-30", "18230/000130817926000358/cat014496-def14a.htm"],
+      ["BlackRock", "6.6% of the shares", "2026-04-30", "18230/000130817926000358/cat014496-def14a.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:TXN": {
+    owners: [
+      ["BlackRock", "8.5% of the shares", "2026-03-04", "97476/000009747626000078/txn-20260303.htm"],
+      ["Vanguard", "7.49% of the shares", "2026-04-30", "97476/000210011926001153/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:AMAT": {
+    owners: [
+      ["BlackRock", "9.69% of the shares", "2026-01-28", "6951/000119312526027307/d71992ddef14a.htm"],
+      ["Vanguard", "7.49% of the shares", "2026-04-29", "6951/000210011926000140/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:GILD": {
+    owners: [
+      ["BlackRock", "8.20% of the shares", "2026-03-20", "882095/000130817926000106/gild014721-def14a.htm"],
+      ["Vanguard", "7.51% of the shares", "2026-04-29", "882095/000210011926000510/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Fidelity (FMR)", "5.28% of the shares", "2026-03-20", "882095/000130817926000106/gild014721-def14a.htm"],
+    ],
+    stakes: [
+      ["Galapagos", "29.9% of the shares", "2025-01-10", "882095/000110465925002505/xslSCHEDULE_13D_X01/primary_doc.xml"],
+      ["Assembly Biosciences", "25.1% of the shares", "2026-05-27", "882095/000112329226000750/xslSCHEDULE_13D_X02/primary_doc.xml"],
+      ["Xilio Therapeutics", "19.9% of the shares", "2026-02-12", "882095/000112329226000166/xslSCHEDULE_13G_X01/primary_doc.xml"],
+      ["Arcus Biosciences", "17.7% of the shares", "2026-12-16", "882095/000112329226001697/xslSCHEDULE_13D_X02/primary_doc.xml"],
+      ["Aspen Neuroscience", "9.9% of the shares", "2026-11-06", "882095/000112329226001496/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:TMO": {
+    owners: [
+      ["BlackRock", "7.62% of the shares", "2026-04-07", "97745/000119312526144585/d66426ddef14a.htm"],
+      ["Vanguard", "7.53% of the shares", "2026-04-30", "97745/000210011926001108/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Fidelity (FMR)", "6.0% of the shares", "2026-11-05", "97745/000031506626002874/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:SOFI": {
+    owners: [
+      ["Vanguard", "5.34% of the shares", "2026-04-30", "1818874/000210011926000989/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "5.1% of the shares", "2026-04-30", "1818874/000181887426000032/sofi-20260430.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:TJX": {
+    owners: [
+      ["BlackRock", "8.9% of the shares", "2026-04-30", "109198/000010919826000015/tjx-20260430.htm"],
+      ["Vanguard", "7.49% of the shares", "2026-04-30", "109198/000210011926001172/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:PM": {
+    owners: [
+      ["Capital World Investors", "8.17% of the shares", "2026-03-26", "1413329/000162828026021169/pmi-20260325.htm"],
+      ["Vanguard", "7.48% of the shares", "2026-04-30", "1413329/000210011926000901/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "6.22% of the shares", "2026-03-26", "1413329/000162828026021169/pmi-20260325.htm"],
+      ["Capital Research Global Investors", "5.1% of the shares", "2026-05-14", "1413329/000142284826000081/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:GE": {
+    owners: [
+      ["BlackRock", "7.9% of the shares", "2026-03-12", "40545/000004054526000018/ge-20260312.htm"],
+      ["Vanguard", "7.33% of the shares", "2026-04-29", "40545/000210011926000532/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Fidelity (FMR)", "5.0% of the shares", "2026-05-06", "40545/000031506626001191/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    stakes: [
+      ["BETA Technologies", "9.2% of the Class A shares", "2025-11-10", "40545/000119312525274279/xslSCHEDULE_13D_X01/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:MS": {
+    owners: [
+      ["Mitsubishi UFJ Financial Group", "24.12% of the shares", "2026-07-15", "895421/000119312526304251/xslSCHEDULE_13D_X02/primary_doc.xml"],
+      ["State Street", "7.2% of the shares", "2026-04-02", "895421/000114036126012975/ny20058185x1_def14a.htm"],
+      ["BlackRock", "5.7% of the shares", "2026-04-02", "895421/000114036126012975/ny20058185x1_def14a.htm"],
+      ["Vanguard", "5.65% of the shares", "2026-04-30", "895421/000210011926000826/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:WFC": {
+    owners: [
+      ["BlackRock", "8.61% of the shares", "2026-03-18", "72971/000007297126000200/wfc-20260318.htm"],
+      ["Vanguard", "7.50% of the shares", "2026-04-30", "72971/000210011926001271/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:AXP": {
+    owners: [
+      ["Berkshire Hathaway", "22.1% of the shares", "2026-03-25", "4962/000110465926034163/tm2519434-8_def14a.htm"],
+      ["BlackRock", "6.4% of the shares", "2026-03-25", "4962/000110465926034163/tm2519434-8_def14a.htm"],
+      ["Vanguard", "5.58% of the shares", "2026-04-29", "4962/000210011926000099/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:RTX": {
+    owners: [
+      ["BlackRock", "7.8% of the shares", "2026-03-09", "101829/000130817926000036/rtx014050-def14a.htm"],
+      ["Vanguard", "7.47% of the shares", "2026-04-30", "101829/000210011926001059/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["State Street", "6.8% of the shares", "2026-03-09", "101829/000130817926000036/rtx014050-def14a.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:CVS": {
+    owners: [
+      ["BlackRock", "8.30% of the shares", "2026-04-03", "64803/000130817926000201/cvs014969-def14a.htm"],
+      ["Vanguard", "7.51% of the shares", "2026-04-29", "64803/000210011926000439/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Capital World Investors", "5.50% of the shares", "2026-04-03", "64803/000130817926000201/cvs014969-def14a.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:BMY": {
+    owners: [
+      ["Vanguard", "7.49% of the shares", "2026-04-29", "14272/000210011926000248/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "7.1% of the shares", "2026-03-25", "14272/000001427226000006/bmy-20260325.htm"],
+      ["State Street", "5% of the shares", "2026-08-07", "14272/000009375126000422/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:DE": {
+    owners: [
+      ["Cascade Investment (Bill Gates)", "8.74% of the shares", "2026-01-14", "315189/000110465926003618/de-20260225xdef14a.htm"],
+      ["Vanguard", "7.04% of the shares", "2026-04-29", "315189/000210011926000445/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "6.36% of the shares", "2026-01-14", "315189/000110465926003618/de-20260225xdef14a.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:CMCSA": {
+    owners: [
+      ["Brian L. Roberts", "33 1/3% of the votes", "2026-04-24", "1166691/000119312526177138/cmcsa-20260424.htm"],
+      ["Vanguard", "7.52% of the Class A shares", "2026-04-29", "1166691/000210011926000365/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "7.4% of the Class A shares", "2026-04-24", "1166691/000119312526177138/cmcsa-20260424.htm"],
+      ["State Street", "5.1% of the Class A shares", "2026-04-24", "1166691/000119312526177138/cmcsa-20260424.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:INTU": {
+    owners: [
+      ["BlackRock", "8.84% of the shares", "2026-11-25", "896878/000089687826000053/intu-20261125.htm"],
+      ["Vanguard", "7.87% of the shares", "2026-11-25", "896878/000089687826000053/intu-20261125.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:COP": {
+    owners: [
+      ["Vanguard", "7.52% of the shares", "2026-04-29", "1163165/000210011926000332/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "7.0% of the shares", "2026-03-30", "1163165/000110465926036366/tm2523177-3_def14a.htm"],
+      ["State Street", "5.9% of the shares", "2026-03-30", "1163165/000110465926036366/tm2523177-3_def14a.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:NOW": {
+    owners: [
+      ["BlackRock", "8.8% of the shares", "2026-04-06", "1373715/000137371526000039/now-20260406.htm"],
+      ["Vanguard", "7.49% of the shares", "2026-04-30", "1373715/000210011926001039/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:GEV": {
+    owners: [
+      ["Vanguard", "7.47% of the shares", "2026-04-29", "1996810/000210011926000498/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "6.5% of the shares", "2026-04-03", "1996810/000199681026000049/gev-20260402.htm"],
+      ["Fidelity (FMR)", "5.5% of the shares", "2026-11-05", "1996810/000031506626002757/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:ACN": {
+    owners: [
+      ["BlackRock", "8.7% of the shares", "2026-12-17", "1467373/000130817926000464/acn-20261215.htm"],
+      ["Vanguard", "7.8% of the shares", "2026-12-17", "1467373/000130817926000464/acn-20261215.htm"],
+      ["State Street", "5.7% of the shares", "2026-12-17", "1467373/000130817926000464/acn-20261215.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:BKNG": {
+    owners: [
+      ["BlackRock", "8.2% of the shares", "2026-04-21", "1075531/000130817926000310/bkng-20260420.htm"],
+      ["Vanguard", "7.56% of the shares", "2026-04-29", "1075531/000210011926000276/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:SNOW": {
+    owners: [
+      ["BlackRock", "6.4% of the shares", "2026-07-30", "1640147/000201238326003152/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Vanguard", "5.13% of the shares", "2026-04-30", "1640147/000210011926000983/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:ANET": {
+    owners: [
+      ["The Bechtolsheim Family Trust", "14.6% of the shares", "2026-04-16", "1596532/000119312526158942/d66465ddef14a.htm"],
+      ["Vanguard", "6.25% of the shares", "2026-04-29", "1596532/000210011926000141/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "5.9% of the shares", "2026-04-16", "1596532/000119312526158942/d66465ddef14a.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:HOOD": {
+    owners: [
+      ["Baiju Bhatt", "32.0% of the votes", "2026-04-22", "1783879/000178387926000053/hood-20260422.htm"],
+      ["Vladimir Tenev", "26.1% of the votes", "2026-04-22", "1783879/000178387926000053/hood-20260422.htm"],
+      ["Vanguard", "7.48% of the Class A shares", "2026-04-30", "1783879/000210011926000987/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "7.0% of the Class A shares", "2026-04-22", "1783879/000178387926000053/hood-20260422.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:COIN": {
+    owners: [
+      ["Brian Armstrong", "49.6% of the votes", "2026-04-24", "1679788/000167978826000045/coin-20260424.htm"],
+      ["Trusts set up by Brian Armstrong", "18.9% of the votes", "2026-04-24", "1679788/000167978826000045/coin-20260424.htm"],
+      ["Frederick Ernest Ehrsam III", "10.6% of the votes", "2026-04-24", "1679788/000167978826000045/coin-20260424.htm"],
+      ["Vanguard", "7.32% of the Class A shares", "2026-04-29", "1679788/000210011926000293/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "6.6% of the Class A shares", "2026-04-24", "1679788/000167978826000045/coin-20260424.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:DASH": {
+    owners: [
+      ["Tony Xu, counting votes that other holders gave him", "55.5% of the votes", "2026-04-20", "1792789/000179278926000018/dash-20260420.htm"],
+      ["Vanguard", "6.62% of the Class A shares", "2026-04-29", "1792789/000210011926000397/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "5.8% of the Class A shares", "2026-04-20", "1792789/000179278926000018/dash-20260420.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:ABNB": {
+    owners: [
+      ["Brian Chesky", "31.9% of the votes", "2026-04-24", "1559720/000119312526175062/d936646ddef14a.htm"],
+      ["Nathan Blecharczyk", "31.1% of the votes", "2026-04-24", "1559720/000119312526175062/d936646ddef14a.htm"],
+      ["Joseph Gebbia", "17.6% of the votes", "2026-04-24", "1559720/000119312526175062/d936646ddef14a.htm"],
+      ["Vanguard", "7.15% of the Class A shares", "2026-04-29", "1559720/000210011926000090/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:ISRG": {
+    owners: [
+      ["BlackRock", "8.6% of the shares", "2026-03-13", "1035267/000103526726000023/isrg-20260313.htm"],
+      ["Vanguard", "7.49% of the shares", "2026-04-30", "1035267/000210011926000758/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:VRTX": {
+    owners: [
+      ["Capital World Investors", "10.1% of the shares", "2026-05-14", "875320/000142284926000080/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "8.6% of the shares", "2026-04-02", "875320/000087532026000153/vrtx-20260402.htm"],
+      ["Vanguard", "7.49% of the shares", "2026-04-30", "875320/000210011926001217/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Capital Research Global Investors", "7.0% of the shares", "2026-11-13", "875320/000142284826000142/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:RBLX": {
+    owners: [
+      ["David Baszucki", "58.8% of the votes", "2026-04-16", "1315098/000110465926044362/rblx-20260528xdef14a.htm"],
+      ["Fidelity (FMR)", "7.6% of the Class A shares", "2026-11-05", "1315098/000031506626002841/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "5.4% of the Class A shares", "2026-04-16", "1315098/000110465926044362/rblx-20260528xdef14a.htm"],
+      ["Vanguard", "5.17% of the Class A shares", "2026-04-30", "1315098/000210011926000985/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:APP": {
+    owners: [
+      ["Adam Foroughi", "61.6% of the votes", "2026-04-21", "1751008/000175100826000028/app-20260420.htm"],
+      ["BlackRock", "7.0% of the Class A shares", "2026-04-21", "1751008/000175100826000028/app-20260420.htm"],
+      ["Vanguard", "6.29% of the Class A shares", "2026-04-29", "1751008/000210011926000091/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Angel Pride Holdings", "5.6% of the Class A shares", "2026-04-21", "1751008/000175100826000028/app-20260420.htm"],
+      ["Fidelity (FMR)", "5.1% of the Class A shares", "2026-05-06", "1751008/000031506626001117/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:DELL": {
+    owners: [
+      ["Michael S. Dell and related holders", "77.5% of the votes", "2026-05-15", "1571996/000119312526226734/d132444ddef14a.htm"],
+      ["Silver Lake", "13.4% of the votes", "2026-05-15", "1571996/000119312526226734/d132444ddef14a.htm"],
+      ["BlackRock", "7.0% of the Class C shares", "2026-05-15", "1571996/000119312526226734/d132444ddef14a.htm"],
+      ["Vanguard", "6.9% of the Class C shares", "2026-05-15", "1571996/000119312526226734/d132444ddef14a.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:SMCI": {
+    owners: [
+      ["Charles Liang and Sara Liu", "12.0% of the shares", "2026-12-23", "1375365/000137536526000029/smci-20261223.htm"],
+      ["BlackRock", "6.2% of the shares", "2026-12-23", "1375365/000137536526000029/smci-20261223.htm"],
+      ["Vanguard", "5.7% of the shares", "2026-12-23", "1375365/000137536526000029/smci-20261223.htm"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:MRVL": {
+    owners: [
+      ["BlackRock", "9.0% of the shares", "2026-07-29", "1835632/000201238326002903/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Vanguard", "7.63% of the shares", "2026-07-31", "1835632/000210011926001498/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:DDOG": {
+    owners: [
+      ["Olivier Pomel", "17.3% of the votes", "2026-04-29", "1561550/000162828026028118/ddog-20260429.htm"],
+      ["Alexis Lê-Quôc", "15.5% of the votes", "2026-04-29", "1561550/000162828026028118/ddog-20260429.htm"],
+      ["BlackRock", "8.0% of the Class A shares", "2026-04-29", "1561550/000162828026028118/ddog-20260429.htm"],
+      ["Vanguard", "7.46% of the Class A shares", "2026-04-29", "1561550/000210011926000394/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Vanguard Portfolio Management", "5.37% of the Class A shares", "2026-04-29", "1561550/000210012126000285/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:ABT": {
+    owners: [
+      ["BlackRock", "7.7% of the shares", "2026-03-13", "1800/000130817926000064/abt-20260311.htm"],
+      ["Vanguard", "7.50% of the shares", "2026-04-29", "1800/000210011926000151/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:NEM": {
+    owners: [
+      ["BlackRock", "8.70% of the shares", "2026-03-26", "1164727/000110465926035211/nem-20260512xdef14a.htm"],
+      ["Vanguard", "7.70% of the shares", "2026-04-29", "1164727/000210011926000070/xslSCHEDULE_13G_X02/primary_doc.xml"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NYSE:LOW": {
+    owners: [
+      ["Vanguard", "7.50% of the shares", "2026-04-30", "60667/000210011926000711/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["Fidelity (FMR)", "7.3% of the shares", "2026-11-05", "60667/000031506626002776/xslSCHEDULE_13G_X02/primary_doc.xml"],
+      ["BlackRock", "7.1% of the shares", "2026-04-16", "60667/000006066726000056/low-20260415.htm"],
+      ["JPMorgan Chase", "6.6% of the shares", "2026-04-16", "60667/000006066726000056/low-20260415.htm"],
     ],
     checked: "2027-01-02",
   },
