@@ -4686,8 +4686,9 @@ const companyBackground = {
     about: [
       "Brookfield invests money for itself and for others, in things like power plants, roads, buildings and companies. It also sells insurance and retirement products.",
       "It owns 73% of Brookfield Asset Management, which looks after more than $1 trillion.",
+      "On Dec 1, 2026 it joined with its insurance company, Brookfield Wealth Solutions. The two now trade as one company.",
     ],
-    office: "Toronto, Ontario",
+    office: "New York City, New York",
     ceo: ["Bruce Flatt", "Chief Executive Officer", "2002"],
     chair: "Frank McKenna",
     leaders: [
@@ -4696,6 +4697,7 @@ const companyBackground = {
       ["Cyrus Madon", "Executive Vice Chair"],
     ],
     sources: [
+      ["Company notice", "https://www.sec.gov/Archives/edgar/data/2161815/000110465926133401/tm2630629d1_8k12b.htm", "2026-12-01"],
       ["Yearly report", "https://www.sec.gov/Archives/edgar/data/1001085/000100108526000006/a2025-40xfex991aif.htm", "2026-03-18"],
     ],
     checked: "2027-01-02",

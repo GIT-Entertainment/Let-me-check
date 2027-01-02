@@ -1245,4 +1245,14 @@ const officialPurchases = {
     ],
     checked: "2027-01-02",
   },
+  "NYSE:BRK.B": {
+    bought: [
+      ["Taylor Morrison", "a US home builder. Bought in July 2026 for about $6.8 billion."],
+      ["OxyChem", "the chemicals business of Occidental Petroleum. Bought in January 2026 for about $9.4 billion."],
+    ],
+    sources: [
+      ["Quarterly report", "https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/brka-20260930.htm", "2026-11-09"],
+    ],
+    checked: "2027-01-02",
+  },
 };
