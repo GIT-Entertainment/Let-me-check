@@ -53,6 +53,19 @@ const aboutMoney = /\b(?:stocks?|stock markets?|markets?|shares|equities|nasdaq|
 const aboutWorld = /\b(?:war|attacks?|airstrikes?|strikes?|missiles?|drones?|invasion|invades?|troops|military|ceasefire|truce|peace (?:deal|talks|plan)|nuclear|coup|president|prime minister|elections?|vot(?:e|es|ing)|parliament|congress|senate|lawmakers|white house|trump|putin|xi jinping|zelensky|zelenskyy|carney|netanyahu|nato|united nations|g7|g20|supreme court|martial law|state of emergency|evacuat\w+|pandemic|outbreak|epidemic|ebola|earthquake|tsunami|hurricane|cyberattacks?|cyber attacks?|power outage|blackout|airspace|strait|canal|embargo|blockade|ban|bans|minister|hezbollah|hamas|iran|israel|ukraine|russia|china|taiwan)\b/i;
 const notHere = /\b(?:box office|films?|movies?|actor|actress|singer|rapper|concert|celebrit\w+|album|oscars?|grammys?|netflix series|nfl|nba|nhl|mlb|premier league|world juniors|playoffs?|quarterback|touchdown|coach|goalie|football|soccer|cricket|tennis|golf|recipes?|horoscope|quiz|crossword|podcast|obituar\w+|in pictures|photos|year in review|best of|price of gold today|the papers|first up|top company headlines|live q&a|transcript for|gift guide|travel guide|weather forecast|snowfall|stabbing|stabbed|murder(?:ed)?|homicide|sexual\w*|kidnapp\w+|crash(?:es)? (?:leaves|kills)|collision|new year's eve|christmas|dementia|travel|recap|predictions|readers|tips|ways to|how to|things to|breakout|buy points?|analysts like|top dogs|stocks to|loved ones|what to watch)\b/i;
 
+// The Business button: everything about money, and about companies and their trade.
+const aboutBusiness = /\b(?:compan(?:y|ies)|ceo|business(?:es)?|banks?|banking|bankers?|investors?|investing|investments?|shareholders?|automakers?|carmakers?|(?:auto|chinese|electric) (?:cars?|vehicles?|parts|makers?|industry|plants?)|evs?|airlines?|retailers?|grocer(?:y|s)|factor(?:y|ies)(?! blast| explosion| fire)|manufactur\w+|exports?|imports?|trade(?! accusations| blows| barbs)|supply chains?|wages?|workers?|jobs|unions?|ai|data cent(?:re|er)s?|data breach|power grid|lng|energy|housing|rents?|real estate|mining|minerals?|potash|lumber|steel|alumin(?:um|ium)|wheat|soybeans?|pension|lawsuits?|settlement|profits?|revenue|sales|prices|costs?)\b/i;
+const notBusiness = /\bschools?\b|presidential election/i;
+// A headline like this is a tip, not a report. Watch List news leaves it out.
+const isTip = /\b(?:stocks? (?:to|i|you|we)\b|(?:a|near|early) buy\b|buy (?:now|zone|range|area)|(?:is|are|should) .{1,60}\b(?:buy|sell|cheap|worth it)\b|stock picks?|top picks?|best .{0,30}stocks|hot stocks|large-cap leaders|watchlists?|price (?:target|prediction|forecast)s?|upgrad\w+|downgrad\w+|outperform|fund favou?rite|analysts'?|experts' views|vs\.?|setup|juicy|technical analysis|coiled spring|shorting|is trading it|trends to watch|stock of the day|stock market awaits|stock perps|buyback winners|rally as|base with|deal: save|save \$|inc analysis|earnings call transcript|data talk|up .{3,12} consecutive|down .{3,12} consecutive)\b|^[A-Z.]{1,6} - .* Analysis$|, (?!(?:media )?reports? )[^,]{3,40} says$/i;
+// Notices that companies send out by the hundred, which newspapers print without writing about them.
+const isNotice = /\b(?:cash distributions?|reinvested|distributions for|to speak at|to participate in|redemption notice|to present at|conference call|trading halt|voting rights|normal course issuer bid|to redeem|medium term notes|preferred shares?|announces (?:the )?(?:closing|completion|pricing|filing)|call for submissions)\b/i;
+
+// A report by one news company only must say what the company did or what happened to it. Otherwise
+// Watch List news would fill up with recipes, sales and stories that only happen to name a shop.
+const isEvent = /\b(?:stock|shares?|ceo|cfo|president|chair(?:man|woman)?|founder|directors?|earnings|results|profits?|loss(?:es)?|revenue|sales|deals?|contract|acqui\w+|buys?|buyout|takeover|merger?|sells?|sold|launch\w*|probe|investigat\w+|lawsuits?|sues?|sued|settle\w*|court|judge|appeal|bid|regulators?|approval|approves?|fda|fined?|recalls?|layoffs?|job cuts|cuts|raises|hikes|reshuffles?|plants?|factor(?:y|ies)|chips?|breach|hack\w*|cyber\w*|cybersecurity|plans?|builds?|to build|to spend|spending|expand\w*|triple|double|billion|trillion|dividend|buybacks?|guidance|outlook|investors|shareholders?|stake|owners?|union|strike|tariffs?|charges|strategy|network|partner\w*|power rates|restarts?|subsidies|poison pill|seeks?|disputes?)\b|\$\d/i;
+const isLife = /\b(?:i tried|we quit|i quit|ideas|tastes?|taste test|my family|deal of the day|off on|sale|picks from|credit card|moneyist|driver|cashier|marathon|nuisance|pranksters?|jokes?|tourists|per serving|water crisis|you may qualify|former .{2,40} (?:engineer|scientist|employee|worker)|millionaire|millennials|salary|collects?|here's why|family|degree|podcast|opinion|lost a combined|have lost|renaissance)\b/i;
+
 
 // ---------- 3. PUTTING HEADLINES ABOUT ONE EVENT TOGETHER ----------
 const smallWords = new Set(("the a an and or but of to in on at for from by with as is are was were be been being has have had will would could should can may might not no nor its it " +
@@ -161,10 +174,12 @@ function marketGroups(stories) {
   return groups;
 }
 
-// Gives back the important events, the newest first.
+// Gives back two lists, the newest first: "big", the important events, and "watch", every report
+// about a company or fund that people can have in their lists. "ofWhom" gives the companies in a headline.
+// One report is enough for "watch", because most companies are not in the news every day.
 // "stories" are { title, link, site, name, date }, from the last seven days. News about money
 // needs three companies, other serious news four, and anything else eight.
-function bigNews(stories) {
+function bigNews(stories, ofWhom) {
   const seen = new Set();
   const usable = stories.map(function (story) {
     const title = tidyTitle(story.title);
@@ -180,10 +195,11 @@ function bigNews(stories) {
   const { groups, alike } = groupEvents(usable.filter(function (story) { return !aboutMarket.flat().includes(story); }));
   joinSameStory(groups, alike);
   const events = [];
+  const watch = [];
   for (const group of [...aboutMarket, ...groups]) {
     const isMarket = aboutMarket.includes(group);
     const ownersOf = function (list) { return new Set(list.map(function (story) { return story.owner; })).size; };
-    if (ownersOf(group) < 2) continue;
+    if (ownersOf(group) < 2 && ofWhom(group[0].title).length === 0) continue;
     // The headline we show: one that is much like the others, from a site high on our list, and not old.
     const newest = group[group.length - 1].time;
     const ranked = group.map(function (story) {
@@ -198,19 +214,24 @@ function bigNews(stories) {
     const about = function (pattern) { return same.filter(function (story) { return pattern.test(story.title); }).length >= same.length / 2; };
     if (!isMarket && (about(notHere) || notHere.test(lead.title))) continue;
     const needed = isMarket || about(aboutMoney) && aboutMoney.test(lead.title) ? 3 : about(aboutWorld) ? 4 : 8;
-    if (sites < needed) continue;
+    const fits = !isMarket && !isTip.test(lead.title) && !/\/stock-lists\//.test(lead.link) && !isNotice.test(lead.title) && (sites >= 3 || isEvent.test(lead.title) && !isLife.test(lead.title));
+    const whom = fits ? ofWhom(lead.title) : [];
+    if (sites < needed && whom.length === 0) continue;
     const others = [];
     for (const story of same) {
       if (story.owner !== lead.owner && !others.some(function (one) { return one.owner === story.owner; })) others.push(story);
     }
-    events.push({
+    const event = {
       title: lead.title, link: lead.link, from: lead.name, date: lead.date, sites: sites,
       started: new Date(Math.min(...same.map(function (story) { return story.time; }))).toISOString(),
       also: others.slice(0, 3).map(function (story) { return { from: story.name, link: story.link }; }),
       about: lead.about, // this story's own description only: one from another site can be about something else
-    });
+    };
+    if (sites >= needed) events.push({ ...event, business: isMarket || whom.length > 0 || (aboutMoney.test(lead.title) || aboutBusiness.test(lead.title)) && !notBusiness.test(lead.title) || undefined });
+    if (whom.length > 0) watch.push({ ...event, of: whom });
   }
-  return events.sort(function (a, b) { return b.date.localeCompare(a.date); });
+  const newestFirst = function (a, b) { return b.date.localeCompare(a.date); };
+  return { big: events.sort(newestFirst), watch: watch.sort(newestFirst) };
 }
 
 module.exports = { worldSites, countsAsNews, tidyTitle, bigNews };

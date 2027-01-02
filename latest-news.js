@@ -1,7 +1,8 @@
 // The News page. The stories come from two files that collect-headlines.js saves on GitHub:
 // big-news.json has the important stories. All headlines for the search are in news-search.json (the
 // newest days) and news-search-older.json (the days before, up to seven days back).
-// big-news.js decides what is important.
+// big-news.js decides what is important. Watch List news has its own file, news-watch.json, with every
+// report about a company or fund of the last seven days.
 
 const savedNews = "https://raw.githubusercontent.com/GIT-Entertainment/Let-me-check/headlines/";
 const lookAgainAfter = 2 * 60 * 1000; // looks for newer stories every 2 minutes
@@ -61,6 +62,18 @@ function updateTimes() {
   for (const time of newsScroll.querySelectorAll("time")) time.textContent = timeWords(new Date(time.dateTime));
 }
 
+// The names above a headline of Watch List news. Each opens our own page about it.
+function nameChips(yours) {
+  const chips = make("span");
+  chips.className = "chips";
+  for (const one of yours) {
+    const link = make("a", one.name);
+    link.href = detailsAddress(one.type, one.stock);
+    chips.append(link);
+  }
+  return chips;
+}
+
 // One line of the list. "also" and "sites" are only there for important stories.
 function storyLine(story) {
   const line = make("li");
@@ -75,9 +88,13 @@ function storyLine(story) {
   // See summary.js
   const hasSummary = story.about || story.shelf !== undefined;
   line.className = "with-summary";
-  line.append(link, hasSummary ? summaryButton(story.title, story.from, function () { return story.about || searchSummary(story); }) :
+  const words = make("span"); // the headline, and above it the names from your lists
+  words.className = "words";
+  if (story.yours) words.append(nameChips(story.yours));
+  words.append(link);
+  line.append(words, hasSummary ? summaryButton(story.title, story.from, function () { return story.about || searchSummary(story); }) :
     sourceLink(story.title, story.link), about);
-  if (story.also) {
+  if (story.also?.length > 0) {
     const also = make("small", "Also reported by ");
     also.className = "also";
     const more = story.sites - 1 - story.also.length;
@@ -99,18 +116,171 @@ function addStories(title, stories) {
   newsList.append(make("h3", title), list);
 }
 
+// ---------- THE THREE BUTTONS ----------
+// Business is first, because this website is for people who save and invest. Your choice is
+// remembered in this browser.
+const views = ["business", "watch", "all"];
+let view = views.includes(readSetting("news-view")) ? readSetting("news-view") : "business";
+const ruleWords = document.querySelector("#news-rule span");
+const usualRule = [...ruleWords.childNodes];
+
+function markView() {
+  for (const button of document.querySelectorAll("#news-views button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.view === view));
+  }
+  // One report is enough for Watch List news, so there the message in the search box is different.
+  ruleWords.replaceChildren(...(view === "watch" ? ["Reports from news companies, no opinion sites"] : usualRule));
+  const searching = Boolean(searchBox.value.trim());
+  find("news-views").hidden = searching;
+  find("coming-up").hidden = searching || view !== "business" || !find("coming-up").hasChildNodes();
+  find("market-news").hidden = searching || view === "watch";
+}
+
+find("news-views").addEventListener("click", function (event) {
+  const picked = event.target.closest("button")?.dataset.view;
+  if (!picked || picked === view) return;
+  view = picked;
+  saveSetting("news-view", view);
+  markView();
+  if (waiting || shown) showBigNews(waiting || shown);
+});
+
+// What the Business button shows: news about money and companies, and the world story that most
+// companies report, because something that big can move the markets too.
+function businessNews(stories) {
+  // News saved before this button existed has no marks: then show everything, never an almost empty page.
+  if (!stories.some(function (story) { return story.business; })) return stories;
+  const world = stories.filter(function (story) {
+    return !story.business && story.sites >= 8 && Date.now() - new Date(story.date) < 12 * 3600000;
+  }).sort(function (a, b) { return b.sites - a.sites; })[0];
+  return stories.filter(function (story) { return story.business || story === world; });
+}
+
+
+// ---------- WATCH LIST NEWS ----------
+// Everything in your Stocks and ETFs lists. Did you never change a list? Then it is about our starting lists.
+function yourStocks() {
+  const all = [];
+  for (const type of ["stock", "etf"]) {
+    for (const name of Object.keys(startingListsOf[type])) {
+      all.push({ type: type, changed: wasSaved(storageName(type, name)), list: loadList(type, name) });
+    }
+  }
+  const changed = all.some(function (one) { return one.changed; });
+  const found = new Map();
+  for (const one of all) {
+    if (changed && !one.changed) continue;
+    for (const stock of one.list) found.set(sameStock(stock), { type: one.type, stock: stock });
+  }
+  return { changed: changed, stocks: found };
+}
+
+// "US:MSFT" and "NASDAQ:MSFT" are the same stock.
+function sameStock(stock) {
+  const [exchange, symbol] = stock.split(":");
+  return (places[exchange] || exchange) + ":" + symbol;
+}
+
+const mostOfOne = 5; // so one company that is in the news all week doesn't push out the others
+let watchNews = null; // the file, and the time of the news it came with
+async function getWatchNews() {
+  if (watchNews?.time !== shown.time) {
+    const time = shown.time;
+    watchNews = { time: time, stories: (await getSaved("news-watch")).stories };
+  }
+  return watchNews.stories;
+}
+
+// The name of a stock for the line about quiet companies
+function shortName(one) {
+  if (one.type === "etf") return one.stock.split(":")[1];
+  return (names[one.stock] || companyName(one.stock) || one.stock.split(":")[1]).replace(/,? (?:Inc|Corp|Corporation|Ltd|Limited|plc)\.?$/i, "");
+}
+
+async function showWatchNews() {
+  let stories;
+  try {
+    stories = await getWatchNews();
+  } catch (error) {
+    if (view !== "watch" || searchBox.value.trim()) return;
+    newsList.replaceChildren(make("p", "The news about your lists could not load. We try again by itself in a few minutes."));
+    return;
+  }
+  if (view !== "watch" || searchBox.value.trim()) return; // you chose something else while it loaded
+  const yours = yourStocks();
+  const inNews = new Set();
+  const found = [];
+  const count = {}; // how many stories each company has on the page
+  let left = false;
+  // Stories that three or more companies report come first when the places are given out.
+  const byWeight = [...stories].sort(function (a, b) { return (b.sites >= 3) - (a.sites >= 3); });
+  for (const story of byWeight) {
+    const about = new Map();
+    for (const [name, ...ids] of story.of) {
+      for (const id of ids) {
+        const key = sameStock(id);
+        if (!yours.stocks.has(key)) continue;
+        if (!about.has(name)) about.set(name, { ...yours.stocks.get(key), name: name });
+        inNews.add(key);
+      }
+    }
+    if (about.size === 0) continue;
+    if ([...about.keys()].every(function (name) { return count[name] >= mostOfOne; })) {
+      left = true;
+      continue;
+    }
+    for (const name of about.keys()) count[name] = (count[name] || 0) + 1;
+    found.push({ ...story, yours: [...about.values()] });
+  }
+  found.sort(function (a, b) { return b.date.localeCompare(a.date); });
+
+  newsList.replaceChildren();
+  const note = make("p");
+  note.className = "watch-note";
+  if (!yours.changed) {
+    const [stockPage, etfPage] = [make("a", "Stocks"), make("a", "ETFs")];
+    stockPage.href = "index.html";
+    etfPage.href = "etfs.html";
+    note.append("This is news about our most active picks, until you edit a list on the ", stockPage, " or ", etfPage, " page.");
+    newsList.append(note);
+  }
+  const days = {};
+  for (const story of found) (days[dayName(new Date(story.date))] ||= []).push(story);
+  for (const [day, those] of Object.entries(days)) addStories(day, those);
+
+  // Say it plainly when there was nothing about the others, so nobody thinks that something is broken.
+  const quiet = [...yours.stocks].filter(function ([key]) { return !inNews.has(key); }).map(function ([, one]) { return shortName(one); });
+  const end = make("p");
+  end.className = "watch-note";
+  if (yours.stocks.size === 0) end.textContent = "Your lists are empty. Add a stock or an ETF, and the news about it shows here.";
+  else if (found.length === 0) end.textContent = "No reports in the last 7 days about anything in your lists.";
+  else if (quiet.length > 0 && quiet.length <= 8 && yours.changed) end.textContent = "No reports in the last 7 days about " + (quiet.length > 1 ? quiet.slice(0, -1).join(", ") + " or " : "") + quiet.at(-1) + ".";
+  else if (quiet.length > 0) end.textContent = "No reports in the last 7 days about the other " + quiet.length + " in " + (yours.changed ? "your" : "these") + " lists.";
+  if (left) end.textContent += (end.textContent ? " " : "") + "You see up to " + mostOfOne + " stories about each company. Press its name for more.";
+  if (end.textContent) newsList.append(end);
+}
+
+whenListsChange(function () { if (view === "watch" && shown) showBigNews(shown); });
+
+
 function showBigNews(news) {
   shown = news;
   waiting = null;
   closeSummary();
   showNewer.hidden = true;
   if (searchBox.value.trim()) return; // the search is open. The news is there when it closes.
+  markView();
+  if (view === "watch") {
+    showWatchNews();
+    showUpdated();
+    return;
+  }
   newsList.replaceChildren();
-  find("market-news").hidden = false;
 
   // First the three stories that most news companies reported in the last 12 hours. Then all others by day.
-  const aboutMarket = showMarketNews(news.stories); // todays-market.js
-  const stories = news.stories.filter(function (story) { return !aboutMarket.includes(story); });
+  const chosenNews = view === "business" ? businessNews(news.stories) : news.stories;
+  const aboutMarket = showMarketNews(chosenNews); // todays-market.js
+  const stories = chosenNews.filter(function (story) { return !aboutMarket.includes(story); });
   const recent = stories.filter(function (story) { return Date.now() - new Date(story.date) < 12 * 3600000; });
   const most = recent.sort(function (a, b) { return b.sites - a.sites; }).slice(0, 3);
   addStories("Most reported now", most);
@@ -239,13 +409,14 @@ async function search(more) {
   const words = searchWords(text);
   if (words.length === 0) {
     find("news-title").textContent = "Today's market";
+    markView();
     toStart();
     if (waiting || shown) showBigNews(waiting || shown);
     else lookForNews();
     return;
   }
   showNewer.hidden = true;
-  find("market-news").hidden = true; // a search shows only its matches
+  markView(); // a search shows only its matches
   closeSummary();
   let all;
   try {
@@ -300,5 +471,6 @@ find("find-form").addEventListener("submit", function (event) {
 });
 newsScroll.addEventListener("touchstart", function () { searchBox.blur(); }, { passive: true });
 
+markView();
 lookForNews();
 if (searchBox.value.trim()) search(); // the browser kept your words after a refresh

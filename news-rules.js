@@ -159,8 +159,8 @@ const rateTopics = {
 };
 
 // These names mean something else too, so the headline must also say stock, shares and so on.
-// "Metro" alone brought in trains in Delhi, and "Target" brought in price targets.
-const doubleMeaning = ["Visa", "Fortis", "Apple", "Ford", "Metro", "Target", "Empire"];
+// "Metro" alone brought in trains in Delhi, "Target" price targets, and "Williams" everyone with that name.
+const doubleMeaning = ["Visa", "Fortis", "Apple", "Ford", "Metro", "Target", "Empire", "Williams", "New York Times", "Quantum Computing"];
 
 // "Suncor Energy Inc." becomes "Suncor Energy", which is how newspapers write it.
 function plainName(name) {
@@ -179,7 +179,7 @@ function companySearch(fullName, symbols, known) {
   const name = plainName(fullName);
   return {
     file: fileName("company", name), words: newsNames[name] || [name], symbols: symbols, company: true,
-    strict: known ? doubleMeaning.includes(name) : !name.includes(" "),
+    strict: doubleMeaning.includes(name) || (!known && !name.includes(" ")),
   };
 }
 
@@ -227,7 +227,7 @@ function headlinePattern(search) {
   const names = "(?:" + search.words.map(safe).join("|") + ")";
   // A symbol counts only in brackets, such as (NVDA) or (NASDAQ:NVDA).
   const symbols = (search.symbols || []).length > 0 ? "|\\((?:[A-Z]+: ?)?(?:" + search.symbols.map(safe).join("|") + ")\\)" : "";
-  const start = "(?<![\\w&-])(?<!Taco )"; // Taco Bell Canada is not Bell Canada
+  const start = "(?<![\\w&-])(?<!Taco )(?<![Tt]he (?=Amazon))(?!Quantum [Ss]tocks?)"; // Taco Bell Canada is not Bell Canada, and the Amazon is a river
   if (search.strict) {
     return new RegExp(start + names + "(?:['’]s)?,? (?:Inc|Corp|Motor|[Ss]tocks?|[Ss]hares|[Ee]arnings|[Pp]rofit|[Rr]evenue|CEO)\\b" + symbols);
   }
