@@ -5,7 +5,8 @@
 // Each one is known by the symbol of its graph. "fund" is the fund whose official numbers tell
 // what is inside the index. TradingView doesn't let other websites show the S&P 500 itself, so the
 // page of the United States shows SPY, a large fund that follows it.
-const markets = {
+// (Not "markets": market-hours.js has that name, and both files load on the same page.)
+const marketPages = {
   "TSX:TSX": {
     page: "markets/canada", button: "Canada", flag: "flag-cad.svg", name: "Canadian stock market",
     line: "S&P/TSX Composite index · Toronto",
@@ -32,23 +33,23 @@ const markets = {
 
 // info.js starts this in place of the parts for a company.
 function showMarket() {
-  const market = markets[id];
+  const market = marketPages[id];
   find("menu-news").setAttribute("aria-current", "page");
   chosen.money = ""; // an index has no currency, so nothing is converted here
 
   // The two buttons at the top go from one market to the other.
   find("topic-buttons").setAttribute("role", "group");
   find("topic-buttons").setAttribute("aria-label", "Which market");
-  find("topic-buttons").replaceChildren(...Object.keys(markets).map(function (one) {
-    const button = make("button", markets[one].button);
+  find("topic-buttons").replaceChildren(...Object.keys(marketPages).map(function (one) {
+    const button = make("button", marketPages[one].button);
     button.type = "button";
     const flag = make("img");
-    flag.src = markets[one].flag;
+    flag.src = marketPages[one].flag;
     flag.alt = ""; // the word beside it already says which country
     button.prepend(flag);
     button.setAttribute("aria-pressed", one === id);
     button.addEventListener("click", function () {
-      if (one !== id) location.replace(markets[one].page); // so Back still goes to where you came from
+      if (one !== id) location.replace(marketPages[one].page); // so Back still goes to where you came from
     });
     return button;
   }));

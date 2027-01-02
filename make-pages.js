@@ -267,7 +267,7 @@ const save = function (file, text) {
 save("stocks.html", read("index.html"));
 
 // The two pages about a whole market (market.js)
-const markets = vm.runInNewContext(read("market.js").match(/^const markets = [^]*?^};$/m)[0] + ";markets");
+const markets = vm.runInNewContext(read("market.js").match(/^const marketPages = [^]*?^};$/m)[0] + ";marketPages");
 for (const id in markets) {
   try {
     fs.mkdirSync("markets", { recursive: true });
