@@ -936,4 +936,106 @@ const fundNumbers = {
     holdings: [["Royal Bank of Canada", 7.3], ["Shopify", 5.9], ["Toronto-Dominion Bank", 5.2], ["Enbridge", 3.2], ["Bank of Montreal", 3.0]], held: "2026-12-31",
     source: ["Mackenzie Investments", "https://www.mackenzieinvestments.com/content/dam/mackenzie/en/mackenzie-fundprofiles/fundprofile-qcn-en.pdf"], checked: "2027-01-01",
   },
+  "TSX:IDIV.B": {
+    money: "CAD", fee: 0.4, size: [2680000000, null], paid: [2.71, null], count: 95,
+    holdings: [["ASML", 2.35], ["Imperial Brands", 1.94], ["Shell", 1.94], ["TotalEnergies", 1.93], ["AIB Group", 1.91]], held: "2026-11-30",
+    source: ["Manulife", "https://funds.manulife.ca/en-US/etfs/IDIV.B/pdf"], checked: "2027-01-01",
+  },
+  "AMEX:FTEC": {
+    money: "USD", fee: 0.084, size: [22147700000, "2026-09-30"], count: 295,
+    holdings: [["Nvidia", 17.6], ["Apple", 15.94], ["Microsoft", 11.18], ["Micron Technology", 4.47], ["Broadcom", 4.12]], held: "2026-09-30",
+    source: ["Fidelity", "https://institutional.fidelity.com/app/proxy/content?literatureURL=%2F9585932.PDF"], checked: "2027-01-01",
+  },
+  "AMEX:FREL": {
+    money: "USD", fee: 0.084, size: [1349000000, "2026-09-30"], count: 126,
+    holdings: [["Welltower", 9.82], ["Prologis", 7.74], ["Equinix", 5.72], ["American Tower", 4.54], ["Simon Property Group", 4.42]], held: "2026-09-30",
+    source: ["Fidelity", "https://institutional.fidelity.com/app/proxy/content?literatureURL=%2F9864539.PDF"], checked: "2027-01-01",
+  },
+  "AMEX:CGDV": {
+    money: "USD", fee: 0.33, size: [39082800000, "2026-12-30"], paid: [1.28, "2026-11-30"], count: 59,
+    holdings: [["Microsoft", 5.6], ["Nvidia", 4.9], ["Broadcom", 4.9], ["Meta", 4.2], ["RTX", 3.1]], held: "2026-11-30",
+    source: ["Capital Group", "https://www.capitalgroup.com/individual/investments/exchange-traded-funds/details/cgdv"], checked: "2027-01-01",
+  },
+  "AMEX:COPX": {
+    money: "USD", fee: 0.65, size: [4650000000, "2026-12-31"], count: 41,
+    holdings: [["BHP", 5.51], ["Hudbay Minerals", 5.24], ["Antofagasta", 5.2]], held: "2026-12-31",
+    source: ["Global X", "https://www.globalxetfs.com/funds/copx/"], checked: "2027-01-01",
+  },
+  "AMEX:URA": {
+    money: "USD", fee: 0.69, size: [4110000000, "2026-12-31"], count: 59,
+    holdings: [["Cameco", 22.31], ["Sprott Physical Uranium Trust", 8.29], ["NexGen Energy", 6.38]], held: "2026-12-31",
+    source: ["Global X", "https://www.globalxetfs.com/funds/ura/"], checked: "2027-01-01",
+  },
+  "NASDAQ:BUG": {
+    money: "USD", fee: 0.5, size: [5100000000, "2026-12-31"], count: 33,
+    holdings: [["Fortinet", 7.18], ["Cloudflare", 6.91], ["Palo Alto Networks", 6.73]], held: "2026-12-31",
+    source: ["Global X", "https://www.globalxetfs.com/funds/bug/"], checked: "2027-01-01",
+  },
+  "AMEX:SPYM": {
+    money: "USD", fee: 0.02, size: [183413600000, "2026-10-26"], paid: [1.02, "2026-10-23"], count: 505,
+    holdings: [["Nvidia", 7.77], ["Apple", 7.72], ["Microsoft", 5.92], ["Amazon", 3.7], ["Alphabet (Google), class A", 2.86]], held: "2026-10-23",
+    source: ["State Street", "https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-portfolio-sp-500-etf-spym"], checked: "2027-01-01",
+  },
+  "CBOE:BBRE": {
+    money: "USD", fee: 0.11, size: [1250000000, "2026-11-30"], paid: [2.98, "2026-09-30"], count: 99,
+    holdings: [["Welltower", 12.9], ["Prologis", 8.7], ["Simon Property Group", 4.5], ["Public Storage", 4.4], ["Equinix", 4.3]], held: "2026-11-30",
+    source: ["J.P. Morgan", "https://am.jpmorgan.com/content/dam/jpm-am-aem/americas/us/en/literature/fact-sheet/etfs/FS-BBRE.PDF"], checked: "2027-01-01",
+  },
+  "AMEX:HAUZ": {
+    money: "USD", fee: 0.1, size: [1017257110, "2026-09-30"], count: 411,
+    holdings: [["Goodman Group", 4.31], ["Mitsubishi Estate", 3.1], ["Mitsui Fudosan", 2.82], ["Sumitomo Realty & Development", 2.11], ["Sun Hung Kai Properties", 2.02]], held: "2026-09-30",
+    source: ["DWS Xtrackers", "https://etf.deutsche-am.com/download/asset/fa32af43-ccb3-4d99-8dbf-53b0c5f7a72a"], checked: "2027-01-01",
+  },
+  "NASDAQ:SOXQ": {
+    money: "USD", fee: 0.19, count: 30,
+    holdings: [["Nvidia", 11.35], ["Broadcom", 8.67], ["Micron Technology", 8.13], ["Intel", 4.91], ["AMD", 4.75]], held: "2026-09-30",
+    source: ["Invesco", "https://www.invesco.com/us-rest/contentdetail?contentId=336a7929-1799-4793-9553-b1143fa1492e&dnsName=us"], checked: "2027-01-01",
+  },
+  "NASDAQ:KBWY": {
+    money: "USD", fee: 0.35,
+    source: ["Invesco", "https://www.sec.gov/Archives/edgar/data/1378872/000119312526502846/d883237d497k.htm"], checked: "2027-01-01",
+  },
+  "AMEX:SRVR": {
+    money: "USD", fee: 0.49,
+    source: ["Pacer ETFs", "https://www.paceretfs.com/products/srvr"], checked: "2027-01-01",
+  },
+  "AMEX:DFGR": {
+    money: "USD", fee: 0.22,
+    source: ["Dimensional", "https://www.sec.gov/Archives/edgar/data/1816125/000181612526000059/c497k.htm"], checked: "2027-01-01",
+  },
+  "AMEX:CSRE": {
+    money: "USD", fee: 0.7,
+    note: "The yearly fee includes a discount promised until July 31, 2027. Without it, the fee is 0.80%.",
+    source: ["Cohen & Steers", "https://www.sec.gov/Archives/edgar/data/1590402/000119312526321033/d149228d485bpos.htm"], checked: "2027-01-01",
+  },
+  "AMEX:USO": {
+    money: "USD", fee: 0.86,
+    holds: "Contracts on the price of oil",
+    note: "The yearly fee is from the fund's prospectus of April 24, 2026.",
+    source: ["USCF", "https://www.sec.gov/Archives/edgar/data/1327068/000207187626000128/i26211_uso-424b3.htm"], checked: "2027-01-01",
+  },
+  "AMEX:UNG": {
+    money: "USD", fee: 1.17,
+    holds: "Contracts on the price of natural gas",
+    note: "The yearly fee is from the fund's prospectus of April 24, 2026.",
+    source: ["USCF", "https://www.sec.gov/Archives/edgar/data/1376227/000207187626000124/i26207_ung-424b3.htm"], checked: "2027-01-01",
+  },
+  "TSX:QMVP": {
+    money: "CAD", fee: 0.25, size: [473300000, "2026-12-31"], count: 25,
+    holdings: [["Alphabet (Google)", 6.4], ["Apple", 6.4], ["Meta", 6.4], ["Broadcom", 6.3], ["Amazon", 6.1]], held: "2026-11-30",
+    note: "The fund started in January 2026. The yearly fee is from its report for the first half of 2026.",
+    source: ["Hamilton ETFs", "https://hamiltonetfs.com/etf/qmvp/"], checked: "2027-01-01",
+  },
+  "TSX:CYBR": {
+    money: "CAD", fee: 0.6, size: [271680000, "2026-11-30"], count: 36,
+    holdings: [["Zscaler", 9.59], ["Check Point", 7.46], ["Okta", 7.39], ["Palo Alto Networks", 7.25], ["Rubrik", 7.1]], held: "2026-11-30",
+    note: "The yearly fee is from the fund's report for 2024, the newest one we could read. It may have changed a little since.",
+    source: ["Evolve", "https://evolveetfs.com/product/cybr/"], checked: "2027-01-01",
+  },
+  "TSX:QQQT": {
+    money: "CAD", fee: 0.45, size: [177190000, "2026-11-30"], count: 47,
+    holdings: [["Apple", 12.76], ["Microsoft", 11.0], ["Broadcom", 9.74], ["Meta", 9.26], ["Nvidia", 7.85]], held: "2026-11-30",
+    note: "The yearly fee is from the fund's report for the first half of 2025, the newest one we could read. It may have changed a little since.",
+    source: ["Evolve", "https://evolveetfs.com/product/qqqt/"], checked: "2027-01-01",
+  },
 };
