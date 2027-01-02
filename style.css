@@ -1046,6 +1046,163 @@ button.full-screen:hover:enabled {
   border-color: white;
 }
 
+/* "CAD to USD" and its box (exchange.js). Everything starts with .exchange, because on a computer
+   it stands between the small buttons of the graph, which have their own sizes. */
+.chart-buttons .exchange {
+  display: grid; /* makes it as tall as the buttons beside it */
+  position: relative;
+  margin-left: auto;
+}
+
+.exchange ~ .full-screen {
+  margin-left: 0;
+}
+
+/* Beside a heading: on phones, and on the pages of GICs. The line stays as tall as the others. */
+.with-exchange {
+  position: relative;
+}
+
+.with-exchange > .exchange {
+  position: absolute;
+  top: -6px;
+  right: 0;
+  z-index: 3;
+}
+
+.exchange .exchange-open {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 4px 12px;
+  border-color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--brand);
+}
+
+.exchange .exchange-open:hover {
+  border-color: white;
+}
+
+.exchange .exchange-open[aria-expanded="true"] {
+  color: var(--on-accent);
+  background-color: var(--brand);
+}
+
+.exchange svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.exchange-box {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  width: 400px;
+  max-width: calc(100vw - 52px);
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background-color: #0e1c32;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.exchange-box[hidden] {
+  display: none;
+}
+
+.exchange-box h4 {
+  margin: 0 0 10px;
+  font-family: "Archivo", sans-serif;
+  font-stretch: 112%;
+  font-size: 18px;
+}
+
+.exchange-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  align-items: end;
+  gap: 8px;
+}
+
+.exchange-row span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--quiet);
+}
+
+.exchange-row label {
+  display: block;
+  margin: 0;
+}
+
+.exchange-row input,
+.exchange-row output {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Without the small arrows, which take the room of the numbers */
+.exchange-row input {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.exchange-row input::-webkit-inner-spin-button,
+.exchange-row input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.exchange-row output {
+  overflow-x: auto;
+  line-height: 28px;
+  white-space: nowrap;
+  color: var(--brand);
+  background-color: rgba(61, 220, 151, 0.13);
+}
+
+.exchange .exchange-swap {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+}
+
+.exchange-box p {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.exchange-box .quiet {
+  color: var(--quiet);
+}
+
 /* While it is open, two fingers sideways on a trackpad move the graph. Without this, Safari may
    read the same movement as "go back a page". */
 html:has(.trading) {

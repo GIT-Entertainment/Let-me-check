@@ -31,6 +31,7 @@ Visit it at https://letmecheck.ca
 - `owners.js`: the big owners and the parts of other companies it owns, from official filings
 - `dividends.js`: past dividend payments, from official announcements
 - `trader.js`: the full screen graph, with candle sizes, averages, comparing and other tools for people who trade a lot. It only loads TradingView's bigger chart when someone opens the full screen
+- `exchange.js`: the button "CAD to USD" in the corner of the price box, with the Bank of Canada's daily rate
 - `ratios.js`: "Key ratios and risk", the part under the graph that you open with an arrow
 - `fund.js` and `fund-numbers.js`: the fee, size, payouts and biggest holdings on the ETF pages, from the fund companies' own pages
 - `lawsuits.js`: lawsuits and investigations, from the companies' official reports

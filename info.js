@@ -527,6 +527,7 @@ function showPrice() {
   find("short-line").textContent = symbol + " · " + (chosen.money || currency);
 
   showPeriods(version);
+  window.addExchange?.(currency, priceBox); // see exchange.js. "?." because a page kept from before doesn't load it
   showRatios(version); // see ratios.js
 }
 
@@ -612,6 +613,7 @@ function showPriceLine(version, range) {
   chart.className = "chart";
   priceBox.classList.add("chart-box");
   priceBox.replaceChildren(chartButtons(version, converted, draw), chart);
+  window.placeExchange?.(priceBox); // see exchange.js
   draw();
 }
 
@@ -873,6 +875,8 @@ function showBank() {
   const line = make("p");
   line.append(back);
   box.append(line);
+  if (offers === "USD") window.addExchange?.("USD", box); // see exchange.js
+  else find("exchange-help")?.remove();
 }
 
 async function showGic() {
@@ -900,6 +904,8 @@ async function showGic() {
   const factsBox = addBox("The details");
   growthBox.className = "box fit";
   factsBox.className = "box fit facts";
+  if (currency === "USD") window.addExchange?.("USD", factsBox); // see exchange.js
+  else find("exchange-help")?.remove();
   growthBox.append(makeTable(growth));
   factsBox.append(makeTable([
     ["What", "Yours"],

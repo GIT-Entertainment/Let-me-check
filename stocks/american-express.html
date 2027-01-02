@@ -36,27 +36,28 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all the pages look. -->
-  <link rel="stylesheet" href="style.css?v=31cd48d2">
-  <script src="lists.js?v=31cd48d2" defer></script>
-  <script src="saved.js?v=31cd48d2" defer></script>
-  <script src="shared.js?v=31cd48d2" defer></script>
-  <script src="search.js?v=31cd48d2" defer></script>
-  <script src="my-lists.js?v=31cd48d2" defer></script>
-  <script src="sky.js?v=31cd48d2" defer></script>
-  <script src="cities.js?v=31cd48d2" defer></script>
-  <script src="weather.js?v=31cd48d2" defer></script>
-  <script src="news-rules.js?v=31cd48d2" defer></script>
-  <script src="summary.js?v=31cd48d2" defer></script>
-  <script src="news.js?v=31cd48d2" defer></script>
-  <script src="facts.js?v=31cd48d2" defer></script>
-  <script src="money.js?v=31cd48d2" defer></script>
-  <script src="fund-numbers.js?v=31cd48d2" defer></script>
-  <script src="fund.js?v=31cd48d2" defer></script>
-  <script src="ratios.js?v=31cd48d2" defer></script>
-  <script src="trader.js?v=31cd48d2" defer></script>
-  <script src="logos.js?v=31cd48d2" defer></script>
+  <link rel="stylesheet" href="style.css?v=72ac1266">
+  <script src="lists.js?v=72ac1266" defer></script>
+  <script src="saved.js?v=72ac1266" defer></script>
+  <script src="shared.js?v=72ac1266" defer></script>
+  <script src="search.js?v=72ac1266" defer></script>
+  <script src="my-lists.js?v=72ac1266" defer></script>
+  <script src="sky.js?v=72ac1266" defer></script>
+  <script src="cities.js?v=72ac1266" defer></script>
+  <script src="weather.js?v=72ac1266" defer></script>
+  <script src="news-rules.js?v=72ac1266" defer></script>
+  <script src="summary.js?v=72ac1266" defer></script>
+  <script src="news.js?v=72ac1266" defer></script>
+  <script src="facts.js?v=72ac1266" defer></script>
+  <script src="money.js?v=72ac1266" defer></script>
+  <script src="fund-numbers.js?v=72ac1266" defer></script>
+  <script src="fund.js?v=72ac1266" defer></script>
+  <script src="ratios.js?v=72ac1266" defer></script>
+  <script src="trader.js?v=72ac1266" defer></script>
+  <script src="logos.js?v=72ac1266" defer></script>
+  <script src="exchange.js?v=72ac1266" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="info.js?v=31cd48d2" defer blocking="render"></script>
+  <script src="info.js?v=72ac1266" defer blocking="render"></script>
 </head>
 
 <body class="details" data-type="stock" data-id="NYSE:AXP">
@@ -93,6 +94,7 @@
             </ul>
             <p>Click a button to open it, and click it again to close it.</p>
             <p>Press the plus to add this one to your own list. A green check means it is there.</p>
+            <p id="exchange-help"><strong>CAD to USD</strong> shows what an amount you type is in the other currency. On a Canadian stock or fund it says <strong>USD to CAD</strong>.</p>
             <p id="chart-help">In the chart, <strong>Candles</strong> show the first, last, highest and lowest price of a short time, a day, a week or a month: green when the price went up, red when it went down. Point at one to see its numbers: O is the first price, H the highest, L the lowest and C the last. <strong>%</strong> shows the change since the start of the chart. <strong>Shares traded</strong> adds bars for how many shares were bought and sold.</p>
             <p>A small orange D beside a price means it is delayed, usually by about 15 minutes.</p>
           </div>
@@ -163,7 +165,7 @@
 
   <footer>
     <p>For information only. Not financial advice. Prices can be delayed. <a href="about.html#news">Where the facts come from</a></p>
-    <p>Prices and charts: <a href="https://www.tradingview.com/">TradingView</a>. Headlines: <a href="https://www.gdeltproject.org/">GDELT Project</a>. They belong to the news site named under each one. Interest rates: <a href="https://www.bankofcanada.ca/">Bank of Canada</a>. Facts not marked official: <a href="https://en.wikipedia.org/">Wikipedia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Weather: <a href="https://open-meteo.com/">Open-Meteo</a>. City names: <a href="https://www.geonames.org/">GeoNames</a>.</p>
+    <p>Prices and charts: <a href="https://www.tradingview.com/">TradingView</a>. Headlines: <a href="https://www.gdeltproject.org/">GDELT Project</a>. They belong to the news site named under each one. Interest and exchange rates: <a href="https://www.bankofcanada.ca/">Bank of Canada</a>. Facts not marked official: <a href="https://en.wikipedia.org/">Wikipedia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Weather: <a href="https://open-meteo.com/">Open-Meteo</a>. City names: <a href="https://www.geonames.org/">GeoNames</a>.</p>
     <p class="last-line"><a href="about.html">About, contact and privacy</a> <span>© 2026 Let Me Check. All rights reserved.</span></p>
   </footer>
 

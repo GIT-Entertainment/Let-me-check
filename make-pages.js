@@ -160,12 +160,15 @@ function makePage(id, place, isNew) {
 
 function makeMarket(id, market) {
   const words = [new Part("h2", "What this market is"), ...market.about.map(function (text) { return new Part("p", text); })];
-  const page = fillPage({ type: "market", id: id, place: market.page, name: market.name, line: market.line, title: market.title, description: market.description, written: words });
+  let page = fillPage({ type: "market", id: id, place: market.page, name: market.name, line: market.line, title: market.title, description: market.description, written: words });
   // Only these pages need market.js. It gets the same code after "?v=" as the other files.
   const last = page.match(/  <script src="info\.js(\?v=\w+)?"/);
   if (!last) throw new Error("info.html has no info.js");
   const help = page.match(/<ul>\s*<li><strong>Lawsuits:[^]*?<\/ul>[^]*?A green check means it is there\.<\/p>/);
   if (!help) throw new Error("the help in info.html changed");
+  const exchange = page.match(/\s*<p id="exchange-help">[^]*?<\/p>/); // a whole market has no currency button
+  if (!exchange) throw new Error("the exchange help in info.html changed");
+  page = swap(page, exchange[0], "");
   return swap(swap(swap(page, last[0], '  <script src="market.js' + (last[1] || "") + '" defer></script>\n' + last[0]), help[0],
     "<p>The buttons at the top go from one market to the other. In the lists, click a company to open its page.</p>"),
     "This page brings together what is worth knowing about one company, fund or bank before you invest.",
