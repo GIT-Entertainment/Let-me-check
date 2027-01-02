@@ -4077,4 +4077,18 @@ const officialLawsuits = {
     opening: "Xanadu's report names no single case. It says there is no claim against it now that could seriously harm the company.",
     cases: [],
   },
+  "TSX:SAP": {
+    filed: "2026-06-04", through: "2026-03-31",
+    yearly: true,
+    report: "https://www.saputo.com/en/investors/shareholder-reports/2026",
+    opening: "Saputo's yearly report names no single case. It says the company faces some claims from its normal business, and some from tax offices in different countries, and that it does not expect them to do serious harm.",
+    cases: [],
+  },
+  "TSX:TOU": {
+    filed: "2026-03-04", through: "2025-12-31",
+    yearly: true,
+    report: "https://tourmaline.cdn.prismic.io/tourmaline/aaiec1xvIZEnjVX3_TOUAIFDecember312025-FINAL.pdf",
+    opening: "Tourmaline's yearly report says it had no big lawsuits in 2025 and knows of none that are planned. Big means a claim for more than 10% of its current assets (its cash and what it can soon turn into cash). It also reports no penalties from courts or regulators.",
+    cases: [],
+  },
 };
