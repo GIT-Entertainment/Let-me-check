@@ -310,7 +310,9 @@ function showCards() {
     });
 
     // How much time the line shows. See showPriceLine above.
-    const period = make("span", chosen.money === "" ? "1 day" : "1 month");
+    // TradingView's month starts a few days later for a converted price (checked on January 2, 2027:
+    // on December 4, and on November 30 for the others), so those cards don't say "1 month".
+    const period = make("span", chosen.money === "" ? "1 day" : needsConverting(currencyOf(version)) ? "4 weeks" : "1 month");
     period.className = "label period";
 
     card.append(link, make("p", shortNotes[stock] || ""), label, price, period);
@@ -328,7 +330,7 @@ function showCards() {
   // one of the two markets is closed, such as in the evening or on a weekend.
   find("converted-line").textContent = asList ?
     "The list shows each price in its own currency. Cards can show them all in " + chosen.money + "." :
-    "Converted prices use " + convertedWith + ".";
+    "Converted prices use " + convertedWith + ", and cover about 4 weeks instead of 1 month.";
   find("converted-line").hidden = !versions.some(function (version) { return needsConverting(currencyOf(version)); });
   seen.disconnect();
   farAway.disconnect();
