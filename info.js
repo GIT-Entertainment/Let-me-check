@@ -370,8 +370,9 @@ async function showTopic(name) {
   if (owners.length > 0) {
     await listedPromise; // for the company's name
     if (openTopic !== name) return;
-    box.replaceChildren(make("h2", topic.title), newsLink("Latest news: " + knownName() + " investors", '"' + knownName() + '" (' + topic.news + ")"),
-      yahooLink("See the biggest shareholders on Yahoo Finance", "holders"), ...owners, closeButton());
+    const elsewhere = checkedLately("owners") ? [] : [newsLink("Latest news: " + knownName() + " investors", '"' + knownName() + '" (' + topic.news + ")"),
+      yahooLink("See the biggest shareholders on Yahoo Finance", "holders")]; // see regular-checks.js
+    box.replaceChildren(make("h2", topic.title), ...elsewhere, ...owners, closeButton());
     return;
   }
   if (official.length > 0) {
@@ -380,8 +381,9 @@ async function showTopic(name) {
   const background = await backgroundPromise;
   if (openTopic !== name) return; // you clicked another button while waiting
   if (name === "CEO" && background && background.ceo) {
-    const news = function (person) { return newsLink("News about " + person, '"' + person + '" ' + knownName()); };
-    box.replaceChildren(make("h2", topic.title), news(background.ceo[0].replace(/ \([^)]*\)/, "")), ...leaderParts(background), closeButton());
+    const person = background.ceo[0].replace(/ \([^)]*\)/, "");
+    const elsewhere = checkedLately("leaders") ? [] : [newsLink("News about " + person, '"' + person + '" ' + knownName())]; // see regular-checks.js
+    box.replaceChildren(make("h2", topic.title), ...elsewhere, ...leaderParts(background), closeButton());
     return;
   }
   const company = await askForCompany();
@@ -402,7 +404,16 @@ async function showTopic(name) {
   // News first, because it is the newest.
   parts.push(newsLink("Latest news: " + who + " " + name.toLowerCase().replace("ceo", "CEO and board"), '"' + who + '" (' + topic.news + ")"));
   if (name === "Investors" && type === "stock") parts.push(yahooLink("See the biggest shareholders on Yahoo Finance", "holders"));
-  if (name === "Investments" && isFund) parts.push(yahooLink("See what is inside this fund on Yahoo Finance", "holdings"));
+  // The biggest holdings come from our own fund numbers, unless those are missing or too old (see fund.js).
+  const numbers = name === "Investments" && isFund ? trustedNumbers(id) : null;
+  if (numbers?.holdings) {
+    const list = make("ul");
+    for (const [what, share] of numbers.holdings) list.append(make("li", what + ": " + share.toFixed(1) + "%"));
+    const checked = make("p", "Checked on " + shortDay(numbers.checked) + ".");
+    checked.className = "hint";
+    parts.push(make("h3", "Biggest holdings of this fund" + (numbers.held ? " (" + shortDay(numbers.held) + ")" : "")), list,
+      outsideLink("The fund's own page, by " + numbers.source[0], numbers.source[1]), checked);
+  } else if (name === "Investments" && isFund) parts.push(yahooLink("See what is inside this fund on Yahoo Finance", "holdings"));
 
   // What Wikipedia says. With an official summary above it, it stays closed until you ask.
   const allParts = parts;

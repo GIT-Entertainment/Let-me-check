@@ -581,6 +581,7 @@ find("edit-button").addEventListener("click", function () {
   find("edit-button").setAttribute("aria-expanded", !editor.hidden);
   find("edit-button").textContent = editor.hidden ? "Edit" : "Done";
   find("edit-button").setAttribute("aria-label", find("edit-button").textContent + ": My Watch List");
+  remindToSave(!editor.hidden); // see my-lists.js
 });
 
 // ---------- 7. START ----------

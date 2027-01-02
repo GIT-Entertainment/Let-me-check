@@ -457,6 +457,7 @@ function startGicEditor(currency) {
     button.setAttribute("aria-expanded", !editor.hidden);
     button.textContent = editor.hidden ? "Edit" : "Done";
     button.setAttribute("aria-label", button.textContent + ": " + gicListNames[currency]);
+    remindToSave(!editor.hidden); // see my-lists.js
   });
 
   suggest(box, function (text) {
