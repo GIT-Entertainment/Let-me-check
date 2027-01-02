@@ -3514,4 +3514,37 @@ const officialLawsuits = {
         "Alberta's utilities regulator told its two energy delivery companies to give customers back $71 million. They paid, and appealed. Alberta's Court of Appeal agreed with the regulator."],
     ],
   },
+  "TSX:AQN": {
+    filed: "2026-11-06", through: "2026-09-30",
+    report: "https://s25.q4cdn.com/253745149/files/doc_financials/2026/q3/2026-Q3-Exhibit-99-1-Financial-Statements-Final-v5-Milestone-November-5-0939-pm.pdf",
+    opening: "Amounts are in U.S. dollars. Algonquin does not expect its everyday claims to have a big effect on its finances.",
+    cases: [
+      ["Gas explosion in Lexington, Missouri, April 2025", "Open",
+        "A child died and two people were badly hurt. Eleven lawsuits are open against an Algonquin company and others. Algonquin counts on costs of about $160 million, and expects insurance to cover about $150 million of that."],
+      ["Mountain View wildfire, California, 2020", "22 lawsuits settled, two claims left",
+        "People, insurers and local groups sued over a fire in the area of an Algonquin power company. Claims by two US government offices are still being discussed. Losses so far are about $178 million, and most of that has been covered by insurance or may be paid back through customers' rates."],
+      ["Town of Apple Valley, California, from 2016", "Sent back to a lower court in 2026",
+        "The town wants to take over Algonquin's water system there. In August 2026 California's top court sided with Algonquin on an important point. A lower court must now look at the case again."],
+    ],
+  },
+  "TSX:GIB.A": {
+    filed: "2026-11-11", through: "2026-09-30",
+    report: "https://www.cgi.com/sites/default/files/2026-11/cgi-q4-2026-fs-2461356-en.pdf",
+    opening: "CGI says both cases have no merit. It does not expect its everyday claims to seriously harm its finances.",
+    cases: [
+      ["Investors in Quebec, from July 2026", "Waiting for a court to allow the group case",
+        "People who bought its shares between January 29, 2025 and April 28, 2026 say CGI and some of its leaders gave wrong information and left things out."],
+      ["Retirement plan of US workers, from September 2026", "Early stage",
+        "The case says CGI's American company did not take good care of its workers' retirement savings, and that the plan lost between US$104.5 million and US$168.1 million."],
+    ],
+  },
+  "TSX:CIGI": {
+    filed: "2026-11-10", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/913353/000117184326007335/exh_991.htm",
+    opening: "Colliers names no lawsuit. It says it gets claims in its normal business, such as from former workers or about its services, and does not expect them to have a big effect.",
+    cases: [
+      ["Tax on a company it bought", "Colliers is contesting it",
+        "Tax authorities disagree with how the tax on a purchase was handled. Colliers set no money aside. The seller has promised to cover the cost if there is one."],
+    ],
+  },
 };
