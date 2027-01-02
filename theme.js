@@ -8,6 +8,14 @@
 // each look (see THE LIGHT LOOK at its end). The weather sky is the same in both.
 (function () {
   const root = document.documentElement;
+
+  // THE SWITCH FOR THE WHOLE LIGHT LOOK. Change true to false, and the website is dark for everyone
+  // again, with no button or menu for the look. Nothing else has to be changed or removed.
+  const lightLookOn = true;
+  if (!lightLookOn) {
+    root.dataset.look = "dark";
+    return;
+  }
   const device = window.matchMedia("(prefers-color-scheme: light)");
   let picked = null; // the choice on this page, if the browser can't remember anything
 

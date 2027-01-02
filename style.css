@@ -6109,7 +6109,7 @@ button.look-button:hover:enabled {
   --text: #1f2328;
   --quiet: #494e57;
   --line: #d2d2d7;
-  --accent: #11704a;
+  --accent: #0b1d3d;
   --on-accent: #ffffff;
   --notice: #6d4a10;
   --panel: rgba(238, 240, 243, 0.97);
@@ -6118,9 +6118,9 @@ button.look-button:hover:enabled {
   --menu: #fafafb;
   --tag: #e8eaee;
   --deep: #eef0f3;
-  --hover: rgba(17, 112, 74, 0.08);
+  --hover: rgba(11, 29, 61, 0.08);
   --shadow: rgba(0, 0, 0, 0.18);
-  --brand-ink: #11704a; /* the logo's green, dark enough to read on white */
+  --brand-ink: #0b1d3d; /* thin lines and small marks of buttons: the dark blue, not the logo's green */
   --ring: #1f2328;
   color: var(--text);
 }
@@ -6170,7 +6170,7 @@ button.look-button:hover:enabled {
 }
 
 /* 4. Buttons. The categories and the buttons such as Lawsuits are white with dark words. The open
-   one is the logo's green with dark words. */
+   one is dark blue with white words. */
 [data-look="light"] :is(#category-buttons, #topic-buttons) button {
   --edge: #d2d2d7;
   --fill: #fafafb;
@@ -6182,9 +6182,9 @@ button.look-button:hover:enabled {
 }
 
 [data-look="light"] :is(#category-buttons, #topic-buttons) button[aria-pressed="true"] {
-  --edge: #25b97c;
-  --fill: var(--brand);
-  color: #06251a;
+  --edge: var(--accent);
+  --fill: var(--accent);
+  color: #ffffff;
 }
 
 /* The chosen filter beside the search box lies on the sky. A light edge keeps it in sight at night. */
@@ -6192,11 +6192,23 @@ button.look-button:hover:enabled {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
 }
 
-[data-look="light"] .full-screen,
-[data-look="light"] .exchange .exchange-open[aria-expanded="true"],
-[data-look="light"] .exchange-box .exchange-done {
-  border-color: #25b97c;
-  color: #06251a;
+[data-look="light"] :is(.full-screen, .exchange .exchange-open[aria-expanded="true"], .exchange-box .exchange-done, .link-buttons .main) {
+  border-color: var(--accent);
+  color: #ffffff;
+  background-color: var(--accent);
+}
+
+[data-look="light"] .exchange-row output {
+  background-color: rgba(11, 29, 61, 0.08);
+}
+
+[data-look="light"] :is(button.plus:hover, .suggestions .plus:hover, .suggestions .plus:focus) {
+  background-color: rgba(11, 29, 61, 0.1);
+}
+
+/* Green keeps its meaning of "yes" and of a rising price. */
+[data-look="light"] .yes {
+  color: #11704a;
 }
 
 [data-look="light"] option {
@@ -6277,11 +6289,11 @@ button.look-button:hover:enabled {
 /* Small drawings that are part of the colors: the arrow after "Source", the check of a bank's own
    rate, and the circles that remove or edit a row */
 [data-look="light"] .headlines li a.visit::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%2311704a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%230b1d3d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E");
 }
 
 [data-look="light"] .rate-tag.from-bank::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23066a41' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 5.6l2.6 2.7 5-6.4'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%230b1d3d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 5.6l2.6 2.7 5-6.4'/%3E%3C/svg%3E");
 }
 
 [data-look="light"] .remove-circle {
@@ -6304,12 +6316,12 @@ button.look-button:hover:enabled {
   color: var(--quiet) !important;
 }
 
-/* Every chosen button, and the Add button, is the logo's green with dark words. Links and thin
-   lines use a deeper green (--accent), which reads well on white. */
+/* Every chosen button, and the Add button, is dark blue with white words. Only the logo, the word
+   "Check" in the name, and the strawberry red keep their own colors in the light look. */
 [data-look="light"] :is(button[aria-pressed="true"], form button, #news-views button[aria-pressed="true"]) {
-  border-color: #25b97c;
-  color: #06251a;
-  background-color: var(--brand);
+  border-color: var(--accent);
+  color: #ffffff;
+  background-color: var(--accent);
 }
 
 [data-look="light"] .top :is(button[aria-pressed="true"], form button) {
