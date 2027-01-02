@@ -6329,3 +6329,115 @@ button.look-button:hover:enabled {
   color: var(--on-accent);
   background-color: var(--accent);
 }
+
+/* ---------- CARDS OR A LIST ---------- */
+/* The switch beside "My Watch List" (tracker.js) */
+.view-switch {
+  display: flex;
+  flex: none;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.view-switch + .edit-button {
+  margin-left: 0;
+}
+
+.view-switch button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--quiet);
+  background: none;
+}
+
+.view-switch button[aria-pressed="true"] {
+  color: var(--on-accent);
+  background-color: var(--accent);
+}
+
+.view-switch svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.stays .view-switch button {
+  min-height: 33px;
+}
+
+[data-look="light"] .view-switch button[aria-pressed="true"] {
+  color: #ffffff;
+}
+
+/* The list: 1, 2 or 3 columns beside each other. The same widths are in tracker.js. */
+.cards.as-list {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-columns: none;
+}
+
+.list-column {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--card);
+  overflow: hidden;
+}
+
+.list-prices,
+.list-prices .tradingview-widget-container {
+  height: 100%;
+}
+
+.list-prices iframe {
+  height: calc(100% - 32px) !important;
+  pointer-events: none; /* our links below open the right page in the same tab */
+}
+
+.list-column ul {
+  position: absolute;
+  inset: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list-column li {
+  height: 60px; /* the same as rowTall in tracker.js */
+}
+
+.list-column li a {
+  display: block;
+  height: 100%;
+}
+
+.list-column li a:hover {
+  background-color: var(--hover);
+}
+
+.list-column .logo-link {
+  position: absolute;
+  right: 0;
+  bottom: 32px;
+  width: 44px;
+  height: 44px;
+}
+
+/* On a phone the other notes are under the list. This one must be read before the prices. */
+@media (max-width: 800px), (max-width: 1000px) and (max-height: 500px) {
+  section:has(> .as-list) #converted-line {
+    order: 0 !important;
+    margin-bottom: 10px;
+  }
+}
