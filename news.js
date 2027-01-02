@@ -126,6 +126,8 @@ function storyList(stories) {
     const link = outsideLink(story.title, story.link).firstChild;
     const day = isNaN(story.date) ? "" : " · " + story.date.toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" });
     item.append(link, make("small", story.from + day));
+    // See story-box.js
+    if (story.about) opensHere(link, { title: story.title, address: story.link, from: story.from, day: day.slice(3), getText: function () { return story.about; } });
     item.className = "with-summary"; // see summary.js
     item.append(story.about ? summaryButton(story.title, story.from, function () { return story.about; }) : sourceLink(story.title, story.link));
     list.append(item);
