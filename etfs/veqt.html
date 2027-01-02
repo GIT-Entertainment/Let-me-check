@@ -12,9 +12,12 @@
        letmecheck.ca/go/nyse-nio (see showShareAddress in info.js). -->
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- This website is already dark. These two lines ask phones and dark mode tools to leave its colors alone. -->
+  <!-- This website has its own light and dark look. These lines ask phones and dark mode tools to
+       leave its colors alone, and theme.js picks the look before anything is drawn. It must stay
+       above style.css, and it must not get "defer". -->
   <meta name="color-scheme" content="dark">
   <meta name="darkreader-lock">
+  <script src="theme.js?v=b7afb575"></script>
   <title>VEQT ETF: fee, holdings, dividends and news | Let Me Check</title>
   <link rel="canonical" href="https://letmecheck.ca/etfs/veqt">
   <!-- The line search engines show under the page's name -->
@@ -36,28 +39,28 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all the pages look. -->
-  <link rel="stylesheet" href="style.css?v=36f229d4">
-  <script src="lists.js?v=36f229d4" defer></script>
-  <script src="saved.js?v=36f229d4" defer></script>
-  <script src="shared.js?v=36f229d4" defer></script>
-  <script src="search.js?v=36f229d4" defer></script>
-  <script src="my-lists.js?v=36f229d4" defer></script>
-  <script src="sky.js?v=36f229d4" defer></script>
-  <script src="cities.js?v=36f229d4" defer></script>
-  <script src="weather.js?v=36f229d4" defer></script>
-  <script src="news-rules.js?v=36f229d4" defer></script>
-  <script src="summary.js?v=36f229d4" defer></script>
-  <script src="news.js?v=36f229d4" defer></script>
-  <script src="facts.js?v=36f229d4" defer></script>
-  <script src="money.js?v=36f229d4" defer></script>
-  <script src="fund-numbers.js?v=36f229d4" defer></script>
-  <script src="fund.js?v=36f229d4" defer></script>
-  <script src="ratios.js?v=36f229d4" defer></script>
-  <script src="trader.js?v=36f229d4" defer></script>
-  <script src="logos.js?v=36f229d4" defer></script>
-  <script src="exchange.js?v=36f229d4" defer></script>
+  <link rel="stylesheet" href="style.css?v=b7afb575">
+  <script src="lists.js?v=b7afb575" defer></script>
+  <script src="saved.js?v=b7afb575" defer></script>
+  <script src="shared.js?v=b7afb575" defer></script>
+  <script src="search.js?v=b7afb575" defer></script>
+  <script src="my-lists.js?v=b7afb575" defer></script>
+  <script src="sky.js?v=b7afb575" defer></script>
+  <script src="cities.js?v=b7afb575" defer></script>
+  <script src="weather.js?v=b7afb575" defer></script>
+  <script src="news-rules.js?v=b7afb575" defer></script>
+  <script src="summary.js?v=b7afb575" defer></script>
+  <script src="news.js?v=b7afb575" defer></script>
+  <script src="facts.js?v=b7afb575" defer></script>
+  <script src="money.js?v=b7afb575" defer></script>
+  <script src="fund-numbers.js?v=b7afb575" defer></script>
+  <script src="fund.js?v=b7afb575" defer></script>
+  <script src="ratios.js?v=b7afb575" defer></script>
+  <script src="trader.js?v=b7afb575" defer></script>
+  <script src="logos.js?v=b7afb575" defer></script>
+  <script src="exchange.js?v=b7afb575" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="info.js?v=36f229d4" defer blocking="render"></script>
+  <script src="info.js?v=b7afb575" defer blocking="render"></script>
 </head>
 
 <body class="details" data-type="etf" data-id="TSX:VEQT">
