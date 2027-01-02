@@ -5685,6 +5685,52 @@ const companyBackground = {
     ],
     checked: "2027-01-02",
   },
+  "TSX:SAP": {
+    about: [
+      "Saputo is a dairy company, one of the ten largest in the world. It makes and sells cheese, milk, cream and other dairy foods.",
+      "It works in Canada, the United States, Australia and the United Kingdom. In June 2026 it sold 80% of its business in Argentina.",
+    ],
+    started: "1954, in Montreal",
+    office: "Montreal, Quebec, Canada",
+    employees: "About 19,200 (March 2026, before it sold most of its business in Argentina)",
+    ceo: ["Carl Colizza", "President and Chief Executive Officer", "August 9, 2024"],
+    chair: "Lino A. Saputo, Executive Chair",
+    leaders: [
+      ["Maxime Therrien", "Chief Financial Officer and Secretary"],
+      ["Leanne Cutts", "Chief Commercial Officer"],
+      ["Dave Paradis", "President and Chief Operating Officer, Dairy Division (Canada)"],
+      ["Dominick Bombino", "President and Chief Operating Officer, Dairy Division (USA)"],
+      ["Steve Douglas", "President and Chief Operating Officer, Ingredients and Dairy Division (UK)"],
+      ["Richard Wallace", "President and Chief Operating Officer, Dairy Division (Australia)"],
+    ],
+    sources: [
+      ["Yearly information form", "https://www.saputo.com/en/investors/shareholder-reports/2026", "2026-06-04"],
+      ["Managers page", "https://saputo.com/en/Our-Company/Management-Team", "2027-01-02"],
+      ["Announcement", "https://newsroom.saputo.com/news-releases/news-release-details/saputo-completes-divestiture-majority-stake-its-argentina", "2026-06-18"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:TOU": {
+    about: [
+      "Tourmaline finds and produces natural gas and oil in Western Canada. It says it is the largest natural gas producer in Canada.",
+      "It works mainly in two areas: the Alberta Deep Basin, and the Montney in northeast British Columbia.",
+    ],
+    started: "2008",
+    office: "Calgary, Alberta, Canada",
+    employees: "544 full-time (December 2025)",
+    ceo: ["Michael Rose", "President and Chief Executive Officer", "August 2008, when he founded the company"],
+    chair: "Michael Rose",
+    leaders: [
+      ["Jamie Heard", "Chief Financial Officer, since November 2026"],
+      ["Earl McKinnon", "Chief Operating Officer"],
+      ["Scott Kirker", "Chief Legal Officer and External Affairs"],
+    ],
+    sources: [
+      ["Yearly information form", "https://tourmaline.cdn.prismic.io/tourmaline/aaiec1xvIZEnjVX3_TOUAIFDecember312025-FINAL.pdf", "2026-03-04"],
+      ["Managers page", "https://www.tourmalineoil.com/about-us/officers", "2027-01-02"],
+    ],
+    checked: "2027-01-02",
+  },
 };
 
 
