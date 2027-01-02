@@ -28,6 +28,7 @@ Visit it at https://letmecheck.ca
 - `money.js`: the Earnings, Dividends and Interest buttons on the details pages
 - `facts.js` and `facts/`: one small file for each company and fund with its checked dividends, lawsuits and background, so a visitor only loads the one they look at. `make-pages.js` makes the files from the three lists below. Never edit them by hand
 - `background.js`: what a company does and who leads it, from official reports
+- `owners.js`: the big owners and the parts of other companies it owns, from official filings
 - `dividends.js`: past dividend payments, from official announcements
 - `trader.js`: the full screen graph, with candle sizes, averages, comparing and other tools for people who trade a lot. It only loads TradingView's bigger chart when someone opens the full screen
 - `ratios.js`: "Key ratios and risk", the part under the graph that you open with an arrow
