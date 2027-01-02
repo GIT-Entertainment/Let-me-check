@@ -13,12 +13,12 @@
   <meta name="darkreader-lock">
   <title>GICs | Let Me Check</title>
   <!-- The line search engines show under the page's name -->
-  <meta name="description" content="Compare 1-year GIC rates from Canadian banks and CD rates from US banks, and see what your money would grow to.">
+  <meta name="description" content="Compare 1, 2, 3 and 5-year GIC rates from Canadian banks and CD rates from US banks, and see what your money would grow to.">
   <!-- The main address of this page, for search engines -->
   <link rel="canonical" href="https://letmecheck.ca/gics.html">
   <!-- The name, line and picture that show when someone shares a link to this page -->
   <meta property="og:title" content="GICs | Let Me Check">
-  <meta property="og:description" content="Compare 1-year GIC rates from Canadian banks and CD rates from US banks, and see what your money would grow to.">
+  <meta property="og:description" content="Compare 1, 2, 3 and 5-year GIC rates from Canadian banks and CD rates from US banks, and see what your money would grow to.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Let Me Check">
   <meta property="og:image" content="https://letmecheck.ca/share-picture.png">
@@ -29,21 +29,21 @@
   <!-- The picture on an iPhone's home screen, when someone saves the website there -->
   <link rel="apple-touch-icon" href="phone-icon.png">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=cf6d815f">
-  <script src="lists.js?v=cf6d815f" defer></script>
-  <script src="logos.js?v=cf6d815f" defer></script>
-  <script src="saved.js?v=cf6d815f" defer></script>
-  <script src="shared.js?v=cf6d815f" defer></script>
-  <script src="search.js?v=cf6d815f" defer></script>
-  <script src="my-lists.js?v=cf6d815f" defer></script>
-  <script src="search-box.js?v=cf6d815f" defer></script>
-  <script src="suggest.js?v=cf6d815f" defer></script>
-  <script src="sky.js?v=cf6d815f" defer></script>
-  <script src="cities.js?v=cf6d815f" defer></script>
-  <script src="weather.js?v=cf6d815f" defer></script>
-  <script src="market-hours.js?v=cf6d815f" defer></script>
+  <link rel="stylesheet" href="style.css?v=0dfc2de9">
+  <script src="lists.js?v=0dfc2de9" defer></script>
+  <script src="logos.js?v=0dfc2de9" defer></script>
+  <script src="saved.js?v=0dfc2de9" defer></script>
+  <script src="shared.js?v=0dfc2de9" defer></script>
+  <script src="search.js?v=0dfc2de9" defer></script>
+  <script src="my-lists.js?v=0dfc2de9" defer></script>
+  <script src="search-box.js?v=0dfc2de9" defer></script>
+  <script src="suggest.js?v=0dfc2de9" defer></script>
+  <script src="sky.js?v=0dfc2de9" defer></script>
+  <script src="cities.js?v=0dfc2de9" defer></script>
+  <script src="weather.js?v=0dfc2de9" defer></script>
+  <script src="market-hours.js?v=0dfc2de9" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="gics.js?v=cf6d815f" defer blocking="render"></script>
+  <script src="gics.js?v=0dfc2de9" defer blocking="render"></script>
 </head>
 
 <body class="gics">
@@ -111,16 +111,22 @@
 
   <main>
 
+    <!-- How long the money stays in the GIC. gics.js makes the buttons. They look like the categories
+         on Stocks and ETFs. -->
+    <div class="categories" id="categories">
+      <div class="buttons" id="category-buttons" role="group" aria-label="How long the GIC lasts"></div>
+    </div>
+
     <!-- Two lists, side by side on a wide window. Each has its own Edit button.
          The banks are in lists.js, and gics.js makes the cards. -->
     <div class="gic-lists">
     <div class="card-groups">
       <section id="starters-cad">
         <div class="group-head">
-          <h2>Canadian GICs</h2>
+          <h2>Canadian GICs<span class="for-readers list-term">: <span class="term">1 year</span></span></h2>
           <button class="edit-button" type="button" aria-expanded="false" aria-controls="editor-cad">Edit</button>
         </div>
-        <p class="hint">Each lasts 1 year, and you can't take the money out early.</p>
+        <p class="hint">Each lasts <span class="term">1 year</span>, and you can't take the money out early.</p>
 
         <!-- Hidden until you press Edit -->
         <div id="editor-cad" class="editor" hidden>
@@ -153,10 +159,10 @@
 
       <section id="starters-usd">
         <div class="group-head">
-          <h2>American GICs, called CDs</h2>
+          <h2>American GICs, called CDs<span class="for-readers list-term">: <span class="term">1 year</span></span></h2>
           <button class="edit-button" type="button" aria-expanded="false" aria-controls="editor-usd">Edit</button>
         </div>
-        <p class="hint">Each lasts 1 year. You usually need a US address and a US Social Security number.</p>
+        <p class="hint">Each lasts <span class="term">1 year</span>. You usually need a US address and a US Social Security number.</p>
 
         <!-- Hidden until you press Edit -->
         <div id="editor-usd" class="editor" hidden>
@@ -187,7 +193,7 @@
         <div class="cards"></div>
       </section>
     </div>
-    <p class="hint">We check the rates every Monday and Thursday. Each rate shows the day it was last checked. A bank can change its rate at any time, so look at the bank's page before you decide.</p>
+    <p class="hint">We check the rates every Monday and Thursday. Each rate shows the day it was last checked. A bank can change its rate at any time, so look at the bank's page before you decide. The amounts assume the interest stays in the GIC until the end.</p>
     </div>
 
     <!-- Average rates. gics.js gets them from the Bank of Canada. -->
@@ -257,7 +263,7 @@
   </main>
 
   <footer>
-    <p>For information only. Not financial advice. The first lists show the highest 1-year rates among the banks we check. <a href="about.html#lists">How we choose them</a></p>
+    <p>For information only. Not financial advice. The first lists show the highest rates for the length you choose, among the banks we check. <a href="about.html#lists">How we choose them</a></p>
     <p>Typical big bank rates: <a href="https://www.bankofcanada.ca/rates/interest-rates/posted-interest-rates-offered-by-chartered-banks/">Bank of Canada</a>. Weather: <a href="https://open-meteo.com/">Open-Meteo</a>. City names: <a href="https://www.geonames.org/">GeoNames</a>.</p>
     <p class="last-line"><a href="about.html">About, contact and privacy</a> <span>© 2026 Let Me Check. All rights reserved.</span></p>
   </footer>

@@ -154,8 +154,27 @@ document.addEventListener("visibilitychange", function () {
 // There are two, one for each currency. Each is a list of bank names from lists.js.
 const gicListNames = { CAD: "Canadian GIC watch list", USD: "American GIC watch list" };
 
-function gicOf(bank) {
-  return bankGics.find(function (gic) { return gic.bank === bank; });
+let gicTerm = gicTerms[0]; // the length that shows now, in years. Only the GICs page changes it, in gics.js.
+
+// A bank's GIC of another length. It looks just like one from lists.js, with the rate and the day
+// it was checked for that length. "missing" means the bank shows no rate for this length.
+function gicFor(gic, years) {
+  if (years === 1) return gic;
+  const found = gic.longer?.[years];
+  return { ...gic, years: years, rate: found ? found[0] : null, checked: found ? found[1] : "", missing: !found && !gic.unread };
+}
+
+function termText(years) {
+  return years + (years === 1 ? " year" : " years");
+}
+
+function gicOf(bank, years = gicTerm) {
+  const gic = bankGics.find(function (one) { return one.bank === bank; });
+  return gic && gicFor(gic, years);
+}
+
+function gicsNow() {
+  return bankGics.map(function (gic) { return gicFor(gic, gicTerm); });
 }
 
 // Highest rate first. A rate that is not confirmed is never ranked, so it goes last.
@@ -169,7 +188,7 @@ function highestFirst(list) {
 // The banks with the highest rates right now. They change by themselves when the rates do.
 // If fewer than 3 rates are confirmed, the other places show "rate not checked".
 function startingGicList(currency) {
-  return highestFirst(bankGics.filter(function (gic) { return gic.currency === currency && !gic.unread; }))
+  return highestFirst(gicsNow().filter(function (gic) { return gic.currency === currency && !gic.unread; }))
     .slice(0, startingGicCount).map(function (gic) { return gic.bank; });
 }
 
@@ -192,7 +211,7 @@ function addGic(bank) {
   const gic = gicOf(bank);
   const list = loadGicList(gic.currency);
   let title = "Added to " + gicListNames[gic.currency];
-  let text = bank + ": " + rateText(gic) + (isFresh(gic) ? " for 1 year." : ".");
+  let text = bank + ": " + rateText(gic) + (isFresh(gic) ? " for " + termText(gic.years) + "." : ".");
   if (list.includes(bank)) title = "Already in " + gicListNames[gic.currency];
   else if (list.length >= maximum) {
     title = gicListNames[gic.currency] + " is full";
@@ -206,7 +225,7 @@ function addGic(bank) {
 }
 
 function rateText(gic) {
-  return isFresh(gic) ? gic.rate.toFixed(2) + "%" : "rate not checked";
+  return isFresh(gic) ? gic.rate.toFixed(2) + "%" : gic.missing ? "no " + gic.years + "-year rate" : "rate not checked";
 }
 
 // The rate at the right end of a line in a list of matches
@@ -224,7 +243,7 @@ function matchingGics(text, currency = "") {
   const words = plain(text).split(" ").filter(function (word) {
     return word && !["gi", "gic", "gics", "cd", "cds"].includes(word);
   });
-  return highestFirst(bankGics.filter(function (gic) {
+  return highestFirst(gicsNow().filter(function (gic) {
     const name = " " + plain(gic.bank + " " + banks[gic.bank]);
     return (currency === "" || gic.currency === currency) && (!gic.unread || words.length > 0) &&
       words.every(function (word) { return name.includes(" " + word); });

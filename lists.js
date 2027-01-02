@@ -1512,7 +1512,9 @@ const otherVersions = {
 };
 
 // GICS ON THE GICS PAGE
-// One 1-year GIC from each bank, that you can't take out early. The rates are read from
+// The GIC of each bank that you can't take out early. "rate" and "checked" are for 1 year. "longer" has
+// the rates for 2, 3 and 5 years, each with its own day. A length that is missing there is one the
+// bank doesn't show (see gicFor in my-lists.js). The rates are read from
 // the banks' own pages every Monday and Thursday. "checked" is the last day a rate was confirmed, and the
 // website hides a rate that is older than 5 days (isFresh in shared.js).
 // null means we can't read that bank's rate. It shows "rate not checked", and is always
@@ -1522,55 +1524,65 @@ const otherVersions = {
 // lists anymore. Saved lists, old links and a search for its name still work, without a rate.
 const bankGics = [
   {
-    bank: "RBC", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-31",
+    bank: "RBC", currency: "CAD", rate: 3.00, years: 1, checked: "2027-01-01",
+    longer: { 2: [3.20, "2027-01-01"], 3: [2.55, "2027-01-01"], 5: [3.55, "2027-01-01"] },
     note: "Canada's largest bank. From $1,000.",
     page: "https://www.rbcroyalbank.com/investments/gic-rates.html",
     buy: "https://www.rbcroyalbank.com/investments/gics.html",
   },
   {
-    bank: "TD", currency: "CAD", rate: 3.00, years: 1, checked: "2026-12-31",
+    bank: "TD", currency: "CAD", rate: 3.00, years: 1, checked: "2027-01-01",
+    longer: { 2: [3.20, "2027-01-01"], 3: [3.30, "2027-01-01"], 5: [3.55, "2027-01-01"] },
     note: "A large bank with many branches. From $1,000.",
     page: "https://www.td.com/ca/en/personal-banking/personal-investing/products/gic/non-cashable-gic/what-td-offers",
   },
   {
-    bank: "EQ Bank", currency: "CAD", rate: 3.75, years: 1, checked: "2026-12-31",
+    bank: "EQ Bank", currency: "CAD", rate: 3.75, years: 1, checked: "2027-01-01",
+    longer: { 2: [4.00, "2027-01-01"], 3: [3.85, "2027-01-01"], 5: [4.05, "2027-01-01"] },
     note: "An online bank with no branches.",
     page: "https://www.eqbank.ca/rates",
   },
   {
-    bank: "Marcus", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-31",
+    bank: "Marcus", currency: "USD", rate: 4.60, years: 1, checked: "2027-01-01",
+    longer: { 2: [4.70, "2027-01-01"], 3: [4.70, "2027-01-01"], 5: [4.70, "2027-01-01"] },
     note: "Goldman Sachs's online bank. From $500.",
     page: "https://www.marcus.com/us/en/savings/high-yield-cds/cd-rates",
     buy: "https://www.marcus.com/us/en/savings/high-yield-cds",
   },
   {
-    bank: "Ally Bank", currency: "USD", rate: 4.60, years: 1, checked: "2026-12-31",
+    bank: "Ally Bank", currency: "USD", rate: 4.60, years: 1, checked: "2027-01-01",
+    longer: { 3: [4.25, "2027-01-01"], 5: [4.85, "2027-01-01"] },
     note: "An online bank. No minimum amount.",
     page: "https://www.ally.com/bank/high-yield-cd/",
   },
   {
-    bank: "Capital One", currency: "USD", rate: 4.70, years: 1, checked: "2026-12-31",
+    bank: "Capital One", currency: "USD", rate: 4.70, years: 1, checked: "2027-01-01",
+    longer: { 2: [4.60, "2027-01-01"], 3: [4.60, "2027-01-01"], 5: [4.70, "2027-01-01"] },
     note: "A large American bank. No minimum amount.",
     page: "https://www.capitalone.com/bank/cds/online-cds/",
   },
   {
-    bank: "Scotiabank", currency: "CAD", rate: 2.45, years: 1, checked: "2026-12-31",
+    bank: "Scotiabank", currency: "CAD", rate: 2.45, years: 1, checked: "2027-01-01",
+    longer: { 2: [3.70, "2027-01-01"], 3: [2.60, "2027-01-01"], 5: [2.75, "2027-01-01"] },
     note: "A large bank with many branches. From $500.",
     page: "https://www.scotiabank.com/ca/en/personal/rates-prices/gic-rates.html",
     buy: "https://www.scotiabank.com/ca/en/personal/investing/guaranteed-investment-certificates/non-redeemable-gics.html",
   },
   {
-    bank: "National Bank", currency: "CAD", rate: 3.35, years: 1, checked: "2026-12-31",
+    bank: "National Bank", currency: "CAD", rate: 3.35, years: 1, checked: "2027-01-01",
+    longer: { 2: [3.55, "2027-01-01"], 3: [3.75, "2027-01-01"], 5: [3.90, "2027-01-01"] },
     note: "A large bank based in Montreal.",
     page: "https://www.nbc.ca/personal/savings-investments/gic/non-redeemable.html",
   },
   {
-    bank: "Tangerine", currency: "CAD", rate: 3.75, years: 1, checked: "2026-12-31",
+    bank: "Tangerine", currency: "CAD", rate: 3.75, years: 1, checked: "2027-01-01",
+    longer: { 2: [4.05, "2027-01-01"], 3: [4.10, "2027-01-01"], 5: [4.20, "2027-01-01"] },
     note: "An online bank that belongs to Scotiabank.",
     page: "https://www.tangerine.ca/en/personal/invest/guaranteed-investments/gic",
   },
   {
-    bank: "Oaken", currency: "CAD", rate: 3.85, years: 1, checked: "2026-12-31",
+    bank: "Oaken", currency: "CAD", rate: 3.85, years: 1, checked: "2027-01-01",
+    longer: { 2: [4.15, "2027-01-01"], 3: [4.20, "2027-01-01"], 5: [4.30, "2027-01-01"] },
     note: "The online savings brand of Home Trust. From $100.",
     page: "https://www.oaken.com/en/rates",
     buy: "https://www.oaken.com/personal/",
@@ -1594,13 +1606,15 @@ const bankGics = [
     buy: "https://www.simplii.com/en/investments/gic.html",
   },
   {
-    bank: "Citi", currency: "USD", rate: 4.50, years: 1, checked: "2026-12-31",
+    bank: "Citi", currency: "USD", rate: 4.50, years: 1, checked: "2027-01-01",
+    longer: { 2: [2.00, "2027-01-01"], 3: [2.00, "2027-01-01"], 5: [2.00, "2027-01-01"] },
     note: "A large American bank. From $500.",
     page: "https://www.citi.com/banking/current-interest-rates/cd?type=fixed-rate-cd",
     buy: "https://www.citi.com/banking/cd-account",
   },
   {
-    bank: "Sallie Mae", currency: "USD", rate: 4.65, years: 1, checked: "2026-12-31",
+    bank: "Sallie Mae", currency: "USD", rate: 4.65, years: 1, checked: "2027-01-01",
+    longer: { 2: [4.85, "2027-01-01"], 3: [4.85, "2027-01-01"], 5: [5.00, "2027-01-01"] },
     note: "Best known for student loans. From $2,500.",
     page: "https://www.salliemae.com/savings/certificates-of-deposit/",
   },
@@ -1611,23 +1625,27 @@ const bankGics = [
   },
   {
     bank: "Meridian", currency: "CAD", rate: 3.35, years: 1, checked: "2027-01-01",
+    longer: { 2: [3.80, "2027-01-01"], 3: [3.90, "2027-01-01"], 5: [4.15, "2027-01-01"] },
     note: "A credit union in Ontario. From $100.",
     page: "https://www.meridiancu.ca/personal/rates-and-fees/gic-interest-rates",
     buy: "https://www.meridiancu.ca/personal/investing/fixed-rate-gics",
   },
   {
-    bank: "Manulife Bank", currency: "CAD", rate: 3.30, years: 1, checked: "2026-12-31",
+    bank: "Manulife Bank", currency: "CAD", rate: 3.30, years: 1, checked: "2027-01-01",
+    longer: { 2: [3.60, "2027-01-01"], 3: [3.80, "2027-01-01"], 5: [4.05, "2027-01-01"] },
     note: "The bank of the insurer Manulife. From $2,500.",
     page: "https://www.manulifebank.ca/personal-banking/investments/guaranteed-investment-certificate.html",
   },
   {
-    bank: "Vancity", currency: "CAD", rate: 3.10, years: 1, checked: "2026-12-31",
+    bank: "Vancity", currency: "CAD", rate: 3.10, years: 1, checked: "2027-01-01",
+    longer: { 2: [3.40, "2027-01-01"], 3: [4.00, "2027-01-01"], 5: [3.70, "2027-01-01"] },
     note: "A credit union in British Columbia.",
     page: "https://www.vancity.com/rates/term-deposit-gic",
     buy: "https://www.vancity.com/invest/term-deposit-gic",
   },
   {
     bank: "Alliant", currency: "USD", rate: 4.45, years: 1, checked: "2027-01-01",
+    longer: { 2: [4.60, "2027-01-01"], 3: [4.65, "2027-01-01"], 5: [4.75, "2027-01-01"] },
     note: "An American credit union. From $1,000.",
     page: "https://www.alliantcreditunion.org/bank/credit-union-certificate",
   },
@@ -1636,6 +1654,9 @@ const bankGics = [
 // The GICs you see until you change a list with the Edit button: this many from each
 // country, with the highest rates confirmed today or yesterday. my-lists.js picks them.
 const startingGicCount = 3;
+
+// The lengths you can compare, in years. The first one is open on a first visit.
+const gicTerms = [1, 2, 3, 5];
 
 // Credit unions are not protected by CDIC or the FDIC, but by these. news.js links to them.
 const creditUnionProtection = {
