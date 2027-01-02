@@ -4290,4 +4290,331 @@ const dividendHistory = {
     source: ["United States Natural Gas Fund", "https://www.sec.gov/Archives/edgar/data/1376227/000207187626000124/i26207_ung-424b3.htm"],
     payments: [],
   },
+  "NASDAQ:MDLZ": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Mondelez", "https://ir.mondelezinternational.com/stock-information/dividend-info"],
+    payments: [
+      ["2026-10-14", 0.52],
+      ["2026-07-14", 0.5],
+      ["2026-04-14", 0.5],
+      ["2026-01-14", 0.5],
+      ["2025-10-14", 0.5],
+    ],
+  },
+  "NYSE:LHX": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["L3Harris", "https://www.l3harris.com/newsroom/press-release/2026/10/l3harris-announces-quarterly-dividend"],
+    payments: [
+      ["2026-12-18", 1.25],
+    ],
+  },
+  "NYSE:CI": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["The Cigna Group", "https://www.morningstar.com/news/pr-newswire/20261028cg83783/the-cigna-group-declares-quarterly-dividend"],
+    payments: [
+      ["2026-12-17", 1.56],
+    ],
+  },
+  "NYSE:ATEN": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["A10 Networks", "https://www.sec.gov/Archives/edgar/data/0001580808/000162828026071062/aten-20261105.htm"],
+    payments: [
+      ["2026-12-01", 0.06],
+    ],
+  },
+  "NYSE:KHC": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Kraft Heinz", "https://www.financialcontent.com/article/bizwire-2026-11-4-the-kraft-heinz-company-declares-regular-quarterly-dividend-of-040-per-share"],
+    payments: [
+      ["2026-12-23", 0.4],
+    ],
+  },
+  "NYSE:HUM": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Humana", "https://humana.gcs-web.com/stock-information/dividend-history"],
+    payments: [
+      ["2026-11-27", 0.885],
+      ["2026-07-31", 0.885],
+      ["2026-04-24", 0.885],
+      ["2026-01-30", 0.885],
+    ],
+  },
+  "NASDAQ:OSPN": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["OneSpan", "https://www.sec.gov/Archives/edgar/data/0001044777/000104477726000051/ospnex-991q32026.htm"],
+    payments: [
+      ["2026-12-04", 0.13],
+    ],
+  },
+  "NASDAQ:KDP": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Keurig Dr Pepper", "https://www.sec.gov/Archives/edgar/data/0001418135/000141813526000058/exhibit991keurigdrpepperde.htm"],
+    payments: [
+      ["2026-10-09", 0.23],
+      ["2026-07-10", 0.23],
+    ],
+  },
+  "NYSE:KR": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Kroger", "https://finviz.com/news/393308/krogers-board-of-directors-declares-quarterly-dividend"],
+    payments: [
+      ["2026-12-01", 0.39],
+    ],
+  },
+  "NYSE:DHR": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Danaher", "https://finviz.com/news/392378/danaher-announces-quarterly-dividend"],
+    payments: [
+      ["2026-10-30", 0.4],
+      ["2026-07-31", 0.4],
+    ],
+  },
+  "NYSE:HCA": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["HCA Healthcare", "https://finviz.com/news/408582/hca-healthcare-reports-third-quarter-2026-results"],
+    payments: [
+      ["2026-12-29", 0.78],
+    ],
+  },
+  "NYSE:DVN": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Devon Energy", "https://last10k.com/sec-filings/dvn/0001193125-26-449884.htm"],
+    payments: [
+      ["2026-12-30", 0.32],
+    ],
+  },
+  "NASDAQ:GEN": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Gen Digital", "https://www.sec.gov/Archives/edgar/data/0000849399/000084939926000081/ex9901q2fy27.htm"],
+    payments: [
+      ["2026-12-09", 0.125],
+      ["2026-09-09", 0.125],
+    ],
+  },
+  "NYSE:HSY": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Hershey", "https://finviz.com/news/411247/hershey-declares-quarterly-dividends"],
+    payments: [
+      ["2026-12-15", 1.452],
+    ],
+  },
+  "NYSE:GIS": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["General Mills", "https://finviz.com/news/396784/general-mills-quarterly-dividend-declared"],
+    payments: [
+      ["2026-11-02", 0.61],
+    ],
+  },
+  "NYSE:YUM": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Yum! Brands", "https://finviz.com/news/422587/yum-brands-inc-declares-quarterly-dividend-of-075-per-share"],
+    payments: [
+      ["2026-12-11", 0.75],
+      ["2026-09-18", 0.75],
+    ],
+  },
+  "NYSE:SYY": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Sysco", "https://finviz.com/news/384378/sysco-declares-quarterly-dividend-payment"],
+    payments: [
+      ["2026-10-23", 0.55],
+    ],
+  },
+  "NYSE:DRI": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Darden Restaurants", "https://finviz.com/news/395084/darden-restaurants-reports-fiscal-2027-first-quarter-results-declares-quarterly-dividend-and-reaffirms-fiscal-2027-outlook"],
+    payments: [
+      ["2026-11-02", 1.62],
+    ],
+  },
+  "NYSE:UPS": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["UPS", "https://finviz.com/news/416241/ups-announces-quarterly-dividend"],
+    payments: [
+      ["2026-12-03", 1.64],
+    ],
+  },
+  "NASDAQ:CSX": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["CSX", "https://finviz.com/news/400583/csx-corporation-declares-quarterly-dividend"],
+    payments: [
+      ["2026-12-15", 0.14],
+      ["2026-09-15", 0.14],
+    ],
+  },
+  "NYSE:DAL": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Delta Air Lines", "https://news.delta.com/delta-air-lines-declares-quarterly-dividend-13"],
+    payments: [
+      ["2026-11-05", 0.215],
+      ["2026-07-30", 0.215],
+    ],
+  },
+  "NASDAQ:ODFL": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Old Dominion Freight Line", "https://www.sec.gov/Archives/edgar/data/0000878927/000087892726000029/odfl-ex99_1.htm"],
+    payments: [
+      ["2026-12-16", 0.29],
+      ["2026-09-16", 0.29],
+    ],
+  },
+  "NYSE:WMB": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Williams", "https://www.williams.com/2026/07/28/williams-announces-quarterly-cash-dividend-9/"],
+    payments: [
+      ["2026-12-28", 0.525],
+      ["2026-09-28", 0.525],
+    ],
+  },
+  "NYSE:EOG": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["EOG Resources", "https://www.sec.gov/Archives/edgar/data/0000821189/000082118926000149/eog-20260630.htm"],
+    payments: [
+      ["2026-10-30", 1.02],
+      ["2026-07-31", 1.02],
+      ["2026-04-30", 1.02],
+    ],
+  },
+  "NYSE:ELV": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Elevance Health", "https://www.sec.gov/Archives/edgar/data/0001156039/000115603926000068/a3q2026elvearningsrelease.htm"],
+    payments: [
+      ["2026-12-18", 1.72],
+      ["2026-09-25", 1.72],
+    ],
+  },
+  "NYSE:PSA": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Public Storage", "https://www.financialcontent.com/article/bizwire-2026-8-6-public-storage-declares-third-quarter-2026-dividends"],
+    payments: [
+      ["2026-10-06", 3.0],
+    ],
+  },
+  "NYSE:VTR": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Ventas", "https://finviz.com/news/391826/ventas-declares-quarterly-dividend-of-052-per-common-share"],
+    payments: [
+      ["2026-10-15", 0.52],
+    ],
+  },
+  "NYSE:CCI": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Crown Castle", "https://www.sec.gov/Archives/edgar/data/0001051470/000105147026000094/exhibit991-pressreleasedat.htm"],
+    payments: [
+      ["2026-12-31", 1.0625],
+      ["2026-09-30", 1.0625],
+    ],
+  },
+  "NYSE:DLR": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Digital Realty", "https://finviz.com/news/380802/digital-realty-declares-quarterly-cash-dividends-for-common-and-preferred-stock"],
+    payments: [
+      ["2026-09-30", 1.22],
+    ],
+  },
+  "NYSE:VMRK": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Vivmark Residential", "https://finviz.com/news/395420/vivmark-residential-declares-third-quarter-dividends"],
+    payments: [
+      ["2026-10-16", 0.7025],
+    ],
+  },
+  "NYSE:TDS": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Telephone and Data Systems", "https://finviz.com/news/426088/tds-announces-fourth-quarter-2026-dividends"],
+    payments: [
+      ["2026-12-31", 0.04],
+    ],
+  },
+  "NYSE:IDT": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["IDT", "https://finviz.com/news/430036/idt-corporation-reports-first-quarter-fiscal-year-2027-results"],
+    payments: [
+      ["2026-12-23", 0.07],
+    ],
+  },
+  "NYSE:VST": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Vistra", "https://finviz.com/news/412120/vistra-declares-dividend-on-common-stock-series-b-preferred-stock-and-series-c-preferred-stock"],
+    payments: [
+      ["2026-12-31", 0.231],
+    ],
+  },
+  "NASDAQ:AEP": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["American Electric Power", "https://finviz.com/news/404730/aep-increases-quarterly-dividend-to-97-cents-a-share"],
+    payments: [
+      ["2026-12-10", 0.97],
+    ],
+  },
+  "NYSE:PCG": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["PG&E", "https://finviz.com/news/393441/pge-sets-dates-for-quarterly-stock-dividends"],
+    payments: [
+      ["2026-10-15", 0.05],
+    ],
+  },
+  "NYSE:SRE": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Sempra", "https://finviz.com/news/388399/sempra-declares-common-dividend"],
+    payments: [
+      ["2026-10-15", 0.6575],
+    ],
+  },
+  "NYSE:NRG": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["NRG Energy", "https://finviz.com/news/403832/nrg-energy-inc-announces-quarterly-dividend"],
+    payments: [
+      ["2026-11-16", 0.475],
+    ],
+  },
+  "NYSE:ETR": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Entergy", "https://finviz.com/news/412833/entergy-increases-quarterly-dividend-payment-to-shareholders"],
+    payments: [
+      ["2026-12-01", 0.68],
+    ],
+  },
+  "NYSE:D": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Dominion Energy", "https://finviz.com/news/409199/dominion-energy-declares-quarterly-dividend-of-6675-cents"],
+    payments: [
+      ["2026-12-20", 0.6675],
+    ],
+  },
+  "NASDAQ:EXC": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Exelon", "https://finviz.com/news/412437/exelon-reports-third-quarter-2026-results"],
+    payments: [
+      ["2026-12-15", 0.42],
+    ],
+  },
+  "NASDAQ:VOD": {
+    pays: true, money: "USD", checked: "2027-01-01",
+    source: ["Vodafone", "https://www.vodafone.com/investors/shareholder-centre/dividends"],
+    note: "These are the amounts for each American share (ADS). Vodafone sets the dividend in euros, so the US dollar amount changes.",
+    payments: [
+      ["2026-07-30", 0.251983],
+      ["2026-02-05", 0.2501555],
+      ["2025-08-01", 0.246434],
+      ["2025-02-07", 0.2172673],
+      ["2024-08-02", 0.4711629],
+      ["2024-02-02", 0.4713125],
+    ],
+  },
+  "NASDAQ:AKAM": {
+    pays: false, checked: "2027-01-01",
+    source: ["Akamai", "https://www.ir.akamai.com/node/5941"],
+    payments: [],
+  },
+  "NYSE:BSX": {
+    pays: false, checked: "2027-01-01",
+    source: ["Boston Scientific", "https://investors.bostonscientific.com/resources/investor-faqs"],
+    payments: [],
+  },
+  "NASDAQ:RIVN": {
+    pays: false, checked: "2027-01-01",
+    source: ["Rivian", "https://rivian.com/support/article/faq-does-rivian-pay-dividends-and-have-a-dividend-reinvestment-program"],
+    payments: [],
+  },
 };
