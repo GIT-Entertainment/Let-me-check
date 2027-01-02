@@ -57,6 +57,7 @@ const code = [
   read("shared.js").match(/^const places = \{[^]*?^\};$/m)[0],
   read("fund.js").match(/^const daysTrusted.*$/m)[0],
   ...["niceName", "companyName", "niceDate", "isFresh"].map(function (name) { return take("shared.js", name); }),
+  ...["gicFor", "termText", "rateText"].map(function (name) { return take("my-lists.js", name); }),
   ...["outsideLink", "makeTable"].map(function (name) { return take("info.js", name); }),
   take("facts.js", "whoRuns"), take("facts.js", "lawsuitParts"), take("facts.js", "aboutParts"), take("facts.js", "leaderParts"), ...["ownerParts", "stakeParts", "shareList", "checkedLine"].map(function (name) { return take("facts.js", name); }), take("facts.js", "sourceParts"), take("facts.js", "factsFile"), take("money.js", "historyParts"),
   ...["shortDay", "bigMoney", "trustedNumbers", "fundTables", "fundTable"].map(function (name) { return take("fund.js", name); }),
@@ -93,7 +94,8 @@ function factsOf(type, id) {
       lawsuits: () => lawsuitParts(officialLawsuits[id]), dividends: () => historyParts(dividendHistory[id]), fund: () => fundTables(id),
       hasLawsuits: Object.hasOwn(officialLawsuits, id), hasDividends: Object.hasOwn(dividendHistory, id),
       hasFund: Boolean(trustedNumbers(id)), name: fundNames[id] || companyName(id) || searchName, note: shortNotes[id] || "",
-      fundCompanyList, bankList, niceName, niceDate, isFresh, gic: bankGics.find((one) => one.bank === id) })`, room);
+      fundCompanyList, bankList, niceName, niceDate, isFresh, termText, makeTable, rateText, gic: bankGics.find((one) => one.bank === id),
+      gicRates: gicTerms.map((years) => bankGics.find((one) => one.bank === id) && gicFor(bankGics.find((one) => one.bank === id), years)) })`, room);
 }
 
 
@@ -121,14 +123,16 @@ function makePage(id, place, isNew) {
   // A page needs facts of its own. Search engines leave out pages that are nearly empty.
   if (type === "gic") {
     if (!facts.gic) throw new Error(id + " is not in bankGics");
-    const { rate, currency, checked, note } = facts.gic;
+    const { currency, note } = facts.gic;
     name = id + " GICs";
     line = "";
     title = id + " GIC rate, interest and news | Let Me Check";
-    description = "The 1-year GIC rate at " + id + ", when it was last checked, interest over the years and news about the bank, in plain words.";
-    written = [new Part("h2", "Rate for 1 year at " + id), new Part("p", facts.isFresh(facts.gic) ?
-      rate.toFixed(2) + "% a year, in " + currency + ". Checked on the bank's page on " + facts.niceDate(new Date(checked + "T12:00")) + ". A bank can change its rate at any time." :
-      "We could not confirm the rate at our last check. Please see it on the bank's own page."), new Part("p", note)];
+    description = "The 1, 2, 3 and 5-year GIC rates at " + id + ", when they were last checked, interest over the years and news about the bank, in plain words.";
+    written = [new Part("h2", "GIC rates at " + id), ...(facts.gicRates.some(facts.isFresh) ?
+      [facts.makeTable([["Length", "Rate", "Checked"], ...facts.gicRates.map(function (one) {
+        return [facts.termText(one.years), one.missing ? "Not shown" : facts.rateText(one), facts.isFresh(one) ? facts.niceDate(new Date(one.checked + "T12:00")) : "–"];
+      })]), new Part("p", "Yearly rates in " + currency + ", from the bank's own page. A bank can change its rate at any time.")] :
+      [new Part("p", "We could not confirm the rate at our last check. Please see it on the bank's own page.")]), new Part("p", note)];
     if (facts.about().length > 0) written.push(new Part("h2", "About the bank"), ...facts.about());
   } else {
     if (!name) throw new Error(id + " has no name in lists.js, companies.json or funds.json");

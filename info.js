@@ -856,13 +856,15 @@ function showBank() {
   const offers = usDollarBanks.includes(id) ? "CAD and USD" : example ? example.currency : "CAD";
   find("company").textContent = "Offers GICs in " + offers + ".";
   find("short-line").textContent = offers;
-  const box = addBox("Rate for 1 year");
+  const box = addBox("Rates");
   box.className = "box fit";
-  if (example && isFresh(example)) {
-    const rate = make("strong", example.rate.toFixed(2) + "%");
-    rate.className = "rate";
-    box.append(rate, make("p", "Checked on the bank's page on " + niceDate(new Date(example.checked + "T12:00")) + ". A bank can change its rate at any time."),
-      make("p", "A year, in " + example.currency + ". " + example.note));
+  const terms = example ? gicTerms.map(function (years) { return gicFor(example, years); }) : [];
+  if (terms.some(isFresh)) {
+    // One line for each length. Each has its own day, because they are checked one by one.
+    box.append(makeTable([["Length", "Rate", "Checked"], ...terms.map(function (one) {
+      return [termText(one.years), one.missing ? "Not shown" : rateText(one), isFresh(one) ? niceDate(new Date(one.checked + "T12:00")) : "–"];
+    })]), make("p", "Yearly rates in " + example.currency + ", from the bank's own page. A bank can change its rate at any time."),
+      make("p", example.note));
   } else {
     box.append(make("p", example?.unread ? "We can't check this rate, because the bank's website does not let our checks read it. Please see it on the bank's own page." :
       example ? "We could not confirm the rate at our last check. Please see it on the bank's own page." :
@@ -889,7 +891,7 @@ async function showGic() {
   const paid = gic.interest === "paid";
 
   // What the bank offers today, if we filled in its rate and it has changed since. Your GIC keeps its own rate.
-  const today = gic.rateFrom === "bank" ? gicOf(shortBankName(gic.bank) || gic.bank) : null;
+  const today = gic.rateFrom === "bank" && gicLength(gic).unit === "years" ? gicOf(shortBankName(gic.bank) || gic.bank, gicLength(gic).length) : null;
   const offer = today && isFresh(today) && today.currency === gicCurrency(gic) && today.rate !== gic.rate ? today : null;
 
   const growth = [["After", "Worth", "Interest so far"]];

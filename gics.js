@@ -327,6 +327,42 @@ function fillForm(gic) {
 
 
 // ---------- 5. THE TWO LISTS OF GICS ----------
+// The row of buttons above the lists: 1, 2, 3 or 5 years. It works like the categories on Stocks and
+// ETFs: it is remembered until you close the window, so coming back from a bank's page brings you to
+// the same place.
+function startTerms() {
+  try {
+    const last = Number(sessionStorage.getItem("gic-term"));
+    if (gicTerms.includes(last)) gicTerm = last;
+  } catch (error) {
+    // Then it starts with 1 year.
+  }
+  find("category-buttons").append(...gicTerms.map(function (years) {
+    const button = make("button", termText(years));
+    button.type = "button";
+    button.addEventListener("click", function () {
+      gicTerm = years;
+      try {
+        sessionStorage.setItem("gic-term", years);
+      } catch (error) {
+        // The length still changes. It just won't be remembered.
+      }
+      showTerm();
+      showStarters();
+    });
+    return button;
+  }));
+  showTerm();
+}
+
+// Marks the button of the length that is open, and puts it in the words above the cards.
+function showTerm() {
+  [...find("category-buttons").children].forEach(function (button, place) {
+    button.setAttribute("aria-pressed", gicTerms[place] === gicTerm);
+  });
+  for (const place of document.querySelectorAll(".term")) place.textContent = termText(gicTerm);
+}
+
 // Reading and saving these lists is in my-lists.js, because the search box needs it too.
 // Draws the cards and the Edit panels, highest rate first.
 // newest is a bank that was just added, so its card can be brought into view.
@@ -335,7 +371,7 @@ async function showStarters(newest = "") {
   for (const currency of ["CAD", "USD"]) {
     const group = find("starters-" + currency.toLowerCase());
     group.hidden = chosen.gicCurrency !== "" && chosen.gicCurrency !== currency;
-    const list = highestFirst(loadGicList(currency).map(gicOf));
+    const list = highestFirst(loadGicList(currency).map(function (bank) { return gicOf(bank); }));
     const box = group.querySelector(".cards");
     box.replaceChildren(...(list.length > 0 ? list.map(makeStarterCard) : [emptyLine("a GIC")]));
     scrollIfLong(box, list.length, gicListNames[currency]);
@@ -383,7 +419,7 @@ for (const box of document.querySelectorAll(".gic-lists .cards")) {
 
 // The part that opens with the Edit button: each bank with a Remove button.
 function showGicEditor(group, currency, list) {
-  const all = bankGics.filter(function (gic) { return gic.currency === currency && (!gic.unread || list.includes(gic)); });
+  const all = bankGics.filter(function (gic) { return gic.currency === currency && (!gic.unread || list.some(function (one) { return one.bank === gic.bank; })); });
   group.querySelector(".count").textContent = list.length + " of " + all.length + " GICs on your list.";
   group.querySelector(".remove-all").disabled = list.length === 0;
   const rows = list.map(function (gic) {
@@ -495,9 +531,10 @@ function makeStarterCard(gic) {
     price.append(
       make("strong", rateText(gic)),
       make("p", "Checked " + niceDate(new Date(gic.checked + "T12:00")) + "."),
-      make("p", showMoney(1000, gic.currency) + " becomes " + showMoney(worthAfter({ ...gic, amount: 1000 }, gic.years), gic.currency) + " after 1 year."));
+      make("p", showMoney(1000, gic.currency) + " becomes " + showMoney(worthAfter({ ...gic, amount: 1000 }, gic.years), gic.currency) + " after " + termText(gic.years) + "."));
   } else {
-    price.append(make("p", "Rate not checked. Please see it on the bank's own page."));
+    price.append(make("p", gic.missing ? "This bank's page shows no " + gic.years + "-year rate. Try another length." :
+      "Rate not checked. Please see it on the bank's own page."));
   }
 
   // The bank's own page about this GIC, where it says how to get one.
@@ -538,6 +575,7 @@ suggest(find("bank"), function (text) {
     };
   });
 });
+startTerms();
 startGicEditor("CAD");
 startGicEditor("USD");
 // The first row chooses which GICs you see. The second only changes the currency of the
