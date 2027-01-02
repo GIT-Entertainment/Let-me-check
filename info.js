@@ -241,6 +241,7 @@ const topics = {
   },
   Investments: {
     title: "Where the company is investing",
+    factsOf: function () { return type === "stock" ? exactSymbol() : ""; },
     mentions: /\b(invested|invests|investing|to invest|acquired|acquires|to acquire|acquisition of|stake in|joint venture)\b/i,
     fact: /^(subsidiaries|divisions)$/i,
     factTitle: "Companies and divisions it owns",
@@ -248,6 +249,7 @@ const topics = {
   },
   Investors: {
     title: "Who is investing in the company",
+    factsOf: function () { return type === "stock" ? exactSymbol() : ""; },
     words: /ownership|shareholder|investors/i,
     mentions: /\b(shareholders?|stockholders?|investors include|invested in the company|funding round|public offering|venture capital)\b/i,
     fact: /^owners?$/i,
@@ -363,7 +365,15 @@ async function showTopic(name) {
     return;
   }
   // The official summaries are part of this site, so they show before Wikipedia answers.
-  const official = name === "Lawsuits" ? lawsuitParts(facts.lawsuits) : [];
+  const official = name === "Lawsuits" ? lawsuitParts(facts.lawsuits) : name === "Investments" ? stakeParts(facts.owners) : [];
+  const owners = name === "Investors" ? ownerParts(facts.owners) : [];
+  if (owners.length > 0) {
+    await listedPromise; // for the company's name
+    if (openTopic !== name) return;
+    box.replaceChildren(make("h2", topic.title), newsLink("Latest news: " + knownName() + " investors", '"' + knownName() + '" (' + topic.news + ")"),
+      yahooLink("See the biggest shareholders on Yahoo Finance", "holders"), ...owners, closeButton());
+    return;
+  }
   if (official.length > 0) {
     box.replaceChildren(make("h2", topic.title), ...official, make("p", "Loading more…"));
   }
@@ -398,7 +408,7 @@ async function showTopic(name) {
   const allParts = parts;
   if (found) {
     const parts = official.length > 0 ? [] : allParts;
-    if (name === "Lawsuits") parts.push(make("p", "The rest comes from Wikipedia. We have not checked it against official records."));
+    if (official.length > 0 || name === "Lawsuits") parts.push(make("p", "The rest comes from Wikipedia. We have not checked it against official records."));
     const facts = topic.fact ? factRow(found.page, topic.fact) : [];
     if (facts.length > 0) {
       parts.push(make("h3", topic.factTitle));
@@ -438,7 +448,7 @@ async function showTopic(name) {
     }
     if (official.length > 0) {
       const more = make("details");
-      more.append(make("summary", "More from Wikipedia, including older cases"), ...parts);
+      more.append(make("summary", name === "Lawsuits" ? "More from Wikipedia, including older cases" : "More from Wikipedia, not checked by us"), ...parts);
       allParts.push(more);
     }
   }

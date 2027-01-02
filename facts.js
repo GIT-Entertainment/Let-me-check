@@ -1,11 +1,11 @@
 // The checked facts of one company or fund: its past dividends, its lawsuits and its background.
-// They are kept in dividends.js, lawsuits.js and background.js, and make-pages.js puts each
+// They are kept in dividends.js, lawsuits.js, background.js and owners.js, and make-pages.js puts each
 // company's part in its own small file, such as facts/nasdaq-nvda.json. So a visitor only loads
 // the company they look at, and the page stays as quick when there are thousands of them.
 
 const loadedFacts = {};
 
-// Gives { dividends, lawsuits, background }, with only the parts we have checked. It is empty when we
+// Gives { dividends, lawsuits, background, owners }, with only the parts we have checked. It is empty when we
 // have checked nothing yet, and "problem" when the file could not load.
 function loadFacts(stock) {
   if (!stock) return Promise.resolve({});
@@ -92,6 +92,39 @@ function whoRuns(all, name) {
     return name === start || name.startsWith(start + " ");
   });
   return key ? all[key] : null;
+}
+
+// The big owners, for the Investors button. "owners" is this company's part of owners.js.
+function ownerParts(owners) {
+  if (!owners || !owners.owners) return [];
+  return [make("h3", "The biggest owners, from official documents"), shareList(owners.owners),
+    make("p", "A company lists its owners of more than about 5%, so smaller ones are usually missing. Fund companies hold most of their shares for the people who own their funds. Some numbers are older than the document, because an owner reports again only after a big enough change."),
+    checkedLine(owners)];
+}
+
+// The parts of other public companies it owns, for the Investments button.
+function stakeParts(owners) {
+  if (!owners || !owners.stakes) return [];
+  return [make("h3", "Parts of other public companies it owns, from official documents"), shareList(owners.stakes),
+    make("p", "A company must report this when it owns more than 5% of another public company in the US. Smaller parts and private companies are not in this list."),
+    checkedLine(owners)];
+}
+
+function shareList(rows) {
+  const list = make("ul");
+  for (const [name, share, date, place] of rows) {
+    const item = make("li");
+    const source = outsideLink(niceDate(new Date(date + "T12:00")), "https://www.sec.gov/Archives/edgar/data/" + place).children[0];
+    item.append(make("strong", name + ": "), share + " (", source, ")");
+    list.append(item);
+  }
+  return list;
+}
+
+function checkedLine(owners) {
+  const line = make("p", "Each date opens the official document. Checked on " + niceDate(new Date(owners.checked + "T12:00")) + ".");
+  line.className = "hint";
+  return line;
 }
 
 // Who leads the company, for the CEO button.
