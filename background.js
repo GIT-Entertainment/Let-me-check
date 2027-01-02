@@ -4266,6 +4266,101 @@ const companyBackground = {
     ],
     checked: "2027-01-02",
   },
+  "TSX:AC": {
+    about: [
+      "Air Canada is the largest airline in Canada. It flies passengers and cargo to more than 180 airports.",
+      "It is a founding member of Star Alliance, a group of airlines that work together.",
+    ],
+    office: "Montréal, Quebec",
+    ceo: ["Anko van der Werff", "Starts as President and Chief Executive Officer by the end of January 2027", ""],
+    chair: "Vagn Sørensen",
+    leaders: [
+      ["John Di Bert", "Executive Vice President and Chief Financial Officer"],
+      ["Mark Galardo", "Executive Vice President and Chief Commercial Officer"],
+      ["Mark Nasr", "Executive Vice President and Chief Operations Officer"],
+    ],
+    sources: [
+      ["CEO announcement", "https://www.aircanada.com/media/air-canada-announces-appointment-of-anko-van-der-werff-as-president-and-chief-executive-officer/", "2026-07-08"],
+      ["Company news release", "https://www.aircanada.com/media/aircanada-reports-third-quarter-2026-financial-results/", "2026-10-29"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:NA": {
+    about: [
+      "National Bank of Canada offers bank accounts, loans, wealth management and services for businesses. It has about 3.2 million personal and business clients.",
+      "It also works in financial markets and owns ABA Bank in Cambodia.",
+    ],
+    started: "1859",
+    office: "Montreal, Quebec",
+    employees: "35,364, counted as full-time (October 2026)",
+    ceo: ["Laurent Ferreira", "President and Chief Executive Officer", ""],
+    chair: "Robert Paré",
+    leaders: [
+      ["Marie Chantal Gingras", "Chief Financial Officer and Executive Vice President, Finance"],
+      ["Michael Denham", "Executive Vice President and Vice Chair"],
+      ["Étienne Dubuc", "Executive Vice President, Capital Markets"],
+      ["Julie Lévesque", "Executive Vice President, Personal Banking"],
+      ["Judith Ménard", "Executive Vice President, Commercial and Private Banking"],
+      ["Nancy Paquet", "Executive Vice President, Wealth Management"],
+    ],
+    sources: [
+      ["Yearly report", "https://www.nbc.ca/content/dam/bnc/a-propos-de-nous/relations-investisseurs/assemblee-annuelle/2026/annual-report-2026.pdf", "2026-12-03"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:CAR.UN": {
+    about: [
+      "CAPREIT owns and rents out homes, mostly apartments. It calls itself Canada's largest publicly traded provider of quality rental housing.",
+    ],
+    started: "1997, with 2,900 homes in Ontario",
+    ceo: ["Brad Cutsey", "President and Chief Executive Officer", "July 2, 2026"],
+    chair: "Dr. Gina Parvaneh Cody",
+    leaders: [
+      ["Stephen Co", "Chief Financial Officer"],
+      ["James Lawrence", "Chief Operating Officer"],
+      ["Archna Sharma", "Executive Vice President, Risk, Compliance and People"],
+      ["Jenny Chou", "Senior Vice President, Asset Management"],
+      ["Elise Lenser", "Senior Vice President, Legal and Corporate Secretary"],
+    ],
+    sources: [
+      ["CEO announcement", "https://ir.capreit.ca/news/news-details/2026/CAPREIT-Announces-Retirement-of-CEO-Mark-Kenney-Board-Appoints-Brad-Cutsey-as-Successor/default.aspx", "2026-05-07"],
+      ["Managers page", "https://www.capreit.ca/about-us/executive-team/", "2027-01-02"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:REI.UN": {
+    about: [
+      "RioCan owns, manages and builds shopping properties, mostly with stores for everyday needs.",
+      "It had 164 properties in June 2026, with about 31 million square feet of space.",
+    ],
+    ceo: ["Jonathan Gitlin", "President and Chief Executive Officer", ""],
+    chair: "Edward Sonshine",
+    leaders: [
+    ],
+    sources: [
+      ["Company news release", "https://www.riocan.com/English/investors/press-releases/press-release-details/2026/RioCan-Delivers-Strong-Second-Quarter-Performance-Retail-Committed-Occupancy-Climbs-to-98-8-Reflecting-Sustained-Demand-for-RioCans-Portfolio/default.aspx", "2026-08-04"],
+      ["Board of trustees page", "https://www.riocan.com/English/investors/board-of-trustees/default.aspx", "2027-01-02"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSX:BBD.B": {
+    about: [
+      "Bombardier designs, builds, changes and repairs business jets. Its customers fly more than 5,200 of its aircraft.",
+      "It has 10 service centres in six countries.",
+    ],
+    ceo: ["Éric Martel", "President and Chief Executive Officer", ""],
+    leaders: [
+      ["Stephen McCullough", "Executive Vice President, Engineering, Product Development and Bombardier Defense"],
+      ["Paul Sislian", "Executive Vice President, Aircraft Sales and Bombardier Aftermarket Services"],
+      ["Sandra Hodgkinson", "Senior Vice President, Strategy and M&A"],
+      ["Mercedes Glockseisen", "Senior Vice President, General Counsel and Corporate Secretary"],
+    ],
+    sources: [
+      ["Company news release", "https://www.bnnbloomberg.ca/press-releases/2026/07/30/bombardier-reports-significant-second-quarter-free-cash-flow-growth-and-strong-profitability-as-backlog-lengthens/", "2026-07-30"],
+      ["Leadership notice", "https://investingnews.com/bombardier-announces-leadership-appointments-geared-toward-long-term-strategic-growth/", "2026-01-20"],
+    ],
+    checked: "2027-01-02",
+  },
 };
 
 
