@@ -4839,8 +4839,8 @@ html:has(.no-top) {
   font-size: 14px;
 }
 
-.market-name span {
-  color: var(--quiet);
+.market-index {
+  display: none; /* only in the wide boxes */
 }
 
 .market-name img {
@@ -4876,13 +4876,6 @@ html:has(.no-top) {
 
 #market-moves a:focus-visible {
   outline-offset: -3px;
-}
-
-/* In narrow boxes only the flag has room. */
-@media (max-width: 1150px) {
-  .market-name span {
-    display: none;
-  }
 }
 
 @media (max-width: 700px) {
@@ -4975,6 +4968,71 @@ html:has(.no-top) {
   #market-moves > div {
     --size: 0.74;
     height: 90px;
+  }
+}
+
+/* Computers and tablets: a low box, with the price and our words at the left and a long graph. */
+@media (min-width: 740px) {
+  #market-moves > div {
+    --size: 0.76;
+    --price: 236px; /* narrower than this, TradingView cuts off the change */
+    height: 50px;
+  }
+
+  .market-price,
+  .market-graph {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--price);
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .market-graph {
+    left: var(--price);
+    width: calc(100% - var(--price));
+  }
+
+  #market-moves .market-price iframe {
+    height: 50px !important;
+  }
+
+  #market-moves .market-graph iframe {
+    height: calc(100% / var(--size)) !important;
+  }
+
+  .market-name {
+    top: 30px;
+    right: auto;
+    left: 11px;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .market-name img {
+    width: 16px;
+  }
+
+  .market-index {
+    display: block;
+    font-weight: 400;
+    color: var(--quiet);
+  }
+
+  .market-period {
+    top: 3px;
+    right: 30px;
+    padding: 0 4px;
+    font-size: 11px;
+    line-height: 16px;
+  }
+}
+
+@media (max-width: 739px) {
+  .market-graph {
+    display: none;
   }
 }
 
@@ -5160,7 +5218,7 @@ html:has(.no-top) {
 }
 
 #show-newer {
-  top: 184px; /* under the markets */
+  top: 137px; /* under the markets */
 }
 
 /* On a tablet or phone the heading has its own line. It goes behind the top, and the numbers stay. */
@@ -5196,7 +5254,7 @@ html:has(.no-top) {
   }
 
   #show-newer {
-    top: 172px;
+    top: 132px;
   }
 }
 
@@ -5709,11 +5767,11 @@ html:has(body:not(.no-top) .tools) {
   scroll-margin-top: 130px;
 }
 
-/* --- One row on the News page: three even buttons in the left half, the next important date in the
-   right half. On phones the date is under the buttons. --- */
+/* --- One row on the News page: three even buttons, and beside them the next important dates.
+   On phones the dates are under the buttons. --- */
 #news-bar {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: clamp(345px, 34.5%, 560px) 1fr;
   gap: 8px;
   margin-top: 12px;
 }
@@ -5763,8 +5821,24 @@ html:has(body:not(.no-top) .tools) {
   text-align: left;
 }
 
+/* One line high: dates that don't fit wrap to a second line, out of sight. */
+#coming-up button > span {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 20px;
+  height: 20px;
+  line-height: 20px;
+  overflow: hidden;
+}
+
 #coming-up b {
   color: var(--brand);
+}
+
+#coming-up button b {
+  margin-right: 4px;
 }
 
 #coming-up i {
@@ -5850,14 +5924,14 @@ html:has(body:not(.no-top) .tools) {
   color: var(--quiet);
 }
 
-/* Less room: the country is only in the part that opens. */
-@media (max-width: 1000px) {
+/* No room for the country: it is in the part that opens. */
+@media (max-width: 450px), (min-width: 740px) and (max-width: 859px) {
   #coming-up button i {
     display: none;
   }
 }
 
-@media (max-width: 699px) {
+@media (max-width: 739px) {
   #news-bar,
   #coming-list ul {
     grid-template-columns: 1fr;
@@ -5872,7 +5946,7 @@ html:has(body:not(.no-top) .tools) {
   }
 }
 
-@media (min-width: 700px) and (max-width: 800px) {
+@media (min-width: 740px) and (max-width: 1100px) {
   #news-views button {
     font-size: 13px;
   }

@@ -84,10 +84,14 @@ function showComingUp() {
   button.type = "button";
   button.setAttribute("aria-expanded", "false");
   button.append(make("strong", "Coming up"));
-  // The button shows the next date. The others are in the part that opens.
-  const first = make("span", next[0].name);
-  first.append(make("i", next[0].where)); // hidden where there is no room
-  button.append(make("b", shortDay(next[0].date, today)), first);
+  // One line with as many dates as fit: the others wrap to a second line, which is out of sight.
+  const days = make("span");
+  for (const one of next) {
+    const day = make("span");
+    day.append(make("b", shortDay(one.date, today)), " " + one.name, make("i", one.where)); // no room: no country
+    days.append(day);
+  }
+  button.append(days);
   button.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5"/></svg>');
 
   const more = make("div");

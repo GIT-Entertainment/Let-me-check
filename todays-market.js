@@ -10,25 +10,42 @@ const unitedStates = { proName: "AMEX:SPY", name: "United States", index: "S&P 5
 // market-hours.js writes if the markets are open, and which day the prices are from.
 showMarketLine([canada.proName, unitedStates.proName]);
 
-// Each market is one box of TradingView: the price, the change and the graph of the day. So there is
-// one TradingView logo for each market, and it has to stay in sight. Over the box lies a link that
+// On a phone, each market is one box of TradingView: the price, the change and the graph of the day.
+// Where there is room, a low box has the price and a second one beside it has a long graph. TradingView
+// can't show both on one line in one box. The TradingView logos have to stay in sight. Over the box lies a link that
 // opens our own page about that market.
+const roomForGraph = matchMedia("(min-width: 740px)"); // the same width as in style.css
+
 function boxOf(market) {
   const box = make("div");
-  showWidget(box, "mini-symbol-overview", { symbol: market.proName, dateRange: "1D", noTimeScale: true });
+  const price = make("div"); // on a phone this one has the graph too
+  price.className = "market-price";
+  showWidget(price, "mini-symbol-overview", { symbol: market.proName, dateRange: "1D", noTimeScale: true });
+  const graph = make("div");
+  graph.className = "market-graph";
+  const addGraph = function () {
+    if (roomForGraph.matches && !graph.hasChildNodes()) {
+      showWidget(graph, "mini-symbol-overview", { symbol: market.proName, dateRange: "1D", noTimeScale: true, chartOnly: true });
+    }
+  };
+  addGraph();
+  roomForGraph.addEventListener?.("change", addGraph);
   const label = make("p");
   label.className = "market-name";
   const flag = make("img");
   flag.src = market.flag;
   flag.alt = "";
-  label.append(flag, make("b", market.name), make("span", market.index));
+  label.append(flag, make("b", market.name));
+  const index = make("span", market.index);
+  index.className = "market-index";
   const period = make("span", "1 day"); // how much time the graph shows, like on the cards
   period.className = "market-period";
+  label.append(index);
   const link = make("a");
   link.href = market.page;
   link.title = "Open the page about the " + market.about;
   link.setAttribute("aria-label", market.about + ", graph of 1 day, and news");
-  box.append(label, period, link);
+  box.append(price, graph, label, period, link);
   return box;
 }
 find("market-moves").replaceChildren(boxOf(canada), boxOf(unitedStates));
