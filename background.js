@@ -4787,6 +4787,481 @@ const companyBackground = {
     ],
     checked: "2027-01-02",
   },
+  "TSXV:PNG": {
+    about: [
+      "Kraken Robotics makes sonar, batteries and other equipment for underwater robots. Defence and offshore energy customers use them.",
+      "On July 2, 2026 it finished buying Covelya Group, another underwater technology company.",
+    ],
+    started: "2008",
+    office: "Mount Pearl, Newfoundland and Labrador, Canada",
+    employees: "433 (December 2025, before it bought Covelya)",
+    ceo: ["Greg Reid", "Chief Executive Officer", "January 1, 2023"],
+    chair: "Shaun McEwan",
+    leaders: [
+      ["Bernard Mills", "President"],
+      ["Joanne Roberts", "Executive Vice President, Systems and Services"],
+    ],
+    sources: [
+      ["Yearly information form", "https://www.otcmarkets.com/filing/552004/content", "2026-04-16"],
+      ["Company news release", "https://mfn.se/all/a/kraken-robotics/kraken-robotics-reports-first-combined-quarter-strong-order-activity-and-demand-across-defence-and-offshore-energy-b64a6200", "2026-11-24"],
+      ["Company news release", "https://www.bnnbloomberg.ca/press-releases/2026/08/27/kraken-robotics-reports-q2-2026-financial-results/", "2026-08-27"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:ZDC": {
+    about: [
+      "Zedcor rents out security towers with cameras, called MobileyeZ, and watches the pictures live for its customers.",
+      "It works in Canada and the United States, and also offers fixed cameras.",
+    ],
+    started: "2011",
+    office: "Calgary, Alberta, Canada",
+    employees: "More than 240 full-time (December 2025)",
+    ceo: ["Todd Ziniuk", "President and Chief Executive Officer", ""],
+    chair: "Wade Felesky",
+    leaders: [
+      ["Amin Ladha", "Chief Financial Officer"],
+      ["James Leganchuk", "President Operations, North America"],
+      ["Kyle Doenz", "Chief Technology Officer"],
+    ],
+    sources: [
+      ["Yearly information form", "https://zedcor.com/wp-content/uploads/2026/04/Zedcor-Annual-Information-Form-Final-2026.pdf", "2026-04-07"],
+      ["Company news release", "https://www.cantechletter.com/newswires/zedcor-inc-announces-timing-of-third-quarter-financial-results-conference-call/", "2026-10-26"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:QNC": {
+    about: [
+      "Quantum eMotion develops security technology that protects data. It uses quantum physics to make random numbers that are hard to predict.",
+    ],
+    office: "Montréal, Quebec, Canada",
+    ceo: ["Francis Bellido", "President and Chief Executive Officer", ""],
+    leaders: [
+    ],
+    sources: [
+      ["Company news release", "https://finviz.com/news/396942/quantum-emotion-appoints-bernard-crotty-to-its-board-of-directors", "2026-09-30"],
+      ["Shareholder meeting results", "https://www.quantumemotion.com/press-release/134/quantum-emotion-reports-annual-general-meeting-results-and-highlights-strategic-progress", "2026-06-19"],
+    ],
+    checked: "2027-01-02",
+  },
+  "AMEX:QNC": {
+    about: [
+      "Quantum eMotion develops security technology that protects data. It uses quantum physics to make random numbers that are hard to predict.",
+    ],
+    office: "Montréal, Quebec, Canada",
+    ceo: ["Francis Bellido", "President and Chief Executive Officer", ""],
+    leaders: [
+    ],
+    sources: [
+      ["Company news release", "https://finviz.com/news/396942/quantum-emotion-appoints-bernard-crotty-to-its-board-of-directors", "2026-09-30"],
+      ["Shareholder meeting results", "https://www.quantumemotion.com/press-release/134/quantum-emotion-reports-annual-general-meeting-results-and-highlights-strategic-progress", "2026-06-19"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:OMG": {
+    about: [
+      "Omai Gold Mines explores for gold at the Omai project in Guyana, where there was a gold mine in the past.",
+      "It does not have a working mine now.",
+    ],
+    office: "Toronto, Ontario, Canada",
+    ceo: ["Elaine Ellingham", "President and Chief Executive Officer", ""],
+    leaders: [
+      ["Petra Decher", "Chief Financial Officer and Corporate Secretary, since May 2025"],
+    ],
+    sources: [
+      ["Company news release", "https://www.stocktitan.net/news/OMGGF/omai-gold-intersects-2-29-g-t-au-over-58-0m-and-2-35-g-t-au-over-30-ycdr885aw0sn.html", "2026-12-22"],
+      ["Interview with the CEO", "https://kaieteurnewsonline.com/2026/07/13/omai-gold-project-a-rare-gem-with-potential-to-exceed-300000-ounces-a-year-ceo/", "2026-07-13"],
+      ["Company news release", "https://www.stocktitan.net/news/OMGGF/omai-gold-appoints-petra-decher-as-chief-financial-officer-and-4o6rm0gqodps.html", "2025-05-01"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:NCX": {
+    about: [
+      "Northisle plans a copper and gold mine on northern Vancouver Island, near Port Hardy, British Columbia. It calls this the North Island Project.",
+      "It does not have a working mine yet.",
+    ],
+    office: "Vancouver, British Columbia, Canada",
+    ceo: ["Sam Lee", "President and Chief Executive Officer", ""],
+    chair: "Alex Davidson",
+    leaders: [
+      ["Nicholas Van Dyk", "Chief Financial Officer"],
+      ["Chris Pettman", "Vice President, Geology"],
+      ["Nicolas Vachon", "Vice President, Finance"],
+      ["Brian Ferrey", "Vice President, Corporate Development and Investor Relations"],
+    ],
+    sources: [
+      ["Company news release", "https://www.webull.com/news/16103196780381184", "2026-12-16"],
+      ["Company news release", "https://www.bnnbloomberg.ca/press-releases/2026/10/13/northisle-announces-exploration-and-geology-team-transition-plan/", "2026-10-13"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:FDR": {
+    about: [
+      "Founders Metals explores for gold at the Antino project in southeastern Suriname, in South America.",
+      "It does not have a working mine.",
+    ],
+    office: "Vancouver, British Columbia, Canada",
+    ceo: ["Colin Padget", "President and Chief Executive Officer", ""],
+    leaders: [
+      ["Felicia de la Paz", "Chief Financial Officer and Corporate Secretary, since July 2026"],
+      ["Katie MacKenzie", "Vice President, Corporate Development"],
+    ],
+    sources: [
+      ["Leadership notice", "https://www.stocktitan.net/news/FDMIF/founders-metals-appoints-felicia-de-la-paz-as-chief-financial-9ihnwago5n1e.html", "2026-07-03"],
+      ["Shareholder meeting results", "https://investingnews.com/founders-metals-announces-results-of-annual-general-meeting/", "2026-05-07"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:LGN": {
+    about: [
+      "Logan Energy produces oil and natural gas in northwestern Alberta and northeastern British Columbia.",
+      "Ovintiv, a larger oil and gas company, has agreed to buy it. Shareholders vote on January 4, 2027, and the companies expect to finish early in 2027. Each share would get $1.40 in cash, 0.0817 of a share in a new company called Logan Oil, and 0.05 of a warrant, which is a right to buy a share. If the sale goes ahead, Logan Energy's shares will probably stop trading.",
+    ],
+    started: "2023",
+    office: "Calgary, Alberta, Canada",
+    employees: "53, with 26 in the Calgary office and 27 in the field (October 2026)",
+    ceo: ["Richard McHardy", "Chief Executive Officer", ""],
+    leaders: [
+      ["Brendan Paton", "President and Chief Operating Officer"],
+    ],
+    sources: [
+      ["Notice about the sale to Ovintiv", "https://boereport.com/2026/10/26/logan-energy-corp-announces-agreement-to-be-acquired-by-ovintiv-inc-for-1-40-per-share-in-cash-and-the-spin-out-of-logan-oil-corp-a-new-growth-oriented-oil-company/", "2026-10-26"],
+      ["Notice about the vote", "https://6ix.com/news/logan-energy-corp-announces-filing-of-information-circular-and-additions-to-the-board-of-directors-and-management-team-of-logan-oil-corp", "2026-11-25"],
+      ["Company news release", "https://boereport.com/2026/11/10/logan-energy-corp-announces-third-quarter-2026-results/", "2026-11-10"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:SALT": {
+    about: [
+      "Atlas Salt is building an underground mine for road salt near St. George's in western Newfoundland.",
+      "The mine does not produce salt yet.",
+    ],
+    ceo: ["Nolan Peterson", "Chief Executive Officer", ""],
+    leaders: [
+      ["Mark Stewart", "Chief Financial Officer and Corporate Secretary, since August 2026"],
+      ["Robert Booth", "Chief Operating Officer"],
+      ["Andrew Smith", "Director, Project Strategy and Execution"],
+    ],
+    sources: [
+      ["Leadership notice", "https://www.stocktitan.net/news/SALQF/atlas-salt-appoints-mark-stewart-as-chief-financial-officer-promotes-3lobejac7u0e.html", "2026-08-04"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:MKO": {
+    about: [
+      "Mako Mining mines gold at San Albino in Nicaragua and at Moss in Arizona.",
+      "It is also working on two projects that are not mines yet: Mt. Hamilton in Nevada and Eagle Mountain in Guyana.",
+    ],
+    office: "Vancouver, British Columbia, Canada",
+    ceo: ["Akiba Leisman", "Chief Executive Officer", ""],
+    leaders: [
+    ],
+    sources: [
+      ["Company news release", "https://finviz.com/news/422510/mako-mining-reports-q3-2026-financial-results-including-adjusted-ebitda1-of-us303-million-and-eps-of-us019share", "2026-11-13"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:MAKO": {
+    about: [
+      "Mako Mining mines gold at San Albino in Nicaragua and at Moss in Arizona.",
+      "It is also working on two projects that are not mines yet: Mt. Hamilton in Nevada and Eagle Mountain in Guyana.",
+    ],
+    office: "Vancouver, British Columbia, Canada",
+    ceo: ["Akiba Leisman", "Chief Executive Officer", ""],
+    leaders: [
+    ],
+    sources: [
+      ["Company news release", "https://finviz.com/news/422510/mako-mining-reports-q3-2026-financial-results-including-adjusted-ebitda1-of-us303-million-and-eps-of-us019share", "2026-11-13"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:AFM": {
+    about: [
+      "Alphamin Resources mines tin at Bisie, in the east of the Democratic Republic of the Congo.",
+      "International Resources Holding owns 56% of the company, through Alpha Mining.",
+    ],
+    started: "1981",
+    office: "Grand Baie, Mauritius",
+    ceo: ["Eoin O'Driscoll", "Chief Executive Officer", "March 1, 2026"],
+    chair: "Charles Needham",
+    leaders: [
+      ["JP van Staden", "Chief Financial Officer"],
+      ["Jac van Heerden", "Managing Director"],
+      ["Jamie Anderson", "Head of exploration"],
+    ],
+    sources: [
+      ["Leadership notice", "https://www.alphaminresources.com/2026/01/19/alphamin-announces-record-fy2025-tin-production-fy2026-production-guidance-exploration-update-senior-management-changes/", "2026-01-19"],
+      ["Company website", "https://www.alphaminresources.com/about-us/", "2027-01-02"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:CERT": {
+    about: [
+      "Cerrado Gold mines gold in Santa Cruz, Argentina, at Minera Don Nicolás. In November 2026 it also bought another Argentine mining company, Minera Tritón.",
+      "It owns 80% of the Lagoa Salgada metals project in Portugal, and the Mont Sorcier iron project in Quebec.",
+    ],
+    office: "Toronto, Ontario, Canada",
+    ceo: ["Mark Brennan", "Chief Executive Officer and Chairman", ""],
+    leaders: [
+      ["Mike McAllister", "Vice President, Investor Relations"],
+    ],
+    sources: [
+      ["Company news release", "https://investingnews.com/cerrado-gold-announces-third-quarter-2026-financial-results/", "2026-11-19"],
+      ["Shareholder meeting results", "https://www.finanznachrichten.de/nachrichten-2026-06/68804107-cerrado-gold-inc-cerrado-gold-announces-successful-results-of-annual-meeting-of-shareholders-399.htm", "2026-06-18"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:UCU": {
+    about: [
+      "Ucore develops ways to separate rare earth metals, which are used in strong magnets and electronics. It is building a plant for this in Louisiana.",
+      "It also owns the Bokan rare earth project in Alaska.",
+    ],
+    office: "Bedford, Nova Scotia, Canada",
+    ceo: ["Pat Ryan", "Chairman and Chief Executive Officer", ""],
+    leaders: [
+      ["Peter Manuel", "Vice President, Chief Financial Officer and Corporate Secretary"],
+      ["Mike Schrider", "Vice President and Chief Operating Officer"],
+      ["Mark MacDonald", "Vice President, Investor Relations"],
+    ],
+    sources: [
+      ["Shareholder meeting document", "https://old.ucore.com/Docs/Ucore_2026_Management_Information_Circular.pdf", "2026-05-13"],
+      ["Report for 2025", "https://ucore.com/FinancialStatements/Ucore_MDA_Q4_2025.pdf", "2026-03-18"],
+      ["Managers page", "https://ucore.com/team/", "2027-01-02"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:ITR": {
+    about: [
+      "Integra Resources mines gold at Florida Canyon in Nevada.",
+      "It is also planning two more mines: DeLamar in Idaho and Nevada North in Nevada.",
+    ],
+    office: "Vancouver, British Columbia, Canada",
+    ceo: ["George Salamis", "President and Chief Executive Officer", ""],
+    leaders: [
+    ],
+    sources: [
+      ["Company news release", "https://www.trivano.com/persbericht/775464-775464.html", "2026-11-11"],
+      ["Shareholder meeting results", "https://finviz.com/news/364416/integra-reports-voting-results-of-annual-general-meeting-of-shareholders", "2026-06-26"],
+    ],
+    checked: "2027-01-02",
+  },
+  "AMEX:ITRG": {
+    about: [
+      "Integra Resources mines gold at Florida Canyon in Nevada.",
+      "It is also planning two more mines: DeLamar in Idaho and Nevada North in Nevada.",
+    ],
+    office: "Vancouver, British Columbia, Canada",
+    ceo: ["George Salamis", "President and Chief Executive Officer", ""],
+    leaders: [
+    ],
+    sources: [
+      ["Company news release", "https://www.trivano.com/persbericht/775464-775464.html", "2026-11-11"],
+      ["Shareholder meeting results", "https://finviz.com/news/364416/integra-reports-voting-results-of-annual-general-meeting-of-shareholders", "2026-06-26"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:BYN": {
+    about: [
+      "Banyan Gold explores for gold at the AurMac project in Yukon.",
+      "It does not have a working mine.",
+    ],
+    office: "Vancouver, British Columbia, Canada",
+    ceo: ["Tara Christie", "President and Chief Executive Officer", ""],
+    leaders: [
+      ["Duncan Mackay", "Vice President, Exploration"],
+    ],
+    sources: [
+      ["Shareholder meeting results", "https://investingnews.com/banyan-gold-announces-voting-results-from-annual-general-and-special-meeting-of-shareholders-grant-of-stock-options-and-rsu-s/", "2026-12-10"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:SLG": {
+    about: [
+      "San Lorenzo Gold explores for gold and copper at the Salvadora project in the Atacama region of Chile.",
+      "It does not have a working mine.",
+    ],
+    office: "Calgary, Alberta, Canada",
+    ceo: ["Brandon Gaspar", "Chief Executive Officer", "September 1, 2026"],
+    chair: "Al Kroontje",
+    leaders: [
+      ["Terry Walker", "Vice President, Exploration"],
+      ["Martin Dumont", "Vice President, Corporate Development and Investor Relations, since December 2026"],
+    ],
+    sources: [
+      ["Company news release", "https://www.morningstar.com/news/globe-newswire/9879931/san-lorenzo-gold-strengthens-board-and-management", "2026-11-17"],
+      ["Leadership notice", "https://investingnews.com/san-lorenzo-gold-appoints-brandon-gaspar-as-ceo-and-provides-exploration-update/", "2026-08-04"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:VALX": {
+    about: [
+      "Valiente Resources explores for copper and gold at the Valle Ancho project, on both sides of the border between Argentina and Chile.",
+      "It was part of NGEx Minerals until November 2026. Its shares started trading on November 16, 2026. It does not have a working mine.",
+    ],
+    started: "2026",
+    office: "Vancouver, British Columbia, Canada",
+    ceo: ["Wojtek Wodzicki", "Chairman, President and Chief Executive Officer", ""],
+    leaders: [
+      ["Alex Tong", "Chief Financial Officer"],
+      ["Heidi Chik", "Corporate Secretary"],
+    ],
+    sources: [
+      ["Company website", "https://valienteresources.com/", "2027-01-02"],
+      ["Notice about the start of trading", "https://www.juniorminingnetwork.com/junior-miner-news/press-releases/2716-tsx/ngex/214710-ngex-announces-closing-of-spin-out-of-valiente-resources-valiente-receives-final-approval-to-list-on-the-tsxv-with-trading-to-commence-november-16-2026.html", "2026-11-12"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:TAU": {
+    about: [
+      "Thesis Gold & Silver plans a gold and silver mine at its Lawyers-Ranch project in northern British Columbia.",
+      "It does not have a working mine yet.",
+    ],
+    office: "Vancouver, British Columbia, Canada",
+    ceo: ["Ewan Webster", "President and Chief Executive Officer", ""],
+    leaders: [
+    ],
+    sources: [
+      ["Shareholder meeting results", "https://investingnews.com/thesis-gold-silver-announces-results-of-annual-general-and-special-meeting-of-shareholders/", "2026-09-15"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:LUCA": {
+    about: [
+      "Luca Mining has two mines in Mexico: Campo Morado in Guerrero and Tahuehueto in Durango. They produce gold, silver, zinc, copper and lead.",
+      "It has also agreed to buy the Cozamin mine and the El Barqueño project, both in Mexico.",
+    ],
+    office: "Vancouver, British Columbia, Canada",
+    ceo: ["Dan Barnholden", "Chief Executive Officer", "July 15, 2024"],
+    chair: "Peter Damouni",
+    leaders: [
+      ["Lisa Dea", "Chief Financial Officer"],
+      ["Ramon Perez", "President"],
+      ["Israel Muñoz", "Vice President, Finance"],
+      ["Paul Gray", "Vice President, Exploration"],
+      ["Adam Melnyk", "Vice President, Corporate Development"],
+    ],
+    sources: [
+      ["Report about the managers", "https://www.otcmarkets.com/filing/576679/content", "2026-06-30"],
+      ["Company news release", "https://www.morningstar.com/news/pr-newswire/20261117va99555/luca-mining-announces-the-mailing-of-annual-general-meeting-materials", "2026-11-17"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:NEXG": {
+    about: [
+      "NexGold Mining plans a gold mine at Goldboro, Nova Scotia.",
+      "It also has the Goliath gold project in Ontario and the Niblack project in Alaska. It does not have a working mine yet.",
+    ],
+    office: "Toronto, Ontario, Canada",
+    ceo: ["Kevin Bullock", "President and Chief Executive Officer", ""],
+    chair: "James Gowans",
+    leaders: [
+      ["Paul McNeill", "Vice President, Exploration"],
+    ],
+    sources: [
+      ["Shareholder meeting document", "https://www.otcmarkets.com/filing/566081/content", "2026-05-11"],
+      ["Report for the second quarter", "https://nexgold.com/wp-content/uploads/2026/08/NEXG-MDA-June-30-2026.pdf", "2026-08-12"],
+      ["Shareholder meeting results", "https://nexgold.com/nexgold-announces-voting-results-from-its-annual-and-special-meeting-of-shareholders-3/", "2026-06-24"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:BIG": {
+    about: [
+      "Hercules Metals explores for copper in Idaho.",
+      "It does not have a working mine.",
+    ],
+    ceo: ["George Ogilvie", "President and Chief Executive Officer", "September 1, 2026"],
+    chair: "Matthieu Bos",
+    leaders: [
+      ["Nicholas Nikolakakis", "Senior Vice President, Finance, and Chief Financial Officer"],
+      ["Nicholas Hayduk", "Senior Vice President, Corporate Development, Chief Legal Officer and Corporate Secretary"],
+      ["Chris Paul", "Senior Vice President, Exploration. He started the company and was CEO before"],
+      ["Travis Snider", "Vice President, Sustainability"],
+      ["Alison Dwoskin", "Vice President, Investor Relations"],
+    ],
+    sources: [
+      ["Leadership notice", "https://investingnews.com/hercules-metals-announces-the-appointment-of-former-arizonan-sonoran-management-team-led-by-george-ogilvie/", "2026-07-30"],
+      ["Company news release", "https://investingnews.com/hercules-metals-identifies-evidence-for-a-new-porphyry-center-at-the-hook-target/", "2026-09-14"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:CGNT": {
+    about: [
+      "Copper Giant Resources explores for copper and molybdenum, a metal used in steel, at the Mocoa project in Colombia.",
+      "It does not have a working mine. It is part of a group of companies called the Fiore Group.",
+    ],
+    office: "Vancouver, British Columbia, Canada",
+    ceo: ["Ian Harris", "Chief Executive Officer", ""],
+    leaders: [
+      ["Thyana Álvarez", "Vice President, Corporate Development, and Country Manager, Colombia"],
+      ["Edwin Naranjo Sierra", "Vice President, Exploration"],
+      ["Tetiana Konstantynivska", "Vice President, Investor Relations"],
+    ],
+    sources: [
+      ["Company news release", "https://www.placera.se/pressmeddelanden/copper-giant-resources-colombian-state-verifies-copper-giant-s-delivery-on-prior-consultation-commitments-at-mocoa-20261127", "2026-11-27"],
+      ["Company news release", "https://www.stockwatch.com/News/Item/Z-C!CGNT-3822408/C/CGNT", "2026-05-20"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:LCX": {
+    about: [
+      "Lycos Energy produces heavy oil in east central Alberta.",
+      "In August 2026 it bought oil properties around Provost, Alberta, and joined with Mahikan Oil.",
+    ],
+    office: "Calgary, Alberta, Canada",
+    ceo: ["Dave Burton", "President and Chief Executive Officer", ""],
+    leaders: [
+      ["Lindsay Goos", "Vice President, Finance, and Chief Financial Officer"],
+    ],
+    sources: [
+      ["Company news release", "https://boereport.com/2026/11/10/lycos-energy-inc-announces-q3-2026-results-operations-and-guidance-update/", "2026-11-10"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:GG": {
+    about: [
+      "Golconda Gold mines gold at Galaxy in South Africa.",
+      "It is also getting its Summit mine in New Mexico, US, ready to start.",
+    ],
+    office: "Toronto, Ontario, Canada",
+    ceo: ["Ravi Sood", "Chief Executive Officer", ""],
+    leaders: [
+    ],
+    sources: [
+      ["Company news release", "https://investingnews.com/golconda-gold-releases-financial-and-operating-results-for-q3-2026/", "2026-11-19"],
+    ],
+    checked: "2027-01-02",
+  },
+  "TSXV:MOON": {
+    about: [
+      "Blue Moon Metals has four projects in the United States: Blue Moon, Springer, Apex and Turner. They are for metals such as zinc, copper, gold, silver and tungsten.",
+      "In December 2026 it sold its Norwegian business to ACG Metals.",
+    ],
+    office: "Toronto, Ontario, Canada",
+    ceo: ["Christian Kargl-Simard", "Chief Executive Officer", ""],
+    leaders: [
+      ["Skott Mealer", "President and Chief Operating Officer"],
+    ],
+    sources: [
+      ["Company news release", "https://finviz.com/news/428959/blue-moon-completes-sale-of-blue-moon-norway-to-acg-metals-limited-and-sale-of-nye-sulitjelma-gruver-as-to-vms-explorations-as", "2026-12-02"],
+      ["Yearly report (40-F)", "https://stocktitan.net/sec-filings/BMM/40-f-blue-moon-metals-inc-annual-report-canadian-issuer-dcbe60ca99f0.html", "2026-04-23"],
+    ],
+    checked: "2027-01-02",
+  },
+  "NASDAQ:BMM": {
+    about: [
+      "Blue Moon Metals has four projects in the United States: Blue Moon, Springer, Apex and Turner. They are for metals such as zinc, copper, gold, silver and tungsten.",
+      "In December 2026 it sold its Norwegian business to ACG Metals.",
+    ],
+    office: "Toronto, Ontario, Canada",
+    ceo: ["Christian Kargl-Simard", "Chief Executive Officer", ""],
+    leaders: [
+      ["Skott Mealer", "President and Chief Operating Officer"],
+    ],
+    sources: [
+      ["Company news release", "https://finviz.com/news/428959/blue-moon-completes-sale-of-blue-moon-norway-to-acg-metals-limited-and-sale-of-nye-sulitjelma-gruver-as-to-vms-explorations-as", "2026-12-02"],
+      ["Yearly report (40-F)", "https://stocktitan.net/sec-filings/BMM/40-f-blue-moon-metals-inc-annual-report-canadian-issuer-dcbe60ca99f0.html", "2026-04-23"],
+    ],
+    checked: "2027-01-02",
+  },
 };
 
 

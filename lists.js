@@ -3,6 +3,8 @@
 // Each list starts with the 24 most active: the most money changing hands per day,
 // averaged over 30 days, from TradingView's figures on December 31, 2026.
 // Where a category has large Canadian names, up to 12 are from Toronto, and the rest from the US.
+// Small companies holds the 24 most active of Toronto's market for small companies (TSX Venture, TSXV)
+// that are each worth less than 2 billion Canadian dollars.
 // Funds that multiply the daily moves, and funds that work like savings accounts, are left out.
 // This is not advice on what to buy, and the order changes over time.
 // If you edit a list on the page itself, that version is used instead,
@@ -25,6 +27,7 @@ const stockLists = {
   "Real estate": ["TSX:FSV", "TSX:CAR.UN", "TSX:REI.UN", "TSX:CSH.UN", "TSX:FCR.UN", "TSX:PMZ.UN", "TSX:SRU.UN", "TSX:HR.UN", "TSX:CIGI", "TSX:CHP.UN", "TSX:DIR.UN", "TSX:AP.UN", "NYSE:WELL", "NASDAQ:EQIX", "NYSE:AMT", "NYSE:PLD", "NYSE:DLR", "NYSE:O", "NYSE:VMRK", "NYSE:VTR", "NYSE:SPG", "NYSE:CCI", "NYSE:CBRE", "NYSE:PSA"],
   "Phone and internet": ["TSX:BCE", "TSX:RCI.B", "TSX:T", "TSX:QBR.B", "TSX:CCA", "NYSE:VZ", "NYSE:T", "NASDAQ:TMUS", "NASDAQ:CMCSA", "NASDAQ:CHTR", "NASDAQ:ECHO", "NASDAQ:TIGO", "NASDAQ:VOD", "NASDAQ:LUMN", "NYSE:SKM", "NASDAQ:LBTYA", "NYSE:AMX", "NYSE:TDS", "NYSE:KT", "NYSE:IDT", "NASDAQ:UNIT", "NYSE:TKC", "NASDAQ:LILAK", "NYSE:TLK"],
   "Power and utilities": ["TSX:FTS", "TSX:H", "TSX:EMA", "TSX:CPX", "TSX:ALA", "TSX:TA", "TSX:NPI", "TSX:AQN", "TSX:ACO.X", "TSX:CU", "NASDAQ:CEG", "NYSE:NEE", "NYSE:VST", "NASDAQ:XEL", "NYSE:SO", "NYSE:DUK", "NASDAQ:AEP", "NASDAQ:TLN", "NYSE:PCG", "NYSE:SRE", "NYSE:NRG", "NYSE:ETR", "NYSE:D", "NASDAQ:EXC"],
+  "Small companies": ["TSXV:PNG", "TSXV:ZDC", "TSXV:QNC", "TSXV:OMG", "TSXV:NCX", "TSXV:FDR", "TSXV:LGN", "TSXV:SALT", "TSXV:MKO", "TSXV:AFM", "TSXV:CERT", "TSXV:UCU", "TSXV:MOON", "TSXV:ITR", "TSXV:BYN", "TSXV:SLG", "TSXV:VALX", "TSXV:TAU", "TSXV:LUCA", "TSXV:NEXG", "TSXV:BIG", "TSXV:CGNT", "TSXV:LCX", "TSXV:GG"],
 };
 
 const etfLists = {
@@ -564,6 +567,30 @@ const moreNames = {
   "TSX:DIR.UN": "Dream Industrial REIT",
   "TSX:PBH": "Premium Brands",
   "NYSE:VMRK": "Vivmark Residential",
+  "TSXV:PNG": "Kraken Robotics",
+  "TSXV:ZDC": "Zedcor",
+  "TSXV:QNC": "Quantum eMotion",
+  "TSXV:OMG": "Omai Gold Mines",
+  "TSXV:NCX": "NorthIsle Copper and Gold",
+  "TSXV:FDR": "Founders Metals",
+  "TSXV:LGN": "Logan Energy",
+  "TSXV:SALT": "Atlas Salt",
+  "TSXV:MKO": "Mako Mining",
+  "TSXV:AFM": "Alphamin Resources",
+  "TSXV:CERT": "Cerrado Gold",
+  "TSXV:UCU": "Ucore Rare Metals",
+  "TSXV:MOON": "Blue Moon Metals",
+  "TSXV:ITR": "Integra Resources",
+  "TSXV:BYN": "Banyan Gold",
+  "TSXV:SLG": "San Lorenzo Gold",
+  "TSXV:VALX": "Valiente Resources",
+  "TSXV:TAU": "Thesis Gold & Silver",
+  "TSXV:LUCA": "Luca Mining",
+  "TSXV:NEXG": "NexGold Mining",
+  "TSXV:BIG": "Hercules Metals",
+  "TSXV:CGNT": "Copper Giant Resources",
+  "TSXV:LCX": "Lycos Energy",
+  "TSXV:GG": "Golconda Gold",
 };
 
 // Banks you can choose from on the GICs page, and their Wikipedia pages.
@@ -1146,6 +1173,30 @@ const shortNotes = {
   "TSX:ZNQ": "100 large companies on the Nasdaq, priced in CAD",
   "TSX:ZQQ": "100 Nasdaq companies, protected from currency swings",
   "TSX:ZXLK": "Large American technology companies, priced in CAD",
+  "TSXV:PNG": "Makes sonar and batteries for underwater robots",
+  "TSXV:ZDC": "Rents out mobile security camera towers",
+  "TSXV:QNC": "Develops security technology based on quantum physics",
+  "TSXV:OMG": "Explores for gold in Guyana",
+  "TSXV:NCX": "Plans a copper and gold mine on Vancouver Island",
+  "TSXV:FDR": "Explores for gold in Suriname",
+  "TSXV:LGN": "Produces oil and natural gas in Western Canada",
+  "TSXV:SALT": "Builds a road salt mine in Newfoundland",
+  "TSXV:MKO": "Mines gold in Nicaragua and Arizona",
+  "TSXV:AFM": "Mines tin in the Democratic Republic of the Congo",
+  "TSXV:CERT": "Mines gold in Argentina",
+  "TSXV:UCU": "Develops ways to separate rare earth metals",
+  "TSXV:MOON": "Develops metal mines in the United States",
+  "TSXV:ITR": "Mines gold in Nevada",
+  "TSXV:BYN": "Explores for gold in Yukon",
+  "TSXV:SLG": "Explores for gold and copper in Chile",
+  "TSXV:VALX": "Explores for copper and gold in Argentina and Chile",
+  "TSXV:TAU": "Plans a gold and silver mine in British Columbia",
+  "TSXV:LUCA": "Mines gold, silver and other metals in Mexico",
+  "TSXV:NEXG": "Plans a gold mine in Nova Scotia",
+  "TSXV:BIG": "Explores for copper in Idaho",
+  "TSXV:CGNT": "Explores for copper in Colombia",
+  "TSXV:LCX": "Produces oil in Alberta",
+  "TSXV:GG": "Mines gold in South Africa",
 };
 
 // The full names of the funds, shown on each fund's own page.
@@ -1509,6 +1560,10 @@ const otherVersions = {
   "TSX:XEC": "TSX:XEC.U",
   "TSX:XUS": "TSX:XUS.U",
   "TSX:ZNQ": "TSX:ZNQ.U",
+  "TSXV:MKO": "NASDAQ:MAKO",
+  "TSXV:QNC": "AMEX:QNC",
+  "TSXV:ITR": "AMEX:ITRG",
+  "TSXV:MOON": "NASDAQ:BMM",
 };
 
 // GICS ON THE GICS PAGE
