@@ -6104,24 +6104,24 @@ button.look-button:hover:enabled {
 [data-look="light"],
 [data-look="light"] :is(.report, .corner-menu, .corner summary, .look-button, form.strip) {
   color-scheme: light;
-  --glass: rgba(245, 245, 247, 0.95);
-  --card: #ffffff;
-  --text: #1d1d1f;
-  --quiet: #424245;
+  --glass: rgba(238, 240, 243, 0.95);
+  --card: #fafafb;
+  --text: #1f2328;
+  --quiet: #494e57;
   --line: #d2d2d7;
   --accent: #0071e3;
   --on-accent: #ffffff;
   --notice: #6d4a10;
-  --panel: rgba(245, 245, 247, 0.97);
-  --field: rgba(251, 251, 253, 0.96);
-  --solid: #f5f5f7;
-  --menu: #ffffff;
-  --tag: #e8e8ed;
-  --deep: #f5f5f7;
+  --panel: rgba(238, 240, 243, 0.97);
+  --field: rgba(247, 248, 250, 0.96);
+  --solid: #eef0f3;
+  --menu: #fafafb;
+  --tag: #e8eaee;
+  --deep: #eef0f3;
   --hover: rgba(0, 113, 227, 0.08);
   --shadow: rgba(0, 0, 0, 0.18);
   --brand-ink: #11704a; /* the logo's green, dark enough to read on white */
-  --ring: #1d1d1f;
+  --ring: #1f2328;
   color: var(--text);
 }
 
@@ -6140,7 +6140,7 @@ button.look-button:hover:enabled {
 /* The two buttons in the corner are light, like the search box under them. */
 [data-look="light"] :is(.corner summary, .look-button) {
   --edge: rgba(255, 255, 255, 0.7);
-  --fill: #ffffff;
+  --fill: #fafafb;
 }
 
 [data-look="light"] .corner summary:hover,
@@ -6173,7 +6173,7 @@ button.look-button:hover:enabled {
    one is blue with white words. */
 [data-look="light"] :is(#category-buttons, #topic-buttons) button {
   --edge: #d2d2d7;
-  --fill: #ffffff;
+  --fill: #fafafb;
   color: var(--text);
 }
 
@@ -6217,9 +6217,9 @@ button.look-button:hover:enabled {
   opacity: 1;
 }
 
-/* 5. Cards. While a market is closed, its cards are plain white, like the others. */
+/* 5. Cards. While a market is closed, its cards are near white with a faint grey at the bottom. */
 [data-look="light"] .card.night {
-  background: #ffffff;
+  background: linear-gradient(180deg, #fafafb, #f1f2f5);
 }
 
 [data-look="light"] .card.night :is(.period, .label) {
