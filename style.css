@@ -24,6 +24,12 @@
   }
 }
 
+/* The note on a company that we don't check regularly (info.js) */
+.glance > .notice {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
 .glance[hidden] {
   display: none;
 }
@@ -2614,6 +2620,29 @@ form button {
   }
 }
 
+/* Exactly 13 categories (while the small companies are off, see lists.js): the rows are 7 and 6,
+   or 5, 4 and 4, and every row fills the whole width. */
+@media (min-width: 1100px) and (max-width: 1699px) {
+  #category-buttons:has(> :nth-child(13):last-child) {
+    display: flex;
+    row-gap: 3px; /* counts twice, above and under the empty line */
+  }
+
+  #category-buttons:has(> :nth-child(13):last-child)::before {
+    content: "";
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  #category-buttons:has(> :nth-child(13):last-child) > button {
+    flex: 1 1 0;
+  }
+
+  #category-buttons:has(> :nth-child(13):last-child) > :nth-child(n + 8) {
+    order: 2;
+  }
+}
+
 /* The categories don't fit in one row of every window. An empty line (::before, and ::after
    for a third row) then starts a new row early, so all rows have about as many buttons and
    the last row is never one giant button. */
@@ -2687,6 +2716,13 @@ form button {
 
   #category-buttons:not(:has(> :nth-child(13))) > :nth-child(n + 6) {
     order: 2;
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1099px) and (min-height: 501px) {
+  /* 13 categories: 5, 4 and 4 */
+  #category-buttons:has(> :nth-child(13):last-child) > :nth-child(10) {
+    order: 4;
   }
 }
 

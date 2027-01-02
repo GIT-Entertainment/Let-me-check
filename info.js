@@ -371,7 +371,7 @@ async function showTopic(name) {
   if (owners.length > 0) {
     await listedPromise; // for the company's name
     if (openTopic !== name) return;
-    const elsewhere = checkedLately("owners") ? [] : [newsLink("Latest news: " + knownName() + " investors", '"' + knownName() + '" (' + topic.news + ")"),
+    const elsewhere = checkedLately("owners", exactSymbol()) ? [] : [newsLink("Latest news: " + knownName() + " investors", '"' + knownName() + '" (' + topic.news + ")"),
       yahooLink("See the biggest shareholders on Yahoo Finance", "holders")]; // see regular-checks.js
     box.replaceChildren(make("h2", topic.title), ...elsewhere, ...owners, closeButton());
     return;
@@ -383,7 +383,7 @@ async function showTopic(name) {
   if (openTopic !== name) return; // you clicked another button while waiting
   if (name === "CEO" && background && background.ceo) {
     const person = background.ceo[0].replace(/ \([^)]*\)/, "");
-    const elsewhere = checkedLately("leaders") ? [] : [newsLink("News about " + person, '"' + person + '" ' + knownName())]; // see regular-checks.js
+    const elsewhere = checkedLately("leaders", exactSymbol()) ? [] : [newsLink("News about " + person, '"' + person + '" ' + knownName())]; // see regular-checks.js
     box.replaceChildren(make("h2", topic.title), ...elsewhere, ...leaderParts(background), closeButton());
     return;
   }
@@ -1130,6 +1130,11 @@ async function showGlance() {
   if (ratios) ratios.before(row);
   else find("boxes").append(row);
   row.hidden = false;
+  if (restingCompanies.includes(exactSymbol())) { // see the end of lists.js
+    const note = make("p", "We are not checking this company regularly for now, so there may be newer facts. The dates show when we last looked.");
+    note.className = "notice";
+    row.append(note); // a line of its own, under the answers
+  }
 }
 
 

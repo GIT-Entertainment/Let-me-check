@@ -11,6 +11,13 @@ const pageKind = document.body.classList.contains("stocks") ? "stock" :
   document.body.classList.contains("gics") ? "gic" : "details";
 const startingListsOf = { stock: stockLists, etf: etfLists };
 
+// The small companies are off for now (see lists.js). Someone who made their own list of them keeps
+// it, with its button. Only the starting list is empty.
+function keepSmallList(list) {
+  if (!smallCompaniesOn && Array.isArray(list) && list.length > 0) stockLists["Small companies"] ||= [];
+}
+keepSmallList(readSaved("list-Small companies"));
+
 // Each page remembers its own category.
 function categoryStorageName(type = pageKind) {
   return type === "stock" ? "category" : "etf-category";
@@ -63,7 +70,16 @@ function bestCategory(item, stock) {
   const all = Object.keys(startingListsOf[item.type]);
   return all.find(function (name) {
     return isOnList(stock, loadList(item.type, name));
-  }) || (all.includes(item.category) ? item.category : all[0]); // for ETFs, the first is Most active
+  }) || [item.category, lastCategory(item.type), all[0]].find(function (name) { return all.includes(name); });
+}
+
+// The list you looked at last, for something that fits none of them, such as a small company
+function lastCategory(type) {
+  try {
+    return sessionStorage.getItem(categoryStorageName(type)) || "";
+  } catch (error) {
+    return "";
+  }
 }
 
 const listNames = { stock: "Stock watch list", etf: "ETF watch list" };
@@ -361,6 +377,7 @@ function readListLink(text) {
   };
   const part = function (letter) { return found[letter] && typeof found[letter] === "object" ? found[letter] : {}; };
   const all = { s: {}, e: {}, g: {}, n: {}, o: {} };
+  keepSmallList(part("s")["Small companies"]);
   for (const [letter, type] of [["s", "stock"], ["e", "etf"]]) {
     for (const name of Object.keys(startingListsOf[type])) {
       const list = part(letter)[name];
