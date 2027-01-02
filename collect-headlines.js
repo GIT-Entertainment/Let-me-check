@@ -382,8 +382,8 @@ async function run() {
   for (const name of names) {
     const place = path.join(folder, name + ".json");
     const list = lists[name].map(function (story) { return { ...story, about: aboutOf(story) }; });
-    if (list.length > 0) fs.writeFileSync(place, JSON.stringify(list));
-    else fs.rmSync(place, { force: true });
+    // Also when there are none: an empty file, so a page never asks for a file that does not exist.
+    fs.writeFileSync(place, JSON.stringify(list));
   }
   fs.rmSync(path.join(folder, "news-abouts.json"), { force: true }); // from before there were shelves
   saveNewsPage(pagePool, aboutOf, new Date(now).toISOString(), newestTime, fitting);

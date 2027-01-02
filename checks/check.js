@@ -54,6 +54,43 @@ for (const file of pages) {
   }
   if (codes.size > 1) wrong(file + " uses different ?v= codes: " + [...codes].join(", "));
 }
+// ---------- 3b. THE PROGRAMS OF ONE PAGE FIT TOGETHER ----------
+// A browser reads all the programs of a page as one. If two of them give the same name to two things
+// (const, let, class), the second file stops and the page breaks, although each file alone is fine.
+// So read them together, in the page's own order, for every page, also the own pages in folders.
+const ownFolders = here.filter(function (name) { return !name.startsWith(".") && name !== "node_modules" && fs.statSync(name).isDirectory(); });
+const allPages = pages.concat(ownFolders.flatMap(function (folder) {
+  return fs.readdirSync(folder).filter(function (file) { return file.endsWith(".html"); }).map(function (file) { return folder + "/" + file; });
+}));
+const alreadyTried = new Map(); // the same set of programs is tried once
+for (const file of allPages) {
+  const used = [];
+  for (const found of read(file).matchAll(/<script([^>]*)\ssrc="\/?([\w.\/-]+\.js)(?:\?[^"]*)?"/g)) {
+    if (/type="module"/.test(found[1]) || !fs.existsSync(found[2])) continue; // a module keeps its names to itself
+    used.push(found[2]);
+  }
+  const key = used.join(" ");
+  if (!alreadyTried.has(key)) {
+    let fault = "";
+    const starts = []; // the line where each file starts, to name the file of a fault
+    let together = "";
+    for (const program of used) {
+      starts.push([together.split("\n").length, program]);
+      together += read(program) + "\n;\n";
+    }
+    try {
+      new vm.Script(together, { filename: "together" });
+    } catch (error) {
+      const line = Number((String(error.stack).match(/together:(\d+)/) || [])[1]);
+      const where = starts.filter(function (start) { return start[0] <= line; }).pop();
+      fault = error.message + (where ? " (in " + where[1] + ", line " + (line - where[0] + 1) + ")" : "");
+    }
+    alreadyTried.set(key, fault);
+  }
+  if (alreadyTried.get(key)) wrong(file + ": its programs don't fit together: " + alreadyTried.get(key));
+}
+
+
 // Lines that other jobs and Google depend on.
 const mustStay = [
   ["index.html", "google-site-verification", 1],
@@ -143,7 +180,7 @@ try {
 
 
 if (problems.length === 0) {
-  console.log("All good: " + programs.length + " program files, " + dataFiles.length + " data files and " + pages.length + " pages checked, and the own pages can be made.");
+  console.log("All good: " + programs.length + " program files, " + dataFiles.length + " data files and " + allPages.length + " pages checked, and the own pages can be made.");
 } else {
   console.log(problems.length + (problems.length === 1 ? " problem" : " problems") + " found:");
   for (const one of problems) console.log("- " + one);

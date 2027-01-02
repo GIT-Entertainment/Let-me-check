@@ -13,7 +13,7 @@
        above style.css, and it must not get "defer". -->
   <meta name="color-scheme" content="dark">
   <meta name="darkreader-lock">
-  <script src="theme.js?v=f785bb00"></script>
+  <script src="theme.js?v=5c6a3c58"></script>
   <title>Latest news | Let Me Check</title>
   <!-- The line search engines show under the page's name -->
   <meta name="description" content="The latest important news, each story reported by several news companies, with a search for the last seven days.">
@@ -32,27 +32,27 @@
   <!-- The picture on an iPhone's home screen, when someone saves the website there -->
   <link rel="apple-touch-icon" href="phone-icon.png">
   <!-- style.css controls how all pages look. -->
-  <link rel="stylesheet" href="style.css?v=f785bb00">
-  <script src="lists.js?v=f785bb00" defer></script>
-  <script src="saved.js?v=f785bb00" defer></script>
-  <script src="shared.js?v=f785bb00" defer></script>
-  <script src="sky.js?v=f785bb00" defer></script>
-  <script src="cities.js?v=f785bb00" defer></script>
-  <script src="weather.js?v=f785bb00" defer></script>
+  <link rel="stylesheet" href="style.css?v=5c6a3c58">
+  <script src="lists.js?v=5c6a3c58" defer></script>
+  <script src="saved.js?v=5c6a3c58" defer></script>
+  <script src="shared.js?v=5c6a3c58" defer></script>
+  <script src="sky.js?v=5c6a3c58" defer></script>
+  <script src="cities.js?v=5c6a3c58" defer></script>
+  <script src="weather.js?v=5c6a3c58" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="market-hours.js?v=f785bb00" defer></script>
-  <script src="summary.js?v=f785bb00" defer></script>
-  <script src="story-box.js?v=f785bb00" defer></script>
-  <script src="todays-market.js?v=f785bb00" defer></script>
-  <script src="my-lists.js?v=f785bb00" defer></script>
-  <script src="coming-up.js?v=f785bb00" defer></script>
-  <script src="latest-news.js?v=f785bb00" defer blocking="render"></script>
+  <script src="market-hours.js?v=5c6a3c58" defer></script>
+  <script src="summary.js?v=5c6a3c58" defer></script>
+  <script src="story-box.js?v=5c6a3c58" defer></script>
+  <script src="todays-market.js?v=5c6a3c58" defer></script>
+  <script src="my-lists.js?v=5c6a3c58" defer></script>
+  <script src="coming-up.js?v=5c6a3c58" defer></script>
+  <script src="latest-news.js?v=5c6a3c58" defer blocking="render"></script>
 </head>
 
 <body class="news-page">
 
   <!-- The top of every page. sky.js draws the sky behind it. -->
-  <div class="top">
+  <div class="top" role="banner">
     <div class="top-row">
 
       <!-- The name of your website. Clicking it opens the first page. -->
@@ -101,7 +101,7 @@
   <!-- The search and the news fill the window together. -->
   <div class="news-screen">
   <!-- One row: the page's name, and the search box -->
-  <div class="tools">
+  <div class="tools" role="region" aria-label="Page name, search and filters">
   <h1>News</h1>
 
   <!-- latest-news.js shows the matches in the box below while you type. -->
@@ -114,7 +114,7 @@
   </div>
 
   <!-- One line between the two boxes: if the markets are open, and how new the news is -->
-  <div class="sky-notes">
+  <div class="sky-notes" role="region" aria-label="Market hours">
     <p id="market-line"></p>
     <p id="news-updated" role="status"></p>
   </div>
