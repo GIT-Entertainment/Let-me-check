@@ -300,6 +300,7 @@ function showShareAddress() {
 const backgroundPromise = listedPromise.then(async function () {
   if (isFund) return whoRuns(await loadFacts("fund-companies"), knownName());
   if (gic) return whoRuns(await loadFacts("banks"), shortBankName(gic.bank) || gic.bank);
+  if (type === "market") return null; // a market is not a company: we keep no facts file for it
   const facts = await loadFacts(exactSymbol());
   return facts.background || null;
 }).catch(function () { return null; });

@@ -13,7 +13,7 @@
        above style.css, and it must not get "defer". -->
   <meta name="color-scheme" content="dark">
   <meta name="darkreader-lock">
-  <script src="theme.js?v=f785bb00"></script>
+  <script src="theme.js?v=5c6a3c58"></script>
   <title>Stocks: lawsuits, dividends, earnings and news in plain words | Let Me Check</title>
   <!-- The line search engines show under the page's name -->
   <meta name="description" content="Look up a stock before you invest. Prices, news, lawsuits, earnings and dividends of Canadian and US companies, in plain words.">
@@ -22,7 +22,7 @@
   <!-- Shows Google Search Console that this website is yours. It must stay here. -->
   <meta name="google-site-verification" content="Blm__H9g9M4skSl_2ERXijGQTOgyS4ahDhedhrfqRks">
   <!-- The name, line and picture that show when someone shares a link to this page -->
-  <meta property="og:title" content="Stocks | Let Me Check">
+  <meta property="og:title" content="Stocks: lawsuits, dividends, earnings and news in plain words | Let Me Check">
   <meta property="og:description" content="Look up a stock before you invest. Prices, news, lawsuits, earnings and dividends of Canadian and US companies, in plain words.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Let Me Check">
@@ -37,29 +37,29 @@
   <link rel="preconnect" href="https://www.tradingview-widget.com">
   <link rel="preconnect" href="https://s3.tradingview.com">
   <!-- style.css controls how all three pages look. -->
-  <link rel="stylesheet" href="style.css?v=f785bb00">
+  <link rel="stylesheet" href="style.css?v=5c6a3c58">
   <!-- These files do the work. "defer" means: run them once the page is ready. -->
-  <script src="lists.js?v=f785bb00" defer></script>
-  <script src="saved.js?v=f785bb00" defer></script>
-  <script src="shared.js?v=f785bb00" defer></script>
-  <script src="search.js?v=f785bb00" defer></script>
-  <script src="my-lists.js?v=f785bb00" defer></script>
-  <script src="search-box.js?v=f785bb00" defer></script>
-  <script src="suggest.js?v=f785bb00" defer></script>
-  <script src="sky.js?v=f785bb00" defer></script>
-  <script src="cities.js?v=f785bb00" defer></script>
-  <script src="weather.js?v=f785bb00" defer></script>
-  <script src="market-hours.js?v=f785bb00" defer></script>
+  <script src="lists.js?v=5c6a3c58" defer></script>
+  <script src="saved.js?v=5c6a3c58" defer></script>
+  <script src="shared.js?v=5c6a3c58" defer></script>
+  <script src="search.js?v=5c6a3c58" defer></script>
+  <script src="my-lists.js?v=5c6a3c58" defer></script>
+  <script src="search-box.js?v=5c6a3c58" defer></script>
+  <script src="suggest.js?v=5c6a3c58" defer></script>
+  <script src="sky.js?v=5c6a3c58" defer></script>
+  <script src="cities.js?v=5c6a3c58" defer></script>
+  <script src="weather.js?v=5c6a3c58" defer></script>
+  <script src="market-hours.js?v=5c6a3c58" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="tracker.js?v=f785bb00" defer blocking="render"></script>
-  <script src="story-box.js?v=f785bb00" defer></script>
-  <script src="whats-new.js?v=f785bb00" defer></script>
+  <script src="tracker.js?v=5c6a3c58" defer blocking="render"></script>
+  <script src="story-box.js?v=5c6a3c58" defer></script>
+  <script src="whats-new.js?v=5c6a3c58" defer></script>
 </head>
 
 <body class="stocks">
 
   <!-- The top of every page. sky.js draws the sky behind it. -->
-  <div class="top">
+  <div class="top" role="banner">
     <div class="top-row">
 
       <!-- The name of your website. Clicking it opens the first page. -->
@@ -108,7 +108,7 @@
   <div class="page glass">
 
   <!-- One row: the page's name, the search box, the filter and the CAD / USD switch -->
-  <div class="tools">
+  <div class="tools" role="region" aria-label="Page name, search and filters">
   <h1>Stocks</h1>
 
   <!-- The search box. search-box.js shows the matches while you type. -->
@@ -124,7 +124,7 @@
   </div>
 
   <!-- One line on the sky: if the stock markets are open. market-hours.js fills it in. -->
-  <div class="sky-notes">
+  <div class="sky-notes" role="region" aria-label="Market hours">
     <p id="market-line"></p>
   </div>
 
