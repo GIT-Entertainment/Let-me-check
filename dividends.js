@@ -5014,4 +5014,25 @@ const dividendHistory = {
       ["2026-07-14", 0.15],
     ],
   },
+  "NASDAQ:TIGO": {
+    pays: true, money: "USD", checked: "2027-01-02",
+    source: ["Millicom", "https://www.globenewswire.com/news-release/2026/03/25/3262625/0/en/convening-notice-for-annual-general-meeting-of-shareholders.html"],
+    note: "The payments of Oct 15, 2025 and Apr 15, 2026 include an extra $1.25, on top of the usual $0.75.",
+    payments: [
+      ["2026-10-15", 0.75],
+      ["2026-07-15", 0.75],
+      ["2026-04-15", 2.0],
+      ["2026-01-15", 0.75],
+      ["2025-10-15", 2.0],
+      ["2025-07-15", 0.75],
+      ["2025-04-15", 0.75],
+      ["2025-01-10", 1.0],
+    ],
+  },
+  "NASDAQ:LUMN": {
+    pays: false, checked: "2027-01-02",
+    source: ["Lumen", "https://ir.lumen.com/news/news-details/2022/Lumen-Technologies-reports-third-quarter-2022-results/default.aspx"],
+    note: "Lumen stopped paying dividends in November 2022. The last one was paid on September 9, 2022.",
+    payments: [],
+  },
 };
