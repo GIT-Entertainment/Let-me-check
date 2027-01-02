@@ -64,10 +64,12 @@ const code = [
   "const isFund = type === 'etf'; const listed = null;",
 ].join("\n");
 
+const torontoStock = function (symbol) { return symbol && (symbol.includes(":") ? symbol : "TSX:" + symbol); }; // the same as in search.js
+
 // The name of one that is not on the starting lists, from the lists of the search box
 function searchName(type, id) {
   const found = JSON.parse(read(type === "etf" ? "funds.json" : "companies.json")).find(function (one) {
-    return one[1] === id || (type === "stock" && one[2] && "TSX:" + one[2] === id);
+    return one[1] === id || (type === "stock" && one[2] && torontoStock(one[2]) === id);
   });
   return found ? found[0] : "";
 }
@@ -295,7 +297,7 @@ const sameCompany = function (one, other) {
   (versions[other] ||= new Set([other])).add(one);
 };
 for (const one in source.otherVersions) sameCompany(one, source.otherVersions[one]);
-for (const [, us, toronto] of JSON.parse(read("companies.json"))) if (us && toronto) sameCompany(us, "TSX:" + toronto);
+for (const [, us, toronto] of JSON.parse(read("companies.json"))) if (us && toronto) sameCompany(us, torontoStock(toronto));
 const withFacts = new Set();
 for (const list of [source.officialLawsuits, source.companyBackground, source.officialOwners]) for (const id in list) for (const one of versions[id] || [id]) withFacts.add(one);
 for (const id in source.dividendHistory) withFacts.add(id);
@@ -308,6 +310,22 @@ for (const id of withFacts) {
   factFiles.add(file);
   save(file, JSON.stringify({ dividends: source.dividendHistory[id], lawsuits: shared(source.officialLawsuits), background: shared(source.companyBackground), owners: shared(source.officialOwners) }) + "\n");
 }
+// The newest facts of all of them in one small file, for "What's new" (see whats-new.js). Payments: the newest
+// one, and every one from the last month or still to come.
+const factsKey = vm.runInNewContext(take("whats-new.js", "factsKey") + ";factsKey");
+const newest = {};
+const monthAgo = new Date(Date.now() - 31 * 86400000).toLocaleDateString("en-CA");
+for (const id of [...withFacts].sort()) {
+  const shared = function (list) { return list[[...(versions[id] || [id])].find(function (one) { return Object.hasOwn(list, one); })]; };
+  const paid = source.dividendHistory[id], lawsuits = shared(source.officialLawsuits), background = shared(source.companyBackground);
+  const one = {};
+  if (paid) Object.assign(one, { money: paid.money, checked: paid.checked, paid: [...paid.payments].sort(function (a, b) { return b[0].localeCompare(a[0]); }).filter(function (payment, place) { return place === 0 || payment[0] >= monthAgo; }) });
+  if (lawsuits) one.filed = lawsuits.filed;
+  if (background && background.ceo) one.ceo = [background.ceo[0], background.sources.map(function (from) { return from[2]; }).sort().pop()];
+  if (Object.keys(one).length > 0) newest[factsKey(id)] = one;
+}
+save("whats-new.json", "{\n" + Object.keys(newest).map(function (key) { return JSON.stringify(key) + ":" + JSON.stringify(newest[key]); }).join(",\n") + "\n}\n");
+
 // Who runs each fund, and what each bank is. These are short lists, so each is one file.
 for (const [name, list] of [["fund-companies", "fundCompanyList"], ["banks", "bankList"]]) {
   const file = source.factsFile(name);
@@ -372,7 +390,7 @@ const startingFunds = vm.runInNewContext(read("lists.js") + ";fundNames");
 const shared = new Map();
 for (const [name, us, toronto] of JSON.parse(read("companies.json"))) {
   if (us) shared.set(us, ["stock", name]);
-  if (toronto) shared.set("TSX:" + toronto, ["stock", name]);
+  if (toronto) shared.set(torontoStock(toronto), ["stock", name]);
 }
 for (const [name, id] of JSON.parse(read("funds.json"))) shared.set(id, ["etf", name]);
 for (const id in ownPages) if (!shared.has(id) && id.includes(":")) shared.set(id, [ownPages[id].startsWith("etfs/") ? "etf" : "stock", factsOf(ownPages[id].startsWith("etfs/") ? "etf" : "stock", id).name]);

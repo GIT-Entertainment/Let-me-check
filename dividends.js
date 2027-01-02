@@ -5261,4 +5261,57 @@ const dividendHistory = {
     source: ["BlackBerry", "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000039/bbry-20260228.htm"],
     payments: [],
   },
+  "TSXV:PNG": {
+    pays: false, checked: "2027-01-02",
+    source: ["Kraken Robotics", "https://krakenrobotics.com/wp-content/uploads/2026/04/Kraken-MDA-Q4-2025-FINAL.pdf"],
+    payments: [],
+  },
+  "TSXV:ZDC": {
+    pays: false, checked: "2027-01-02",
+    source: ["Zedcor", "https://zedcor.com/wp-content/uploads/2026/04/Zedcor-Annual-Information-Form-Final-2026.pdf"],
+    payments: [],
+  },
+  "TSXV:AFM": {
+    pays: true, money: "CAD", checked: "2027-01-02",
+    source: ["Alphamin", "https://www.alphaminresources.com/2026/10/06/alphamin-announces-cad0-13-per-share-interim-fy2026-dividend-q3-guidance-exploration-update/"],
+    note: "Alphamin also paid dividends before September 2025. We haven't confirmed those dates yet.",
+    payments: [
+      ["2026-11-06", 0.13],
+      ["2026-06-05", 0.13],
+      ["2025-12-08", 0.04],
+      ["2025-09-15", 0.07],
+    ],
+  },
+  "NASDAQ:VSAT": {
+    pays: false, checked: "2027-01-02",
+    source: ["Viasat", "https://www.sec.gov/Archives/edgar/data/797721/000119312526248290/vsat-20260331.htm"],
+    payments: [],
+  },
+  "TSX:DSG": {
+    pays: false, checked: "2027-01-02",
+    source: ["Descartes", "https://www.sec.gov/Archives/edgar/data/1050140/000110465926026450/dsgx-20260131xex99d1.htm"],
+    payments: [],
+  },
+  "NASDAQ:LILAK": {
+    pays: false, checked: "2027-01-02",
+    source: ["Liberty Latin America", "https://www.sec.gov/Archives/edgar/data/1712184/000171218426000162/lila-20260930.htm"],
+    note: "In June 2026 it gave its shareholders one new preferred share for every ten ordinary shares. It pays no money on the ordinary shares.",
+    payments: [],
+  },
+  "NASDAQ:GILT": {
+    pays: false, checked: "2027-01-02",
+    source: ["Gilat", "https://www.sec.gov/Archives/edgar/data/897322/000117891326000929/zk2634518.htm"],
+    note: "Gilat last paid a dividend in January 2021, and has no dividend plan now.",
+    payments: [],
+  },
+  "TSX:KXS": {
+    pays: false, checked: "2027-01-02",
+    source: ["Kinaxis", "https://s25.q4cdn.com/729569956/files/doc_financials/2025/ar/02/Kinaxis-2025-AIF-March-4-2026-FINAL.pdf"],
+    payments: [],
+  },
+  "TSX:XNDU": {
+    pays: false, checked: "2027-01-02",
+    source: ["Xanadu", "https://investors.xanadu.ai/node/7371/html"],
+    payments: [],
+  },
 };

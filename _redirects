@@ -317,5 +317,25 @@
 /etfs/hhis /etfs/hhis.html 200
 /stocks/nio /stocks/nio.html 200
 /stocks/toyota-motor /stocks/toyota-motor.html 200
+/etfs/vcn /etfs/vcn.html 200
+/stocks/hive-digital-technologies /stocks/hive-digital-technologies.html 200
+/etfs/vgt /etfs/vgt.html 200
+/etfs/xgro /etfs/xgro.html 200
+/stocks/rivian-automotive /stocks/rivian-automotive.html 200
+/stocks/united-parcel-service /stocks/united-parcel-service.html 200
+/etfs/vun /etfs/vun.html 200
+/etfs/xaw /etfs/xaw.html 200
+/stocks/tempus-ai /stocks/tempus-ai.html 200
+/etfs/vug /etfs/vug.html 200
+/etfs/hxs /etfs/hxs.html 200
+/stocks/vistra /stocks/vistra.html 200
+/etfs/vt /etfs/vt.html 200
+/etfs/spym /etfs/spym.html 200
+/stocks/applied-digital /stocks/applied-digital.html 200
+/stocks/chipotle-mexican-grill /stocks/chipotle-mexican-grill.html 200
+/stocks/kratos-defense-and-security-solutions /stocks/kratos-defense-and-security-solutions.html 200
+/stocks/terawulf /stocks/terawulf.html 200
+/etfs/vce /etfs/vce.html 200
+/stocks/sentinelone /stocks/sentinelone.html 200
 # The small pages for sharing. Keep this rule last.
 /go/* /go/:splat.html 200

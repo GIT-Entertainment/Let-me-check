@@ -99,6 +99,7 @@ const newsNames = {
   "Merck": ["Merck"],
   "The Coca-Cola": ["Coca-Cola"],
   "Loblaw": ["Loblaw"],
+  "Reitmans Canada": ["Reitmans"],
   "ExxonMobil": ["Exxon Mobil", "ExxonMobil", "Exxon"],
   "Eli Lilly and": ["Eli Lilly"],
 };
@@ -151,6 +152,7 @@ const groupTopics = {
   "Real estate": ["REIT", "REITs", "real estate stocks", "commercial real estate", "housing market"],
   "Phone and internet": ["telecom stocks", "telecom", "wireless carriers", "broadband"],
   "Power and utilities": ["utility stocks", "utilities stocks", "electricity prices", "power grid", "power demand"],
+  "Small companies": ["TSX Venture", "TSXV", "small-cap stocks", "small caps", "junior miners", "junior mining"],
 };
 
 const rateTopics = {
@@ -160,7 +162,7 @@ const rateTopics = {
 
 // These names mean something else too, so the headline must also say stock, shares and so on.
 // "Metro" alone brought in trains in Delhi, "Target" price targets, and "Williams" everyone with that name.
-const doubleMeaning = ["Visa", "Fortis", "Apple", "Ford", "Metro", "Target", "Empire", "Williams", "New York Times", "Quantum Computing"];
+const doubleMeaning = ["Visa", "Fortis", "Apple", "Ford", "Metro", "Target", "Empire", "Williams", "New York Times", "Quantum Computing", "High Tide", "Hot Chili"];
 
 // "Suncor Energy Inc." becomes "Suncor Energy", which is how newspapers write it.
 function plainName(name) {

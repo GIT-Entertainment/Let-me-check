@@ -43,7 +43,7 @@ const places = {
   AMEX: "United States",
   CBOE: "United States",
   TSX: "Toronto",
-  TSXV: "Toronto (small companies)",
+  TSXV: "TSX Venture",
 };
 
 function niceName(stock) {
