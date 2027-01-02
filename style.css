@@ -4971,69 +4971,68 @@ html:has(.no-top) {
   }
 }
 
-/* Computers and tablets: one slim line. At this height TradingView puts the price beside the name and
-   the graph at the right end. Our words stand between them. Phones have no room for that. */
+/* Computers and tablets: a low box, with the price and our words at the left and a long graph. */
 @media (min-width: 740px) {
   #market-moves > div {
     --size: 0.76;
-    container-type: inline-size;
+    --price: 236px; /* narrower than this, TradingView cuts off the change */
     height: 50px;
   }
 
-  #market-moves iframe {
-    height: 64px !important;
-  }
-
-  .market-words {
+  .market-price,
+  .market-graph {
     position: absolute;
     top: 0;
-    right: calc(126px * var(--size)); /* beside the graph */
-    display: grid;
-    align-content: center;
-    justify-items: end;
-    gap: 1px 7px;
+    left: 0;
+    width: var(--price);
     height: 100%;
-    font-size: 13px;
-    line-height: 18px;
+    overflow: hidden;
   }
 
-  .market-name,
-  .market-period {
-    position: static;
-    font-size: 13px;
+  .market-graph {
+    left: var(--price);
+    width: calc(100% - var(--price));
+  }
+
+  #market-moves .market-price iframe {
+    height: 50px !important;
+  }
+
+  #market-moves .market-graph iframe {
+    height: calc(100% / var(--size)) !important;
   }
 
   .market-name {
-    gap: 7px;
+    top: 30px;
+    right: auto;
+    left: 11px;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 16px;
   }
 
-  .market-name b {
-    display: none;
+  .market-name img {
+    width: 16px;
+  }
+
+  .market-index {
+    display: block;
+    font-weight: 400;
+    color: var(--quiet);
   }
 
   .market-period {
-    grid-column: -2;
-    padding: 0 5px;
-    font-size: 12px;
+    top: 3px;
+    right: 30px;
+    padding: 0 4px;
+    font-size: 11px;
+    line-height: 16px;
   }
+}
 
-  @container (min-width: 430px) {
-    .market-name b {
-      display: inline;
-    }
-
-    .market-name {
-      grid-column: 1 / -1;
-    }
-
-    .market-index {
-      display: block;
-      color: var(--quiet);
-    }
-
-    .market-words {
-      grid-template-columns: auto auto;
-    }
+@media (max-width: 739px) {
+  .market-graph {
+    display: none;
   }
 }
 
