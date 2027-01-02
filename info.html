@@ -11,9 +11,12 @@
        letmecheck.ca/go/nyse-nio (see showShareAddress in info.js). -->
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- This website is already dark. These two lines ask phones and dark mode tools to leave its colors alone. -->
+  <!-- This website has its own light and dark look. These lines ask phones and dark mode tools to
+       leave its colors alone, and theme.js picks the look before anything is drawn. It must stay
+       above style.css, and it must not get "defer". -->
   <meta name="color-scheme" content="dark">
   <meta name="darkreader-lock">
+  <script src="theme.js?v=3fa7bafe"></script>
   <title>Details | Let Me Check</title>
   <!-- The line search engines show under the page's name -->
   <meta name="description" content="Prices, news, lawsuits, earnings and dividends of one stock, ETF or bank, in plain words.">
