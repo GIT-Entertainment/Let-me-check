@@ -1038,4 +1038,9 @@ const fundNumbers = {
     note: "The yearly fee is from the fund's report for the first half of 2025, the newest one we could read. It may have changed a little since.",
     source: ["Evolve", "https://evolveetfs.com/product/qqqt/"], checked: "2027-01-01",
   },
+  "TSX:XGRO": {
+    money: "CAD", fee: 0.19, size: [5388066648, "2026-12-31"], pace: [2.16, "2026-12-30"], count: 8, through: 21959,
+    holdings: [["iShares Core S&P Total U.S. Stock Market ETF (New York)", 36.12], ["iShares Core S&P/TSX Capped Composite Index ETF", 20.17], ["iShares Core MSCI EAFE IMI Index ETF", 19.77], ["iShares Core Canadian Universe Bond Index ETF", 12.81], ["iShares Core MSCI Emerging Markets IMI Index ETF", 3.89]], held: "2026-12-31",
+    source: ["BlackRock Canada", "https://www.blackrock.com/ca/investors/en/products/239447/ishares-balanced-growth-coreportfoliotm-fund"], checked: "2027-01-01",
+  },
 };

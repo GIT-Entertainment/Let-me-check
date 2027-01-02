@@ -789,7 +789,6 @@ const companyBackground = {
     office: "Omaha, Nebraska, US",
     employees: "About 387,800, including the companies it owns (December 2025)",
     ceo: ["Gregory E. Abel", "Chief Executive Officer", "January 1, 2026"],
-    chair: "Warren E. Buffett",
     leaders: [
       ["Charles C. Chang", "Chief Financial Officer"],
       ["Ajit Jain", "Vice Chairman, Insurance Operations"],
