@@ -410,8 +410,49 @@ for (const [id, [type, name]] of shared) {
 }
 if (madeToShare) console.log("made " + madeToShare + " small pages for sharing");
 
+// ---------- ALL COMPANIES AND FUNDS ----------
+// One plain page with a link to every own page (all.html), from A to Z. The lists on Stocks, ETFs and
+// GICs are drawn by code, so without this page a search engine finds no link to the own pages on the
+// website itself, only in sitemap.xml. It is made from about.html, so it has the same top and footer.
+function makeAllPage() {
+  const groups = { stocks: [], etfs: [], gics: [] };
+  for (const id in ownPages) {
+    const place = ownPages[id];
+    if (!fs.existsSync(place + ".html")) continue;
+    const name = (read(place + ".html").match(/<h1 id="name">([^<]+)<\/h1>/) || [])[1]; // already safe for a page
+    if (!name || !groups[place.split("/")[0]]) continue;
+    groups[place.split("/")[0]].push([name, id.includes(":") ? id.split(":")[1] : "", place]);
+  }
+  const part = function (title, list, words) {
+    list.sort(function (one, other) { return one[0].localeCompare(other[0], "en", { sensitivity: "base" }); });
+    return '    <section class="wide">\n      <h2>' + title + " (" + list.length + ")</h2>\n      <p>" + words + '</p>\n      <ul class="all-names">\n' +
+      list.map(function ([name, symbol, place]) {
+        return '        <li><a href="' + place + '">' + name + "</a>" + (symbol ? " <span>" + safe(symbol) + "</span>" : "") + "</li>\n";
+      }).join("") + "      </ul>\n    </section>\n";
+  };
+  let page = read("about.html");
+  page = swap(page, "<title>About, contact and privacy | Let Me Check</title>", "<title>All companies, funds and banks | Let Me Check</title>");
+  page = swapMeta(page, 'name="description"', "Every company, ETF and bank with its own page on Let Me Check, from A to Z: lawsuits, dividends, fees, rates and news in plain words.");
+  page = swap(page, 'href="https://letmecheck.ca/about.html"', 'href="' + website + 'all.html"');
+  page = swap(page, '<meta charset="utf-8">', '<meta charset="utf-8">\n  <!-- make-pages.js made this page from about.html. Don\'t edit it here. -->');
+  const start = page.indexOf("  <main>");
+  const end = page.indexOf("  </main>");
+  if (start < 0 || end < start) throw new Error("about.html has no <main> any more");
+  return page.slice(0, start) + "  <main>\n    <h1>All companies, funds and banks</h1>\n\n    <div class=\"about-parts\">\n" +
+    part("Stocks", groups.stocks, "Companies with their own page, from A to Z. The search box on <a href=\"index.html\">Stocks</a> finds thousands more.") +
+    part("ETFs", groups.etfs, "Funds with their own page, from A to Z. The search box on <a href=\"etfs.html\">ETFs</a> finds many more.") +
+    part("GICs", groups.gics, "Banks whose GIC or CD rates we check. <a href=\"gics.html\">GICs</a> compares them.") +
+    "    </div>\n" + page.slice(end);
+}
+try {
+  save("all.html", makeAllPage());
+} catch (error) {
+  failed = true;
+  console.log("::error::all.html was not remade: " + error.message);
+}
+
 // The list of pages for search engines
-const places = ["", "etfs.html", "gics.html", "news.html", "about.html", ...Object.values(markets).map(function (one) { return one.page; }), ...Object.values(ownPages)];
+const places = ["", "etfs.html", "gics.html", "news.html", "about.html", "all.html", ...Object.values(markets).map(function (one) { return one.page; }), ...Object.values(ownPages)];
 save("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   places.map(function (place) { return "  <url><loc>" + website + place + "</loc></url>\n"; }).join("") + "</urlset>\n");
 

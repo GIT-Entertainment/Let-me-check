@@ -3888,6 +3888,44 @@ footer .last-line {
   gap: 4px 24px;
 }
 
+/* Two links at the left edge of the last line */
+footer .foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+/* ---------- All companies, funds and banks (all.html) ---------- */
+/* Plain links in as many even columns as fit. A phone has two. */
+.all-names {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  columns: 5 210px;
+  column-gap: 28px;
+}
+
+.about-parts .wide:has(.all-names) {
+  columns: auto;
+}
+
+.all-names li {
+  padding: 5px 0;
+  break-inside: avoid;
+}
+
+.all-names span {
+  font-size: 13px;
+  color: var(--quiet);
+}
+
+@media (max-width: 800px) {
+  .all-names {
+    columns: 2;
+    column-gap: 16px;
+  }
+}
+
 /* On small screens, such as phones, use one column. */
 @media (max-width: 800px), (max-width: 1000px) and (max-height: 500px) {
   /* A little taller, so they are easy to tap */
