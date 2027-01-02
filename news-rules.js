@@ -159,7 +159,8 @@ const rateTopics = {
 };
 
 // These names mean something else too, so the headline must also say stock, shares and so on.
-const doubleMeaning = ["Visa", "Fortis", "Apple", "Ford"];
+// "Metro" alone brought in trains in Delhi, and "Target" brought in price targets.
+const doubleMeaning = ["Visa", "Fortis", "Apple", "Ford", "Metro", "Target", "Empire"];
 
 // "Suncor Energy Inc." becomes "Suncor Energy", which is how newspapers write it.
 function plainName(name) {

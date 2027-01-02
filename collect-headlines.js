@@ -27,7 +27,7 @@ const code = ["lists.js", "news-rules.js"].map(function (file) {
 }).join("\n");
 const site = vm.runInNewContext(code + `
   ;({ stockLists, wikipediaPages, moreNames, banks, fundTopics, groupTopics, rateTopics, newsSites, asianSites,
-      companySearch, fundSearch, oneFundSearch, groupSearch, bankSearch, rateSearch, headlinePattern, siteOf, bestStories, isLawFirmAdvert })`);
+      companySearch, fundSearch, oneFundSearch, groupSearch, bankSearch, rateSearch, headlinePattern, doubleMeaning, fileName, siteOf, bestStories, isLawFirmAdvert })`);
 
 // Everything we look for. The same company is searched for once.
 function allSearches() {
@@ -305,7 +305,10 @@ async function run() {
   // Looking up each word of a headline is much faster than trying every search on it.
   const matches = {};
   const byWord = new Map();
+  const patterns = {};
+  const doubled = new Set(site.doubleMeaning.map(function (name) { return site.fileName("company", name); }));
   for (const search of allSearches()) {
+    if (doubled.has(search.file)) patterns[search.file] = search.pattern;
     for (const word of search.firstWords) byWord.set(word, [...(byWord.get(word) || []), search]);
   }
   for (const story of stories) {
@@ -322,7 +325,10 @@ async function run() {
   const names = new Set([...Object.keys(matches), ...fs.readdirSync(folder).filter(function (file) { return /^[a-z]+-.*\.json$/.test(file) && !notTopics.includes(file) && !file.startsWith("news-about"); }).map(function (file) { return file.slice(0, -5); })]);
   const lists = {};
   for (const name of names) {
-    const all = [...(load(name) || []), ...(matches[name] || [])].filter(function (story) { return story.date > oldest; });
+    const all = [...(load(name) || []), ...(matches[name] || [])].filter(function (story) {
+      // For a name that means something else too, the saved headlines are checked again. So the wrong ones of before go out.
+      return story.date > oldest && (!patterns[name] || patterns[name].test(story.title));
+    });
     lists[name] = site.bestStories(all, mostStories);
   }
 
