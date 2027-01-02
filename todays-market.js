@@ -21,14 +21,19 @@ function boxOf(market) {
   const flag = make("img");
   flag.src = market.flag;
   flag.alt = "";
-  label.append(flag, make("b", market.name), make("span", market.index));
+  label.append(flag, make("b", market.name));
+  const index = make("span", market.index);
+  index.className = "market-index";
   const period = make("span", "1 day"); // how much time the graph shows, like on the cards
   period.className = "market-period";
+  const words = make("div");
+  words.className = "market-words";
+  words.append(label, index, period);
   const link = make("a");
   link.href = market.page;
   link.title = "Open the page about the " + market.about;
   link.setAttribute("aria-label", market.about + ", graph of 1 day, and news");
-  box.append(label, period, link);
+  box.append(words, link);
   return box;
 }
 find("market-moves").replaceChildren(boxOf(canada), boxOf(unitedStates));
