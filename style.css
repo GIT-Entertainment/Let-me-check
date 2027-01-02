@@ -6104,23 +6104,23 @@ button.look-button:hover:enabled {
 [data-look="light"],
 [data-look="light"] :is(.report, .corner-menu, .corner summary, .look-button, form.strip) {
   color-scheme: light;
-  --glass: rgba(244, 246, 250, 0.9);
-  --card: rgba(255, 255, 255, 0.8);
+  --glass: rgba(245, 245, 247, 0.95);
+  --card: #ffffff;
   --text: #1d1d1f;
-  --quiet: #4f5664;
-  --line: rgba(15, 30, 60, 0.15);
-  --accent: #0a60c8;
+  --quiet: #5c5c62;
+  --line: rgba(0, 0, 0, 0.11);
+  --accent: #1d1d1f;
   --on-accent: #ffffff;
-  --notice: #7a4b00;
-  --panel: rgba(244, 246, 250, 0.94);
-  --field: rgba(248, 249, 252, 0.93);
-  --solid: #f1f3f7;
-  --menu: #fbfcfe;
-  --tag: #e9eef6;
-  --deep: #f4f6fa;
-  --hover: rgba(10, 96, 200, 0.09);
-  --shadow: rgba(20, 35, 70, 0.22);
-  --brand-ink: #066a41; /* the logo's green, dark enough to read on white */
+  --notice: #6d4a10;
+  --panel: rgba(245, 245, 247, 0.97);
+  --field: rgba(250, 250, 252, 0.96);
+  --solid: #f5f5f7;
+  --menu: #ffffff;
+  --tag: #efeff2;
+  --deep: #f5f5f7;
+  --hover: rgba(0, 0, 0, 0.06);
+  --shadow: rgba(0, 0, 0, 0.18);
+  --brand-ink: #11704a; /* the logo's green, dark enough to read on white */
   --ring: #1d1d1f;
   color: var(--text);
 }
@@ -6140,7 +6140,7 @@ button.look-button:hover:enabled {
 /* The two buttons in the corner are light, like the search box under them. */
 [data-look="light"] :is(.corner summary, .look-button) {
   --edge: rgba(255, 255, 255, 0.7);
-  --fill: rgba(250, 251, 253, 0.9);
+  --fill: #ffffff;
 }
 
 [data-look="light"] .corner summary:hover,
@@ -6170,21 +6170,26 @@ button.look-button:hover:enabled {
 }
 
 /* 4. Buttons. The categories and the buttons such as Lawsuits are white with dark words. The open
-   one keeps the logo's green. */
+   one is black with white words. */
 [data-look="light"] :is(#category-buttons, #topic-buttons) button {
-  --edge: rgba(10, 96, 200, 0.32);
+  --edge: rgba(0, 0, 0, 0.14);
   --fill: #ffffff;
   color: var(--text);
 }
 
 [data-look="light"] :is(#category-buttons, #topic-buttons) button:hover {
-  --fill: #e7f0fc;
+  --fill: #efeff2;
 }
 
 [data-look="light"] :is(#category-buttons, #topic-buttons) button[aria-pressed="true"] {
-  --edge: #25b97c;
-  --fill: var(--brand);
-  color: #06251a;
+  --edge: #1d1d1f;
+  --fill: #1d1d1f;
+  color: #ffffff;
+}
+
+/* The chosen filter beside the search box lies on the sky. A light edge keeps it in sight at night. */
+[data-look="light"] .tools button[aria-pressed="true"] {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
 }
 
 [data-look="light"] .full-screen,
@@ -6212,24 +6217,13 @@ button.look-button:hover:enabled {
   opacity: 1;
 }
 
-/* 5. Cards. While a market is closed, its cards are a soft evening blue with a few small stars. */
+/* 5. Cards. While a market is closed, its cards are white with a faint grey at the bottom. */
 [data-look="light"] .card.night {
-  background:
-    radial-gradient(1.3px 1.3px at 93% 5%, rgba(74, 88, 170, 0.75), transparent),
-    radial-gradient(1.1px 1.1px at 78% 1.5%, rgba(74, 88, 170, 0.5), transparent),
-    radial-gradient(1.7px 1.7px at 96% 24%, rgba(74, 88, 170, 0.7), transparent),
-    radial-gradient(1.1px 1.1px at 98% 36%, rgba(74, 88, 170, 0.5), transparent),
-    radial-gradient(1.4px 1.4px at 90% 39%, rgba(74, 88, 170, 0.55), transparent),
-    radial-gradient(1.1px 1.1px at 97% 47%, rgba(74, 88, 170, 0.55), transparent),
-    radial-gradient(1.5px 1.5px at 95% 58%, rgba(74, 88, 170, 0.6), transparent),
-    radial-gradient(1.1px 1.1px at 2% 40%, rgba(74, 88, 170, 0.5), transparent),
-    radial-gradient(1.3px 1.3px at 3% 66%, rgba(74, 88, 170, 0.5), transparent),
-    radial-gradient(1.1px 1.1px at 55% 2%, rgba(74, 88, 170, 0.5), transparent),
-    linear-gradient(180deg, rgba(236, 239, 252, 0.96), rgba(226, 231, 250, 0.94) 70%, rgba(218, 224, 248, 0.94));
+  background: linear-gradient(180deg, #ffffff, #f6f6f9);
 }
 
 [data-look="light"] .card.night :is(.period, .label) {
-  background-color: #dfe5f8;
+  background-color: #ececf0;
 }
 
 [data-look="light"] #after-hours::before {
@@ -6283,7 +6277,7 @@ button.look-button:hover:enabled {
 /* Small drawings that are part of the colors: the arrow after "Source", the check of a bank's own
    rate, and the circles that remove or edit a row */
 [data-look="light"] .headlines li a.visit::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%230a60c8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%231d1d1f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E");
 }
 
 [data-look="light"] .rate-tag.from-bank::before {
