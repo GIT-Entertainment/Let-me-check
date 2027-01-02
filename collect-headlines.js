@@ -8,7 +8,8 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const zlib = require("zlib");
-const { worldSites, countsAsNews, tidyTitle, bigNews } = require("./big-news.js");
+const { createHash } = require("crypto");
+const { worldSites, countsAsNews, tidyTitle, bigNews, sameNews } = require("./big-news.js");
 
 const folder = process.argv[2];
 const mostDays = Number(process.argv[3]) || 30; // how far back the first run looks
@@ -279,11 +280,22 @@ function saveNewsPage(pool, aboutOf, time, newest, fitting) {
     if (aboutOf(story)) shelf[shelfOf(story.link)][story.link] = aboutOf(story);
   }
   shelf.forEach(function (abouts, number) { save("news-about-" + number, abouts); });
+  // Which headlines are about the same news, so the search can show related ones: { event: [places in "stories"] }.
+  // The name of an event is a short code made from its first story, so it stays the same.
+  const eventOf = sameNews(pool);
+  const eventsIn = function (some) {
+    const events = {};
+    some.forEach(function (story, place) {
+      if (eventOf.has(story)) (events[createHash("sha256").update(eventOf.get(story)).digest("hex").slice(0, 7)] ||= []).push(place);
+    });
+    return events;
+  };
   const saveSearch = function (file, some) {
     const sites = [...new Set(some.map(function (story) { return story.site; }))];
     save(file, {
       sites: sites.map(function (address) { return [address, nameOf(address)]; }),
       stories: some.map(function (story) { return [tidyTitle(story.title), story.link, sites.indexOf(story.site), Math.round(new Date(story.date) / 60000), ...(aboutOf(story) ? [shelfOf(story.link)] : [])]; }),
+      events: eventsIn(some),
     });
   };
   // Today and the two days before it are in the first file. The older file hardly changes during a

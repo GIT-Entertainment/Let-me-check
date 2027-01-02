@@ -5918,6 +5918,12 @@ html:has(body:not(.no-top) .tools) {
   text-decoration: none;
 }
 
+.related-note {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--quiet);
+}
+
 .watch-note {
   margin: 16px 0;
   font-size: 14px;

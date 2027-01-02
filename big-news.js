@@ -236,4 +236,60 @@ function bigNews(stories, ofWhom) {
   return { big: events.sort(newestFirst), watch: watch.sort(newestFirst) };
 }
 
-module.exports = { worldSites, countsAsNews, tidyTitle, bigNews };
+
+// ---------- 5. WHICH HEADLINES ARE ABOUT THE SAME NEWS, FOR THE SEARCH ----------
+// Someone who searches for "mother of all bombs" also wants the other stories about those strikes,
+// whose headlines don't have these words. An event here is news that three or more companies
+// reported, with at least two words that say what it is about ("iran" and "strike").
+const warWords = /^(?:air-?strik|bomb|bombard|missil|attack|weapon|raid|strik|struck)$/;
+// Words that are in headlines about many different things. They don't show that two stories belong together.
+const commonWords = new Set(("trump president america american government world global stock market share price wall street dow nasdaq investor growth prediction open clos top big biggest best worst story " +
+  "thing question start end chang new year eve watch ahead plan company business social media morn rundown headline current list lesson shap trend").split(" "));
+
+// The words that say what a story is about, from its headline and from its link, which often says more.
+function topicWords(story) {
+  const parts = story.link.replace(/^https?:\/\/[^/]+/, "").split("/").sort(function (a, b) { return b.split("-").length - a.split("-").length; });
+  const words = new Set();
+  for (const word of mainWords(story.title + " " + parts[0].replace(/[^A-Za-z]+/g, " "))) {
+    const one = warWords.test(word) ? "strik" : word;
+    if (!commonWords.has(one) && !/^\d/.test(one)) words.add(one);
+  }
+  return words;
+}
+
+// Gives a map: story -> the link of the first story of its event.
+function sameNews(all) {
+  const stories = all.map(function (story) {
+    return { story: story, title: story.title, time: new Date(story.date).getTime(), owner: sameOwner[story.site] || story.site, words: mainWords(story.title), topic: topicWords(story) };
+  }).sort(function (a, b) { return a.time - b.time; });
+  const { groups, alike } = groupEvents(stories.filter(function (one) { return one.words.size >= 3; }));
+  joinSameStory(groups, alike);
+
+  const count = {};
+  for (const one of stories) for (const word of one.topic) count[word] = (count[word] || 0) + 1;
+  const weight = function (word) { return Math.log(stories.length / count[word]) ** 2; };
+  const events = [];
+  for (const group of groups) {
+    if (new Set(group.map(function (one) { return one.owner; })).size < 3) continue;
+    const inGroup = {};
+    for (const one of group) for (const word of one.topic) inGroup[word] = (inGroup[word] || 0) + 1;
+    const core = Object.keys(inGroup).filter(function (word) { return inGroup[word] >= group.length * 0.4; });
+    if (core.length < 2) continue;
+    events.push({ name: group[0].story.link, from: group[0].time, to: group[group.length - 1].time, core: core, whole: core.reduce(function (sum, word) { return sum + weight(word); }, 0) });
+  }
+
+  const found = new Map();
+  for (const one of stories) {
+    let most = 0.5; // at least half of what the event is about
+    for (const event of events) {
+      if (one.time < event.from - 12 * 3600000 || one.time > event.to + 12 * 3600000) continue;
+      const shared = event.core.filter(function (word) { return one.topic.has(word); });
+      if (shared.length < 2) continue;
+      const part = shared.reduce(function (sum, word) { return sum + weight(word); }, 0) / event.whole;
+      if (part > most) { most = part; found.set(one.story, event.name); }
+    }
+  }
+  return found;
+}
+
+module.exports = { worldSites, countsAsNews, tidyTitle, bigNews, sameNews };

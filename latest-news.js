@@ -356,10 +356,46 @@ function searchWords(text) {
 }
 
 function readPool(saved) {
-  return saved.stories.map(function ([title, link, number, minutes, shelf]) {
+  const stories = saved.stories.map(function ([title, link, number, minutes, shelf]) {
     const from = saved.sites[number][1];
     return { title: title, link: link, from: from, shelf: shelf, date: new Date(minutes * 60000).toISOString(), words: searchWords(title + " " + from) };
   });
+  // Headlines about the same news belong to one event (collect-headlines.js).
+  for (const [event, places] of Object.entries(saved.events || {})) {
+    for (const place of places) stories[place].event = event;
+  }
+  return stories;
+}
+
+function hasWords(words, all) {
+  return words.every(function (word) { return all.some(function (one) { return one.startsWith(word); }); });
+}
+
+// Stories that don't have your words in the headline, but are about the same news. First the ones
+// with your words in their link, then the newest. Few and close is better than many.
+const mostRelated = 8;
+function relatedTo(words, found, all) {
+  if (words.join("").length < 4 || found.length > 30) return []; // still typing, or more than enough to read
+  const byLink = found.length >= 4 ? [] : all.filter(function (story) {
+    return !found.includes(story) && hasWords(words, story.words.concat(searchWords(new URL(story.link).pathname)));
+  });
+  const close = found.concat(byLink);
+  const sizes = {};
+  const matches = {};
+  for (const story of all) if (story.event) sizes[story.event] = (sizes[story.event] || 0) + 1;
+  for (const story of close) if (story.event) matches[story.event] = (matches[story.event] || 0) + 1;
+  // Your words must be a real part of that news: in a third of its headlines, or in at least half
+  // of your few matches. So "Shopify" doesn't bring up everything about the stock market.
+  const fits = function (event) {
+    return matches[event] >= 2 && matches[event] >= sizes[event] / 3 || close.length <= 5 && matches[event] >= close.length / 2;
+  };
+  const titles = new Set(close.map(function (story) { return story.title; }));
+  const same = all.filter(function (story) {
+    if (!story.event || !fits(story.event) || titles.has(story.title)) return false;
+    titles.add(story.title);
+    return true;
+  }).sort(function (a, b) { return b.date.localeCompare(a.date); });
+  return byLink.concat(same).slice(0, mostRelated);
 }
 
 // The summaries of all headlines are too much to load at once, so they are in 64 small files
@@ -435,9 +471,8 @@ async function search(more) {
   const days = olderPool ? "last 7 days" : olderLoading ? "looking at older days…" : "last 2 days";
 
   // Every word must be in the headline, or be the start of a word in it.
-  const found = all.filter(function (story) {
-    return words.every(function (word) { return story.words.some(function (one) { return one.startsWith(word); }); });
-  });
+  const found = all.filter(function (story) { return hasWords(words, story.words); });
+  const related = relatedTo(words, found, all);
   find("news-title").textContent = "News with “" + text + "”";
   find("news-updated").textContent = found.length === 0 ? "" : (found.length > mostMatches ? "The newest " + mostMatches + " of " + found.length + " headlines" :
     found.length === 1 ? "1 headline" : found.length + " headlines") + ", " + days;
@@ -445,12 +480,20 @@ async function search(more) {
   newsList.replaceChildren();
   if (found.length === 0) {
     newsList.append(make("p", olderLoading ? "Looking at older days…" :
-      "No headline from the " + days + " has “" + text + "” in it. Check the spelling, or try fewer words."));
+      "No headline from the " + days + " has “" + text + "” in it." + (related.length > 0 ? "" : " Check the spelling, or try fewer words.")));
   } else {
     const list = make("ul");
     list.className = "headlines";
     list.append(...found.slice(0, mostMatches).map(storyLine));
     newsList.append(list);
+  }
+  if (related.length > 0) {
+    const note = make("p", "“" + text + "” is not in these headlines, but they seem to be about the same news.");
+    note.className = "related-note";
+    const list = make("ul");
+    list.className = "headlines";
+    list.append(...related.map(storyLine));
+    newsList.append(make("h3", "Closely related"), note, list);
   }
   newsList.append(googleLine(text));
   if (more !== true) toStart();
