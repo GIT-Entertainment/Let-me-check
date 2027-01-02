@@ -139,6 +139,9 @@ function newLine(item) {
     link.target = "_blank";
     link.rel = "noopener";
     about.append(link);
+    // See story-box.js
+    if (item.story.about) opensHere(link, { title: item.story.title, address: link.href, from: item.story.from, day: dayText(new Date(item.story.date)),
+      getText: function () { return item.story.about; }, pages: [[watchedName(item.one), name.href]] });
   } else about.append(item.text);
   about.append(make("small", item.from));
   line.append(name, about);
