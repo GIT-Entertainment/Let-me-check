@@ -29,20 +29,20 @@
   <!-- The picture on an iPhone's home screen, when someone saves the website there -->
   <link rel="apple-touch-icon" href="phone-icon.png">
   <!-- style.css controls how all pages look. -->
-  <link rel="stylesheet" href="style.css?v=d68ef4e1">
-  <script src="lists.js?v=d68ef4e1" defer></script>
-  <script src="saved.js?v=d68ef4e1" defer></script>
-  <script src="shared.js?v=d68ef4e1" defer></script>
-  <script src="sky.js?v=d68ef4e1" defer></script>
-  <script src="cities.js?v=d68ef4e1" defer></script>
-  <script src="weather.js?v=d68ef4e1" defer></script>
+  <link rel="stylesheet" href="style.css?v=6819f2b5">
+  <script src="lists.js?v=6819f2b5" defer></script>
+  <script src="saved.js?v=6819f2b5" defer></script>
+  <script src="shared.js?v=6819f2b5" defer></script>
+  <script src="sky.js?v=6819f2b5" defer></script>
+  <script src="cities.js?v=6819f2b5" defer></script>
+  <script src="weather.js?v=6819f2b5" defer></script>
   <!-- blocking="render": the browser keeps showing the page before until this one is ready -->
-  <script src="market-hours.js?v=d68ef4e1" defer></script>
-  <script src="summary.js?v=d68ef4e1" defer></script>
-  <script src="todays-market.js?v=d68ef4e1" defer></script>
-  <script src="my-lists.js?v=d68ef4e1" defer></script>
-  <script src="coming-up.js?v=d68ef4e1" defer></script>
-  <script src="latest-news.js?v=d68ef4e1" defer blocking="render"></script>
+  <script src="market-hours.js?v=6819f2b5" defer></script>
+  <script src="summary.js?v=6819f2b5" defer></script>
+  <script src="todays-market.js?v=6819f2b5" defer></script>
+  <script src="my-lists.js?v=6819f2b5" defer></script>
+  <script src="coming-up.js?v=6819f2b5" defer></script>
+  <script src="latest-news.js?v=6819f2b5" defer blocking="render"></script>
 </head>
 
 <body class="news-page">
@@ -131,6 +131,7 @@
       <div class="news-scroll" id="news-scroll" tabindex="0" role="region" aria-label="Latest news">
         <button id="show-newer" type="button" hidden>Show newer stories</button>
         <!-- Which news you see. latest-news.js remembers your choice in this browser. -->
+        <div id="news-bar">
         <div id="news-views" role="group" aria-label="Which news to show">
           <button type="button" data-view="business">Business</button>
           <button type="button" data-view="watch">Watch List news</button>
@@ -138,6 +139,7 @@
         </div>
         <!-- The next important dates. coming-up.js fills this in. -->
         <div id="coming-up" hidden></div>
+        </div>
         <div id="market-news"></div>
         <div id="news-list"><p class="loading-note">Loading the latest news…</p></div>
       </div>

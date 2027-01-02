@@ -63,7 +63,7 @@ function nextDates(today) {
       const where = countries.join(" and ");
       const before = dayOf(date);
       before.setDate(0); // the last day of the month before
-      found.push({ date: date, title: kind.name + ", " + where, words: kind.words(where, before.toLocaleDateString("en-CA", { month: "long" })) });
+      found.push({ date: date, name: kind.name, where: ", " + where, words: kind.words(where, before.toLocaleDateString("en-CA", { month: "long" })) });
     }
   }
   return found.sort(function (a, b) { return a.date.localeCompare(b.date); }).slice(0, 4);
@@ -84,28 +84,29 @@ function showComingUp() {
   button.type = "button";
   button.setAttribute("aria-expanded", "false");
   button.append(make("strong", "Coming up"));
-  for (const one of next) {
-    const cell = make("span");
-    cell.append(make("b", shortDay(one.date, today)), make("i", one.title));
-    button.append(cell);
-  }
+  // The button shows the next date. The others are in the part that opens.
+  const first = make("span", next[0].name);
+  first.append(make("i", next[0].where)); // hidden where there is no room
+  button.append(make("b", shortDay(next[0].date, today)), first);
   button.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5"/></svg>');
 
+  const more = make("div");
+  more.id = "coming-list";
+  more.hidden = true;
+  button.setAttribute("aria-controls", more.id);
   const list = make("ul");
-  list.id = "coming-list";
-  list.hidden = true;
-  button.setAttribute("aria-controls", list.id);
   for (const one of next) {
     const line = make("li");
-    line.append(make("b", shortDay(one.date, today)), one.title + " ", make("br"), make("span", one.words));
+    line.append(make("b", shortDay(one.date, today)), one.name + one.where + " ", make("br"), make("span", one.words));
     list.append(line);
   }
   const from = make("p", "Dates from Statistics Canada, the Bank of Canada, the US Bureau of Labor Statistics and the US Federal Reserve, checked on " + niceDate(dayOf(datesChecked)) + ". They can change.");
   button.addEventListener("click", function () {
-    list.hidden = !list.hidden;
-    button.setAttribute("aria-expanded", String(!list.hidden));
+    more.hidden = !more.hidden;
+    button.setAttribute("aria-expanded", String(!more.hidden));
   });
-  box.append(button, list, from);
+  more.append(list, from);
+  box.append(button, more);
 }
 
 showComingUp();

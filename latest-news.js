@@ -131,8 +131,8 @@ function markView() {
   // One report is enough for Watch List news, so there the message in the search box is different.
   ruleWords.replaceChildren(...(view === "watch" ? ["Reports from news companies, no opinion sites"] : usualRule));
   const searching = Boolean(searchBox.value.trim());
-  find("news-views").hidden = searching;
-  find("coming-up").hidden = searching || view !== "business" || !find("coming-up").hasChildNodes();
+  find("news-bar").hidden = searching;
+  find("coming-up").hidden = !find("coming-up").hasChildNodes();
   find("market-news").hidden = searching || view === "watch";
 }
 
