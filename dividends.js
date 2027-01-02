@@ -4617,4 +4617,27 @@ const dividendHistory = {
     source: ["Rivian", "https://rivian.com/support/article/faq-does-rivian-pay-dividends-and-have-a-dividend-reinvestment-program"],
     payments: [],
   },
+  "TSX:XGRO": {
+    pays: true, money: "CAD", checked: "2027-01-02",
+    source: ["iShares by BlackRock", "https://www.globenewswire.com/news-release/2026/12/30/3428367/0/en/blackrock-canada-announces-final-december-cash-distributions-for-the-ishares-etfs.html"],
+    payments: [
+      ["2027-01-05", 0.20359],
+      ["2026-09-29", 0.13],
+      ["2026-06-30", 0.287],
+      ["2026-03-31", 0.117],
+      ["2026-01-05", 0.20651],
+    ],
+  },
+  "NYSE:AMC": {
+    pays: false, checked: "2027-01-02",
+    source: ["AMC Entertainment", "https://www.sec.gov/Archives/edgar/data/1411579/000141157926000016/amc-20251231x10k.htm"],
+    note: "In its 2025 yearly report, AMC says it is currently not paying a cash dividend.",
+    payments: [],
+  },
+  "NASDAQ:HIVE": {
+    pays: false, checked: "2027-01-02",
+    source: ["HIVE Digital Technologies", "https://www.sec.gov/Archives/edgar/data/1720424/000106299326002973/form10k.htm"],
+    note: "HIVE says it does not plan to pay dividends in the foreseeable future.",
+    payments: [],
+  },
 };
