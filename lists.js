@@ -3,8 +3,8 @@
 // Each list starts with the 24 most active: the most money changing hands per day,
 // averaged over 30 days, from TradingView's figures on December 31, 2026.
 // Where a category has large Canadian names, up to 12 are from Toronto, and the rest from the US.
-// Small companies holds the 24 most active of Toronto's market for small companies (TSX Venture, TSXV)
-// that are each worth less than 2 billion Canadian dollars.
+// Small companies holds 36 of the most active of Toronto's market for small companies (TSX Venture, TSXV)
+// that are each worth less than 2 billion Canadian dollars. A company is left out when its facts can't be confirmed.
 // Funds that multiply the daily moves, and funds that work like savings accounts, are left out.
 // This is not advice on what to buy, and the order changes over time.
 // If you edit a list on the page itself, that version is used instead,
@@ -27,7 +27,7 @@ const stockLists = {
   "Real estate": ["TSX:FSV", "TSX:CAR.UN", "TSX:REI.UN", "TSX:CSH.UN", "TSX:FCR.UN", "TSX:PMZ.UN", "TSX:SRU.UN", "TSX:HR.UN", "TSX:CIGI", "TSX:CHP.UN", "TSX:DIR.UN", "TSX:AP.UN", "NYSE:WELL", "NASDAQ:EQIX", "NYSE:AMT", "NYSE:PLD", "NYSE:DLR", "NYSE:O", "NYSE:VMRK", "NYSE:VTR", "NYSE:SPG", "NYSE:CCI", "NYSE:CBRE", "NYSE:PSA"],
   "Phone and internet": ["TSX:BCE", "TSX:RCI.B", "TSX:T", "TSX:QBR.B", "TSX:CCA", "NYSE:VZ", "NYSE:T", "NASDAQ:TMUS", "NASDAQ:CMCSA", "NASDAQ:CHTR", "NASDAQ:ECHO", "NASDAQ:TIGO", "NASDAQ:VOD", "NASDAQ:LUMN", "NYSE:SKM", "NASDAQ:LBTYA", "NYSE:AMX", "NYSE:TDS", "NYSE:KT", "NYSE:IDT", "NASDAQ:UNIT", "NYSE:TKC", "NASDAQ:LILAK", "NYSE:TLK"],
   "Power and utilities": ["TSX:FTS", "TSX:H", "TSX:EMA", "TSX:CPX", "TSX:ALA", "TSX:TA", "TSX:NPI", "TSX:AQN", "TSX:ACO.X", "TSX:CU", "NASDAQ:CEG", "NYSE:NEE", "NYSE:VST", "NASDAQ:XEL", "NYSE:SO", "NYSE:DUK", "NASDAQ:AEP", "NASDAQ:TLN", "NYSE:PCG", "NYSE:SRE", "NYSE:NRG", "NYSE:ETR", "NYSE:D", "NASDAQ:EXC"],
-  "Small companies": ["TSXV:PNG", "TSXV:ZDC", "TSXV:QNC", "TSXV:OMG", "TSXV:NCX", "TSXV:FDR", "TSXV:LGN", "TSXV:SALT", "TSXV:MKO", "TSXV:AFM", "TSXV:CERT", "TSXV:UCU", "TSXV:MOON", "TSXV:ITR", "TSXV:BYN", "TSXV:SLG", "TSXV:VALX", "TSXV:TAU", "TSXV:LUCA", "TSXV:NEXG", "TSXV:BIG", "TSXV:CGNT", "TSXV:LCX", "TSXV:GG"],
+  "Small companies": ["TSXV:PNG", "TSXV:ZDC", "TSXV:QNC", "TSXV:OMG", "TSXV:NCX", "TSXV:FDR", "TSXV:LGN", "TSXV:SALT", "TSXV:MKO", "TSXV:AFM", "TSXV:CERT", "TSXV:UCU", "TSXV:MOON", "TSXV:ITR", "TSXV:BYN", "TSXV:SLG", "TSXV:VALX", "TSXV:TAU", "TSXV:LUCA", "TSXV:NEXG", "TSXV:BIG", "TSXV:CGNT", "TSXV:LCX", "TSXV:GG", "TSXV:SICO", "TSXV:BUFF", "TSXV:SSV", "TSXV:CAMB", "TSXV:SLI", "TSXV:CBR", "TSXV:PESO", "TSXV:GSVR", "TSXV:SGML", "TSXV:CDPR", "TSXV:ALV", "TSXV:QTWO"],
 };
 
 const etfLists = {
@@ -591,6 +591,18 @@ const moreNames = {
   "TSXV:CGNT": "Copper Giant Resources",
   "TSXV:LCX": "Lycos Energy",
   "TSXV:GG": "Golconda Gold",
+  "TSXV:SICO": "Silverco Mining",
+  "TSXV:BUFF": "Buffalo Potash",
+  "TSXV:SSV": "Southern Silver Exploration",
+  "TSXV:CAMB": "Cambria Gold Mines",
+  "TSXV:SLI": "Standard Lithium",
+  "TSXV:CBR": "Cabral Gold",
+  "TSXV:PESO": "PesoRama",
+  "TSXV:GSVR": "Guanajuato Silver",
+  "TSXV:SGML": "Sigma Lithium",
+  "TSXV:CDPR": "Cerro de Pasco Resources",
+  "TSXV:ALV": "Alvopetro Energy",
+  "TSXV:QTWO": "Q2 Metals",
 };
 
 // Banks you can choose from on the GICs page, and their Wikipedia pages.
@@ -1197,6 +1209,18 @@ const shortNotes = {
   "TSXV:CGNT": "Explores for copper in Colombia",
   "TSXV:LCX": "Produces oil in Alberta",
   "TSXV:GG": "Mines gold in South Africa",
+  "TSXV:SICO": "Mines silver and other metals in Mexico",
+  "TSXV:BUFF": "Plans a potash mine in Saskatchewan",
+  "TSXV:SSV": "Explores for silver, lead and zinc in Mexico",
+  "TSXV:CAMB": "Plans gold mines in British Columbia",
+  "TSXV:SLI": "Plans lithium projects in Arkansas and Texas",
+  "TSXV:CBR": "Mines gold in Brazil",
+  "TSXV:PESO": "Runs dollar stores in Mexico",
+  "TSXV:GSVR": "Mines silver and gold in Mexico",
+  "TSXV:SGML": "Mines lithium in Brazil",
+  "TSXV:CDPR": "Plans to recover metals from old mine waste in Peru",
+  "TSXV:ALV": "Produces natural gas in Brazil",
+  "TSXV:QTWO": "Explores for lithium in Quebec",
 };
 
 // The full names of the funds, shown on each fund's own page.
@@ -1564,6 +1588,8 @@ const otherVersions = {
   "TSXV:QNC": "AMEX:QNC",
   "TSXV:ITR": "AMEX:ITRG",
   "TSXV:MOON": "NASDAQ:BMM",
+  "TSXV:SLI": "AMEX:SLI",
+  "TSXV:SGML": "NASDAQ:SGML",
 };
 
 // GICS ON THE GICS PAGE
