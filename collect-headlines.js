@@ -14,7 +14,7 @@ const folder = process.argv[2];
 const mostDays = Number(process.argv[3]) || 30; // how far back the first run looks
 const keepDays = 45;      // older headlines are thrown away
 const mostStories = 15;   // for each company or topic
-const notTopics = ["big-news.json", "news-search.json", "news-search-older.json"]; // the files of the News page
+const notTopics = ["big-news.json", "news-search.json", "news-search-older.json", "news-watch.json"]; // the files of the News page
 const shelves = 64;       // the summaries for the search are in this many small files, "news-about-0" and so on
 const newsPageDays = 7;   // how far back the News page goes
 const source = "https://storage.googleapis.com/data.gdeltproject.org/gdeltv2/";
@@ -31,16 +31,25 @@ const site = vm.runInNewContext(code + `
 
 // Everything we look for. The same company is searched for once.
 function allSearches() {
+  const ids = {}; // which stocks each company search is about, such as ["NASDAQ:SHOP", "TSX:SHOP"]
   const searches = {};
-  const add = function (search) { if (!searches[search.file]) searches[search.file] = search; };
+  const add = function (search, stocks = []) {
+    if (!searches[search.file]) searches[search.file] = search;
+    (ids[search.file] ||= new Set());
+    for (const stock of stocks) if (stock) ids[search.file].add(stock);
+  };
   for (const stock of Object.values(site.stockLists).flat()) {
-    add(site.companySearch((site.wikipediaPages[stock] || site.moreNames[stock]).replace(/ \(.*\)$/, ""), [stock.split(":")[1]], true));
+    add(site.companySearch((site.wikipediaPages[stock] || site.moreNames[stock]).replace(/ \(.*\)$/, ""), [stock.split(":")[1]], true), [stock]);
   }
+  const started = { ...ids }; // the companies of the lists above
   for (const [name, us, toronto] of JSON.parse(fs.readFileSync(path.join(__dirname, "companies.json"), "utf8"))) {
-    add(site.companySearch(name, [us && us.split(":")[1], toronto].filter(Boolean), false));
+    // Alphabet is "Alphabet (Google)" here. It is the same company, so its Toronto symbol belongs to both.
+    const same = Object.keys(started).find(function (file) { return started[file].has(us) || started[file].has("TSX:" + toronto); });
+    if (same) for (const stock of [us, toronto && "TSX:" + toronto]) if (stock) ids[same].add(stock);
+    add(site.companySearch(name, [us && us.split(":")[1], toronto].filter(Boolean), false), [us, toronto && "TSX:" + toronto]);
   }
   for (const [name, stock] of JSON.parse(fs.readFileSync(path.join(__dirname, "funds.json"), "utf8"))) {
-    add(site.oneFundSearch(stock.split(":")[1], name));
+    add(site.oneFundSearch(stock.split(":")[1], name), [stock]);
   }
   for (const topic of site.fundTopics) add(site.fundSearch(topic));
   for (const group of Object.keys(site.groupTopics)) add(site.groupSearch(group));
@@ -48,7 +57,7 @@ function allSearches() {
   for (const country of Object.keys(site.rateTopics)) add(site.rateSearch(country));
   return Object.values(searches).filter(function (search) { return search.file.split("-")[1]; }).map(function (search) {
     const words = [...search.words, ...(search.symbols || [])].map(function (word) { return wordsOf(word)[0]; }).filter(Boolean);
-    return { file: search.file, company: search.company, pattern: site.headlinePattern(search), firstWords: new Set(words) };
+    return { file: search.file, name: search.words[0].replace(/ ETF$/, ""), ids: [...(ids[search.file] || [])], company: search.company, pattern: site.headlinePattern(search), firstWords: new Set(words) };
   });
 }
 
@@ -223,6 +232,19 @@ function nameOf(address) {
   return worldSites[address] || site.newsSites[address];
 }
 
+// Gives a function that tells which searches fit a headline. Looking up each word of a headline is
+// much faster than trying every search on it.
+function finder(searches) {
+  const byWord = new Map();
+  for (const search of searches) {
+    for (const word of search.firstWords) byWord.set(word, [...(byWord.get(word) || []), search]);
+  }
+  return function (title) {
+    const possible = new Set(wordsOf(title).flatMap(function (word) { return byWord.get(word) || []; }));
+    return [...possible].filter(function (search) { return search.pattern.test(title); });
+  };
+}
+
 // The headlines of the News page: each once, the newest first.
 function newsPagePool(stories, newest) {
   const oldest = startOfDay(newest, newsPageDays);
@@ -239,8 +261,13 @@ function newsPagePool(stories, newest) {
 
 }
 
-function saveNewsPage(pool, aboutOf, time, newest) {
-  const events = bigNews(pool.map(function (story) { return { ...story, about: aboutOf(story), name: nameOf(story.site) }; }));
+function saveNewsPage(pool, aboutOf, time, newest, fitting) {
+  // The companies and funds in a headline: the name, and then the stocks it has, such as ["Shopify", "TSX:SHOP"].
+  const ofWhom = function (title) {
+    return fitting(title).filter(function (search) { return /^(company|etf)-/.test(search.file); })
+      .map(function (search) { return [search.name, ...search.ids]; });
+  };
+  const { big: events, watch } = bigNews(pool.map(function (story) { return { ...story, about: aboutOf(story), name: nameOf(story.site) }; }), ofWhom);
   // Too few headlines means that something went wrong. Then the last good files stay.
   if (pool.length < 200 || events.length < 3) {
     console.log("News page kept as it was: only " + pool.length + " headlines and " + events.length + " important stories");
@@ -265,6 +292,8 @@ function saveNewsPage(pool, aboutOf, time, newest) {
   saveSearch("news-search", pool.filter(function (story) { return story.date >= recent; }));
   saveSearch("news-search-older", pool.filter(function (story) { return story.date < recent; }));
   save("big-news", { time: time, newest: newest, sites: new Set(pool.map(function (story) { return nameOf(story.site); })).size, stories: events });
+  save("news-watch", { time: time, newest: newest, stories: watch });
+  console.log("Watch List news: " + watch.length + " reports");
   console.log("News page: " + events.length + " important stories from " + pool.length + " headlines, " + events.filter(function (one) { return one.about; }).length + " with a summary");
 }
 
@@ -302,22 +331,17 @@ async function run() {
   }));
   if (read === 0) throw new Error("GDELT had no files to read");
 
-  // Looking up each word of a headline is much faster than trying every search on it.
   const matches = {};
-  const byWord = new Map();
   const patterns = {};
+  const searches = allSearches();
   const doubled = new Set(site.doubleMeaning.map(function (name) { return site.fileName("company", name); }));
-  for (const search of allSearches()) {
-    if (doubled.has(search.file)) patterns[search.file] = search.pattern;
-    for (const word of search.firstWords) byWord.set(word, [...(byWord.get(word) || []), search]);
-  }
+  for (const search of searches) if (doubled.has(search.file)) patterns[search.file] = search.pattern;
+  const fitting = finder(searches);
   for (const story of stories) {
     if (!Object.hasOwn(site.newsSites, story.site)) continue; // only for the News page
     const asian = site.asianSites.includes(story.site);
-    const possible = new Set(wordsOf(story.title).flatMap(function (word) { return byWord.get(word) || []; }));
-    for (const search of possible) {
-      if (asian && !search.company) continue;
-      if (search.pattern.test(story.title)) (matches[search.file] ||= []).push(story);
+    for (const search of fitting(story.title)) {
+      if (!asian || search.company) (matches[search.file] ||= []).push(story);
     }
   }
 
@@ -348,7 +372,7 @@ async function run() {
     else fs.rmSync(place, { force: true });
   }
   fs.rmSync(path.join(folder, "news-abouts.json"), { force: true }); // from before there were shelves
-  saveNewsPage(pagePool, aboutOf, new Date(now).toISOString(), newestTime);
+  saveNewsPage(pagePool, aboutOf, new Date(now).toISOString(), newestTime, fitting);
   fs.writeFileSync(path.join(folder, "updated.json"), JSON.stringify({ time: new Date(now).toISOString(), newest: new Date(newestRead).toISOString(), newsPageDays: newsPageDays, summaries: true }));
   console.log(listed.filter(aboutOf).length + " of " + listed.length + " headlines on the details pages have a summary");
   console.log(read + " files read, " + stories.length + " headlines, " + names.size + " companies and topics saved");
