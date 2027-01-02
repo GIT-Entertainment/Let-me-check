@@ -1021,7 +1021,8 @@ function setBackButton() {
 // ---------- THE REPORT AT A GLANCE ----------
 // Four short answers under the name, from the facts we have checked: each with its date, and a click
 // opens the full section. Nothing is shown for a fact we have not checked, and the row stays away
-// when fewer than two answers are known. On a phone it sits under the graph, so the price stays first.
+// when fewer than two answers are known. It sits under the graph on every device, so the price,
+// the graph and the first news keep their room.
 function glanceDay(date) {
   return niceDate(new Date(date + "T12:00"));
 }
@@ -1036,13 +1037,13 @@ function stockGlance(facts) {
     const amount = one && (paid.money === "JPY" ? "¥" + one[1] :
       "$" + one[1].toFixed(Math.max(2, String(one[1]).split(".")[1]?.length || 0))) + " " + paid.money;
     tiles.push(["Dividends", paid.pays ? "Pays one" : "Pays none",
-      one ? (one[0] > today ? "Next: " : "Last: ") + amount + " a share, " + glanceDay(one[0]) : "Checked " + glanceDay(paid.checked), "Dividends"]);
+      one ? (one[0] > today ? "Next " : "Last ") + amount + ", " + glanceDay(one[0]) : "Checked " + glanceDay(paid.checked), "Dividends"]);
   }
   const legal = facts.lawsuits;
   if (legal) {
     const count = legal.cases.length;
-    tiles.push(["Lawsuits and investigations", count > 0 ? count + " in its report" : "No single case named",
-      "Official report of " + glanceDay(legal.filed), "Lawsuits"]);
+    tiles.push(["Lawsuits", count > 0 ? count + " in its report" : "None named",
+      "Report of " + glanceDay(legal.filed), "Lawsuits"]);
   }
   const about = facts.background;
   if (about && about.ceo) {
@@ -1064,16 +1065,16 @@ function fundGlance(facts) {
   const known = trustedNumbers(exactSymbol()); // see fund.js: nothing older than 30 days
   const percent = function (number) { return number.toFixed(Math.max(2, String(number).split(".")[1]?.length || 0)) + "%"; };
   if (known) {
-    tiles.push(["Yearly fee", percent(known.fee), "About $" + (known.fee * 10).toFixed(2) + " a year on $1,000", ""]);
-    if (known.size) tiles.push(["Fund size", bigMoney(known.size[0], known.money), "On " + glanceDay(known.size[1]), ""]);
+    tiles.push(["Yearly fee", percent(known.fee), "$" + (known.fee * 10).toFixed(2) + " a year on $1,000", ""]);
+    if (known.size) tiles.push(["Fund size", bigMoney(known.size[0], known.money), "" + glanceDay(known.size[1]), ""]);
     if (known.holdings) tiles.push(["Biggest holding", known.holdings[0][0], known.holdings[0][1].toFixed(1) + "% of the fund" + (known.held ? ", " + glanceDay(known.held) : ""), ""]);
   }
   const paid = facts.dividends;
   if (paid) {
     const today = new Date().toLocaleDateString("en-CA");
     const one = paid.pays && paid.payments[0];
-    tiles.push(["Payments to owners", paid.pays ? "Pays them" : "Pays none",
-      one ? (one[0] > today ? "Next: $" : "Last: $") + one[1].toFixed(Math.max(2, String(one[1]).split(".")[1]?.length || 0)) + " " + paid.money + " a unit, " + glanceDay(one[0]) : "Checked " + glanceDay(paid.checked), "Dividends"]);
+    tiles.push(["Payments", paid.pays ? "Pays them" : "Pays none",
+      one ? (one[0] > today ? "Next $" : "Last $") + one[1].toFixed(Math.max(2, String(one[1]).split(".")[1]?.length || 0)) + " " + paid.money + ", " + glanceDay(one[0]) : "Checked " + glanceDay(paid.checked), "Dividends"]);
   }
   return tiles.slice(0, 4);
 }
@@ -1111,18 +1112,22 @@ async function showGlance() {
     const small = make("span", label);
     small.className = "glance-label";
     const big = make("strong", answer);
+    big.title = answer; // a long name is cut short, so pointing at it shows all of it
     const under = make("span", line);
     under.className = "glance-line";
-    tile.append(small, big, under);
+    // The answer and its date share one line on a computer, so the row stays slim.
+    const main = make("span");
+    main.className = "glance-main";
+    main.append(big, under);
+    tile.append(small, main);
     return tile;
   }));
   row.dataset.count = tiles.length;
-  // On a phone: under the graph, above "Key ratios and risk".
-  if (matchMedia("(max-width: 800px), (max-width: 1000px) and (max-height: 500px)").matches) {
-    const ratios = document.querySelector("#boxes .ratios");
-    if (ratios) ratios.before(row);
-    else find("boxes").append(row);
-  }
+  // Under the graph, above "Key ratios and risk", on every device: the first screen keeps the
+  // price, the graph and the news, and this row takes no room from them.
+  const ratios = document.querySelector("#boxes .ratios");
+  if (ratios) ratios.before(row);
+  else find("boxes").append(row);
   row.hidden = false;
 }
 
