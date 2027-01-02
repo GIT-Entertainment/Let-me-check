@@ -2765,4 +2765,88 @@ const officialLawsuits = {
     opening: "The legal note in Globalstar's report names no single case. It says the company is in talks with MDA Space, which is late in delivering satellites and may owe it money for that. It does not expect any open claim to seriously harm the company.",
     cases: [],
   },
+  "NASDAQ:FLY": {
+    filed: "2026-11-10", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1860160/000186016026000031/fly-20260930.htm",
+    cases: [
+      ["Investors, from November 2025", "Firefly asked the court to dismiss it",
+        "Shareholders say Firefly misled them about how ready its Alpha rocket was. The case also covers the first sale of its shares. Firefly says it will defend itself, and can't estimate a possible loss."],
+      ["Shareholder cases against leaders, from December 2025", "On hold",
+        "Two shareholders sued directors and leaders in the company's name over much the same claims. These cases wait until the investor case ends."],
+    ],
+  },
+  "NYSE:HAWK": {
+    filed: "2026-11-13", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1750704/000175070426000034/hawk-20260930.htm",
+    opening: "The legal note in HawkEye 360's report names no single case. It says the company settled a claim by a supplier early in 2026, for $0.5 million. It does not expect its other legal matters to seriously harm the company.",
+    cases: [],
+  },
+  "NYSE:VOYG": {
+    filed: "2026-11-03", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1788060/000162828026069548/voyg-20260930.htm",
+    opening: "The legal note in Voyager's report names no single case. It says the company is part of various legal actions that are normal for its business, and that it does not expect them to seriously harm the company.",
+    cases: [],
+  },
+  "NYSE:BKSY": {
+    filed: "2026-11-05", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+    cases: [
+      ["The merger with Osprey, from May 2024", "Settled in April 2026",
+        "Shareholders of Osprey, the company that BlackSky merged with to get on the stock market, said its leaders broke their duties to them. The case was settled for $7.5 million, and insurance paid $7.4 million of that."],
+    ],
+  },
+  "NASDAQ:SATL": {
+    filed: "2026-11-10", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1874315/000187431526000058/satl-20260930.htm",
+    opening: "The legal note in Satellogic's report names no single case. It says the company can face lawsuits about its sales and services, and that it knows of no claim it should set money aside for.",
+    cases: [],
+  },
+  "NYSE:YSS": {
+    filed: "2026-11-13", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/2086587/000162828026073533/yss-20260930.htm",
+    opening: "York Space Systems says it can't tell yet if these cases will cost it money.",
+    cases: [
+      ["Investors, from August 2026", "Early stage",
+        "Two groups of shareholders say they were misled when York first sold its shares. The cases are in a court in Colorado. In October 2026 one group asked the court to join them. York says it will defend itself."],
+    ],
+  },
+  "NASDAQ:SIDU": {
+    filed: "2026-08-13", through: "2026-06-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1879726/000149315226037731/form10-q.htm",
+    opening: "The legal note in Sidus Space's report names no single case. It says the company knows of no lawsuit or claim that would seriously harm it.",
+    cases: [],
+  },
+  "NASDAQ:MDLZ": {
+    filed: "2026-10-29", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1103982/000162828026068256/mdlz-20260930.htm",
+    opening: "Mondelez does not expect its legal matters to seriously harm its finances.",
+    cases: [
+      ["Wheat prices, from 2015", "Open, but much smaller",
+        "Investors say Mondelez and Kraft influenced the price of wheat in 2011. On September 30, 2026 the court ended the group case and dismissed some of the claims. Claims by three investors are still open. The investors want a higher court to look at the end of the group case."],
+    ],
+  },
+  "NYSE:CMG": {
+    filed: "2026-10-29", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000104/cmg-20260930.htm",
+    cases: [
+      ["Investors and portion sizes", "Dismissed, on appeal",
+        "Shareholders say Chipotle misled them about the size of its portions. The court dismissed the case for good in August 2026, and the shareholders appealed."],
+      ["Shareholder cases against leaders", "On hold",
+        "Shareholders also sued directors and former leaders in the company's name over the same statements. These cases wait for the investor case. Chipotle says it will keep defending itself."],
+    ],
+  },
+  "NASDAQ:MNST": {
+    filed: "2026-11-06", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/865752/000110465926123503/mnst-20260930x10q.htm",
+    opening: "The legal note in Monster Beverage's report names no single case. It says the company gets claims about workers, injuries, customers, brands and former distributors. It has set aside $30.8 million, and does not expect the claims to seriously harm the company.",
+    cases: [],
+  },
+  "NASDAQ:KDP": {
+    filed: "2026-11-09", through: "2026-09-30",
+    report: "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000066/kdp-20260930.htm",
+    cases: [
+      ["Coffee pods and competition, from February 2014", "Open",
+        "Rival coffee makers and large stores say Keurig blocked competition for single-cup brewers and pods. In September and October 2026 the court dismissed some of the claims and let others go on. Before that, five of the companies asked for more than $1.5 billion together. Keurig settled with one group of buyers for $31 million in 2020. It says it will keep defending itself, and has set no money aside."],
+    ],
+  },
 };
