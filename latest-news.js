@@ -87,12 +87,16 @@ function storyLine(story) {
   about.append(from);
   // See summary.js
   const hasSummary = story.about || story.shelf !== undefined;
+  const getText = function () { return story.about || searchSummary(story); };
+  // See story-box.js
+  if (hasSummary && link.href) opensHere(link, { title: story.title, address: link.href, from: story.from, day: timeWords(new Date(story.date)), getText: getText,
+    pages: (story.yours || []).map(function (one) { return [one.name, detailsAddress(one.type, one.stock)]; }) });
   line.className = "with-summary";
   const words = make("span"); // the headline, and above it the names from your lists
   words.className = "words";
   if (story.yours) words.append(nameChips(story.yours));
   words.append(link);
-  line.append(words, hasSummary ? summaryButton(story.title, story.from, function () { return story.about || searchSummary(story); }) :
+  line.append(words, hasSummary ? summaryButton(story.title, story.from, getText) :
     sourceLink(story.title, story.link), about);
   if (story.also?.length > 0) {
     const also = make("small", "Also reported by ");
