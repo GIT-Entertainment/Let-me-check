@@ -6109,7 +6109,7 @@ button.look-button:hover:enabled {
   --text: #1f2328;
   --quiet: #494e57;
   --line: #d2d2d7;
-  --accent: #0071e3;
+  --accent: #11704a;
   --on-accent: #ffffff;
   --notice: #6d4a10;
   --panel: rgba(238, 240, 243, 0.97);
@@ -6118,7 +6118,7 @@ button.look-button:hover:enabled {
   --menu: #fafafb;
   --tag: #e8eaee;
   --deep: #eef0f3;
-  --hover: rgba(0, 113, 227, 0.08);
+  --hover: rgba(17, 112, 74, 0.08);
   --shadow: rgba(0, 0, 0, 0.18);
   --brand-ink: #11704a; /* the logo's green, dark enough to read on white */
   --ring: #1f2328;
@@ -6170,7 +6170,7 @@ button.look-button:hover:enabled {
 }
 
 /* 4. Buttons. The categories and the buttons such as Lawsuits are white with dark words. The open
-   one is blue with white words. */
+   one is the logo's green with dark words. */
 [data-look="light"] :is(#category-buttons, #topic-buttons) button {
   --edge: #d2d2d7;
   --fill: #fafafb;
@@ -6182,9 +6182,9 @@ button.look-button:hover:enabled {
 }
 
 [data-look="light"] :is(#category-buttons, #topic-buttons) button[aria-pressed="true"] {
-  --edge: #0071e3;
-  --fill: #0071e3;
-  color: #ffffff;
+  --edge: #25b97c;
+  --fill: var(--brand);
+  color: #06251a;
 }
 
 /* The chosen filter beside the search box lies on the sky. A light edge keeps it in sight at night. */
@@ -6277,7 +6277,7 @@ button.look-button:hover:enabled {
 /* Small drawings that are part of the colors: the arrow after "Source", the check of a bank's own
    rate, and the circles that remove or edit a row */
 [data-look="light"] .headlines li a.visit::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%230066cc' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%2311704a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 8.5l7-7M3 1.5h5.5V7'/%3E%3C/svg%3E");
 }
 
 [data-look="light"] .rate-tag.from-bank::before {
@@ -6304,7 +6304,16 @@ button.look-button:hover:enabled {
   color: var(--quiet) !important;
 }
 
-/* Links in the text are a blue that reads well on white. */
-[data-look="light"] main a:not([class]) {
-  color: #0066cc;
+/* Every chosen button, and the Add button, is the logo's green with dark words. Links and thin
+   lines use a deeper green (--accent), which reads well on white. */
+[data-look="light"] :is(button[aria-pressed="true"], form button, #news-views button[aria-pressed="true"]) {
+  border-color: #25b97c;
+  color: #06251a;
+  background-color: var(--brand);
+}
+
+[data-look="light"] .top :is(button[aria-pressed="true"], form button) {
+  border-color: var(--accent);
+  color: var(--on-accent);
+  background-color: var(--accent);
 }
